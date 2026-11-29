@@ -700,13 +700,27 @@
         "pickupMissing": "Vælg adressen på listen, eller vælg plejehjem.",
         "another": "Tilføj en mere lige efter",
         "anotherHint": "Holder formularen åben til den næste beboer.",
-        "body": "Til den, der melder sig ved døren i stedet for på en telefon. Personen kan selv overtage kontoen senere med samme e-mail eller nummer.",
-        "contact": "E-mail eller telefonnummer",
+        "body": "Til den, der melder sig ved døren i stedet for på en telefon. Med e-mail eller nummer kan personen selv overtage kontoen senere – uden står du for dem på afdelingens vegne.",
+        "contact": "E-mail eller telefonnummer (valgfrit)",
+        "contactHint": "Uden står du for personen på afdelingens vegne, og personen kan ikke selv logge ind.",
+        "choose": "Vælg …",
         "errors": {
           "exists": "Den e-mail eller det nummer har allerede en konto.",
           "tooMany": "Man kan stå for op til 10 personer.",
           "generic": "Det virkede ikke. Prøv igen.",
-          "invalid": "Tjek oplysningerne — noget passer ikke helt."
+          "invalid": "Nogle oplysninger mangler eller ser forkerte ud. Tjek de markerede felter."
+        },
+        "fieldErrors": {
+          "firstName": "Skriv et fornavn.",
+          "lastName": "Skriv et efternavn.",
+          "birthDate": "Skriv fødselsdagen.",
+          "birthDateRange": "Skriv en fødselsdag mellem 1900 og i dag.",
+          "gender": "Vælg et køn.",
+          "contact": "Skriv en gyldig e-mailadresse eller et gyldigt telefonnummer.",
+          "helperName": "Skriv hjælperens navn.",
+          "helperRelationship": "Vælg relationen.",
+          "helperContact": "Skriv en gyldig e-mailadresse eller et gyldigt telefonnummer til hjælperen.",
+          "tooLong": "Det er for langt. Gør det kortere."
         },
         "helper": "Nogen hjælper denne person",
         "helperContact": "Hjælperens e-mail eller telefonnummer",
