@@ -618,6 +618,25 @@ describe("handOverRider", () => {
     expect(moveRiderToManager).not.toHaveBeenCalled();
   });
 
+  it("lets a chapter admin take on residents beyond a caretaker's limit and across their chapters", async () => {
+    (findPassengersManagedBy as jest.Mock).mockResolvedValue([
+      { chapterId: "chapter-hamburg", userId: null },
+      ...Array.from({ length: 12 }, () => ({
+        chapterId: "chapter-muenchen",
+        userId: null,
+      })),
+    ]);
+    await passengers.handOverRider("erna", "user-admin-2", "user-admin", {
+      chapterAdmin: true,
+    });
+    expect(moveRiderToManager).toHaveBeenCalledWith(
+      "erna",
+      "user-old",
+      "user-admin-2",
+      {},
+    );
+  });
+
   it("refuses when someone else moved the rider first", async () => {
     (moveRiderToManager as jest.Mock).mockResolvedValue({ count: 0 });
     await expect(

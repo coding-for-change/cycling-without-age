@@ -267,12 +267,15 @@ export async function handOverRider(
   passengerId: string,
   toUserId: string,
   actorUserId: string,
-  { invited = false }: { invited?: boolean } = {},
+  {
+    invited = false,
+    chapterAdmin = false,
+  }: { invited?: boolean; chapterAdmin?: boolean } = {},
 ) {
   const rider = await findPassengerById(passengerId);
   if (!rider || rider.userId) throw new DomainError("unknownPassenger");
   if (rider.managedByUserId === toUserId) throw new DomainError("sameManager");
-  await assertCanTakeOn(toUserId, rider.chapterId, 1);
+  if (!chapterAdmin) await assertCanTakeOn(toUserId, rider.chapterId, 1);
   return transaction(async (tx, emit) => {
     const { count } = await moveRiderToManager(
       passengerId,
