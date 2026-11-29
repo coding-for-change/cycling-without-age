@@ -15,6 +15,7 @@ import {
 } from "@/lib/auth-guards";
 import { membership } from "@/features/membership";
 import { exemptionInput, inPersonInput } from "@/features/training";
+import { changeMemberRole } from "@/use-cases/change-member-role";
 import { deleteAccount } from "@/use-cases/delete-account";
 import {
   confirmInPersonTraining,
@@ -95,7 +96,7 @@ export async function changeMemberRoleAction(
   const session = await requireChapterAdmin(parsed.data.chapterId);
 
   try {
-    await membership.changeMemberRole({
+    await changeMemberRole({
       userId: parsed.data.userId,
       chapterId: parsed.data.chapterId,
       change: parsed.data.change,

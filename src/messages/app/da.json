@@ -486,7 +486,8 @@
         "alreadyDecided": "Den har nogen allerede besluttet.",
         "generic": "Det virkede ikke. Prøv igen.",
         "lastAdmin": "En afdeling kan ikke miste sin sidste admin. Tilføj en mere først.",
-        "self": "Du kan ikke ændre din egen rolle. Bed en anden admin."
+        "self": "Du kan ikke ændre din egen rolle. Bed en anden admin.",
+        "managesRiders": "Personen står stadig for passagerer i denne afdeling. Overdrag dem til en anden fra deres egen side først."
       },
       "history": "Historik",
       "invite": {

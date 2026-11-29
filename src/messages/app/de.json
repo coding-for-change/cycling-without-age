@@ -486,7 +486,8 @@
         "alreadyDecided": "Das hat schon jemand entschieden.",
         "generic": "Das hat nicht geklappt. Versuch es erneut.",
         "lastAdmin": "Eine Ortsgruppe kann nicht ihren letzten Admin verlieren. Füge zuerst einen weiteren hinzu.",
-        "self": "Deine eigene Rolle kannst du nicht ändern. Bitte eine andere Admin darum."
+        "self": "Deine eigene Rolle kannst du nicht ändern. Bitte eine andere Admin darum.",
+        "managesRiders": "Diese Person kümmert sich noch um Fahrgäste in dieser Ortsgruppe. Übergib sie zuerst auf ihrer eigenen Seite an jemand anderen."
       },
       "history": "Verlauf",
       "invite": {

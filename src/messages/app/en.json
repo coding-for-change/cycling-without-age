@@ -486,7 +486,8 @@
         "alreadyDecided": "Someone already decided this one.",
         "generic": "That didn't work. Try again.",
         "lastAdmin": "A chapter can't lose its last admin. Add another one first.",
-        "self": "You can't change your own role. Ask another admin."
+        "self": "You can't change your own role. Ask another admin.",
+        "managesRiders": "They still look after riders in this chapter. Hand each one over to someone else from the rider's page first."
       },
       "history": "History",
       "invite": {
