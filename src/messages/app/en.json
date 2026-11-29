@@ -3766,6 +3766,7 @@
       "search": "Type a time"
     },
     "people": {
+      "busy": "Already on a ride at this time",
       "count": "{count} / {max}",
       "full": "That's the most this ride takes ({max}).",
       "search": "Search by name",

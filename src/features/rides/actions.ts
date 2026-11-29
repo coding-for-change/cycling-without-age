@@ -24,6 +24,7 @@ import {
 import { bookRider } from "@/use-cases/book-rider";
 import {
   allocateTrishaws,
+  busyCrewInWindow,
   freeTrishawsInWindow,
   scheduleRideAt,
 } from "@/use-cases/schedule-ride";
@@ -181,22 +182,29 @@ export async function scheduleRideAction(
   });
 }
 
-/** What the scheduling drawer can offer for the window being typed in. */
-export async function availableTrishawsAction(
-  input: unknown,
-): Promise<RideResult<{ options: TrishawOption[] }>> {
+/** What the scheduling drawer can offer, and who is already out, for the window being typed in. */
+export async function availableTrishawsAction(input: unknown): Promise<
+  RideResult<{
+    options: TrishawOption[];
+    busyPilotIds: string[];
+    busyPassengerIds: string[];
+  }>
+> {
   const parsed = trishawWindowQuery.safeParse(input);
   if (!parsed.success) return INVALID;
   await requireChapterAdmin(parsed.data.chapterId);
   try {
-    const [choices, dict, language] = await Promise.all([
+    const [choices, busy, dict, language] = await Promise.all([
       freeTrishawsInWindow(parsed.data),
+      busyCrewInWindow(parsed.data),
       getDictionary(),
       getLocale(),
     ]);
     return {
       ok: true,
       options: trishawOptions(choices, new Set(), dict, wordsLocale(language)),
+      busyPilotIds: [...busy.pilotIds],
+      busyPassengerIds: [...busy.passengerIds],
     };
   } catch (error) {
     return failed(error);

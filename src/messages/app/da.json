@@ -3766,6 +3766,7 @@
       "search": "Skriv et tidspunkt"
     },
     "people": {
+      "busy": "Allerede på en tur på dette tidspunkt",
       "count": "{count} / {max}",
       "full": "Turen kan ikke tage flere ({max}).",
       "search": "Søg efter navn",

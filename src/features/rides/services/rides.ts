@@ -667,6 +667,36 @@ export const findRiderCommitments = async (
         select: { passengerId: true, rideId: true },
       });
 
+export const findBusyCrewOfChapter = async (
+  chapterId: string,
+  windows: Window[],
+  exceptRideIds: string[],
+) => {
+  if (!windows.length) return { userIds: [], passengerIds: [] };
+  const ride = occupying(windows, exceptRideIds);
+  const [assignments, seats] = await Promise.all([
+    prisma.rideAssignment.findMany({
+      where: {
+        ride,
+        user: { members: { some: { organizationId: chapterId } } },
+      },
+      distinct: ["userId"],
+      select: { userId: true },
+    }),
+    prisma.rideRosterEntry.findMany({
+      where: { ride, ...ACTIVE_SEAT, passenger: { chapterId } },
+      distinct: ["passengerId"],
+      select: { passengerId: true },
+    }),
+  ]);
+  return {
+    userIds: assignments.map(({ userId }) => userId),
+    passengerIds: seats.flatMap(({ passengerId }) =>
+      passengerId ? [passengerId] : [],
+    ),
+  };
+};
+
 export const findPilotWindowsBetween = async (
   userId: string,
   from: Date,

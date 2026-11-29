@@ -58,6 +58,7 @@ import {
   findLatestRideForPilot,
   findPastRidesForList,
   findReservations,
+  findBusyCrewOfChapter,
   findPilotCommitments,
   findPilotWindowsBetween,
   findRiderCommitments,
@@ -549,6 +550,19 @@ export const bookedTrishawIds = async (
       ({ trishawId }) => trishawId,
     ),
   );
+
+export async function busyCrewIds(
+  chapterId: string,
+  windows: { startsAt: Date; endsAt: Date }[],
+  exceptRideIds: string[] = [],
+) {
+  const { userIds, passengerIds } = await findBusyCrewOfChapter(
+    chapterId,
+    windows,
+    exceptRideIds,
+  );
+  return { pilotIds: new Set(userIds), passengerIds: new Set(passengerIds) };
+}
 
 type Actor = string | null;
 type RidePair = Extract<DomainEvent, { type: "ride.cancelled" }>["pair"];

@@ -4785,4 +4785,20 @@ describe("a person on two rides at once", () => {
       }),
     );
   });
+
+  it("names the chapter's own busy people for a window", async () => {
+    db.rideAssignment.findMany.mockResolvedValue([{ userId: "pilot-1" }]);
+    db.rideRosterEntry.findMany.mockResolvedValue([
+      { passengerId: "passenger-1" },
+    ]);
+    const busy = await rides.busyCrewIds(CHAPTER, [base], ["ride-1"]);
+    expect([...busy.pilotIds]).toEqual(["pilot-1"]);
+    expect([...busy.passengerIds]).toEqual(["passenger-1"]);
+    expect(commitmentsAsked(db.rideAssignment.findMany).user).toEqual({
+      members: { some: { organizationId: CHAPTER } },
+    });
+    expect(commitmentsAsked(db.rideRosterEntry.findMany).passenger).toEqual({
+      chapterId: CHAPTER,
+    });
+  });
 });

@@ -3766,6 +3766,7 @@
       "search": "Uhrzeit eingeben"
     },
     "people": {
+      "busy": "Zu dieser Zeit schon auf einer Fahrt",
       "count": "{count} / {max}",
       "full": "Mehr nimmt diese Fahrt nicht ({max}).",
       "search": "Nach Namen suchen",

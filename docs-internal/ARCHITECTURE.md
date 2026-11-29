@@ -1198,6 +1198,12 @@ leg against its new window, leaving out the legs that move together. `selfAssign
 the chosen leg clashes and leaves out the other leg of a round trip when only that one does.
 `listOpenRidesForPilot` hides rides that overlap one the pilot is already on.
 
+The pickers show the same rule before submit: `rides.busyCrewIds(chapterId, windows)` names
+the chapter's own pilots and passengers who are on a ride in the window (in any chapter), read
+by the ride page and, through `busyCrewInWindow` and `availableTrishawsAction`, by the
+scheduling drawer each time its window changes. They are listed last with "Already on a ride at
+this time" and cannot be added.
+
 ### Writing a ride
 
 Every write on a ride (`scheduleRide`, `rescheduleRide`, `updateRideDetails`, `cancelRide`,
