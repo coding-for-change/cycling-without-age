@@ -588,20 +588,96 @@ export const findReservations = async (
     : db.rideTrishaw.findMany({
         where: {
           trishawId: { in: trishawIds },
-          ride: {
-            status: { not: "cancelled" },
-            ...(windows.length === 1
-              ? overlapping(windows[0].startsAt, windows[0].endsAt)
-              : {
-                  OR: windows.map((window) =>
-                    overlapping(window.startsAt, window.endsAt),
-                  ),
-                }),
-            ...(exceptRideIds.length ? { id: { notIn: exceptRideIds } } : {}),
-          },
+          ride: occupying(windows, exceptRideIds),
         },
         select: { trishawId: true, rideId: true },
       });
+
+type Window = { startsAt: Date; endsAt: Date };
+
+const occupying = (windows: Window[], exceptRideIds: string[]) =>
+  ({
+    status: { not: "cancelled" },
+    ...(windows.length === 1
+      ? overlapping(windows[0].startsAt, windows[0].endsAt)
+      : {
+          OR: windows.map((window) =>
+            overlapping(window.startsAt, window.endsAt),
+          ),
+        }),
+    ...(exceptRideIds.length ? { id: { notIn: exceptRideIds } } : {}),
+  }) satisfies Prisma.RideWhereInput;
+
+const LOCKABLE = {
+  user: Prisma.sql`\`user\``,
+  passenger: Prisma.sql`\`passenger\``,
+};
+
+const lockRows = async (
+  tx: Prisma.TransactionClient,
+  table: keyof typeof LOCKABLE,
+  ids: string[],
+) => {
+  if (!ids.length) return;
+  await tx.$queryRaw(
+    Prisma.sql`SELECT \`id\` FROM ${LOCKABLE[table]} WHERE \`id\` IN (${Prisma.join(
+      [...new Set(ids)].sort(),
+    )}) ORDER BY \`id\` FOR UPDATE`,
+  );
+};
+
+export const lockPilots = (tx: Prisma.TransactionClient, userIds: string[]) =>
+  lockRows(tx, "user", userIds);
+
+export const lockRiders = (
+  tx: Prisma.TransactionClient,
+  passengerIds: string[],
+) => lockRows(tx, "passenger", passengerIds);
+
+export const findPilotCommitments = async (
+  userIds: string[],
+  windows: Window[],
+  exceptRideIds: string[],
+  db: Prisma.TransactionClient = prisma,
+) =>
+  !userIds.length || !windows.length
+    ? []
+    : db.rideAssignment.findMany({
+        where: {
+          userId: { in: userIds },
+          ride: occupying(windows, exceptRideIds),
+        },
+        select: { userId: true, rideId: true },
+      });
+
+export const findRiderCommitments = async (
+  passengerIds: string[],
+  windows: Window[],
+  exceptRideIds: string[],
+  db: Prisma.TransactionClient = prisma,
+) =>
+  !passengerIds.length || !windows.length
+    ? []
+    : db.rideRosterEntry.findMany({
+        where: {
+          passengerId: { in: passengerIds },
+          ...ACTIVE_SEAT,
+          ride: occupying(windows, exceptRideIds),
+        },
+        select: { passengerId: true, rideId: true },
+      });
+
+export const findPilotWindowsBetween = async (
+  userId: string,
+  from: Date,
+  to: Date,
+) =>
+  (
+    await prisma.rideAssignment.findMany({
+      where: { userId, ride: occupying([{ startsAt: from, endsAt: to }], []) },
+      select: { ride: { select: { startsAt: true, endsAt: true } } },
+    })
+  ).map(({ ride }) => ride);
 
 /**
  * Serialises every write on these rides. Locked in id order, so two writes on

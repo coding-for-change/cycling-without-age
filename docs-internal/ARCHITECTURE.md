@@ -1183,6 +1183,21 @@ into it, and moving a ride re-reserves its trishaws for the new window under the
 Cancelling **releases** the equipment by status alone — the conflict check skips cancelled
 rides — so the `RideTrishaw` rows stay as history.
 
+### One person, one ride at a time
+
+A pilot or a passenger is held like a trishaw: nobody may be on two live rides whose windows
+overlap. `refuseDoubleBooking` in the rides facade runs inside the same transaction as the
+write, locks the `user` rows of the pilots and the `passenger` rows of the riders being put on
+the ride `FOR UPDATE` (each set in id order; the lock order is rides, trishaws, users,
+passengers), then asks `findPilotCommitments` / `findRiderCommitments` for any other
+non-cancelled ride in the window, and throws `pilotBooked` or `riderBooked`. Windows only
+touching (one ends as the next starts) do not overlap. Every path that puts a person on a ride
+asks it: `scheduleRide` (both legs of a round trip), `assignVolunteer`, `selfAssign`,
+`bookRider`, `bookSeats`, and `rescheduleRide`, which re-checks everyone already on each moving
+leg against its new window, leaving out the legs that move together. `selfAssign` refuses when
+the chosen leg clashes and leaves out the other leg of a round trip when only that one does.
+`listOpenRidesForPilot` hides rides that overlap one the pilot is already on.
+
 ### Writing a ride
 
 Every write on a ride (`scheduleRide`, `rescheduleRide`, `updateRideDetails`, `cancelRide`,

@@ -62,6 +62,7 @@ export type DomainErrorCode =
   | "passengerChapterMismatch"
   | "passkeyRequired"
   | "photosEventOnly"
+  | "pilotBooked"
   | "pilotNotReady"
   | "pilotsFull"
   | "pleasureLimit"

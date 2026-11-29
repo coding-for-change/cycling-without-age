@@ -15,6 +15,7 @@ const MAPPED_ERRORS = [
   "pleasureLimit",
   "rideClosed",
   "rideFull",
+  "riderBooked",
   "riderNotInChapter",
   "unknownPassenger",
   "unknownRide",

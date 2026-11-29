@@ -191,6 +191,7 @@ const SCHEDULE_ERRORS = [
   "invalidFile",
   "legsOverlap",
   "notPilot",
+  "pilotBooked",
   "pilotsFull",
   "pleasureLimit",
   "rideFull",
