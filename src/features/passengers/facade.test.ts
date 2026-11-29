@@ -139,6 +139,42 @@ describe("addPassenger", () => {
   });
 });
 
+describe("addChapterResident", () => {
+  it("adds a resident without an account to the chapter admin who registered them, in any chapter they run", async () => {
+    (findPassengersManagedBy as jest.Mock).mockResolvedValue([
+      { chapterId: "chapter-odense", userId: null },
+    ]);
+
+    await passengers.addChapterResident(
+      {
+        chapterId: "chapter-aarhus",
+        managedByUserId: "admin-aarhus",
+        firstName: "Pernille",
+        lastName: "Holm",
+        birthDate: new Date("1948-04-02"),
+        gender: "female",
+        pickup: { residence: "careHome" },
+      },
+      { needsWheelchairBike: true },
+    );
+
+    expect(insertPassenger).toHaveBeenCalledWith({
+      chapterId: "chapter-aarhus",
+      managedByUserId: "admin-aarhus",
+      userId: null,
+      firstName: "Pernille",
+      lastName: "Holm",
+      birthDate: new Date("1948-04-02"),
+      gender: "female",
+      needsWheelchairBike: true,
+      residence: "careHome",
+      address: null,
+      latitude: null,
+      longitude: null,
+    });
+  });
+});
+
 describe("addManagedPassengers", () => {
   const managed = findPassengersManagedBy as jest.Mock;
   const insertMany = insertPassengers as jest.Mock;

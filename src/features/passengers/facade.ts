@@ -125,6 +125,19 @@ export async function addPassenger(
   });
 }
 
+export async function addChapterResident(
+  input: Omit<PassengerInput, "userId">,
+  needs: RiderNeedsInput = {},
+) {
+  const { pickup, ...rider } = passengerInput.parse({ ...input, userId: null });
+  return insertPassenger({
+    ...rider,
+    ...riderNeedsInput.parse(needs),
+    userId: null,
+    ...pickupColumns(pickup),
+  });
+}
+
 const pickupColumns = (pickup: PassengerInput["pickup"]) =>
   !pickup
     ? {}
