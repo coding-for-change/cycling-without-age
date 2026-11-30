@@ -443,7 +443,7 @@ function ScheduleRideSheet({
 
   const loading = fetched?.key !== lookupKey;
   const options = fetched?.options;
-  const busy = fetched?.busy ?? NOBODY_BUSY;
+  const busy = (loading ? null : fetched?.busy) ?? NOBODY_BUSY;
   const free = new Set(
     (options ?? [])
       .filter((option) => option.blocked === null)
