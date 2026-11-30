@@ -4565,6 +4565,17 @@ describe("a person on two rides at once", () => {
     expect(db.ride.create).not.toHaveBeenCalled();
   });
 
+  it("leaves the rides a rider is moving away from out of the check", async () => {
+    await rides.scheduleRide(
+      rideInput.parse({ ...base, passengerIds: ["passenger-1"] }),
+      null,
+      { replacesRideIds: ["ride-old"] },
+    );
+    expect(commitmentsAsked(db.rideRosterEntry.findMany).ride.id).toEqual({
+      notIn: ["ride-old"],
+    });
+  });
+
   it("locks the people before it looks for their other rides", async () => {
     await schedule(
       {

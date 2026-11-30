@@ -157,7 +157,9 @@ export async function submitRideRequest(
   );
   if (!automatic) return { id: request.id, rideId: null };
 
-  const ride = await scheduleAutomatically(request.id).catch((error) => {
+  const ride = await scheduleAutomatically(request.id, {
+    replacesRideIds,
+  }).catch((error) => {
     Sentry.captureException(error);
     logger.error(
       { err: serializeError(error), request_id: request.id },

@@ -452,6 +452,19 @@ describe("submitRideRequest", () => {
       expect(rideRequests.announce).not.toHaveBeenCalled();
     });
 
+    it("books a moved ride at once, past the seat it replaces", async () => {
+      expect(
+        await submitRideRequest(request(), CARER, NOW, {
+          replacesRideIds: ["ride-old"],
+        }),
+      ).toEqual({ id: "request-1", rideId: "ride-1" });
+      expect(scheduleRide).toHaveBeenCalledWith(
+        expect.anything(),
+        null,
+        expect.objectContaining({ replacesRideIds: ["ride-old"] }),
+      );
+    });
+
     it("re-lists the request when every trishaw is taken", async () => {
       (rides.bookedTrishawIds as jest.Mock).mockResolvedValue(
         new Set(["trishaw-1"]),

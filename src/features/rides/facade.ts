@@ -777,12 +777,14 @@ export async function scheduleRide(
     requestId = null,
     pickTrishaws = null,
     demandLeadHours = null,
+    replacesRideIds = [],
   }: {
     opensForSignUp?: boolean;
     staffingLeadHours?: number | null;
     requestId?: string | null;
     pickTrishaws?: TrishawPick | null;
     demandLeadHours?: number | null;
+    replacesRideIds?: string[];
   } = {},
 ) {
   const {
@@ -811,7 +813,11 @@ export async function scheduleRide(
       ? await pickFreeUnderLock(tx, pickTrishaws, windows)
       : trishawIds;
     if (!pickTrishaws) await reserveOrRefuse(tx, trishawIds, windows);
-    await refuseDoubleBooking(tx, [{ pilotIds, passengerIds, windows }]);
+    await refuseDoubleBooking(
+      tx,
+      [{ pilotIds, passengerIds, windows }],
+      replacesRideIds,
+    );
 
     const ride = await insertRide(data, reserved, tx);
     await insertRideLogEntry(

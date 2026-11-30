@@ -73,7 +73,10 @@ export async function scheduleFromRequest(
  * checked first and booked after. `null` when nothing is free, so the request
  * stays on the list for an admin.
  */
-export async function scheduleAutomatically(requestId: string) {
+export async function scheduleAutomatically(
+  requestId: string,
+  { replacesRideIds = [] }: { replacesRideIds?: string[] } = {},
+) {
   const request = await rideRequests.requirePending(requestId);
   const riders = ridersOf(request);
   if (!riders.length) return null;
@@ -132,6 +135,7 @@ export async function scheduleAutomatically(requestId: string) {
         opensForSignUp: settings.pilotsMaySelfAssign,
         requestId,
         pickTrishaws: { candidates, count: 1 },
+        replacesRideIds,
       }),
     );
   } catch (error) {
