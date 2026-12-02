@@ -486,7 +486,8 @@
         "alreadyDecided": "Das hat schon jemand entschieden.",
         "generic": "Das hat nicht geklappt. Versuch es erneut.",
         "lastAdmin": "Eine Ortsgruppe kann nicht ihren letzten Admin verlieren. Füge zuerst einen weiteren hinzu.",
-        "self": "Deine eigene Rolle kannst du nicht ändern. Bitte eine andere Admin darum."
+        "self": "Deine eigene Rolle kannst du nicht ändern. Bitte eine andere Admin darum.",
+        "managesRiders": "Diese Person kümmert sich noch um Fahrgäste in dieser Ortsgruppe. Übergib sie zuerst auf ihrer eigenen Seite an jemand anderen."
       },
       "history": "Verlauf",
       "invite": {
@@ -699,13 +700,27 @@
         "pickupMissing": "Wähl die Adresse aus der Liste oder nimm Pflegeheim.",
         "another": "Gleich noch jemanden hinzufügen",
         "anotherHint": "Lässt das Formular für die nächste Person offen.",
-        "body": "Für alle, die sich an der Tür anmelden statt am Handy. Das Konto können sie später mit derselben E-Mail oder Nummer selbst übernehmen.",
-        "contact": "E-Mail oder Telefonnummer",
+        "body": "Für alle, die sich an der Tür anmelden statt am Handy. Mit E-Mail oder Nummer können sie das Konto später selbst übernehmen – ohne kümmerst du dich für die Ortsgruppe um sie.",
+        "contact": "E-Mail oder Telefonnummer (optional)",
+        "contactHint": "Ohne kümmerst du dich für die Ortsgruppe um die Person, und sie kann sich nicht selbst anmelden.",
+        "choose": "Bitte wählen …",
         "errors": {
           "exists": "Zu dieser E-Mail oder Nummer gibt es schon ein Konto.",
           "tooMany": "Eine Person kann sich um höchstens 10 Menschen kümmern.",
           "generic": "Das hat nicht geklappt. Versuch es noch mal.",
-          "invalid": "Prüf die Angaben — da stimmt etwas nicht."
+          "invalid": "Ein paar Angaben fehlen oder stimmen nicht. Prüf die markierten Felder."
+        },
+        "fieldErrors": {
+          "firstName": "Gib einen Vornamen ein.",
+          "lastName": "Gib einen Nachnamen ein.",
+          "birthDate": "Gib den Geburtstag ein.",
+          "birthDateRange": "Gib einen Geburtstag zwischen 1900 und heute ein.",
+          "gender": "Wähl ein Geschlecht aus.",
+          "contact": "Gib eine gültige E-Mail-Adresse oder Telefonnummer ein.",
+          "helperName": "Gib den Namen der helfenden Person ein.",
+          "helperRelationship": "Wähl die Beziehung aus.",
+          "helperContact": "Gib eine gültige E-Mail-Adresse oder Telefonnummer der helfenden Person ein.",
+          "tooLong": "Das ist zu lang. Fass dich kürzer."
         },
         "helper": "Jemand unterstützt diese Person",
         "helperContact": "E-Mail oder Telefonnummer der helfenden Person",

@@ -139,6 +139,42 @@ describe("addPassenger", () => {
   });
 });
 
+describe("addChapterResident", () => {
+  it("adds a resident without an account to the chapter admin who registered them, in any chapter they run", async () => {
+    (findPassengersManagedBy as jest.Mock).mockResolvedValue([
+      { chapterId: "chapter-odense", userId: null },
+    ]);
+
+    await passengers.addChapterResident(
+      {
+        chapterId: "chapter-aarhus",
+        managedByUserId: "admin-aarhus",
+        firstName: "Pernille",
+        lastName: "Holm",
+        birthDate: new Date("1948-04-02"),
+        gender: "female",
+        pickup: { residence: "careHome" },
+      },
+      { needsWheelchairBike: true },
+    );
+
+    expect(insertPassenger).toHaveBeenCalledWith({
+      chapterId: "chapter-aarhus",
+      managedByUserId: "admin-aarhus",
+      userId: null,
+      firstName: "Pernille",
+      lastName: "Holm",
+      birthDate: new Date("1948-04-02"),
+      gender: "female",
+      needsWheelchairBike: true,
+      residence: "careHome",
+      address: null,
+      latitude: null,
+      longitude: null,
+    });
+  });
+});
+
 describe("addManagedPassengers", () => {
   const managed = findPassengersManagedBy as jest.Mock;
   const insertMany = insertPassengers as jest.Mock;
@@ -580,6 +616,25 @@ describe("handOverRider", () => {
       passengers.handOverRider("erna", "user-new", "user-admin"),
     ).rejects.toMatchObject({ code: "passengerChapterMismatch" });
     expect(moveRiderToManager).not.toHaveBeenCalled();
+  });
+
+  it("lets a chapter admin take on residents beyond a caretaker's limit and across their chapters", async () => {
+    (findPassengersManagedBy as jest.Mock).mockResolvedValue([
+      { chapterId: "chapter-hamburg", userId: null },
+      ...Array.from({ length: 12 }, () => ({
+        chapterId: "chapter-muenchen",
+        userId: null,
+      })),
+    ]);
+    await passengers.handOverRider("erna", "user-admin-2", "user-admin", {
+      chapterAdmin: true,
+    });
+    expect(moveRiderToManager).toHaveBeenCalledWith(
+      "erna",
+      "user-old",
+      "user-admin-2",
+      {},
+    );
   });
 
   it("refuses when someone else moved the rider first", async () => {

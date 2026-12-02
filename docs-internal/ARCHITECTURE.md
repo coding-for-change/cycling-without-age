@@ -463,7 +463,9 @@ account holder's own profile.
 
 Every passenger one account manages must share a chapter. That is enforced in
 `features/passengers/facade.ts`, not by a constraint: "the chapter this account already books
-for" is a fact about existing rows, not a shape a column can express.
+for" is a fact about existing rows, not a shape a column can express. Chapter admins are the
+exception: a resident they add without a contact or a helper, or one handed over to them, is
+theirs in whichever of their chapters, and the ten-rider limit of a caretaker does not apply.
 
 The account holder's **own** home lives on `User` (`residence`, `address`, `latitude`,
 `longitude`) — that is what the service-radius check is run against. `birthDate` and `gender`
@@ -542,6 +544,10 @@ without an account fails in the database, so `delete-account` deletes them only 
 ask the chapter for a hand-over first, the member page tells the superadmin to hand them over
 from their own pages. Riders that go give up their upcoming seats first, and the open ride
 requests of the account and of those riders are withdrawn.
+
+Demoting or removing a member who still manages riders without an account in that chapter is
+refused (`managesRiders`, `use-cases/change-member-role.ts`): a leaving admin hands the
+residents they registered over first, so they keep no hold on them after they go.
 
 ## Command bar (COD-172)
 
@@ -981,11 +987,14 @@ Both sides run through the same `contact` schema first, so the comparison is bet
 normalised values. Same contact → the account is the helper's: it is named after the helper,
 carries `managesOthers: true`, and the passenger row gets `userId: null` with
 `managedByUserId` pointing at it. Different contacts (or no helper at all) → the account is
-the passenger's own, and `userId` and `managedByUserId` are both that account. The helper
+the passenger's own, and `userId` and `managedByUserId` are both that account. No contact and
+no helper (a care-home resident without relatives, B9) → no account at all: the passenger gets
+`userId: null` and `managedByUserId` is the admin who added them, taken from the Action's
+session, so the chapter books for them until someone hands them over. The helper
 columns (`helperName`, `helperRelationship`, `helperContact`) are written whenever a helper
 was named, in both branches — they are a note about who to call, not a claim of ownership.
 
-Either way `membership.joinAsPassenger` runs, so the account is a member of the chapter
+Whenever an account is created `membership.joinAsPassenger` runs, so it is a member of the chapter
 before anyone claims it. Without that, `onboarding-progress` would report `joined: false` and
 push a claiming helper back to the location step instead of straight to consent.
 

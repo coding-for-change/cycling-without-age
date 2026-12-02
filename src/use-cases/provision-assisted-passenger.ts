@@ -1,7 +1,6 @@
 import { accounts } from "@/features/accounts";
 import type { AssistedPassengerInput } from "@/features/accounts";
 import { activity } from "@/lib/activity";
-import { DomainError } from "@/lib/domain-error";
 import { membership } from "@/features/membership";
 import { passengers } from "@/features/passengers";
 import { profile } from "@/features/profile";
@@ -13,6 +12,23 @@ const riderOf = ({
   gender,
 }: AssistedPassengerInput) => ({ firstName, lastName, birthDate, gender });
 
+async function addResidentWithoutContact(
+  adminUserId: string,
+  input: AssistedPassengerInput,
+) {
+  const { chapterId, pickup, needs } = input;
+  await passengers.addChapterResident(
+    {
+      chapterId,
+      managedByUserId: adminUserId,
+      ...riderOf(input),
+      ...(pickup ? { pickup } : {}),
+    },
+    needs,
+  );
+  return { userId: adminUserId, outcome: "created" as const };
+}
+
 export async function provisionAssistedPassenger({
   adminUserId,
   input,
@@ -23,7 +39,7 @@ export async function provisionAssistedPassenger({
   const { chapterId, firstName, lastName, helper, pickup, needs } = input;
   const owner = helper ?? null;
   const contact = owner ? owner.contact : input.contact;
-  if (!contact) throw new DomainError("notFound");
+  if (!contact) return addResidentWithoutContact(adminUserId, input);
 
   if (owner) {
     const existing = await accounts.findUserIdByContact(contact);
