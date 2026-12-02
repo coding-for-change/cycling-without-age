@@ -121,25 +121,36 @@ function readSource(name) {
   return readFileSync(join(SOURCE_DIR, name), "utf8").trim();
 }
 
+function inlining(name, content) {
+  if (name.endsWith(".css"))
+    return {
+      reference: `<link rel="stylesheet" href="${name}" />`,
+      inlined: `<style>\n${content}\n</style>`,
+    };
+  if (name.endsWith(".js"))
+    return {
+      reference: `<script src="${name}"></script>`,
+      inlined: `<script>\n${content}\n</script>`,
+    };
+  return { reference: `="${name}"`, inlined: `="${content}"` };
+}
+
+const EXTERNAL_REFERENCES = ['rel="stylesheet"', "<script src=", '.png"'];
+
 function inlineEverything(html, files) {
-  const contentOf = (name) => {
-    if (!(name in files))
-      fail(`${SOURCE_DIR}/index.html refers to "${name}", which is not built.`);
-    return files[name];
-  };
-  return html
-    .replace(
-      /<link rel="stylesheet" href="([^"]+)" \/>/g,
-      (_, name) => `<style>\n${contentOf(name)}\n</style>`,
-    )
-    .replace(
-      /<script src="([^"]+)"><\/script>/g,
-      (_, name) => `<script>\n${contentOf(name)}\n</script>`,
-    )
-    .replace(
-      /(src|srcset)="([^"]+\.png)"/g,
-      (_, attribute, name) => `${attribute}="${contentOf(name)}"`,
+  let page = html;
+  for (const [name, content] of Object.entries(files)) {
+    const { reference, inlined } = inlining(name, content);
+    if (!page.includes(reference))
+      fail(`${SOURCE_DIR}/index.html never refers to "${name}".`);
+    page = page.replaceAll(reference, () => inlined);
+  }
+  const leftover = EXTERNAL_REFERENCES.find((marker) => page.includes(marker));
+  if (leftover)
+    fail(
+      `${SOURCE_DIR}/index.html still loads a file that is not built (${leftover}). The page must stay one file.`,
     );
+  return page;
 }
 
 const appUrl = appUrlFromCapacitorConfig();
