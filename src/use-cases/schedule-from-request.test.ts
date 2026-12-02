@@ -346,6 +346,8 @@ describe("scheduleAutomatically", () => {
       opensForSignUp: false,
       requestId: "request-1",
       pickTrishaws: { candidates: SUITABLE, count: 1 },
+      replacesRideIds: [],
+      releaseSeats: null,
     });
     expect(rideRequests.markScheduled).toHaveBeenCalledWith(
       "request-1",

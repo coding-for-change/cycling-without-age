@@ -1183,6 +1183,27 @@ into it, and moving a ride re-reserves its trishaws for the new window under the
 Cancelling **releases** the equipment by status alone — the conflict check skips cancelled
 rides — so the `RideTrishaw` rows stay as history.
 
+### One person, one ride at a time
+
+A pilot or a passenger is held like a trishaw: nobody may be on two live rides whose windows
+overlap. `refuseDoubleBooking` in the rides facade runs inside the same transaction as the
+write, locks the `user` rows of the pilots and the `passenger` rows of the riders being put on
+the ride `FOR UPDATE` (each set in id order; the lock order is rides, trishaws, users,
+passengers), then asks `findPilotCommitments` / `findRiderCommitments` for any other
+non-cancelled ride in the window, and throws `pilotBooked` or `riderBooked`. Windows only
+touching (one ends as the next starts) do not overlap. Every path that puts a person on a ride
+asks it: `scheduleRide` (both legs of a round trip), `assignVolunteer`, `selfAssign`,
+`bookRider`, `bookSeats`, and `rescheduleRide`, which re-checks everyone already on each moving
+leg against its new window, leaving out the legs that move together. `selfAssign` refuses when
+the chosen leg clashes and leaves out the other leg of a round trip when only that one does.
+`listOpenRidesForPilot` hides rides that overlap one the pilot is already on.
+
+The pickers show the same rule before submit: `rides.busyCrewIds(chapterId, windows)` names
+the chapter's own pilots and passengers who are on a ride in the window (in any chapter), read
+by the ride page and, through `busyCrewInWindow` and `availableTrishawsAction`, by the
+scheduling drawer each time its window changes. They are listed last with "Already on a ride at
+this time" and cannot be added.
+
 ### Writing a ride
 
 Every write on a ride (`scheduleRide`, `rescheduleRide`, `updateRideDetails`, `cancelRide`,
@@ -1674,10 +1695,15 @@ needs no migration later; nothing writes the contact columns yet.
 - **Changing a booked ride.** "Change time" opens the request form with `?from=<rideId>`,
   prefilled on the server through the account's own riders and opened at the "when" step.
   `rescheduleRideAction` → `use-cases/reschedule-ride.ts` submits the new request first
-  (`submitRideRequest(…, { replacesRideIds })`, so the old legs don't count as an overlap) and
-  only then gives up the account's held seats on both legs. A seat that cannot be given up is
-  reported as `oldSeatsKept` and the passenger is asked to cancel it on its page; nothing is
-  rolled back. "Cancel ride" is `cancelRideSeats` under the same ownership read.
+  (`submitRideRequest(…, { replacesRideIds, releaseSeats })`, so the old legs don't count as an
+  overlap). When the chapter schedules automatically and a trishaw is free, the seats move in one
+  write: `rides.scheduleRide` gives up the held seats on both old legs (`releaseSeats`) in the
+  transaction that books the new ride, so a rider never holds both, and a seat that cannot be
+  given up leaves the request on the list with the old seat standing. When the request only
+  waits on the list, the held seats are given up afterwards (`rides.cancelSeat`); one that cannot
+  be is reported as `oldSeatsKept` and the passenger is asked to cancel it on its page. No new
+  ride exists then, and scheduling the request later is refused while the old seat stands.
+  "Cancel ride" is `cancelRideSeats` under the same ownership read.
 - **Changing a pending request.** "Change request" opens the request form with
   `?fromRequest=<requestId>`, prefilled from `rideRequests.getChangeable` (requester, or the
   account booking for every rider; pending and not lapsed) and opened at "review" when the
