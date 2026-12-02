@@ -51,7 +51,9 @@ export async function rescheduleRide(
   );
   const request = await submitRideRequest(input, userId, now, {
     replacesRideIds: legs,
+    releaseSeats: { rideId: ride.id, passengerIds },
   });
+  if (request.rideId) return { ...request, oldSeatsKept: false };
 
   let kept = 0;
   for (const passengerId of passengerIds)

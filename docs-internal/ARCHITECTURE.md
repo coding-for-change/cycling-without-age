@@ -1695,10 +1695,15 @@ needs no migration later; nothing writes the contact columns yet.
 - **Changing a booked ride.** "Change time" opens the request form with `?from=<rideId>`,
   prefilled on the server through the account's own riders and opened at the "when" step.
   `rescheduleRideAction` → `use-cases/reschedule-ride.ts` submits the new request first
-  (`submitRideRequest(…, { replacesRideIds })`, so the old legs don't count as an overlap) and
-  only then gives up the account's held seats on both legs. A seat that cannot be given up is
-  reported as `oldSeatsKept` and the passenger is asked to cancel it on its page; nothing is
-  rolled back. "Cancel ride" is `cancelRideSeats` under the same ownership read.
+  (`submitRideRequest(…, { replacesRideIds, releaseSeats })`, so the old legs don't count as an
+  overlap). When the chapter schedules automatically and a trishaw is free, the seats move in one
+  write: `rides.scheduleRide` gives up the held seats on both old legs (`releaseSeats`) in the
+  transaction that books the new ride, so a rider never holds both, and a seat that cannot be
+  given up leaves the request on the list with the old seat standing. When the request only
+  waits on the list, the held seats are given up afterwards (`rides.cancelSeat`); one that cannot
+  be is reported as `oldSeatsKept` and the passenger is asked to cancel it on its page. No new
+  ride exists then, and scheduling the request later is refused while the old seat stands.
+  "Cancel ride" is `cancelRideSeats` under the same ownership read.
 - **Changing a pending request.** "Change request" opens the request form with
   `?fromRequest=<requestId>`, prefilled from `rideRequests.getChangeable` (requester, or the
   account booking for every rider; pending and not lapsed) and opened at "review" when the

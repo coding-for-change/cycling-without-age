@@ -4576,6 +4576,88 @@ describe("a person on two rides at once", () => {
     });
   });
 
+  describe("a ride that replaces another", () => {
+    const old = (overrides: Record<string, unknown> = {}) =>
+      scheduled({
+        id: "ride-old",
+        model: "pleasure",
+        roster: [
+          {
+            id: "entry-old",
+            position: 0,
+            attendance: "booked",
+            passenger: { id: "passenger-1" },
+          },
+        ],
+        ...overrides,
+      });
+    const move = () =>
+      rides.scheduleRide(
+        rideInput.parse({ ...base, passengerIds: ["passenger-1"] }),
+        null,
+        {
+          replacesRideIds: ["ride-old"],
+          releaseSeats: {
+            rideId: "ride-old",
+            passengerIds: ["passenger-1"],
+            actorUserId: "carer-1",
+          },
+        },
+      );
+
+    beforeEach(() => jest.useFakeTimers().setSystemTime(BEFORE));
+
+    it("gives the old seat up in the write that books the new one", async () => {
+      db.ride.findUnique.mockResolvedValue(old());
+      await move();
+      expect(db.$transaction).toHaveBeenCalledTimes(1);
+      expect(db.rideRosterEntry.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { id: "entry-old" },
+          data: { attendance: "cancelled", cancelledAt: expect.any(Date) },
+        }),
+      );
+      expect(
+        db.rideRosterEntry.update.mock.invocationCallOrder[0],
+      ).toBeLessThan(db.ride.create.mock.invocationCallOrder[0]);
+      expect(emitted[0]).toEqual(
+        expect.objectContaining({
+          type: "ride.riderRemoved",
+          rideId: "ride-old",
+          actorUserId: "carer-1",
+          self: true,
+        }),
+      );
+      expect(eventTypes()).toContain("ride.scheduled");
+    });
+
+    it("books nothing when the old seat can no longer be given up", async () => {
+      db.ride.findUnique.mockResolvedValue(old({ status: "cancelled" }));
+      expect(await codeOf(move())).toBe("rideClosed");
+      expect(db.ride.create).not.toHaveBeenCalled();
+      expect(db.rideRosterEntry.update).not.toHaveBeenCalled();
+    });
+
+    it("locks the old ride before any trishaw", async () => {
+      db.ride.findUnique.mockResolvedValue(old());
+      await rides.scheduleRide(
+        rideInput.parse({ ...base, passengerIds: ["passenger-1"] }),
+        null,
+        {
+          pickTrishaws: { candidates: [TRISHAW], count: 1 },
+          releaseSeats: {
+            rideId: "ride-old",
+            passengerIds: ["passenger-1"],
+            actorUserId: "carer-1",
+          },
+        },
+      );
+      const [first, second] = lockedSql();
+      expect(first).toContain("FROM `ride`");
+      expect(second).toContain("FROM `trishaw`");
+    });
+  });
+
   it("locks the people before it looks for their other rides", async () => {
     await schedule(
       {

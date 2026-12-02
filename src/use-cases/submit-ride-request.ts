@@ -81,7 +81,12 @@ export async function submitRideRequest(
   {
     replacesRideIds = [],
     replacesRequestIds = [],
-  }: { replacesRideIds?: string[]; replacesRequestIds?: string[] } = {},
+    releaseSeats = null,
+  }: {
+    replacesRideIds?: string[];
+    replacesRequestIds?: string[];
+    releaseSeats?: { rideId: string; passengerIds: string[] } | null;
+  } = {},
 ) {
   const data = rideRequestInput.parse(input);
   const riders = await ridersToBook(userId);
@@ -159,6 +164,7 @@ export async function submitRideRequest(
 
   const ride = await scheduleAutomatically(request.id, {
     replacesRideIds,
+    releaseSeats: releaseSeats && { ...releaseSeats, actorUserId: userId },
   }).catch((error) => {
     Sentry.captureException(error);
     logger.error(

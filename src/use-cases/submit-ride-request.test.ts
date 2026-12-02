@@ -456,12 +456,20 @@ describe("submitRideRequest", () => {
       expect(
         await submitRideRequest(request(), CARER, NOW, {
           replacesRideIds: ["ride-old"],
+          releaseSeats: { rideId: "ride-old", passengerIds: ["mother"] },
         }),
       ).toEqual({ id: "request-1", rideId: "ride-1" });
       expect(scheduleRide).toHaveBeenCalledWith(
         expect.anything(),
         null,
-        expect.objectContaining({ replacesRideIds: ["ride-old"] }),
+        expect.objectContaining({
+          replacesRideIds: ["ride-old"],
+          releaseSeats: {
+            rideId: "ride-old",
+            passengerIds: ["mother"],
+            actorUserId: CARER,
+          },
+        }),
       );
     });
 
