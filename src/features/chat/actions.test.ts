@@ -2,15 +2,19 @@ import { chat } from "@/features/chat/index";
 import { createGroupChat } from "@/use-cases/chat/create-group-chat";
 import {
   addGroupMembers,
+  leaveGroupChat,
   removeGroupMember,
   renameGroupChat,
+  setGroupManager,
 } from "@/use-cases/chat/manage-group-chat";
 import { DomainError } from "@/lib/domain-error";
 import {
   addGroupMembersAction,
   createGroupChatAction,
+  leaveGroupAction,
   removeGroupMemberAction,
   renameGroupAction,
+  setGroupManagerAction,
   toggleReactionAction,
 } from "@/features/chat/actions";
 
@@ -36,6 +40,8 @@ jest.mock("@/use-cases/chat/manage-group-chat", () => ({
   addGroupMembers: jest.fn(async () => ({ added: ["a"] })),
   removeGroupMember: jest.fn(async () => {}),
   renameGroupChat: jest.fn(async ({ title }: { title: string }) => ({ title })),
+  setGroupManager: jest.fn(async () => {}),
+  leaveGroupChat: jest.fn(async () => {}),
 }));
 jest.mock("@/features/chat/index", () => ({
   ...jest.requireActual("@/features/chat/schemas"),
@@ -207,5 +213,63 @@ describe("group info actions", () => {
         memberUserId: "x",
       }),
     ).resolves.toEqual({ ok: false, error: "rateLimited" });
+  });
+});
+
+describe("manager actions", () => {
+  const manager = setGroupManager as jest.Mock;
+  const leave = leaveGroupChat as jest.Mock;
+
+  beforeAll(() => jest.useFakeTimers({ now: Date.now() + 10 * 60_000 }));
+  afterAll(() => jest.useRealTimers());
+
+  it("makes someone a manager as the signed-in user", async () => {
+    await expect(
+      setGroupManagerAction({
+        conversationId: "conv-1",
+        memberUserId: "a",
+        manager: true,
+      }),
+    ).resolves.toEqual({ ok: true });
+
+    expect(manager).toHaveBeenCalledWith({
+      viewerUserId: "user-bo",
+      viewerAccess: { role: null, countryAdminOf: [], memberships: [] },
+      conversationId: "conv-1",
+      memberUserId: "a",
+      manager: true,
+    });
+  });
+
+  it("says why a sixth manager is refused", async () => {
+    manager.mockRejectedValueOnce(new DomainError("tooManyManagers"));
+
+    await expect(
+      setGroupManagerAction({
+        conversationId: "conv-1",
+        memberUserId: "a",
+        manager: true,
+      }),
+    ).resolves.toEqual({ ok: false, error: "tooManyManagers" });
+  });
+
+  it("leaves as the signed-in user with the chosen successor", async () => {
+    await expect(
+      leaveGroupAction({ conversationId: "conv-1", successorUserId: "heir" }),
+    ).resolves.toEqual({ ok: true });
+
+    expect(leave).toHaveBeenCalledWith({
+      viewerUserId: "user-bo",
+      conversationId: "conv-1",
+      successorUserId: "heir",
+    });
+  });
+
+  it("says why the last manager cannot just leave", async () => {
+    leave.mockRejectedValueOnce(new DomainError("lastManager"));
+
+    await expect(
+      leaveGroupAction({ conversationId: "conv-1" }),
+    ).resolves.toEqual({ ok: false, error: "lastManager" });
   });
 });

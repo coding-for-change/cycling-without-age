@@ -264,6 +264,7 @@ export function ConversationThread({
         <ConversationInfo
           conversation={conversation}
           members={view.members}
+          management={view.management}
           viewerId={viewerId}
           home={home}
           strings={strings}

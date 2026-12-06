@@ -4,7 +4,7 @@ import { profile } from "@/features/profile";
 import { parseRoles, runsChatGroups } from "@/lib/access";
 import type { Access } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
-import { administersAny, chaptersOfGroup } from "./group-scope";
+import { administersAny, chaptersOfGroup, mayRunGroups } from "./group-scope";
 
 type Viewer = { viewerUserId: string; viewerAccess: Access };
 
@@ -17,8 +17,8 @@ const namesOf = async (userIds: string[]) =>
   );
 
 /**
- * The owner of a group someone started by hand, who is still a pilot or an
- * admin of its chapter, or administers it from above. An owner who has left
+ * A manager of a group someone started by hand, who is still a pilot or an
+ * admin of its chapter, or administers it from above. A manager who has left
  * the chapter, or is only a passenger there now, keeps reading but no longer
  * reshapes the group.
  */
@@ -115,5 +115,97 @@ export async function removeGroupMember({
     conversationId,
     userId: viewer.viewerUserId,
     member: { userId: memberUserId, name },
+  });
+}
+
+export async function setGroupManager({
+  conversationId,
+  memberUserId,
+  manager,
+  ...viewer
+}: Viewer & {
+  conversationId: string;
+  memberUserId: string;
+  manager: boolean;
+}): Promise<void> {
+  const { chapterIds } = await ownGroup(conversationId, viewer);
+  if (
+    manager &&
+    !(await mayRunGroups(chapterIds, [memberUserId])).has(memberUserId)
+  )
+    throw new DomainError("notEligible");
+  const name = (await namesOf([memberUserId])).get(memberUserId) ?? "";
+  await chat.setManager({
+    conversationId,
+    userId: viewer.viewerUserId,
+    member: { userId: memberUserId, name },
+    manager,
+  });
+}
+
+/**
+ * Anyone may leave a group. The last of its managers names who takes over,
+ * from the people in it who may run groups; with none of them in it, they
+ * add someone first. The facade checks against the group as it stands.
+ */
+export async function leaveGroupChat({
+  viewerUserId,
+  conversationId,
+  successorUserId,
+}: {
+  viewerUserId: string;
+  conversationId: string;
+  successorUserId?: string;
+}): Promise<void> {
+  const conversation = await chat.getConversation(conversationId, viewerUserId);
+  if (!conversation) throw new DomainError("notMember");
+  const eligibleUserIds = [
+    ...(await mayRunGroups(
+      chaptersOfGroup(conversation),
+      await chat.listMemberUserIds(conversationId),
+    )),
+  ];
+  const successor = successorUserId
+    ? {
+        userId: successorUserId,
+        name: (await namesOf([successorUserId])).get(successorUserId) ?? "",
+      }
+    : undefined;
+  await chat.leaveGroup({
+    conversationId,
+    userId: viewerUserId,
+    successor,
+    eligibleUserIds,
+  });
+}
+
+/**
+ * Which admins may take over a group nobody manages: those who administer its
+ * chapter (its chapter admins, the country admins above, superadmins) and are
+ * in the group already. Nobody joins a group just to take it over, so no admin
+ * reads a conversation they were not part of.
+ */
+export async function takeOverGroupChat({
+  conversationId,
+  ...viewer
+}: Viewer & { conversationId: string }): Promise<void> {
+  const conversation = await chat.getConversation(
+    conversationId,
+    viewer.viewerUserId,
+  );
+  if (!conversation) throw new DomainError("notMember");
+  const chapterIds = chaptersOfGroup(conversation);
+  if (
+    conversation.kind !== "group" ||
+    conversation.origin !== "manual" ||
+    !(await administersAny(viewer.viewerAccess, chapterIds))
+  )
+    throw new DomainError("notChapterMember");
+
+  const name =
+    (await namesOf([viewer.viewerUserId])).get(viewer.viewerUserId) ?? "";
+  await chat.takeOver(conversationId, {
+    userId: viewer.viewerUserId,
+    name,
   });
 }
