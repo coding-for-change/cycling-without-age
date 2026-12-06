@@ -2,7 +2,7 @@ import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
 import { profile } from "@/features/profile";
 import { parseRoles, runsChatGroups } from "@/lib/access";
-import type { Access } from "@/lib/access";
+import type { Access, ChapterRole } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
 import { administersAny, chaptersOfGroup, mayRunGroups } from "./group-scope";
 
@@ -70,11 +70,11 @@ export async function addGroupMembers({
   memberUserIds: string[];
 }): Promise<{ added: string[] }> {
   const { roster } = await ownGroup(conversationId, viewer);
-  const inChapter = new Set(roster.map((m) => m.userId));
+  const rolesOf = new Map(roster.map((m) => [m.userId, parseRoles(m.role)]));
   const wanted = [...new Set(memberUserIds)].filter(
     (userId) => userId !== viewer.viewerUserId,
   );
-  if (wanted.some((userId) => !inChapter.has(userId)))
+  if (wanted.some((userId) => !rolesOf.has(userId)))
     throw new DomainError("notReachable");
 
   const names = await namesOf(wanted);
@@ -84,6 +84,7 @@ export async function addGroupMembers({
     members: wanted.map((userId) => ({
       userId,
       name: names.get(userId) ?? "",
+      roles: rolesOf.get(userId) ?? [],
     })),
   });
 }
@@ -115,6 +116,38 @@ export async function removeGroupMember({
     conversationId,
     userId: viewer.viewerUserId,
     member: { userId: memberUserId, name },
+  });
+}
+
+/**
+ * Tying a group to a role, or filling it up again, is an admin's call, as
+ * when it is created; untying it is any manager's, so one who has since lost
+ * the admin role can still freeze the group as it is.
+ */
+export async function setGroupRole({
+  conversationId,
+  role,
+  ...viewer
+}: Viewer & {
+  conversationId: string;
+  role: ChapterRole | null;
+}): Promise<{ added: number }> {
+  const { roster, admin } = await ownGroup(conversationId, viewer);
+  if (role !== null && !admin) throw new DomainError("notChapterMember");
+
+  const holderUserIds =
+    role === null
+      ? []
+      : roster
+          .filter((m) => parseRoles(m.role).includes(role))
+          .map((m) => m.userId);
+
+  return chat.setFollowsRole({
+    conversationId,
+    userId: viewer.viewerUserId,
+    role,
+    holderUserIds,
+    namesOf,
   });
 }
 

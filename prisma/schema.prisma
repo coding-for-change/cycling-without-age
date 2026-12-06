@@ -66,6 +66,7 @@ model User {
   devices              Device[]
   conversationsCreated Conversation[]           @relation("conversationCreator")
   conversations        ConversationMember[]
+  conversationOptOuts  ConversationOptOut[]
   chatMessages         ChatMessage[]            @relation("chatMessageSender")
   chatReactions        ChatReaction[]
   rideAssignments      RideAssignment[]         @relation("rideAssignee")
@@ -733,10 +734,15 @@ model Conversation {
   rideId String? @unique
   ride   Ride?   @relation(fields: [rideId], references: [id], onDelete: SetNull)
 
+  /// The chapter role whose holders this group follows, when an admin tied it to one.
+  followsRole String? @db.VarChar(16)
+
   members  ConversationMember[]
   messages ChatMessage[]
+  optOuts  ConversationOptOut[]
 
   @@index([chapterId, lastMessageAt])
+  @@index([chapterId, followsRole])
   @@index([createdByUserId])
   @@map("conversation")
 }
@@ -751,10 +757,25 @@ model ConversationMember {
   lastReadSeq    Int                    @default(0)
   lastReadAt     DateTime?
   mutedUntil     DateTime?
+  /// Came in because they hold the role the group follows, and leaves when they lose it.
+  viaRole        Boolean                @default(false)
 
   @@id([conversationId, userId])
   @@index([userId])
   @@map("conversation_member")
+}
+
+/// Someone who left a role group, so holding the role does not bring them back.
+model ConversationOptOut {
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+
+  @@id([conversationId, userId])
+  @@index([userId])
+  @@map("conversation_opt_out")
 }
 
 model ChatMessage {

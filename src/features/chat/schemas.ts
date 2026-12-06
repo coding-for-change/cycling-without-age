@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { chapterRole } from "@/lib/access";
+import type { ChapterRole } from "@/lib/access";
 
 export const MAX_MESSAGE_CHARS = 4000;
 
@@ -35,6 +37,7 @@ export const systemMeta = z.object({
     "joined",
     "departed",
     "renamed",
+    "roleChanged",
     "madeManager",
     "unmadeManager",
   ]),
@@ -72,6 +75,7 @@ export type ConversationSummary = {
   lastMessageAt: string | null;
   otherUserId: string | null;
   memberCount: number;
+  followsRole: ChapterRole | null;
   lastMessage: ChatMessageView | null;
   me: {
     role: ConversationMemberRole;
@@ -85,6 +89,7 @@ export type MemberView = {
   role: ConversationMemberRole;
   lastReadSeq: number;
   joinedAt: string;
+  viaRole: boolean;
   mutedUntil: string | null;
 };
 
@@ -155,18 +160,33 @@ export const createGroupInput = z
     createdByUserId: id,
     memberUserIds: z
       .array(id)
-      .min(GROUP_MIN_OTHER_MEMBERS)
       .max(GROUP_MAX_MEMBERS)
       .refine(
         (ids) => new Set(ids).size === ids.length,
         "members must be unique",
       ),
+    followsRole: chapterRole.nullable().default(null),
+    roleMemberUserIds: z.array(id).max(GROUP_MAX_MEMBERS).default([]),
     announcementOnly: z.boolean().default(false),
   })
   .refine(
     ({ createdByUserId, memberUserIds }) =>
       !memberUserIds.includes(createdByUserId),
     "members must not include the creator",
+  )
+  .refine(
+    ({ followsRole, memberUserIds }) =>
+      followsRole !== null || memberUserIds.length >= GROUP_MIN_OTHER_MEMBERS,
+    "a hand-picked group needs at least one other member",
+  )
+  .refine(
+    ({ followsRole, createdByUserId, memberUserIds, roleMemberUserIds }) =>
+      (followsRole !== null || roleMemberUserIds.length === 0) &&
+      roleMemberUserIds.every(
+        (userId) =>
+          userId === createdByUserId || memberUserIds.includes(userId),
+      ),
+    "role members must be members of a role group",
   );
 export type CreateGroupInput = z.input<typeof createGroupInput>;
 

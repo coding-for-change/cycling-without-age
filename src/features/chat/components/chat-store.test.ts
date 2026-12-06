@@ -45,6 +45,7 @@ const conversation = (over: Partial<InboxItem> = {}): InboxItem => ({
   lastMessageAt: "2026-09-17T10:00:00.000Z",
   otherUserId: "u2",
   memberCount: 2,
+  followsRole: null,
   lastMessage: message(),
   me: { role: "member", lastReadSeq: 0, mutedUntil: null },
   display: { name: "Anna", avatarSvg: null },
@@ -239,6 +240,18 @@ describe("applyEvent", () => {
     });
 
     expect(snapshot().conversations.get("c1")).toBe(before);
+  });
+
+  it("follows the role a group ties itself to", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    applyEvent({
+      type: "conversation.updated",
+      conversationId: "c1",
+      patch: { followsRole: "pilot" },
+    });
+
+    expect(snapshot().conversations.get("c1")?.followsRole).toBe("pilot");
   });
 
   it("patches only the fields the event carries", () => {

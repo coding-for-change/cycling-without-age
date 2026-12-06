@@ -69,6 +69,8 @@ describe("createGroupChat", () => {
       chapterId: MUENCHEN,
       createdByUserId: VIEWER,
       memberUserIds: ["user-anna", "user-cara"],
+      followsRole: null,
+      roleMemberUserIds: [],
       announcementOnly: false,
     });
   });
@@ -131,6 +133,72 @@ describe("createGroupChat", () => {
       create(access(), ["user-anna", "user-elsewhere"]),
     ).rejects.toThrow("notReachable");
     expect(createGroup).not.toHaveBeenCalled();
+  });
+});
+
+describe("createGroupChat tied to a role", () => {
+  const ADMIN = access({
+    memberships: [{ chapterId: MUENCHEN, roles: ["admin"] }],
+  });
+
+  beforeEach(() =>
+    listMembersOfChapters.mockResolvedValue([
+      { userId: VIEWER, role: "admin,pilot" },
+      { userId: "user-anna", role: "pilot" },
+      { userId: "user-cara", role: "passenger" },
+      { userId: "user-dina", role: "pilot,admin" },
+    ]),
+  );
+
+  const createFollowing = (viewerAccess: Access, memberUserIds: string[]) =>
+    createGroupChat({
+      viewerUserId: VIEWER,
+      viewerAccess,
+      title: "All pilots",
+      chapterId: MUENCHEN,
+      memberUserIds,
+      followsRole: "pilot",
+      announcementOnly: true,
+    });
+
+  it("brings in every holder of the role, plus the hand-picked, and counts a creator who holds it as in by the role", async () => {
+    await createFollowing(ADMIN, ["user-cara"]);
+
+    expect(createGroup).toHaveBeenCalledWith({
+      title: "All pilots",
+      chapterId: MUENCHEN,
+      createdByUserId: VIEWER,
+      memberUserIds: ["user-anna", "user-dina", "user-cara"],
+      followsRole: "pilot",
+      roleMemberUserIds: [VIEWER, "user-anna", "user-dina"],
+      announcementOnly: true,
+    });
+  });
+
+  it("lets a role group start with fewer than two others", async () => {
+    listMembersOfChapters.mockResolvedValue([
+      { userId: VIEWER, role: "admin" },
+    ]);
+
+    await expect(createFollowing(ADMIN, [])).resolves.toEqual({
+      conversationId: "conv-1",
+    });
+  });
+
+  it("keeps a pilot of the chapter from tying a group to a role", async () => {
+    await expect(
+      createFollowing(
+        access({ memberships: [{ chapterId: MUENCHEN, roles: ["pilot"] }] }),
+        [],
+      ),
+    ).rejects.toThrow("notMember");
+    expect(createGroup).not.toHaveBeenCalled();
+  });
+
+  it("refuses a hand-picked member from another chapter", async () => {
+    await expect(createFollowing(ADMIN, ["user-elsewhere"])).rejects.toThrow(
+      "notReachable",
+    );
   });
 });
 

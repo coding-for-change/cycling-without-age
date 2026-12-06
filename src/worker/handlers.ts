@@ -12,6 +12,10 @@ import {
   recordActivity,
   recordsActivityFor,
 } from "./listeners/record-activity";
+import {
+  followRoleGroupsListener,
+  followsRoleGroups,
+} from "./listeners/follow-role-groups";
 import { freezeRideChatListener } from "./listeners/freeze-ride-chat";
 import {
   reviewGroupManagersListener,
@@ -44,6 +48,9 @@ export const handlers = Object.fromEntries(
       ...(recordsActivityFor(type) ? { recordActivity } : {}),
       ...(type === "chat.messageSent" ? { chatNotify: notifyChatMessage } : {}),
       ...(syncsRideChat(type) ? { syncRideChat: syncRideChatListener } : {}),
+      ...(followsRoleGroups(type)
+        ? { followRoleGroups: followRoleGroupsListener }
+        : {}),
       ...(reviewsGroupManagers(type)
         ? { reviewGroupManagers: reviewGroupManagersListener }
         : {}),

@@ -38,6 +38,12 @@ jest.mock("@/lib/prisma", () => {
       create: jest.fn(),
       deleteMany: jest.fn(),
     },
+    conversationOptOut: {
+      createMany: jest.fn(),
+      count: jest.fn(async () => 0),
+      deleteMany: jest.fn(),
+      findMany: jest.fn(async () => []),
+    },
     event: { create: jest.fn(async () => ({ id: "event-1" })) },
     $queryRaw: jest.fn(async () => []),
   };
@@ -91,6 +97,12 @@ const db = prisma as unknown as {
     create: jest.Mock;
     deleteMany: jest.Mock;
   };
+  conversationOptOut: {
+    createMany: jest.Mock;
+    count: jest.Mock;
+    deleteMany: jest.Mock;
+    findMany: jest.Mock;
+  };
   event: { create: jest.Mock };
   $queryRaw: jest.Mock;
 };
@@ -119,6 +131,7 @@ const conversation = (over: Record<string, unknown> = {}) => ({
   lastMessageId: null,
   lastMessageAt: null,
   frozenAt: null,
+  followsRole: null,
   createdAt: new Date("2026-09-01T10:00:00.000Z"),
   updatedAt: new Date("2026-09-01T10:00:00.000Z"),
   ...over,
@@ -340,6 +353,143 @@ describe("leaving", () => {
     expect(publishToUsers).toHaveBeenCalledWith(
       expect.arrayContaining([ME]),
       expect.objectContaining({ type: "member.left", userId: ME }),
+    );
+  });
+
+  it("remembers who left a role group, so the role does not bring them back", async () => {
+    db.conversation.findUnique.mockResolvedValue(
+      conversation({ followsRole: "pilot" }),
+    );
+
+    await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
+
+    expect(db.conversationOptOut.createMany).toHaveBeenCalledWith({
+      data: [{ conversationId: CONVERSATION, userId: ME }],
+      skipDuplicates: true,
+    });
+  });
+
+  it("remembers who left a hand-picked group, should it follow a role later", async () => {
+    await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
+
+    expect(db.conversationOptOut.createMany).toHaveBeenCalled();
+  });
+
+  it("remembers nothing when someone leaves a ride chat", async () => {
+    db.conversation.findUnique.mockResolvedValue(
+      conversation({ origin: "ride", rideId: "ride-1" }),
+    );
+
+    await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
+
+    expect(db.conversationOptOut.createMany).not.toHaveBeenCalled();
+  });
+});
+
+describe("followRoleChange", () => {
+  const PILOT = "user-pilot";
+
+  const follow = (roles: ("admin" | "pilot" | "passenger")[]) =>
+    chat.followRoleChange({
+      chapterId: CHAPTER,
+      userId: PILOT,
+      roles,
+      name: "Pia",
+    });
+
+  beforeEach(() => {
+    db.conversation.findMany.mockResolvedValue([
+      { id: CONVERSATION, followsRole: "pilot" },
+    ]);
+    db.conversation.findUnique.mockResolvedValue(
+      conversation({ followsRole: "pilot" }),
+    );
+    db.conversationMember.findUnique.mockResolvedValue(null);
+  });
+
+  it("takes in someone who gains the role and says so in the chat", async () => {
+    await expect(follow(["pilot"])).resolves.toBe(true);
+
+    expect(db.conversationMember.createMany).toHaveBeenCalledWith({
+      data: [
+        {
+          conversationId: CONVERSATION,
+          userId: PILOT,
+          role: "member",
+          viaRole: true,
+        },
+      ],
+      skipDuplicates: true,
+    });
+    expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+      kind: "system",
+      meta: { type: "joined", actorUserId: PILOT },
+    });
+  });
+
+  it("does not bring back someone who left the group", async () => {
+    db.conversationOptOut.count.mockResolvedValueOnce(1);
+
+    await expect(follow(["pilot"])).resolves.toBe(false);
+    expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+  });
+
+  it("leaves someone alone who does not hold the role", async () => {
+    await expect(follow(["passenger"])).resolves.toBe(false);
+    expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+    expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it("lets go of someone the role brought in once they lose it", async () => {
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({ userId: PILOT, viaRole: true }),
+    );
+
+    await expect(follow(["admin"])).resolves.toBe(true);
+    expect(db.conversationMember.deleteMany).toHaveBeenCalledWith({
+      where: { conversationId: CONVERSATION, userId: PILOT },
+    });
+    expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+      meta: { type: "departed", actorUserId: PILOT },
+    });
+  });
+
+  it("keeps someone added by hand while they stay in the chapter", async () => {
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({ userId: PILOT, viaRole: false }),
+    );
+
+    await expect(follow(["passenger"])).resolves.toBe(false);
+    expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it("lets go of someone added by hand once they leave the chapter", async () => {
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({ userId: PILOT, viaRole: false }),
+    );
+
+    await expect(follow([])).resolves.toBe(true);
+    expect(db.conversationMember.deleteMany).toHaveBeenCalled();
+  });
+
+  it("always keeps the owner", async () => {
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({ userId: PILOT, role: "owner", viaRole: true }),
+    );
+
+    await expect(follow([])).resolves.toBe(false);
+    expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it("turns to announcements once the role outgrows a conversation", async () => {
+    db.conversationMember.findMany.mockResolvedValue(
+      Array.from({ length: 100 }, (_, index) => ({ userId: `user-${index}` })),
+    );
+
+    await follow(["pilot"]);
+
+    expect(db.conversation.update).toHaveBeenCalledWith(
+      expect.objectContaining({ data: { announcementOnly: true } }),
     );
   });
 });
@@ -1018,7 +1168,41 @@ describe("managing a group", () => {
   describe("addMembers", () => {
     const NEW = "user-neu";
 
-    it("adds whoever is new and says so", async () => {
+    it("lets a holder of the group's role back in as one the role brought", async () => {
+      owner();
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ followsRole: "pilot" }),
+      );
+
+      await chat.addMembers({
+        conversationId: CONVERSATION,
+        userId: ME,
+        members: [
+          { userId: NEW, name: "Nele", roles: ["pilot"] },
+          { userId: "user-gast", name: "Gast", roles: ["passenger"] },
+        ],
+      });
+
+      expect(db.conversationMember.createMany).toHaveBeenCalledWith({
+        data: [
+          {
+            conversationId: CONVERSATION,
+            userId: NEW,
+            role: "member",
+            viaRole: true,
+          },
+          {
+            conversationId: CONVERSATION,
+            userId: "user-gast",
+            role: "member",
+            viaRole: false,
+          },
+        ],
+        skipDuplicates: true,
+      });
+    });
+
+    it("adds whoever is new by hand and lifts an earlier opt-out", async () => {
       owner();
 
       await expect(
@@ -1026,15 +1210,25 @@ describe("managing a group", () => {
           conversationId: CONVERSATION,
           userId: ME,
           members: [
-            { userId: OTHER, name: "Pernille" },
-            { userId: NEW, name: "Nele" },
+            { userId: OTHER, name: "Pernille", roles: [] },
+            { userId: NEW, name: "Nele", roles: [] },
           ],
         }),
       ).resolves.toEqual({ added: [NEW] });
 
       expect(db.conversationMember.createMany).toHaveBeenCalledWith({
-        data: [{ conversationId: CONVERSATION, userId: NEW, role: "member" }],
+        data: [
+          {
+            conversationId: CONVERSATION,
+            userId: NEW,
+            role: "member",
+            viaRole: false,
+          },
+        ],
         skipDuplicates: true,
+      });
+      expect(db.conversationOptOut.deleteMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION, userId: { in: [NEW] } },
       });
       expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
         meta: { type: "joined", actorUserId: NEW },
@@ -1048,7 +1242,7 @@ describe("managing a group", () => {
         chat.addMembers({
           conversationId: CONVERSATION,
           userId: ME,
-          members: [{ userId: OTHER, name: "Pernille" }],
+          members: [{ userId: OTHER, name: "Pernille", roles: [] }],
         }),
       ).resolves.toEqual({ added: [] });
       expect(db.conversationMember.createMany).not.toHaveBeenCalled();
@@ -1066,7 +1260,7 @@ describe("managing a group", () => {
         chat.addMembers({
           conversationId: CONVERSATION,
           userId: ME,
-          members: [{ userId: NEW, name: "Nele" }],
+          members: [{ userId: NEW, name: "Nele", roles: [] }],
         }),
       ).rejects.toMatchObject({ code: "tooManyMembers" });
       expect(db.conversationMember.createMany).not.toHaveBeenCalled();
@@ -1083,7 +1277,7 @@ describe("managing a group", () => {
       await chat.addMembers({
         conversationId: CONVERSATION,
         userId: ME,
-        members: [{ userId: NEW, name: "Nele" }],
+        members: [{ userId: NEW, name: "Nele", roles: [] }],
       });
 
       expect(db.conversation.update).toHaveBeenCalledWith(
@@ -1096,7 +1290,7 @@ describe("managing a group", () => {
         chat.addMembers({
           conversationId: CONVERSATION,
           userId: ME,
-          members: [{ userId: NEW, name: "Nele" }],
+          members: [{ userId: NEW, name: "Nele", roles: [] }],
         }),
       ).rejects.toMatchObject({ code: "notOwner" });
       expect(db.conversationMember.createMany).not.toHaveBeenCalled();
@@ -1130,6 +1324,10 @@ describe("managing a group", () => {
       expect(db.conversationMember.deleteMany).toHaveBeenCalledWith({
         where: { conversationId: CONVERSATION, userId: OTHER },
       });
+      expect(db.conversationOptOut.createMany).toHaveBeenCalledWith({
+        data: [{ conversationId: CONVERSATION, userId: OTHER }],
+        skipDuplicates: true,
+      });
       expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
         meta: { type: "departed", actorUserId: OTHER },
       });
@@ -1137,6 +1335,19 @@ describe("managing a group", () => {
         expect.arrayContaining([OTHER]),
         expect.objectContaining({ type: "member.left", userId: OTHER }),
       );
+    });
+
+    it("keeps someone removed from a role group from coming back by it", async () => {
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ followsRole: "pilot" }),
+      );
+
+      await remove();
+
+      expect(db.conversationOptOut.createMany).toHaveBeenCalledWith({
+        data: [{ conversationId: CONVERSATION, userId: OTHER }],
+        skipDuplicates: true,
+      });
     });
 
     it("sends the owner to leave rather than remove themselves", async () => {
@@ -1157,6 +1368,269 @@ describe("managing a group", () => {
       expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
     });
   });
+
+  describe("setFollowsRole", () => {
+    const PILOT = "user-pia";
+    const OPTED_OUT = "user-otto";
+    const namesOf = jest.fn(
+      async (ids: string[]) => new Map(ids.map((id) => [id, `name-${id}`])),
+    );
+
+    const roster = (
+      rows: { userId: string; role?: string; viaRole?: boolean }[],
+    ) =>
+      db.conversationMember.findMany.mockResolvedValue(
+        rows.map((row) => ({
+          role: "member",
+          viaRole: false,
+          lastReadSeq: 0,
+          joinedAt: new Date(),
+          ...row,
+        })),
+      );
+
+    it("unties a group and keeps everyone, now hand-picked", async () => {
+      owner();
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ followsRole: "pilot" }),
+      );
+      roster([
+        { userId: ME, role: "owner" },
+        { userId: PILOT, viaRole: true },
+      ]);
+
+      await chat.setFollowsRole({
+        conversationId: CONVERSATION,
+        userId: ME,
+        role: null,
+        holderUserIds: [],
+        namesOf,
+      });
+
+      expect(db.conversationMember.updateMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION },
+        data: { viaRole: false },
+      });
+      expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+      expect(db.conversation.update).toHaveBeenCalledWith(
+        expect.objectContaining({ data: { followsRole: null } }),
+      );
+      expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+        meta: { type: "roleChanged", actorUserId: ME },
+      });
+    });
+
+    it("counts holders already in the group as in by the role from now on", async () => {
+      owner();
+      db.conversation.findUnique.mockResolvedValue(conversation());
+      roster([
+        { userId: ME, role: "owner" },
+        { userId: PILOT, viaRole: false },
+        { userId: OTHER, viaRole: false },
+      ]);
+
+      await chat.setFollowsRole({
+        conversationId: CONVERSATION,
+        userId: ME,
+        role: "pilot",
+        holderUserIds: [ME, PILOT],
+        namesOf,
+      });
+
+      expect(db.conversationMember.updateMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION, userId: { in: [ME, PILOT] } },
+        data: { viaRole: true },
+      });
+      expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+    });
+
+    it("ties a group to a role: every holder joins, also one who left, those the old role brought leave, the hand-picked and the owner stay", async () => {
+      owner();
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ followsRole: "passenger" }),
+      );
+      roster([
+        { userId: ME, role: "owner", viaRole: true },
+        { userId: OTHER, viaRole: false },
+        { userId: "user-old-passenger", viaRole: true },
+      ]);
+
+      await chat.setFollowsRole({
+        conversationId: CONVERSATION,
+        userId: ME,
+        role: "pilot",
+        holderUserIds: [PILOT, OPTED_OUT],
+        namesOf,
+      });
+
+      expect(db.conversationMember.deleteMany).toHaveBeenCalledWith({
+        where: {
+          conversationId: CONVERSATION,
+          userId: { in: ["user-old-passenger"] },
+        },
+      });
+      expect(db.conversationMember.createMany).toHaveBeenCalledWith({
+        data: [
+          {
+            conversationId: CONVERSATION,
+            userId: PILOT,
+            role: "member",
+            viaRole: true,
+          },
+          {
+            conversationId: CONVERSATION,
+            userId: OPTED_OUT,
+            role: "member",
+            viaRole: true,
+          },
+        ],
+        skipDuplicates: true,
+      });
+      expect(db.conversationOptOut.deleteMany).toHaveBeenCalledWith({
+        where: {
+          conversationId: CONVERSATION,
+          userId: { in: [PILOT, OPTED_OUT] },
+        },
+      });
+      expect(namesOf).toHaveBeenCalledWith([
+        PILOT,
+        OPTED_OUT,
+        "user-old-passenger",
+      ]);
+      expect(publishToUsers).toHaveBeenCalledWith(
+        expect.any(Array),
+        expect.objectContaining({
+          type: "conversation.updated",
+          patch: { followsRole: "pilot" },
+        }),
+      );
+    });
+
+    it("fills the group up again when its own role is chosen once more", async () => {
+      owner();
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ followsRole: "pilot" }),
+      );
+      roster([
+        { userId: ME, role: "owner" },
+        { userId: "user-hand", viaRole: false },
+      ]);
+
+      await expect(
+        chat.setFollowsRole({
+          conversationId: CONVERSATION,
+          userId: ME,
+          role: "pilot",
+          holderUserIds: [PILOT],
+          namesOf,
+        }),
+      ).resolves.toEqual({ added: 1 });
+
+      expect(db.conversationMember.createMany).toHaveBeenCalled();
+      expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+      expect(db.conversation.update).not.toHaveBeenCalledWith(
+        expect.objectContaining({ data: { followsRole: "pilot" } }),
+      );
+      expect(
+        db.chatMessage.create.mock.calls.map(
+          ([{ data }]: [{ data: { meta: { type: string } } }]) =>
+            data.meta.type,
+        ),
+      ).toEqual(["joined"]);
+    });
+
+    it("does nothing when the role is chosen again and nobody is missing", async () => {
+      owner();
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ followsRole: "pilot" }),
+      );
+      roster([
+        { userId: ME, role: "owner" },
+        { userId: PILOT, viaRole: true },
+      ]);
+
+      await expect(
+        chat.setFollowsRole({
+          conversationId: CONVERSATION,
+          userId: ME,
+          role: "pilot",
+          holderUserIds: [PILOT],
+          namesOf,
+        }),
+      ).resolves.toEqual({ added: 0 });
+
+      expect(db.conversation.update).not.toHaveBeenCalled();
+      expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+      expect(db.chatMessage.create).not.toHaveBeenCalled();
+    });
+
+    it("refuses a member who did not start the group", async () => {
+      await expect(
+        chat.setFollowsRole({
+          conversationId: CONVERSATION,
+          userId: ME,
+          role: "pilot",
+          holderUserIds: [PILOT],
+          namesOf,
+        }),
+      ).rejects.toMatchObject({ code: "notOwner" });
+      expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+    });
+
+    it("refuses to grow a group past its cap", async () => {
+      owner();
+      roster([{ userId: ME, role: "owner" }]);
+
+      await expect(
+        chat.setFollowsRole({
+          conversationId: CONVERSATION,
+          userId: ME,
+          role: "pilot",
+          holderUserIds: Array.from({ length: 1001 }, (_, i) => `user-${i}`),
+          namesOf,
+        }),
+      ).rejects.toMatchObject({ code: "tooManyMembers" });
+      expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+    });
+  });
+});
+
+describe("the member cap", () => {
+  it("lets a role fill a group to the owner plus a thousand others, and no further", async () => {
+    db.conversation.findMany.mockResolvedValue([
+      { id: CONVERSATION, followsRole: "pilot" },
+    ]);
+    db.conversation.findUnique.mockResolvedValue(
+      conversation({ followsRole: "pilot", announcementOnly: true }),
+    );
+    db.conversationMember.findUnique.mockResolvedValue(null);
+    const full = (size: number) =>
+      db.conversationMember.findMany.mockResolvedValue(
+        Array.from({ length: size }, (_, index) => ({ userId: `u-${index}` })),
+      );
+    const follow = () =>
+      chat.followRoleChange({
+        chapterId: CHAPTER,
+        userId: "user-new",
+        roles: ["pilot"],
+        name: "Neu",
+      });
+
+    full(1000);
+    await expect(follow()).resolves.toBe(true);
+
+    jest.clearAllMocks();
+    db.conversation.findMany.mockResolvedValue([
+      { id: CONVERSATION, followsRole: "pilot" },
+    ]);
+    db.conversation.findUnique.mockResolvedValue(
+      conversation({ followsRole: "pilot", announcementOnly: true }),
+    );
+    db.conversationMember.findUnique.mockResolvedValue(null);
+    full(1001);
+    await expect(follow()).resolves.toBe(false);
+    expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+  });
 });
 
 describe("managers", () => {
@@ -1165,6 +1639,7 @@ describe("managers", () => {
     db.conversationMember.findMany.mockResolvedValue(
       list.map((row) => ({
         role: "member",
+        viaRole: false,
         lastReadSeq: 0,
         joinedAt: new Date(),
         ...row,
@@ -1439,6 +1914,7 @@ describe("groups without a manager", () => {
     db.conversationMember.findMany.mockResolvedValue(
       list.map((row) => ({
         role: "member",
+        viaRole: false,
         lastReadSeq: 0,
         joinedAt: new Date(),
         mutedUntil: null,

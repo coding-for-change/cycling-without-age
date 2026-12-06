@@ -238,11 +238,22 @@ export function ConversationThread({
               ? peerOnline
                 ? strings.thread.online
                 : strings.thread.offline
-              : formatMessage(
-                  strings.newChat.people,
-                  { count: conversation.memberCount },
-                  language,
-                )}
+              : [
+                  formatMessage(
+                    strings.newChat.people,
+                    { count: conversation.memberCount },
+                    language,
+                  ),
+                  conversation.followsRole === "pilot"
+                    ? strings.newChat.followsPilot
+                    : conversation.followsRole === "admin"
+                      ? strings.newChat.followsAdmin
+                      : conversation.followsRole === "passenger"
+                        ? strings.newChat.followsPassenger
+                        : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
           </span>
         </div>
 

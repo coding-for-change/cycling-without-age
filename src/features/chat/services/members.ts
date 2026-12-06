@@ -69,6 +69,7 @@ export const findMembersOfConversation = (
       role: true,
       lastReadSeq: true,
       joinedAt: true,
+      viaRole: true,
       mutedUntil: true,
     },
   });
@@ -134,7 +135,11 @@ export const stampMutedUntil = (
 
 export const insertConversationMembers = (
   conversationId: string,
-  members: { userId: string; role: ConversationMemberRole }[],
+  members: {
+    userId: string;
+    role: ConversationMemberRole;
+    viaRole?: boolean;
+  }[],
   db: Prisma.TransactionClient = prisma,
 ) =>
   db.conversationMember.createMany({
@@ -182,6 +187,59 @@ export const countUnreadMemberships = async (
       AND (m.mutedUntil IS NULL OR m.mutedUntil < ${now})`;
   return Number(rows[0]?.unread ?? 0);
 };
+
+export const insertOptOut = (
+  conversationId: string,
+  userId: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversationOptOut.createMany({
+    data: [{ conversationId, userId }],
+    skipDuplicates: true,
+  });
+
+export const hasOptedOut = async (
+  conversationId: string,
+  userId: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  (await db.conversationOptOut.count({
+    where: { conversationId, userId },
+  })) > 0;
+
+export const deleteOptOuts = (
+  conversationId: string,
+  userIds: string[],
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversationOptOut.deleteMany({
+    where: { conversationId, userId: { in: userIds } },
+  });
+
+export const findOptOutUserIds = async (
+  conversationId: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  (
+    await db.conversationOptOut.findMany({
+      where: { conversationId },
+      select: { userId: true },
+    })
+  ).map((row) => row.userId);
+
+export const stampViaRole = (
+  conversationId: string,
+  userIds: string[] | "all",
+  viaRole: boolean,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversationMember.updateMany({
+    where:
+      userIds === "all"
+        ? { conversationId }
+        : { conversationId, userId: { in: userIds } },
+    data: { viaRole },
+  });
 
 export const findManagedGroups = (
   userId: string,

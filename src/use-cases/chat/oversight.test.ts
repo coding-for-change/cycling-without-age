@@ -65,6 +65,7 @@ const conversation = (chapterId: string | null) => ({
   lastMessageAt: "2026-09-17T10:00:00.000Z",
   otherUserId: null,
   memberCount: 3,
+  followsRole: null,
   lastMessage: null,
 });
 
