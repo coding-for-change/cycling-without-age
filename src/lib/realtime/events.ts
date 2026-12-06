@@ -14,6 +14,7 @@ export const systemMeta = z.object({
     "announcementOff",
     "joined",
     "departed",
+    "renamed",
   ]),
   actorUserId: z.string().min(1).nullable(),
 });

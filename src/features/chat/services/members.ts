@@ -69,6 +69,7 @@ export const findMembersOfConversation = (
       role: true,
       lastReadSeq: true,
       joinedAt: true,
+      mutedUntil: true,
     },
   });
 

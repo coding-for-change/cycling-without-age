@@ -98,6 +98,17 @@ export const insertConversation = (
     include: withCounts,
   });
 
+export const stampTitle = (
+  id: string,
+  title: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversation.update({
+    where: { id },
+    data: { title },
+    select: { id: true },
+  });
+
 export const lockConversation = async (
   id: string,
   db: Prisma.TransactionClient,
