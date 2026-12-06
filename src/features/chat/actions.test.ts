@@ -69,4 +69,25 @@ describe("createGroupChatAction", () => {
       expect.objectContaining({ title: "Saturday crew" }),
     );
   });
+
+  it("opens a group with just one other person", async () => {
+    await expect(
+      createGroupChatAction({
+        title: "Coffee",
+        chapterId: "c1",
+        memberUserIds: ["a"],
+      }),
+    ).resolves.toEqual({ ok: true, conversationId: "conv-1" });
+  });
+
+  it("refuses a hand-picked group with nobody else in it", async () => {
+    await expect(
+      createGroupChatAction({
+        title: "Alone",
+        chapterId: "c1",
+        memberUserIds: [],
+      }),
+    ).resolves.toEqual({ ok: false, error: "tooFew" });
+    expect(createGroup).not.toHaveBeenCalled();
+  });
 });

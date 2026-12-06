@@ -36,6 +36,13 @@ export const hasChapterRole = (
     (m) => m.chapterId === chapterId && m.roles.includes(role),
   );
 
+/**
+ * Pilots and admins of a chapter may start and run its chat groups.
+ * Passengers may not, so the people search behind them stays shut to them.
+ */
+export const runsChatGroups = (roles: ChapterRole[]) =>
+  roles.includes("pilot") || roles.includes("admin");
+
 export const isChapterAdmin = (
   access: Access,
   chapterId: string,

@@ -14,6 +14,7 @@ import {
 import { GuestLocked } from "./guest-locked";
 import { resolveLocale } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
+import { runsChatGroups } from "@/lib/access";
 import { PERSPECTIVE_HOME } from "@/lib/redirects";
 import { getInbox } from "@/use-cases/chat/chat-inbox";
 import { getConversationView } from "@/use-cases/chat/conversation-view";
@@ -39,7 +40,9 @@ export async function MemberChatShell({
   ]);
 
   const rooms = await chapters.getChapters(
-    memberships.map((row) => row.chapterId),
+    memberships
+      .filter((row) => runsChatGroups(row.roles))
+      .map((row) => row.chapterId),
   );
 
   return (

@@ -321,7 +321,7 @@ export async function getOrCreateDirect(input: GetOrCreateDirectInput) {
 }
 
 export async function createGroup(input: CreateGroupInput) {
-  const { title, chapterId, createdByUserId, memberUserIds } =
+  const { title, chapterId, createdByUserId, memberUserIds, announcementOnly } =
     createGroupInput.parse(input);
   const { wrapped, keyVersion } = wrapDek(generateDek());
 
@@ -332,7 +332,9 @@ export async function createGroup(input: CreateGroupInput) {
     createdByUserId,
     dek: wrapped,
     keyVersion,
-    announcementOnly: memberUserIds.length + 1 > GROUP_ANNOUNCEMENT_THRESHOLD,
+    announcementOnly:
+      announcementOnly ||
+      memberUserIds.length + 1 > GROUP_ANNOUNCEMENT_THRESHOLD,
     members: [
       { userId: createdByUserId, role: "owner" as const },
       ...memberUserIds.map((userId) => ({ userId, role: "member" as const })),
