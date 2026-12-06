@@ -2,12 +2,18 @@ import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
 import type { Access } from "@/lib/access";
-import { createGroupChat } from "@/use-cases/chat/create-group-chat";
+import {
+  createGroupChat,
+  listGroupCandidates,
+} from "@/use-cases/chat/create-group-chat";
 
 jest.mock("@/features/chapters", () => ({
   chapters: { getChapterCountryId: jest.fn() },
 }));
-jest.mock("@/features/chat", () => ({ chat: { createGroup: jest.fn() } }));
+jest.mock("@/features/chat", () => ({
+  GROUP_MAX_MEMBERS: 1000,
+  chat: { createGroup: jest.fn() },
+}));
 jest.mock("@/features/membership", () => ({
   membership: { listMembersOfChapters: jest.fn() },
 }));
@@ -28,7 +34,11 @@ const access = (patch: Partial<Access> = {}): Access => ({
 
 const chapterMembers = (...userIds: string[]) =>
   listMembersOfChapters.mockResolvedValue(
-    userIds.map((userId) => ({ userId, organizationId: MUENCHEN })),
+    userIds.map((userId) => ({
+      userId,
+      organizationId: MUENCHEN,
+      role: userId === VIEWER ? "pilot" : "passenger",
+    })),
   );
 
 const create = (
@@ -59,6 +69,7 @@ describe("createGroupChat", () => {
       chapterId: MUENCHEN,
       createdByUserId: VIEWER,
       memberUserIds: ["user-anna", "user-cara"],
+      announcementOnly: false,
     });
   });
 
@@ -67,6 +78,27 @@ describe("createGroupChat", () => {
 
     await expect(create()).rejects.toThrow("unknownChapter");
     expect(createGroup).not.toHaveBeenCalled();
+  });
+
+  it("keeps a passenger from starting a group", async () => {
+    listMembersOfChapters.mockResolvedValue([
+      { userId: VIEWER, organizationId: MUENCHEN, role: "passenger" },
+      { userId: "user-anna", organizationId: MUENCHEN, role: "pilot" },
+      { userId: "user-cara", organizationId: MUENCHEN, role: "pilot" },
+    ]);
+
+    await expect(create()).rejects.toThrow("notOwner");
+    expect(createGroup).not.toHaveBeenCalled();
+  });
+
+  it("lets someone who is a pilot here start a group, though a passenger elsewhere", async () => {
+    listMembersOfChapters.mockResolvedValue([
+      { userId: VIEWER, organizationId: MUENCHEN, role: "passenger,pilot" },
+      { userId: "user-anna", organizationId: MUENCHEN, role: "passenger" },
+      { userId: "user-cara", organizationId: MUENCHEN, role: "passenger" },
+    ]);
+
+    await expect(create()).resolves.toEqual({ conversationId: "conv-1" });
   });
 
   it("refuses a creator who does not belong to the chapter", async () => {
@@ -99,5 +131,94 @@ describe("createGroupChat", () => {
       create(access(), ["user-anna", "user-elsewhere"]),
     ).rejects.toThrow("notReachable");
     expect(createGroup).not.toHaveBeenCalled();
+  });
+});
+
+describe("listGroupCandidates", () => {
+  const roster = () =>
+    listMembersOfChapters.mockResolvedValue([
+      {
+        userId: VIEWER,
+        role: "admin",
+        user: { name: "Bo", email: "bo@example.org" },
+      },
+      {
+        userId: "user-cara",
+        role: "pilot,admin",
+        user: { name: "Cara", email: "cara@example.org" },
+      },
+      {
+        userId: "user-anna",
+        role: "pilot",
+        user: { name: "Anna", email: "anna@example.org" },
+      },
+    ]);
+
+  const list = (viewerAccess: Access) =>
+    listGroupCandidates({
+      viewerUserId: VIEWER,
+      viewerAccess,
+      chapterId: MUENCHEN,
+    });
+
+  it("gives a chapter admin everyone else in the chapter with their roles", async () => {
+    roster();
+
+    await expect(
+      list(
+        access({ memberships: [{ chapterId: MUENCHEN, roles: ["admin"] }] }),
+      ),
+    ).resolves.toEqual([
+      {
+        userId: "user-anna",
+        name: "Anna",
+        email: "anna@example.org",
+        roles: ["pilot"],
+      },
+      {
+        userId: "user-cara",
+        name: "Cara",
+        email: "cara@example.org",
+        roles: ["pilot", "admin"],
+      },
+    ]);
+  });
+
+  it("gives a country admin of the chapter's country the roster", async () => {
+    roster();
+
+    await expect(
+      list(access({ countryAdminOf: ["country-de"] })),
+    ).resolves.toHaveLength(2);
+  });
+
+  it("keeps the roster from a pilot of the chapter", async () => {
+    roster();
+
+    await expect(
+      list(
+        access({ memberships: [{ chapterId: MUENCHEN, roles: ["pilot"] }] }),
+      ),
+    ).rejects.toThrow("notMember");
+    expect(listMembersOfChapters).not.toHaveBeenCalled();
+  });
+
+  it("keeps the roster from an admin of another chapter", async () => {
+    await expect(
+      list(
+        access({
+          memberships: [{ chapterId: "chapter-berlin", roles: ["admin"] }],
+          countryAdminOf: ["country-dk"],
+        }),
+      ),
+    ).rejects.toThrow("notMember");
+  });
+
+  it("refuses a chapter that does not exist", async () => {
+    getChapterCountryId.mockResolvedValue(null);
+
+    await expect(list(access({ role: "superadmin" }))).rejects.toThrow(
+      "unknownChapter",
+    );
   });
 });

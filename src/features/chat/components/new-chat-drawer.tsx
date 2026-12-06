@@ -2,12 +2,13 @@
 
 import { useCallback, useState, useTransition, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, X } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppDrawer, submitOnCmdEnter } from "@/components/app-drawer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
 import {
   Select,
   SelectContent,
@@ -29,6 +30,7 @@ import {
 } from "../actions";
 import { GROUP_ANNOUNCEMENT_THRESHOLD } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
+import { GroupMemberPicker, useGroupRoster } from "./group-member-picker";
 import { PeopleSearch } from "./people-search";
 import type { ChatErrorStrings, ChatNewChatStrings } from "./strings";
 
@@ -53,6 +55,9 @@ export function NewChatDrawer({
   const [chapterId, setChapterId] = useState(chapters[0]?.id ?? "");
   const [title, setTitle] = useState("");
   const [members, setMembers] = useState<PersonSuggestion[]>([]);
+  const [tab, setTab] = useState("person");
+  const [announcementOnly, setAnnouncementOnly] = useState(false);
+  const roster = useGroupRoster(chapterId, creating && tab === "group");
 
   const startMessage = (error: StartDirectChatError) =>
     error === "notFound"
@@ -88,6 +93,7 @@ export function NewChatDrawer({
     setSelected(null);
     setMembers([]);
     setTitle("");
+    setAnnouncementOnly(false);
   };
 
   const onOpenChange = (open: boolean) => {
@@ -96,12 +102,10 @@ export function NewChatDrawer({
     close();
   };
 
-  const addMember = (person: PersonSuggestion) =>
-    setMembers((current) =>
-      current.some((entry) => entry.userId === person.userId)
-        ? current
-        : [...current, person],
-    );
+  const changeChapter = (next: string) => {
+    setChapterId(next);
+    setMembers([]);
+  };
 
   const startDirect = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -127,6 +131,7 @@ export function NewChatDrawer({
         title: title.trim(),
         chapterId,
         memberUserIds: members.map((entry) => entry.userId),
+        announcementOnly: announcementOnly || crowded,
       });
       if (!result.ok) {
         haptics.error();
@@ -141,6 +146,7 @@ export function NewChatDrawer({
   };
 
   const headcount = members.length + 1;
+  const crowded = headcount > GROUP_ANNOUNCEMENT_THRESHOLD;
   const searchStrings = {
     searching: strings.searching,
     noMatches: strings.noMatches,
@@ -152,10 +158,15 @@ export function NewChatDrawer({
       onOpenChange={onOpenChange}
       title={strings.title}
     >
-      <Tabs defaultValue="person">
+      <Tabs
+        value={tab}
+        onValueChange={setTab}
+      >
         <TabsList className="w-full">
           <TabsTrigger value="person">{strings.person}</TabsTrigger>
-          <TabsTrigger value="group">{strings.group}</TabsTrigger>
+          {chapters.length > 0 ? (
+            <TabsTrigger value="group">{strings.group}</TabsTrigger>
+          ) : null}
         </TabsList>
 
         <TabsContent
@@ -227,7 +238,7 @@ export function NewChatDrawer({
                 <Label htmlFor="chat-group-chapter">{strings.chapter}</Label>
                 <Select
                   value={chapterId}
-                  onValueChange={setChapterId}
+                  onValueChange={changeChapter}
                 >
                   <SelectTrigger id="chat-group-chapter">
                     <SelectValue placeholder={strings.chapter} />
@@ -259,60 +270,47 @@ export function NewChatDrawer({
 
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="chat-group-member">{strings.addPeople}</Label>
-              <PeopleSearch
+              <GroupMemberPicker
                 id="chat-group-member"
-                placeholder={strings.searchPlaceholder}
-                strings={searchStrings}
-                excludeUserIds={members.map((entry) => entry.userId)}
-                onPick={addMember}
-                onError={onSearchError}
+                roster={roster}
+                members={members}
+                onChange={setMembers}
+                strings={strings}
+                onSearchError={onSearchError}
               />
             </div>
-
-            {members.length > 0 ? (
-              <ul className="flex flex-wrap gap-2">
-                {members.map((person) => (
-                  <li key={person.userId}>
-                    <span className="flex items-center gap-2 rounded-full bg-canvas-deep py-1 pr-1 pl-2 text-2sm">
-                      <ChatAvatar
-                        svg={person.avatarSvg}
-                        size="sm"
-                      />
-                      <span className="max-w-32 truncate">{person.name}</span>
-                      <button
-                        type="button"
-                        aria-label={person.name}
-                        onClick={() =>
-                          setMembers((current) =>
-                            current.filter(
-                              (entry) => entry.userId !== person.userId,
-                            ),
-                          )
-                        }
-                        className="grid size-5 place-items-center rounded-full text-ink-soft hover:bg-canvas-deeper hover:text-ink"
-                      >
-                        <X className="size-3" />
-                      </button>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
 
             <p className="text-2sm text-ink-soft">
               {formatMessage(strings.people, { count: headcount }, language)}
             </p>
 
-            {headcount > GROUP_ANNOUNCEMENT_THRESHOLD ? (
-              <p className="rounded-lg bg-mint-tint px-3 py-2 text-2sm text-ink">
-                {strings.announcementHint}
-              </p>
-            ) : null}
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line px-3 py-3">
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="text-sm font-medium text-ink">
+                  {strings.announcementLabel}
+                </span>
+                <span className="text-2sm text-ink-soft">
+                  {crowded
+                    ? strings.announcementHint
+                    : strings.announcementBody}
+                </span>
+              </span>
+              <Switch
+                checked={announcementOnly || crowded}
+                disabled={crowded}
+                onCheckedChange={setAnnouncementOnly}
+              />
+            </label>
 
             <Button
               type="submit"
               variant="brand"
-              disabled={pending || title.trim().length === 0 || !chapterId}
+              disabled={
+                pending ||
+                title.trim().length === 0 ||
+                !chapterId ||
+                members.length === 0
+              }
             >
               {pending ? <Loader2 className="animate-spin" /> : null}
               {strings.createGroup}
