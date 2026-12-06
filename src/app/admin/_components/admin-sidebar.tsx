@@ -16,6 +16,7 @@ import { chat } from "@/features/chat";
 import { requireAdminScope } from "@/lib/auth-guards";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { loadAccount } from "@/components/account/load-account";
+import { CollapseSidebarOn } from "@/components/collapse-sidebar-on";
 import { UserMenu } from "@/components/user-menu";
 import { resolveNav } from "../nav";
 import { perspectiveChoices, roleLabel } from "@/lib/perspectives";
@@ -45,6 +46,7 @@ export async function AdminSidebar() {
       variant="inset"
       collapsible="icon"
     >
+      <CollapseSidebarOn prefix="/admin/chat" />
       <SidebarHeader className="pt-safe">
         <ScopeSwitcher
           perspectives={perspectiveChoices(session.access, dict)}
