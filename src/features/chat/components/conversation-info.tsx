@@ -2,11 +2,27 @@
 
 import { useCallback, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Loader2, LogOut, UserMinus, UserPlus } from "lucide-react";
+import {
+  Loader2,
+  LogOut,
+  ShieldMinus,
+  ShieldPlus,
+  UserMinus,
+  UserPlus,
+} from "lucide-react";
 import { toast } from "sonner";
 import { AppDrawer } from "@/components/app-drawer";
 import { ConfirmButton } from "@/components/confirm-button";
 import { InlineField } from "@/components/inline-field";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -25,12 +41,18 @@ import {
   removeGroupMemberAction,
   renameGroupAction,
   setAnnouncementOnlyAction,
+  setGroupManagerAction,
+  takeOverGroupAction,
   setMuteAction,
   type GroupInfoError,
   type PeopleSearchError,
   type PersonSuggestion,
 } from "../actions";
-import { GROUP_ANNOUNCEMENT_THRESHOLD, MUTE_FOREVER } from "../schemas";
+import {
+  GROUP_ANNOUNCEMENT_THRESHOLD,
+  GROUP_MAX_MANAGERS,
+  MUTE_FOREVER,
+} from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { patchConversation, removeConversation } from "./chat-store";
 import {
@@ -40,7 +62,7 @@ import {
 } from "./group-member-picker";
 import type { ChatStrings } from "./strings";
 import type { ConversationSummary } from "../schemas";
-import type { ConversationMemberView } from "./types";
+import type { ConversationMemberView, GroupManagement } from "./types";
 
 export const INFO_PARAM = "info";
 
@@ -64,6 +86,7 @@ export function useInfoParam() {
 export function ConversationInfo({
   conversation,
   members,
+  management,
   viewerId,
   home,
   strings,
@@ -71,6 +94,7 @@ export function ConversationInfo({
 }: {
   conversation: ConversationSummary;
   members: ConversationMemberView[];
+  management: GroupManagement | null;
   viewerId: string;
   home: string;
   strings: ChatStrings;
@@ -98,6 +122,15 @@ export function ConversationInfo({
       )}
     >
       <div className="flex flex-col gap-6">
+        {management && !management.managed ? (
+          <Unmanaged
+            conversation={conversation}
+            mayTakeOver={management.mayTakeOver}
+            strings={strings}
+            language={language}
+            onTaken={() => router.refresh()}
+          />
+        ) : null}
         <NameSection
           conversation={conversation}
           owner={owner}
@@ -126,22 +159,17 @@ export function ConversationInfo({
           strings={strings}
           language={language}
         />
-        <ConfirmButton
-          icon={<LogOut aria-hidden />}
-          label={info.leave}
-          title={info.leaveTitle}
-          body={info.leaveBody}
-          confirm={info.leaveConfirm}
-          cancel={info.cancel}
-          destructive
-          done={info.leave}
-          errors={{ generic: strings.errors.generic }}
-          action={() => leaveGroupAction({ conversationId: conversation.id })}
-          onDone={() => {
+        <LeaveGroup
+          conversation={conversation}
+          members={members}
+          viewerId={viewerId}
+          strings={strings}
+          language={language}
+          onAddFirst={() => setAdding(true)}
+          onLeft={() => {
             removeConversation(conversation.id);
             router.push(`${home}/chat`);
           }}
-          className="self-start"
         />
       </div>
     </AppDrawer>
@@ -168,18 +196,46 @@ function Section({
   );
 }
 
-const groupErrors = (strings: ChatStrings) => ({
+const groupErrors = (strings: ChatStrings, language: string) => ({
   generic: strings.errors.generic,
   notOwner: strings.info.notOwner,
   notAdmin: strings.info.notAdmin,
   notMember: strings.errors.notMember,
   tooMany: strings.info.tooMany,
+  tooManyManagers: formatMessage(
+    strings.info.tooManyManagers,
+    { max: GROUP_MAX_MANAGERS },
+    language,
+  ),
+  lastManager: strings.info.lastManager,
+  notEligible: strings.info.notEligible,
+  noSuccessor: strings.info.noSuccessor,
+  stillManaged: strings.info.stillManaged,
   notReachable: strings.info.notReachable,
   rateLimited: strings.errors.rateLimited,
 });
 
-const errorText = (strings: ChatStrings, error: GroupInfoError) =>
-  groupErrors(strings)[error] ?? strings.errors.generic;
+const errorText = (
+  strings: ChatStrings,
+  language: string,
+  error: GroupInfoError,
+) => groupErrors(strings, language)[error] ?? strings.errors.generic;
+
+const report = (
+  result: { ok: true } | { ok: false; error: GroupInfoError },
+  strings: ChatStrings,
+  language: string,
+  done: string,
+) => {
+  if (!result.ok) {
+    haptics.error();
+    toast.error(errorText(strings, language, result.error));
+    return false;
+  }
+  haptics.success();
+  toast.success(done);
+  return true;
+};
 
 function NameSection({
   conversation,
@@ -257,8 +313,26 @@ function MembersSection({
   onChanged: () => void;
 }) {
   const info = strings.info;
+  const [pending, startTransition] = useTransition();
   const hidden = conversation.memberCount - members.length;
+  const managers = members.filter((member) => member.role === "owner").length;
+  const full = managers >= GROUP_MAX_MANAGERS;
 
+  const toggleManager = (member: ConversationMemberView) =>
+    startTransition(async () => {
+      const manager = member.role !== "owner";
+      const result = await setGroupManagerAction({
+        conversationId: conversation.id,
+        memberUserId: member.userId,
+        manager,
+      });
+      const done = formatMessage(
+        manager ? info.managerAdded : info.managerRemoved,
+        { name: member.name },
+        language,
+      );
+      if (report(result, strings, language, done)) onChanged();
+    });
   const sorted = [...members].sort((a, b) =>
     a.userId === viewerId
       ? -1
@@ -325,6 +399,45 @@ function MembersSection({
                 </span>
               ) : null}
             </span>
+            {owner &&
+            member.userId !== viewerId &&
+            (member.canManage || member.role === "owner") ? (
+              <Button
+                variant="ghost"
+                size="icon"
+                disabled={pending || (member.role !== "owner" && full)}
+                onClick={() => toggleManager(member)}
+                aria-label={formatMessage(
+                  member.role === "owner"
+                    ? info.unmakeManager
+                    : info.makeManager,
+                  { name: member.name },
+                  language,
+                )}
+                title={
+                  member.role !== "owner" && full
+                    ? formatMessage(
+                        info.tooManyManagers,
+                        { max: GROUP_MAX_MANAGERS },
+                        language,
+                      )
+                    : formatMessage(
+                        member.role === "owner"
+                          ? info.unmakeManager
+                          : info.makeManager,
+                        { name: member.name },
+                        language,
+                      )
+                }
+                className="text-ink-soft hover:text-ink"
+              >
+                {member.role === "owner" ? (
+                  <ShieldMinus aria-hidden />
+                ) : (
+                  <ShieldPlus aria-hidden />
+                )}
+              </Button>
+            ) : null}
             {owner && member.userId !== viewerId ? (
               <ConfirmButton
                 icon={<UserMinus aria-hidden />}
@@ -349,7 +462,7 @@ function MembersSection({
                   { name: member.name },
                   language,
                 )}
-                errors={groupErrors(strings)}
+                errors={groupErrors(strings, language)}
                 action={() =>
                   removeGroupMemberAction({
                     conversationId: conversation.id,
@@ -365,6 +478,15 @@ function MembersSection({
       {hidden > 0 ? (
         <p className="text-2sm text-ink-soft">
           {formatMessage(info.more, { count: hidden }, language)}
+        </p>
+      ) : null}
+      {owner ? (
+        <p className="text-2sm text-ink-soft">
+          {formatMessage(
+            info.managersHint,
+            { max: GROUP_MAX_MANAGERS },
+            language,
+          )}
         </p>
       ) : null}
     </Section>
@@ -409,7 +531,7 @@ function AddMembers({
       });
       if (!result.ok) {
         haptics.error();
-        toast.error(errorText(strings, result.error));
+        toast.error(errorText(strings, language, result.error));
         return;
       }
       haptics.success();
@@ -579,5 +701,198 @@ function MuteSection({
         </SelectContent>
       </Select>
     </Section>
+  );
+}
+
+function LeaveGroup({
+  conversation,
+  members,
+  viewerId,
+  strings,
+  language,
+  onAddFirst,
+  onLeft,
+}: {
+  conversation: ConversationSummary;
+  members: ConversationMemberView[];
+  viewerId: string;
+  strings: ChatStrings;
+  language: string;
+  onAddFirst: () => void;
+  onLeft: () => void;
+}) {
+  const info = strings.info;
+  const [open, setOpen] = useState(false);
+  const [successor, setSuccessor] = useState("");
+  const [pending, startTransition] = useTransition();
+  const others = members.filter((member) => member.userId !== viewerId);
+  const heirs = others.filter((member) => member.canManage);
+  const lastManager =
+    conversation.origin === "manual" &&
+    conversation.me.role === "owner" &&
+    others.length > 0 &&
+    !others.some((member) => member.role === "owner");
+  const handsOver = lastManager && heirs.length > 0;
+  const stuck = lastManager && heirs.length === 0;
+
+  const leave = () => {
+    haptics.tap();
+    startTransition(async () => {
+      const result = await leaveGroupAction({
+        conversationId: conversation.id,
+        successorUserId: handsOver ? successor : undefined,
+      });
+      if (!result.ok) {
+        haptics.error();
+        toast.error(errorText(strings, language, result.error));
+        return;
+      }
+      haptics.success();
+      setOpen(false);
+      onLeft();
+    });
+  };
+
+  return (
+    <AlertDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!pending) setOpen(next);
+      }}
+    >
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => setOpen(true)}
+        className="self-start text-red-ink hover:bg-red-tint hover:text-red-ink"
+      >
+        <LogOut aria-hidden />
+        {info.leave}
+      </Button>
+      <AlertDialogContent aria-busy={pending}>
+        <AlertDialogHeader>
+          <AlertDialogTitle>
+            {stuck
+              ? info.noSuccessorTitle
+              : handsOver
+                ? info.successorTitle
+                : info.leaveTitle}
+          </AlertDialogTitle>
+          <AlertDialogDescription className="text-ink-soft">
+            {stuck
+              ? info.noSuccessor
+              : handsOver
+                ? info.successorBody
+                : info.leaveBody}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        {handsOver ? (
+          <Select
+            value={successor}
+            onValueChange={setSuccessor}
+          >
+            <SelectTrigger
+              aria-label={info.successorTitle}
+              className="w-full"
+            >
+              <SelectValue placeholder={info.successorPlaceholder} />
+            </SelectTrigger>
+            <SelectContent>
+              {heirs.map((member) => (
+                <SelectItem
+                  key={member.userId}
+                  value={member.userId}
+                >
+                  {member.name || strings.deletedAccount}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        ) : null}
+        <AlertDialogFooter>
+          <AlertDialogCancel
+            disabled={pending}
+            className="min-h-11 border-line"
+          >
+            {info.cancel}
+          </AlertDialogCancel>
+          {stuck ? (
+            <Button
+              variant="brand"
+              onClick={() => {
+                setOpen(false);
+                onAddFirst();
+              }}
+              className="min-h-11"
+            >
+              <UserPlus aria-hidden />
+              {info.addPeople}
+            </Button>
+          ) : (
+            <Button
+              variant="brand"
+              disabled={pending || (handsOver && !successor)}
+              onClick={leave}
+              className="min-h-11"
+            >
+              {pending ? <Loader2 className="animate-spin" /> : null}
+              {info.leaveConfirm}
+            </Button>
+          )}
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+function Unmanaged({
+  conversation,
+  mayTakeOver,
+  strings,
+  language,
+  onTaken,
+}: {
+  conversation: ConversationSummary;
+  mayTakeOver: boolean;
+  strings: ChatStrings;
+  language: string;
+  onTaken: () => void;
+}) {
+  const info = strings.info;
+  const [pending, startTransition] = useTransition();
+
+  const takeOver = () =>
+    startTransition(async () => {
+      const result = await takeOverGroupAction({
+        conversationId: conversation.id,
+      });
+      if (!report(result, strings, language, info.tookOver)) return;
+      patchConversation(conversation.id, {
+        me: { ...conversation.me, role: "owner" },
+      });
+      onTaken();
+    });
+
+  return (
+    <div className="flex flex-col items-start gap-2 rounded-lg bg-canvas-deep px-3 py-3">
+      <p className="text-sm font-medium text-ink">{info.unmanaged}</p>
+      {mayTakeOver ? (
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={pending}
+          onClick={takeOver}
+        >
+          {pending ? (
+            <Loader2 className="animate-spin" />
+          ) : (
+            <ShieldPlus aria-hidden />
+          )}
+          {info.takeOver}
+        </Button>
+      ) : (
+        <p className="text-2sm text-ink-soft">{info.unmanagedHint}</p>
+      )}
+    </div>
   );
 }

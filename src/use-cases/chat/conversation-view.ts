@@ -10,6 +10,7 @@ import { presence } from "@/lib/realtime";
 import type { Viewer } from "../person-access";
 import { eventOfChat } from "../ride-chat";
 import { displayOf, visiblePhotoUrls, type ChatDisplay } from "./chat-inbox";
+import { administersAny, chaptersOfGroup, mayRunGroups } from "./group-scope";
 
 const MEMBER_DISPLAY_LIMIT = 200;
 
@@ -18,6 +19,15 @@ export type ConversationMemberView = MemberView & {
   avatarSvg: string | null;
   photoUrl: string | null;
   online: boolean;
+  /** May run the group: a pilot or admin of its chapter, or an admin above. */
+  canManage: boolean;
+};
+
+export type GroupManagement = {
+  /** Someone manages the group. */
+  managed: boolean;
+  /** The viewer administers its chapter and may take it over while nobody manages it. */
+  mayTakeOver: boolean;
 };
 
 export type ConversationView = {
@@ -26,6 +36,7 @@ export type ConversationView = {
   members: ConversationMemberView[];
   messages: ChatMessageView[];
   event: { cancelled: boolean } | null;
+  management: GroupManagement | null;
   viewerId: string;
 };
 
@@ -45,10 +56,18 @@ export async function getConversationView(
 
   const shown = members.slice(0, MEMBER_DISPLAY_LIMIT);
   const ids = shown.map((member) => member.userId);
-  const [profiles, photos, online] = await Promise.all([
+  const handMade =
+    conversation.kind === "group" && conversation.origin === "manual";
+  const chapterIds = handMade ? chaptersOfGroup(conversation) : [];
+  const managed = members.some((member) => member.role === "owner");
+  const [profiles, photos, online, mayRun, administers] = await Promise.all([
     profile.getProfiles(ids),
     visiblePhotoUrls(viewer, ids),
     presence.isOnline(ids),
+    mayRunGroups(chapterIds, ids),
+    handMade && !managed
+      ? administersAny(viewer.access, chapterIds)
+      : Promise.resolve(false),
   ]);
   const people = new Map(profiles.map((person) => [person.id, person]));
 
@@ -63,10 +82,14 @@ export async function getConversationView(
         avatarSvg: person ? avatarSvg(avatarSeed(person.email)) : null,
         photoUrl: person ? (photos.get(member.userId) ?? null) : null,
         online: online.has(member.userId),
+        canManage: mayRun.has(member.userId),
       };
     }),
     messages,
     event,
+    management: handMade
+      ? { managed, mayTakeOver: !managed && administers }
+      : null,
     viewerId: userId,
   };
 }

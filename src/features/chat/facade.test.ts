@@ -1158,3 +1158,379 @@ describe("managing a group", () => {
     });
   });
 });
+
+describe("managers", () => {
+  const HEIR = "user-heir";
+  const rows = (list: { userId: string; role?: string }[]) =>
+    db.conversationMember.findMany.mockResolvedValue(
+      list.map((row) => ({
+        role: "member",
+        lastReadSeq: 0,
+        joinedAt: new Date(),
+        ...row,
+      })),
+    );
+  const roleOf =
+    (roles: Record<string, string>) =>
+    async ({
+      where,
+    }: {
+      where: { conversationId_userId: { userId: string } };
+    }) => {
+      const role = roles[where.conversationId_userId.userId];
+      return role
+        ? membership({ userId: where.conversationId_userId.userId, role })
+        : null;
+    };
+
+  describe("setManager", () => {
+    const make = (manager: boolean) =>
+      chat.setManager({
+        conversationId: CONVERSATION,
+        userId: ME,
+        member: { userId: OTHER, name: "Pernille" },
+        manager,
+      });
+
+    it("lets a manager make someone a manager too, and tells them", async () => {
+      db.conversationMember.findUnique.mockImplementation(
+        roleOf({ [ME]: "owner", [OTHER]: "member" }),
+      );
+      rows([{ userId: ME, role: "owner" }, { userId: OTHER }]);
+
+      await make(true);
+
+      expect(db.conversationMember.updateMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION, userId: { in: [OTHER] } },
+        data: { role: "owner" },
+      });
+      expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+        meta: { type: "madeManager", actorUserId: OTHER },
+      });
+      expect(publishToUsers).toHaveBeenCalledWith(
+        expect.arrayContaining([OTHER]),
+        {
+          type: "member.role",
+          conversationId: CONVERSATION,
+          userId: OTHER,
+          role: "owner",
+        },
+      );
+    });
+
+    it("stops at five managers", async () => {
+      db.conversationMember.findUnique.mockImplementation(
+        roleOf({ [ME]: "owner", [OTHER]: "member" }),
+      );
+      rows([
+        ...Array.from({ length: 5 }, (_, i) => ({
+          userId: `m-${i}`,
+          role: "owner",
+        })),
+        { userId: OTHER },
+      ]);
+
+      await expect(make(true)).rejects.toMatchObject({
+        code: "tooManyManagers",
+      });
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+    });
+
+    it("steps someone down while another manager is left", async () => {
+      db.conversationMember.findUnique.mockImplementation(
+        roleOf({ [ME]: "owner", [OTHER]: "owner" }),
+      );
+      rows([
+        { userId: ME, role: "owner" },
+        { userId: OTHER, role: "owner" },
+      ]);
+
+      await make(false);
+
+      expect(db.conversationMember.updateMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION, userId: { in: [OTHER] } },
+        data: { role: "member" },
+      });
+      expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+        meta: { type: "unmadeManager", actorUserId: OTHER },
+      });
+    });
+
+    it("never leaves a group without a manager", async () => {
+      db.conversationMember.findUnique.mockImplementation(
+        roleOf({ [ME]: "owner", [OTHER]: "owner" }),
+      );
+      rows([{ userId: OTHER, role: "owner" }, { userId: "x" }]);
+
+      await expect(make(false)).rejects.toMatchObject({ code: "lastManager" });
+    });
+
+    it("does nothing when nothing changes", async () => {
+      db.conversationMember.findUnique.mockImplementation(
+        roleOf({ [ME]: "owner", [OTHER]: "owner" }),
+      );
+
+      await make(true);
+
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+      expect(db.chatMessage.create).not.toHaveBeenCalled();
+    });
+
+    it("refuses someone outside the group", async () => {
+      db.conversationMember.findUnique.mockImplementation(
+        roleOf({ [ME]: "owner" }),
+      );
+
+      await expect(make(true)).rejects.toMatchObject({ code: "notMember" });
+    });
+
+    it("refuses a member who does not manage the group", async () => {
+      db.conversationMember.findUnique.mockImplementation(
+        roleOf({ [ME]: "member", [OTHER]: "member" }),
+      );
+
+      await expect(make(true)).rejects.toMatchObject({ code: "notOwner" });
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+    });
+
+    it("leaves a ride chat's managers to the ride", async () => {
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ origin: "ride" }),
+      );
+      db.conversationMember.findUnique.mockImplementation(
+        roleOf({ [ME]: "owner", [OTHER]: "member" }),
+      );
+
+      await expect(make(true)).rejects.toMatchObject({ code: "notOwner" });
+    });
+  });
+
+  describe("leaving as the last manager", () => {
+    beforeEach(() =>
+      db.conversationMember.findUnique.mockResolvedValue(
+        membership({ role: "owner" }),
+      ),
+    );
+
+    it("needs someone to take over", async () => {
+      rows([{ userId: ME, role: "owner" }, { userId: HEIR }]);
+
+      await expect(
+        chat.leaveGroup({ conversationId: CONVERSATION, userId: ME }),
+      ).rejects.toMatchObject({ code: "lastManager" });
+      expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+    });
+
+    it("refuses an heir who is not in the group", async () => {
+      rows([{ userId: ME, role: "owner" }, { userId: HEIR }]);
+
+      await expect(
+        chat.leaveGroup({
+          conversationId: CONVERSATION,
+          userId: ME,
+          successor: { userId: "user-stranger", name: "Fremd" },
+        }),
+      ).rejects.toMatchObject({ code: "lastManager" });
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+      expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+    });
+
+    it("hands the group on, then leaves", async () => {
+      rows([{ userId: ME, role: "owner" }, { userId: HEIR }]);
+
+      await chat.leaveGroup({
+        conversationId: CONVERSATION,
+        userId: ME,
+        successor: { userId: HEIR, name: "Erbin" },
+      });
+
+      expect(db.conversationMember.updateMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION, userId: { in: [HEIR] } },
+        data: { role: "owner" },
+      });
+      expect(db.conversationMember.deleteMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION, userId: ME },
+      });
+      const lines = db.chatMessage.create.mock.calls.map(
+        ([{ data }]: [{ data: { seq: number; meta: { type: string } } }]) => [
+          data.meta.type,
+          data.seq,
+        ],
+      );
+      expect(lines).toEqual([
+        ["madeManager", 8],
+        ["left", 9],
+      ]);
+      expect(publishToUsers).toHaveBeenCalledWith(expect.any(Array), {
+        type: "member.role",
+        conversationId: CONVERSATION,
+        userId: HEIR,
+        role: "owner",
+      });
+    });
+
+    it("leaves freely while another manager stays", async () => {
+      rows([
+        { userId: ME, role: "owner" },
+        { userId: OTHER, role: "owner" },
+        { userId: HEIR },
+      ]);
+
+      await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
+
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+      expect(db.conversationMember.deleteMany).toHaveBeenCalled();
+    });
+
+    it("only lets someone who may manage take over", async () => {
+      rows([
+        { userId: ME, role: "owner" },
+        { userId: HEIR },
+        { userId: OTHER },
+      ]);
+
+      await expect(
+        chat.leaveGroup({
+          conversationId: CONVERSATION,
+          userId: ME,
+          successor: { userId: OTHER, name: "Passagier" },
+          eligibleUserIds: [ME, HEIR],
+        }),
+      ).rejects.toMatchObject({ code: "lastManager" });
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+    });
+
+    it("sends the last manager to add someone first when nobody left may manage", async () => {
+      rows([{ userId: ME, role: "owner" }, { userId: OTHER }]);
+
+      await expect(
+        chat.leaveGroup({
+          conversationId: CONVERSATION,
+          userId: ME,
+          eligibleUserIds: [ME],
+        }),
+      ).rejects.toMatchObject({ code: "noSuccessor" });
+      expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+    });
+
+    it("leaves freely as the very last person in the group", async () => {
+      rows([{ userId: ME, role: "owner" }]);
+
+      await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
+
+      expect(db.conversationMember.deleteMany).toHaveBeenCalled();
+    });
+
+    it("leaves a ride chat without naming anyone", async () => {
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ origin: "ride", rideId: "ride-1" }),
+      );
+      rows([{ userId: ME, role: "owner" }, { userId: HEIR }]);
+
+      await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
+
+      expect(db.conversationMember.deleteMany).toHaveBeenCalled();
+    });
+  });
+});
+
+describe("groups without a manager", () => {
+  const rows = (list: { userId: string; role?: string }[]) =>
+    db.conversationMember.findMany.mockResolvedValue(
+      list.map((row) => ({
+        role: "member",
+        lastReadSeq: 0,
+        joinedAt: new Date(),
+        mutedUntil: null,
+        ...row,
+      })),
+    );
+
+  describe("stepDown", () => {
+    it("takes the manager role from someone who may no longer run the group, even the last one", async () => {
+      rows([{ userId: ME, role: "owner" }, { userId: OTHER }]);
+
+      await expect(
+        chat.stepDown(CONVERSATION, { userId: ME, name: "Anke" }),
+      ).resolves.toBe(true);
+
+      expect(db.conversationMember.updateMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION, userId: { in: [ME] } },
+        data: { role: "member" },
+      });
+      expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+        meta: { type: "unmadeManager", actorUserId: ME },
+      });
+      expect(publishToUsers).toHaveBeenCalledWith(expect.any(Array), {
+        type: "member.role",
+        conversationId: CONVERSATION,
+        userId: ME,
+        role: "member",
+      });
+    });
+
+    it("never promotes anyone in their place", async () => {
+      rows([{ userId: ME, role: "owner" }, { userId: OTHER }]);
+
+      await chat.stepDown(CONVERSATION, { userId: ME, name: "Anke" });
+
+      expect(db.conversationMember.updateMany).toHaveBeenCalledTimes(1);
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalledWith(
+        expect.objectContaining({ data: { role: "owner" } }),
+      );
+    });
+
+    it("does nothing for someone who does not manage", async () => {
+      rows([{ userId: ME }, { userId: OTHER, role: "owner" }]);
+
+      await expect(
+        chat.stepDown(CONVERSATION, { userId: ME, name: "Anke" }),
+      ).resolves.toBe(false);
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("takeOver", () => {
+    it("makes a member the manager of a group nobody manages", async () => {
+      rows([{ userId: ME }, { userId: OTHER }]);
+
+      await chat.takeOver(CONVERSATION, { userId: ME, name: "Anke" });
+
+      expect(db.conversationMember.updateMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION, userId: { in: [ME] } },
+        data: { role: "owner" },
+      });
+      expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+        meta: { type: "madeManager", actorUserId: ME },
+      });
+    });
+
+    it("refuses while someone manages the group", async () => {
+      rows([{ userId: ME }, { userId: OTHER, role: "owner" }]);
+
+      await expect(
+        chat.takeOver(CONVERSATION, { userId: ME, name: "Anke" }),
+      ).rejects.toMatchObject({ code: "stillManaged" });
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+    });
+
+    it("refuses someone outside the group", async () => {
+      rows([{ userId: OTHER }]);
+
+      await expect(
+        chat.takeOver(CONVERSATION, { userId: ME, name: "Anke" }),
+      ).rejects.toMatchObject({ code: "notMember" });
+    });
+
+    it("leaves a ride chat to its ride", async () => {
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ origin: "ride" }),
+      );
+      rows([{ userId: ME }]);
+
+      await expect(
+        chat.takeOver(CONVERSATION, { userId: ME, name: "Anke" }),
+      ).rejects.toMatchObject({ code: "notOwner" });
+    });
+  });
+});

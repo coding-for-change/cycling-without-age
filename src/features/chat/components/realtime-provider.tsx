@@ -27,6 +27,7 @@ const EVENT_TYPES = [
   "conversation.updated",
   "conversation.created",
   "member.left",
+  "member.role",
   "read",
   "typing",
   "presence",

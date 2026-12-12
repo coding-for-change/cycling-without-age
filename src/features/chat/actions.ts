@@ -19,9 +19,12 @@ import type { ChapterRole } from "@/lib/access";
 import { continueChat } from "@/use-cases/ride-chat";
 import {
   addGroupMembers,
+  leaveGroupChat,
   removeGroupMember,
   renameGroupChat,
   setGroupAnnouncement,
+  setGroupManager,
+  takeOverGroupChat,
 } from "@/use-cases/chat/manage-group-chat";
 import {
   GROUP_MAX_MEMBERS,
@@ -259,21 +262,23 @@ export async function setMuteAction(
 
 const conversationInput = z.object({ conversationId: id });
 
+const leaveInput = z.object({
+  conversationId: id,
+  successorUserId: id.optional(),
+});
+
 export async function leaveGroupAction(
-  input: z.input<typeof conversationInput>,
-): Promise<ChatActionResult> {
+  input: z.input<typeof leaveInput>,
+): Promise<{ ok: true } | { ok: false; error: GroupInfoError }> {
   const session = await requireAuth();
-  const parsed = conversationInput.safeParse(input);
+  const parsed = leaveInput.safeParse(input);
   if (!parsed.success) return GENERIC;
 
   try {
-    await chat.leaveGroup({
-      conversationId: parsed.data.conversationId,
-      userId: session.user.id,
-    });
+    await leaveGroupChat({ viewerUserId: session.user.id, ...parsed.data });
     return { ok: true };
   } catch (error) {
-    return failed(error);
+    return groupInfoFailed(error);
   }
 }
 
@@ -556,6 +561,11 @@ export type GroupInfoError =
   | "notAdmin"
   | "notMember"
   | "tooMany"
+  | "tooManyManagers"
+  | "lastManager"
+  | "notEligible"
+  | "noSuccessor"
+  | "stillManaged"
   | "notReachable"
   | "rateLimited"
   | "generic";
@@ -568,6 +578,11 @@ const groupInfoFailed = (error: unknown) =>
     notChapterMember: "notAdmin",
     unknownChapter: "notAdmin",
     tooManyMembers: "tooMany",
+    tooManyManagers: "tooManyManagers",
+    lastManager: "lastManager",
+    notEligible: "notEligible",
+    noSuccessor: "noSuccessor",
+    stillManaged: "stillManaged",
     notReachable: "notReachable",
     self: "generic",
   } as const);
@@ -637,6 +652,52 @@ export async function removeGroupMemberAction(
       viewerUserId: session.user.id,
       viewerAccess: session.access,
       ...parsed.data,
+    });
+    return { ok: true };
+  } catch (error) {
+    return groupInfoFailed(error);
+  }
+}
+
+const managerInput = z.object({
+  conversationId: id,
+  memberUserId: id,
+  manager: z.boolean(),
+});
+
+export async function setGroupManagerAction(
+  input: z.input<typeof managerInput>,
+): Promise<{ ok: true } | { ok: false; error: GroupInfoError }> {
+  const session = await requireAuth();
+  const parsed = managerInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+  if (!withinGroupEditLimit(session.user.id)) return RATE_LIMITED;
+
+  try {
+    await setGroupManager({
+      viewerUserId: session.user.id,
+      viewerAccess: session.access,
+      ...parsed.data,
+    });
+    return { ok: true };
+  } catch (error) {
+    return groupInfoFailed(error);
+  }
+}
+
+export async function takeOverGroupAction(
+  input: z.input<typeof conversationInput>,
+): Promise<{ ok: true } | { ok: false; error: GroupInfoError }> {
+  const session = await requireAuth();
+  const parsed = conversationInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+  if (!withinGroupEditLimit(session.user.id)) return RATE_LIMITED;
+
+  try {
+    await takeOverGroupChat({
+      viewerUserId: session.user.id,
+      viewerAccess: session.access,
+      conversationId: parsed.data.conversationId,
     });
     return { ok: true };
   } catch (error) {

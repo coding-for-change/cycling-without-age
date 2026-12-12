@@ -445,6 +445,15 @@ export function applyEvent(event: RealtimeEvent): void {
     }
     case "conversation.created":
       return;
+    case "member.role": {
+      if (event.userId !== state.viewerId) return;
+      const current = state.conversations.get(event.conversationId);
+      if (!current) return;
+      patchConversation(event.conversationId, {
+        me: { ...current.me, role: event.role },
+      });
+      return;
+    }
     case "member.left": {
       if (event.userId === state.viewerId) {
         removeConversation(event.conversationId);
