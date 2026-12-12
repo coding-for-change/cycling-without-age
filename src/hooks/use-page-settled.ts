@@ -2,8 +2,6 @@ import { useSyncExternalStore } from "react";
 
 const IDLE_TIMEOUT_MS = 500;
 const FALLBACK_DELAY_MS = 100;
-// Suspense boundaries further down can still be hydrating at the first idle
-// moment, so the page waits a beat longer before calling itself settled.
 const HYDRATION_GRACE_MS = 400;
 
 let settled = false;
@@ -41,12 +39,6 @@ const subscribe = (listener: () => void) => {
   };
 };
 
-/**
- * False until the first page load has streamed in and React has had an idle
- * moment to hydrate it; true from then on, also after client navigation. A
- * modal opened before that hides half-hydrated markup from screen readers,
- * which React then reports as a hydration mismatch.
- */
 export const usePageSettled = () =>
   useSyncExternalStore(
     subscribe,
