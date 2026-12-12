@@ -6,6 +6,7 @@ import {
   removeGroupMember,
   renameGroupChat,
   setGroupManager,
+  setGroupRole,
 } from "@/use-cases/chat/manage-group-chat";
 import { DomainError } from "@/lib/domain-error";
 import {
@@ -15,6 +16,7 @@ import {
   removeGroupMemberAction,
   renameGroupAction,
   setGroupManagerAction,
+  setGroupRoleAction,
   toggleReactionAction,
 } from "@/features/chat/actions";
 
@@ -40,6 +42,7 @@ jest.mock("@/use-cases/chat/manage-group-chat", () => ({
   addGroupMembers: jest.fn(async () => ({ added: ["a"] })),
   removeGroupMember: jest.fn(async () => {}),
   renameGroupChat: jest.fn(async ({ title }: { title: string }) => ({ title })),
+  setGroupRole: jest.fn(async () => ({ added: 2 })),
   setGroupManager: jest.fn(async () => {}),
   leaveGroupChat: jest.fn(async () => {}),
 }));
@@ -118,6 +121,7 @@ describe("group info actions", () => {
   const renameGroup = renameGroupChat as jest.Mock;
   const add = addGroupMembers as jest.Mock;
   const remove = removeGroupMember as jest.Mock;
+  const role = setGroupRole as jest.Mock;
 
   it("renames as the signed-in user, never as whoever the client names", async () => {
     await expect(
@@ -198,6 +202,34 @@ describe("group info actions", () => {
       conversationId: "conv-1",
       memberUserId: "a",
     });
+  });
+
+  it("ties a group to a role with the session's access, and refuses unknown roles", async () => {
+    await expect(
+      setGroupRoleAction({ conversationId: "conv-1", role: "pilot" }),
+    ).resolves.toEqual({ ok: true, added: 2 });
+    expect(role).toHaveBeenCalledWith({
+      viewerUserId: "user-bo",
+      viewerAccess: { role: null, countryAdminOf: [], memberships: [] },
+      conversationId: "conv-1",
+      role: "pilot",
+    });
+
+    await expect(
+      setGroupRoleAction({
+        conversationId: "conv-1",
+        role: "superadmin" as never,
+      }),
+    ).resolves.toEqual({ ok: false, error: "generic" });
+    expect(role).toHaveBeenCalledTimes(1);
+  });
+
+  it("tells an owner who is no admin why the role stays", async () => {
+    role.mockRejectedValueOnce(new DomainError("notChapterMember"));
+
+    await expect(
+      setGroupRoleAction({ conversationId: "conv-1", role: "pilot" }),
+    ).resolves.toEqual({ ok: false, error: "notAdmin" });
   });
 
   it("parks a burst of group edits", async () => {

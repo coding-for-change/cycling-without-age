@@ -17,27 +17,12 @@ const run = (event: Envelope["event"]) =>
   reviewGroupManagersListener({ id: "event-1", event });
 
 describe("reviewGroupManagersListener", () => {
-  it("listens to every event that changes what someone may do", () => {
-    expect(reviewsGroupManagers("chapter.memberJoined")).toBe(true);
-    expect(reviewsGroupManagers("member.invited")).toBe(true);
-    expect(reviewsGroupManagers("member.roleChanged")).toBe(true);
-    expect(reviewsGroupManagers("pilotApplication.decided")).toBe(true);
+  it("listens to admin roles above a chapter going away; chapter roles go through the role sync", () => {
+    expect(reviewsGroupManagers("member.roleChanged")).toBe(false);
+    expect(reviewsGroupManagers("chapter.memberJoined")).toBe(false);
     expect(reviewsGroupManagers("countryAdmin.removed")).toBe(true);
     expect(reviewsGroupManagers("superadmin.removed")).toBe(true);
     expect(reviewsGroupManagers("ride.scheduled")).toBe(false);
-  });
-
-  it("checks the groups of someone whose chapter roles changed", async () => {
-    await run({
-      type: "member.roleChanged",
-      chapterId: "chapter-faaborg",
-      userId: "user-pia",
-      actorUserId: "user-admin",
-      change: "demote",
-      roles: ["pilot"],
-    });
-
-    expect(review).toHaveBeenCalledWith("user-pia");
   });
 
   it("checks the groups of someone who lost the country admin role", async () => {

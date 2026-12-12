@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { chapterRole } from "@/lib/access";
 
 export const reactionView = z.object({
   emoji: z.string().min(1),
@@ -15,6 +16,7 @@ export const systemMeta = z.object({
     "joined",
     "departed",
     "renamed",
+    "roleChanged",
     "madeManager",
     "unmadeManager",
   ]),
@@ -52,6 +54,7 @@ export const conversationPatch = z
     announcementOnly: z.boolean(),
     frozenAt: z.string().nullable(),
     memberCount: z.number().int(),
+    followsRole: chapterRole.nullable(),
   })
   .partial();
 export type ConversationPatch = z.infer<typeof conversationPatch>;
