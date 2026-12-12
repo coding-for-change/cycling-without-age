@@ -138,6 +138,12 @@ client-only: call them from client components; the wrappers are SSR-safe
   `authClient.signIn.social({ provider: "apple" })` directly but `signInWithApple`
   (`src/app/(flow)/sign-in/_components/sign-in-with-apple.ts`). The button exists only in the
   iOS app, before Google.
+- Google refuses sign-ins inside the WebView, so in the apps Google goes through
+  `@/lib/native/google-sign-in` (`isGoogleSignInAvailable`, `authorizeWithGoogle`), backed by the
+  in-app `GoogleSignInPlugin` (Credential Manager on Android, `ASWebAuthenticationSession` with
+  PKCE on iOS). UI never calls `authClient.signIn.social({ provider: "google" })` directly but
+  `sign-in-with-google.ts` (`googleSignInMode`, `redirectToGoogle` on the web,
+  `signInWithGoogleInApp` in the apps). An app build without the plugin shows no Google button.
 - The iOS tab bar goes through `@/lib/native/navigation` (`configureNativeNavigation`,
   `setNativeTabs`, `hideNativeTabs`, `onTabSelect`); it is a no-op off iOS. `<NativeTabBar />` is
   its only caller. Tab rows and SF Symbols come from `MEMBER_NAV` in `src/app/(member)/nav.ts`.

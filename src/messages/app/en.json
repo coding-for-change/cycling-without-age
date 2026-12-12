@@ -3940,6 +3940,7 @@
         "rateLimited": "Too many attempts. Try again in a minute."
       },
       "google": "Continue with Google",
+      "googleFailed": "Signing in with Google didn't work. Try again or use your email address.",
       "label": "Email or phone number",
       "passkey": "Use a passkey",
       "placeholder": "you@example.com",

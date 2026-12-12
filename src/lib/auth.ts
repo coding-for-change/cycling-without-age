@@ -2,8 +2,6 @@ import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { nextCookies } from "better-auth/next-js";
-import { verifyProviderIdToken } from "better-auth/oauth2";
-import { apple } from "better-auth/social-providers";
 import {
   admin,
   customSession,
@@ -16,12 +14,9 @@ import { memberAc as orgMemberAc } from "better-auth/plugins/organization/access
 import { passkey } from "@better-auth/passkey";
 import { prisma } from "@/lib/prisma";
 import { APP_URL } from "@/lib/app-url";
-import {
-  APPLE_ID_URL,
-  appleCredentials,
-  appleProviderOptions,
-  type AppleCredentials,
-} from "@/lib/apple";
+import { APPLE_ID_URL, appleCredentials } from "@/lib/apple";
+import { googleCredentials } from "@/lib/google";
+import { appleWithRawNonce, googleWithRawNonce } from "@/lib/social-providers";
 import { createElement } from "react";
 import { sendMail } from "@/lib/mailer";
 import { getLocale } from "@/lib/i18n";
@@ -38,9 +33,6 @@ import { isBlockedOverHttp } from "@/lib/auth-blocked-paths";
 import { expireAccess, expirePasskeys } from "@/lib/cache-tags";
 import { logDomainEvent } from "@/lib/observability/logger";
 import { web } from "@/lib/observability/metrics";
-
-const googleClientId = process.env.GOOGLE_CLIENT_ID;
-const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
 
 const devTrustedOrigins =
   process.env.NODE_ENV === "production"
@@ -89,17 +81,6 @@ const ACCESS_WRITES = new Set([
 const bodyId = (body: unknown, key: string) => {
   const value = (body as Record<string, unknown> | null | undefined)?.[key];
   return typeof value === "string" ? value : null;
-};
-
-type EndpointContext = Parameters<typeof verifyProviderIdToken>[3];
-
-const appleWithRawNonce = (credentials: AppleCredentials) => {
-  const betterAuthApple = apple(appleProviderOptions(credentials));
-  return appleProviderOptions(
-    credentials,
-    (token, nonce, context?: EndpointContext) =>
-      verifyProviderIdToken(betterAuthApple, token, nonce, context),
-  );
 };
 
 export const auth = betterAuth({
@@ -163,13 +144,8 @@ export const auth = betterAuth({
     },
   },
   socialProviders: {
-    ...(googleClientId && googleClientSecret
-      ? {
-          google: {
-            clientId: googleClientId,
-            clientSecret: googleClientSecret,
-          },
-        }
+    ...(googleCredentials
+      ? { google: googleWithRawNonce(googleCredentials) }
       : {}),
     ...(appleCredentials ? { apple: appleWithRawNonce(appleCredentials) } : {}),
   },

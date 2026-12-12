@@ -1,12 +1,8 @@
 "use client";
 
-import { useTransition } from "react";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { haptics } from "@/lib/native/haptics";
-import { clearOfflineCaches } from "@/lib/offline-caches";
 import { signInWithApple } from "./sign-in-with-apple";
+import { useSignInAttempt } from "./use-sign-in-attempt";
 
 /** Apple's "white with outline" style, the same size as the Google button. */
 export function AppleButton({
@@ -16,27 +12,13 @@ export function AppleButton({
   label: string;
   failed: string;
 }) {
-  const router = useRouter();
-  const [pending, startTransition] = useTransition();
+  const { pending, attempt } = useSignInAttempt(failed);
 
   return (
     <Button
       variant="outline"
       disabled={pending}
-      onClick={() =>
-        startTransition(async () => {
-          await clearOfflineCaches().catch(() => {});
-          const outcome = await signInWithApple();
-
-          if (outcome === "failed") {
-            haptics.error();
-            toast.error(failed);
-          } else if (outcome === "signedIn") {
-            haptics.success();
-            router.replace("/onboarding");
-          }
-        })
-      }
+      onClick={() => attempt(signInWithApple)}
       size="hero"
       className="gap-3 border-line"
     >
