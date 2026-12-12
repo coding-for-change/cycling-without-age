@@ -8,6 +8,12 @@ jest.mock("@/lib/offline-caches", () => ({
 const clearCaches = clearOfflineCaches as jest.Mock;
 const replace = jest.fn();
 
+const settled = (promise: Promise<unknown>) =>
+  Promise.race([
+    promise.then(() => true),
+    new Promise((resolve) => setTimeout(() => resolve(false), 0)),
+  ]);
+
 beforeAll(() => {
   Object.defineProperty(globalThis, "window", {
     value: { location: { replace } },
@@ -25,7 +31,7 @@ beforeEach(() => {
 });
 
 it("loads onboarding as a new document, leaving no page cached for the guest", async () => {
-  await finishSignIn();
+  await settled(finishSignIn());
 
   expect(replace).toHaveBeenCalledWith("/onboarding");
 });
@@ -35,7 +41,7 @@ it("clears the offline caches before leaving", async () => {
   clearCaches.mockImplementation(async () => void order.push("clear"));
   replace.mockImplementation(() => void order.push("replace"));
 
-  await finishSignIn();
+  await settled(finishSignIn());
 
   expect(order).toEqual(["clear", "replace"]);
 });
@@ -43,7 +49,11 @@ it("clears the offline caches before leaving", async () => {
 it("still enters the app when the offline caches cannot be cleared", async () => {
   clearCaches.mockRejectedValue(new Error("no Cache Storage"));
 
-  await finishSignIn();
+  await settled(finishSignIn());
 
   expect(replace).toHaveBeenCalledWith("/onboarding");
+});
+
+it("stays pending until the new page takes over", async () => {
+  expect(await settled(finishSignIn())).toBe(false);
 });
