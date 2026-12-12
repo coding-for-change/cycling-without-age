@@ -878,6 +878,8 @@ export async function leaveGroup({
     const conversation = await requireConversation(conversationId, tx);
     if (conversation.kind === "direct")
       throw new DomainError("cannotLeaveDirect");
+    if (conversation.origin === "ride")
+      throw new DomainError("cannotLeaveRide");
     await requireMembership(conversationId, userId, tx);
 
     await deleteConversationMember(conversationId, userId, tx);

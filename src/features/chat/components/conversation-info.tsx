@@ -126,23 +126,25 @@ export function ConversationInfo({
           strings={strings}
           language={language}
         />
-        <ConfirmButton
-          icon={<LogOut aria-hidden />}
-          label={info.leave}
-          title={info.leaveTitle}
-          body={info.leaveBody}
-          confirm={info.leaveConfirm}
-          cancel={info.cancel}
-          destructive
-          done={info.leave}
-          errors={{ generic: strings.errors.generic }}
-          action={() => leaveGroupAction({ conversationId: conversation.id })}
-          onDone={() => {
-            removeConversation(conversation.id);
-            router.push(`${home}/chat`);
-          }}
-          className="self-start"
-        />
+        {conversation.origin === "ride" ? null : (
+          <ConfirmButton
+            icon={<LogOut aria-hidden />}
+            label={info.leave}
+            title={info.leaveTitle}
+            body={info.leaveBody}
+            confirm={info.leaveConfirm}
+            cancel={info.cancel}
+            destructive
+            done={info.leave}
+            errors={{ generic: strings.errors.generic }}
+            action={() => leaveGroupAction({ conversationId: conversation.id })}
+            onDone={() => {
+              removeConversation(conversation.id);
+              router.push(`${home}/chat`);
+            }}
+            className="self-start"
+          />
+        )}
       </div>
     </AppDrawer>
   );

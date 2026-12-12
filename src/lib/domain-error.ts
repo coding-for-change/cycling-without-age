@@ -18,6 +18,7 @@ export type DomainErrorCode =
   | "announcementOnly"
   | "beyondHorizon"
   | "cannotLeaveDirect"
+  | "cannotLeaveRide"
   | "capacityBelowRoster"
   | "capacityRequired"
   | "checkInClosed"

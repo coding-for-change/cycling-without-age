@@ -320,6 +320,17 @@ describe("leaving", () => {
     expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
   });
 
+  it("refuses to leave a ride chat, which follows its ride's roster", async () => {
+    db.conversation.findUnique.mockResolvedValue(
+      conversation({ origin: "ride" }),
+    );
+
+    await expect(
+      chat.leaveGroup({ conversationId: CONVERSATION, userId: ME }),
+    ).rejects.toMatchObject({ code: "cannotLeaveRide" });
+    expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+  });
+
   it("writes a system line through the same sequence", async () => {
     await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
 
