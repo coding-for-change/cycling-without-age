@@ -114,9 +114,11 @@ the operational rules.
   thread pane. Under `data-shell="ios"` push/pop slide like `UINavigationController`;
   elsewhere they fade. `AppViewController` keeps WKWebView's edge swipe-back off and re-enables the rubber band that
   Capacitor disables; `NativeSwipeBack` switches the gesture on only below a tab root (chat
-  thread, ride finish, training) via the in-app `SwipeBackPlugin`, and
-  `NativeBootstrap` suppresses the React transition after a popstate that WebKit already
-  animated (`hasUAVisualTransition`) until the next pointer interaction.
+  thread, ride finish, training) and only while no overlay is open, via the in-app
+  `SwipeBackPlugin`, and `NativeBootstrap` suppresses the React transition after a popstate that
+  WebKit already animated (`hasUAVisualTransition`) until the next pointer interaction. Inside the
+  account sheet the same edge swipe (`useEdgeSwipe`) closes the open legal text, then the sheet,
+  in the order Android's back button does.
 
 ### Member homes and top-bar navigation
 

@@ -9,6 +9,8 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { SaveStatus } from "@/components/save-status";
+import { useEdgeSwipe } from "@/hooks/use-edge-swipe";
+import { nativePlatform } from "@/lib/native/platform";
 import { LegalDocumentPane } from "./legal-document-pane";
 import { PerspectiveRow } from "./perspective-row";
 import { ProfileHeader } from "./profile-header";
@@ -25,6 +27,14 @@ export function AccountSheet({
   onCloseLegalDocument,
 }: AccountChromeProps) {
   const strings = data.strings;
+  const inIosApp = nativePlatform() === "ios";
+
+  const goBack = () => {
+    if (legalDocument) onCloseLegalDocument();
+    else onOpenChange(false);
+  };
+
+  useEdgeSwipe(goBack, open && inIosApp);
 
   return (
     <Drawer
