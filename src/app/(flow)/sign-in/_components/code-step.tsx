@@ -2,7 +2,6 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth-client";
 import { useCharacter } from "@/components/character";
 import { haptics } from "@/lib/native/haptics";
 import { formatMessage } from "@/lib/i18n/format";
@@ -14,8 +13,10 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { Step } from "../../_components/step";
+import { useAttempts } from "../../_components/use-attempts";
 import { useFlow } from "../../_components/flow-state";
 import { finishSignIn } from "./finish-sign-in";
+import { sendCode, verifyCode } from "./one-time-code";
 
 const RESEND_AFTER_MS = 30_000;
 
@@ -39,7 +40,8 @@ export function CodeStep({
   locale: Locale;
 }) {
   const router = useRouter();
-  const { flow, update } = useFlow();
+  const { flow, restored, update } = useFlow();
+  const beginAttempt = useAttempts();
   const { say, oops } = useCharacter();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -50,8 +52,8 @@ export function CodeStep({
   const { channel, identifier, display } = flow;
 
   useEffect(() => {
-    if (!identifier) router.replace("/sign-in");
-  }, [identifier, router]);
+    if (restored && !identifier) router.replace("/sign-in");
+  }, [restored, identifier, router]);
 
   useEffect(() => {
     const timer = setTimeout(() => setCanResend(true), RESEND_AFTER_MS);
@@ -70,20 +72,16 @@ export function CodeStep({
 
   const verify = (value: string) => {
     setError(null);
+    const signal = beginAttempt();
     startTransition(async () => {
-      const { error: verifyError } =
-        channel === "email"
-          ? await authClient.signIn.emailOtp({ email: identifier, otp: value })
-          : await authClient.phoneNumber.verify({
-              phoneNumber: identifier,
-              code: value,
-            });
+      const failure = await verifyCode({ channel, identifier }, value, signal);
+      if (signal.aborted) return;
 
-      if (verifyError) {
+      if (failure) {
         return failWith(
-          verifyError.status === 429
+          failure.status === 429
             ? "rateLimited"
-            : verifyError.status === 400
+            : failure.status === 400
               ? "invalid"
               : "generic",
         );
@@ -99,18 +97,14 @@ export function CodeStep({
   const resend = () => {
     setCanResend(false);
     setError(null);
+    const signal = beginAttempt();
     startTransition(async () => {
-      const { error: sendError } =
-        channel === "email"
-          ? await authClient.emailOtp.sendVerificationOtp({
-              email: identifier,
-              type: "sign-in",
-            })
-          : await authClient.phoneNumber.sendOtp({ phoneNumber: identifier });
-      // Scheduled before the failure return: a failed send must not leave the
-      // button disabled for the rest of the page's life.
+      const failure = await sendCode({ channel, identifier }, signal);
+      // Scheduled before any return: a failed or abandoned send must not leave
+      // the button disabled for the rest of the page's life.
       setTimeout(() => setCanResend(true), RESEND_AFTER_MS);
-      if (sendError) return failWith("generic");
+      if (signal.aborted) return;
+      if (failure) return failWith("generic");
       setNotice(strings.resent);
     });
   };

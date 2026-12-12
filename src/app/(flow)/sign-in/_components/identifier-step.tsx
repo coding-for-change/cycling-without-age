@@ -21,10 +21,12 @@ import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
 import { Button } from "@/components/ui/button";
 import { Step } from "../../_components/step";
+import { useAttempts } from "../../_components/use-attempts";
 import { useFlow } from "../../_components/flow-state";
 import { AppleButton } from "./apple-button";
 import { GoogleButton } from "./google-button";
 import { PasskeyButton } from "./passkey-button";
+import { sendCode } from "./one-time-code";
 import { finishSignIn } from "./finish-sign-in";
 
 const NEVER_CHANGES = () => () => {};
@@ -61,6 +63,7 @@ export function IdentifierStep({
 }) {
   const router = useRouter();
   const { flow, update } = useFlow();
+  const beginAttempt = useAttempts();
   const { say, oops } = useCharacter();
   const [pending, startTransition] = useTransition();
   const [value, setValue] = useState(flow.display ?? "");
@@ -123,21 +126,17 @@ export function IdentifierStep({
     }
 
     const { channel, value: identifier } = result.identity;
+    const signal = beginAttempt();
     startTransition(async () => {
-      const { error: sendError } =
-        channel === "email"
-          ? await authClient.emailOtp.sendVerificationOtp({
-              email: identifier,
-              type: "sign-in",
-            })
-          : await authClient.phoneNumber.sendOtp({ phoneNumber: identifier });
+      const failure = await sendCode({ channel, identifier }, signal);
+      if (signal.aborted) return;
 
-      if (sendError) {
+      if (failure) {
         haptics.error();
         oops();
         say("triste");
         setError(
-          sendError.status === 429
+          failure.status === 429
             ? strings.errors.rateLimited
             : strings.errors.generic,
         );
