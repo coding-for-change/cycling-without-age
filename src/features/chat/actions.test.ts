@@ -10,6 +10,7 @@ import {
   addGroupMembers,
   removeGroupMember,
   renameGroupChat,
+  setGroupAnnouncement,
 } from "@/use-cases/chat/manage-group-chat";
 import {
   addGroupMembersAction,
@@ -20,6 +21,7 @@ import {
   removeGroupMemberAction,
   renameGroupAction,
   sendMessageAction,
+  setAnnouncementOnlyAction,
   toggleReactionAction,
 } from "@/features/chat/actions";
 
@@ -46,6 +48,7 @@ jest.mock("@/use-cases/chat/manage-group-chat", () => ({
   addGroupMembers: jest.fn(async () => ({ added: ["a"] })),
   removeGroupMember: jest.fn(async () => {}),
   renameGroupChat: jest.fn(async ({ title }: { title: string }) => ({ title })),
+  setGroupAnnouncement: jest.fn(async () => {}),
 }));
 jest.mock("@/features/chat/index", () => ({
   ...jest.requireActual("@/features/chat/schemas"),
@@ -374,5 +377,41 @@ describe("group info actions", () => {
         memberUserId: "x",
       }),
     ).resolves.toEqual({ ok: false, error: "rateLimited" });
+  });
+});
+
+describe("setAnnouncementOnlyAction", () => {
+  const announce = setGroupAnnouncement as jest.Mock;
+
+  beforeEach(() => signedInAs("user-gus"));
+  afterAll(() => signedInAs("user-bo"));
+
+  it("switches as the signed-in user", async () => {
+    await expect(
+      setAnnouncementOnlyAction({ conversationId: "conv-1", on: true }),
+    ).resolves.toEqual({ ok: true });
+    expect(announce).toHaveBeenCalledWith(
+      expect.objectContaining({
+        conversationId: "conv-1",
+        on: true,
+        viewerUserId: "user-gus",
+      }),
+    );
+  });
+
+  it("tells an owner who may no longer run the group why, not that they left it", async () => {
+    announce.mockRejectedValueOnce(new DomainError("notOwner"));
+
+    await expect(
+      setAnnouncementOnlyAction({ conversationId: "conv-1", on: true }),
+    ).resolves.toEqual({ ok: false, error: "notOwner" });
+  });
+
+  it("names a group too large to open up again", async () => {
+    announce.mockRejectedValueOnce(new DomainError("aboveThreshold"));
+
+    await expect(
+      setAnnouncementOnlyAction({ conversationId: "conv-1", on: false }),
+    ).resolves.toEqual({ ok: false, error: "aboveThreshold" });
   });
 });

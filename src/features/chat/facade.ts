@@ -90,7 +90,6 @@ import {
 } from "./services/messages";
 
 const CONTACT_LIMIT = 2000;
-/** The one who starts a group plus as many others as it may hold, as at creation. */
 const GROUP_MAX_TOTAL = GROUP_MAX_MEMBERS + 1;
 const MEMBER_VIEW_LIMIT = 200;
 const PRUNE_BATCH = 1000;
@@ -1085,10 +1084,6 @@ export const purgeEmptyConversations = async () =>
 
 export type NamedUser = { userId: string; name: string };
 
-/**
- * A group someone started by hand, which its owner may reshape. Ride chats
- * follow their ride and direct chats have no owner, so neither qualifies.
- */
 async function requireOwnedGroup(
   conversationId: string,
   userId: string,

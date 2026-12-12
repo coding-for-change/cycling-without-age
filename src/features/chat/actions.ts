@@ -281,10 +281,11 @@ const announcementInput = z.object({ conversationId: id, on: z.boolean() });
 
 export async function setAnnouncementOnlyAction(
   input: z.input<typeof announcementInput>,
-): Promise<ChatActionResult> {
+): Promise<{ ok: true } | { ok: false; error: GroupInfoError }> {
   const session = await requireAuth();
   const parsed = announcementInput.safeParse(input);
   if (!parsed.success) return GENERIC;
+  if (!withinGroupEditLimit(session.user.id)) return RATE_LIMITED;
 
   try {
     await setGroupAnnouncement({
@@ -294,7 +295,7 @@ export async function setAnnouncementOnlyAction(
     });
     return { ok: true };
   } catch (error) {
-    return failed(error);
+    return groupInfoFailed(error);
   }
 }
 
@@ -567,6 +568,7 @@ export type GroupInfoError =
   | "notMember"
   | "tooMany"
   | "notReachable"
+  | "aboveThreshold"
   | "rateLimited"
   | "generic";
 
@@ -579,6 +581,7 @@ const groupInfoFailed = (error: unknown) =>
     unknownChapter: "notAdmin",
     tooManyMembers: "tooMany",
     notReachable: "notReachable",
+    aboveThreshold: "aboveThreshold",
     self: "generic",
   } as const);
 

@@ -1942,8 +1942,6 @@
       "removeTitle": "Remove {name}?",
       "title": "Group info",
       "tooMany": "A group holds 1,000 people at most.",
-      "undo": "Undo",
-      "undone": "Put back.",
       "unmute": "Unmute",
       "you": "You"
     },

@@ -16,12 +16,6 @@ const namesOf = async (userIds: string[]) =>
     ]),
   );
 
-/**
- * The owner of a group someone started by hand, who is still a pilot or an
- * admin of its chapter, or administers it from above. An owner who has left
- * the chapter, or is only a passenger there now, keeps reading but no longer
- * reshapes the group.
- */
 async function ownGroup(conversationId: string, viewer: Viewer) {
   const conversation = await chat.getConversation(
     conversationId,

@@ -175,6 +175,7 @@ const groupErrors = (strings: ChatStrings) => ({
   notMember: strings.errors.notMember,
   tooMany: strings.info.tooMany,
   notReachable: strings.info.notReachable,
+  aboveThreshold: strings.info.aboveThreshold,
   rateLimited: strings.errors.rateLimited,
 });
 
@@ -207,11 +208,10 @@ function NameSection({
         maxLength={120}
         required
         validate={(next) => next.trim().length > 0}
+        undoable={false}
         labels={{
           edit: info.edit,
           saved: info.nameSaved,
-          undo: info.undo,
-          undone: info.undone,
           invalid: info.invalid,
           errors: {
             generic: strings.errors.generic,
@@ -472,11 +472,7 @@ function SettingsSection({
       });
       if (!result.ok) {
         haptics.error();
-        toast.error(
-          result.error === "aboveThreshold"
-            ? info.aboveThreshold
-            : strings.errors.generic,
-        );
+        toast.error(errorText(strings, result.error));
         return;
       }
       haptics.success();
