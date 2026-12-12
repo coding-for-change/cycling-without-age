@@ -107,7 +107,10 @@ beforeEach(() => {
     text: "Saturday at ten?",
     deletedAt: null,
   });
-  listMembers.mockResolvedValue([{ userId: SENDER }, { userId: RECIPIENT }]);
+  listMembers.mockResolvedValue([
+    { userId: SENDER, mutedUntil: null },
+    { userId: RECIPIENT, mutedUntil: null },
+  ]);
   getProfiles.mockResolvedValue([recipient()]);
   isFocusedOn.mockResolvedValue(false);
   getConversation.mockResolvedValue({
@@ -143,19 +146,34 @@ describe("notifyChatMessage", () => {
     expect(emails().add).not.toHaveBeenCalled();
   });
 
-  it("stays silent for someone who muted the conversation", async () => {
-    getConversation.mockResolvedValue({
-      me: {
-        role: "member",
-        lastReadSeq: 0,
+  it("stays silent for someone who muted the conversation, without reading them", async () => {
+    listMembers.mockResolvedValue([
+      { userId: SENDER, mutedUntil: null },
+      {
+        userId: RECIPIENT,
         mutedUntil: new Date(NOW + 60_000).toISOString(),
       },
-    });
+    ]);
 
     await notifyChatMessage(envelope);
 
     expect(pushes().add).not.toHaveBeenCalled();
     expect(emails().add).not.toHaveBeenCalled();
+    expect(isFocusedOn).not.toHaveBeenCalled();
+  });
+
+  it("reaches someone whose mute has run out", async () => {
+    listMembers.mockResolvedValue([
+      { userId: SENDER, mutedUntil: null },
+      {
+        userId: RECIPIENT,
+        mutedUntil: new Date(NOW - 60_000).toISOString(),
+      },
+    ]);
+
+    await notifyChatMessage(envelope);
+
+    expect(pushes().add).toHaveBeenCalled();
   });
 
   it("stays silent for someone who has the conversation open", async () => {
@@ -168,12 +186,10 @@ describe("notifyChatMessage", () => {
     expect(emails().add).not.toHaveBeenCalled();
   });
 
-  it("stays silent for someone who left the conversation meanwhile", async () => {
-    getConversation.mockResolvedValue(null);
-
+  it("reads every recipient's mute from the member list, never one by one", async () => {
     await notifyChatMessage(envelope);
 
-    expect(pushes().add).not.toHaveBeenCalled();
+    expect(getConversation).not.toHaveBeenCalled();
   });
 
   it("falls back to a digest when there is no device to reach", async () => {

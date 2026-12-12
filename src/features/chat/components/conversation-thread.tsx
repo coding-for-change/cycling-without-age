@@ -8,7 +8,7 @@ import {
   type ComponentProps,
 } from "react";
 import Link from "next/link";
-import { ArrowDown, ChevronLeft, Megaphone } from "lucide-react";
+import { ArrowDown, ChevronLeft, Info, Megaphone } from "lucide-react";
 import type { MarkdownToolLabels } from "@/components/markdown-editor";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
 import {
@@ -28,6 +28,7 @@ import { loadMessagesAction, markReadAction } from "../actions";
 import type { ChatMessageView } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { ChatComposer } from "./chat-composer";
+import { ConversationInfo, useInfoParam } from "./conversation-info";
 import { RelativeTime } from "./local-time";
 import { formatMessageDay, messageDayKey } from "./message-day";
 import {
@@ -94,6 +95,7 @@ export function ConversationThread({
   const conversationId = view.conversation.id;
   const viewerId = view.viewerId;
   const timeZone = useViewerTimeZone();
+  const infoPanel = useInfoParam();
 
   useEffect(() => lockWebViewScroll(), []);
 
@@ -227,7 +229,9 @@ export function ConversationThread({
 
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-sm font-semibold text-ink">
-            {view.display.name || strings.deletedAccount}
+            {(conversation.kind === "group" ? conversation.title : null) ||
+              view.display.name ||
+              strings.deletedAccount}
           </span>
           <span className="truncate text-xs text-ink-soft">
             {conversation.kind === "direct"
@@ -241,7 +245,31 @@ export function ConversationThread({
                 )}
           </span>
         </div>
+
+        {conversation.kind === "group" ? (
+          <Link
+            href={infoPanel.openHref}
+            scroll={false}
+            replace
+            aria-label={strings.info.open}
+            title={strings.info.open}
+            className="-mr-2 grid size-9 place-items-center rounded-full text-ink-soft hover:bg-canvas-deep hover:text-ink"
+          >
+            <Info className="size-5" />
+          </Link>
+        ) : null}
       </header>
+
+      {conversation.kind === "group" ? (
+        <ConversationInfo
+          conversation={conversation}
+          members={view.members}
+          viewerId={viewerId}
+          home={home}
+          strings={strings}
+          language={language}
+        />
+      ) : null}
 
       {!connected ? (
         <Marker className="shrink-0 bg-canvas-deep px-4 py-1.5 text-2sm">

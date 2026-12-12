@@ -46,13 +46,12 @@ async function queueDigest(recipientUserId: string, conversationId: string) {
 
 async function notifyRecipient(
   recipient: ProfileSummary,
+  mutedUntil: string | null,
   { conversationId, messageId }: { conversationId: string; messageId: string },
 ) {
   if (!recipient.notifyChatPush && !recipient.notifyChatEmail) return;
+  if (isMuted(mutedUntil)) return;
   if (await presence.isFocusedOn(recipient.id, conversationId)) return;
-
-  const conversation = await chat.getConversation(conversationId, recipient.id);
-  if (!conversation || isMuted(conversation.me.mutedUntil)) return;
 
   const tokens = recipient.notifyChatPush
     ? await notifications.listDeviceTokens(recipient.id)
@@ -78,9 +77,16 @@ export async function notifyChatMessage({
   if (!message || message.kind !== "text" || message.deletedAt) return;
 
   const members = await chat.listMembers(event.conversationId);
+  const mutedUntil = new Map(
+    members.map((member) => [member.userId, member.mutedUntil]),
+  );
   const recipientIds = members
     .map((member) => member.userId)
-    .filter((userId) => userId !== event.actorUserId);
+    .filter(
+      (userId) =>
+        userId !== event.actorUserId &&
+        !isMuted(mutedUntil.get(userId) ?? null),
+    );
   if (recipientIds.length === 0) return;
 
   const recipients = await profile.getProfiles(recipientIds);
@@ -88,7 +94,7 @@ export async function notifyChatMessage({
   for (let start = 0; start < recipients.length; start += RECIPIENT_CHUNK) {
     await Promise.all(
       recipients.slice(start, start + RECIPIENT_CHUNK).map((recipient) =>
-        notifyRecipient(recipient, {
+        notifyRecipient(recipient, mutedUntil.get(recipient.id) ?? null, {
           conversationId: event.conversationId,
           messageId: event.messageId,
         }),

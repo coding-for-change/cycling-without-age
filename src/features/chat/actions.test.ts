@@ -7,10 +7,18 @@ import {
 } from "@/use-cases/chat/create-group-chat";
 import { searchPeople } from "@/use-cases/chat/start-direct-chat";
 import {
+  addGroupMembers,
+  removeGroupMember,
+  renameGroupChat,
+} from "@/use-cases/chat/manage-group-chat";
+import {
+  addGroupMembersAction,
   createGroupChatAction,
   editMessageAction,
   listGroupCandidatesAction,
   searchPeopleAction,
+  removeGroupMemberAction,
+  renameGroupAction,
   sendMessageAction,
   toggleReactionAction,
 } from "@/features/chat/actions";
@@ -33,6 +41,11 @@ jest.mock("@/use-cases/chat/start-direct-chat", () => ({
 jest.mock("@/use-cases/chat/create-group-chat", () => ({
   createGroupChat: jest.fn(async () => ({ conversationId: "conv-1" })),
   listGroupCandidates: jest.fn(),
+}));
+jest.mock("@/use-cases/chat/manage-group-chat", () => ({
+  addGroupMembers: jest.fn(async () => ({ added: ["a"] })),
+  removeGroupMember: jest.fn(async () => {}),
+  renameGroupChat: jest.fn(async ({ title }: { title: string }) => ({ title })),
 }));
 jest.mock("@/features/chat/index", () => ({
   ...jest.requireActual("@/features/chat/schemas"),
@@ -259,5 +272,107 @@ describe("searchPeopleAction", () => {
     expect(search).toHaveBeenCalledWith(
       expect.objectContaining({ query: "Ma", chapterId: undefined }),
     );
+  });
+});
+
+describe("group info actions", () => {
+  const renameGroup = renameGroupChat as jest.Mock;
+  const add = addGroupMembers as jest.Mock;
+  const remove = removeGroupMember as jest.Mock;
+
+  it("renames as the signed-in user, never as whoever the client names", async () => {
+    await expect(
+      renameGroupAction({
+        conversationId: "conv-1",
+        title: " Sunday \n crew ",
+        userId: "user-someone-else",
+      } as never),
+    ).resolves.toEqual({ ok: true, title: "Sunday crew" });
+
+    expect(renameGroup).toHaveBeenCalledWith({
+      conversationId: "conv-1",
+      title: "Sunday crew",
+      viewerUserId: "user-bo",
+      viewerAccess: { role: null, countryAdminOf: [], memberships: [] },
+    });
+  });
+
+  it("refuses an empty name before it reaches the group", async () => {
+    await expect(
+      renameGroupAction({ conversationId: "conv-1", title: "  " }),
+    ).resolves.toEqual({ ok: false, error: "generic" });
+    expect(renameGroup).not.toHaveBeenCalled();
+  });
+
+  it("tells a member who did not start the group why", async () => {
+    renameGroup.mockRejectedValueOnce(new DomainError("notOwner"));
+
+    await expect(
+      renameGroupAction({ conversationId: "conv-1", title: "Mine" }),
+    ).resolves.toEqual({ ok: false, error: "notOwner" });
+  });
+
+  it("adds people as the signed-in user and reports how many joined", async () => {
+    await expect(
+      addGroupMembersAction({ conversationId: "conv-1", memberUserIds: ["a"] }),
+    ).resolves.toEqual({ ok: true, added: 1 });
+
+    expect(add).toHaveBeenCalledWith({
+      viewerUserId: "user-bo",
+      viewerAccess: { role: null, countryAdminOf: [], memberships: [] },
+      conversationId: "conv-1",
+      memberUserIds: ["a"],
+    });
+  });
+
+  it("refuses an empty list of people", async () => {
+    await expect(
+      addGroupMembersAction({ conversationId: "conv-1", memberUserIds: [] }),
+    ).resolves.toEqual({ ok: false, error: "generic" });
+    expect(add).not.toHaveBeenCalled();
+  });
+
+  it("names the reason when someone from elsewhere is added", async () => {
+    add.mockRejectedValueOnce(new DomainError("notReachable"));
+
+    await expect(
+      addGroupMembersAction({ conversationId: "conv-1", memberUserIds: ["x"] }),
+    ).resolves.toEqual({ ok: false, error: "notReachable" });
+  });
+
+  it("names the reason when a group would grow too large", async () => {
+    add.mockRejectedValueOnce(new DomainError("tooManyMembers"));
+
+    await expect(
+      addGroupMembersAction({ conversationId: "conv-1", memberUserIds: ["x"] }),
+    ).resolves.toEqual({ ok: false, error: "tooMany" });
+  });
+
+  it("removes as the signed-in user", async () => {
+    await expect(
+      removeGroupMemberAction({ conversationId: "conv-1", memberUserId: "a" }),
+    ).resolves.toEqual({ ok: true });
+
+    expect(remove).toHaveBeenCalledWith({
+      viewerUserId: "user-bo",
+      viewerAccess: { role: null, countryAdminOf: [], memberships: [] },
+      conversationId: "conv-1",
+      memberUserId: "a",
+    });
+  });
+
+  it("parks a burst of group edits", async () => {
+    for (let i = 0; i < 30; i++)
+      await removeGroupMemberAction({
+        conversationId: "conv-burst",
+        memberUserId: `m${i}`,
+      });
+
+    await expect(
+      removeGroupMemberAction({
+        conversationId: "conv-burst",
+        memberUserId: "x",
+      }),
+    ).resolves.toEqual({ ok: false, error: "rateLimited" });
   });
 });
