@@ -1,7 +1,12 @@
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
-import { isChapterAdmin, parseRoles, runsChatGroups } from "@/lib/access";
+import {
+  isChapterAdmin,
+  mayRunChatGroups,
+  parseRoles,
+  runsChatGroups,
+} from "@/lib/access";
 import type { Access, ChapterRole } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
 
@@ -64,7 +69,10 @@ export async function listGroupCandidates({
 >): Promise<GroupCandidate[]> {
   const countryId = await chapters.getChapterCountryId(chapterId);
   if (countryId === null) throw new DomainError("unknownChapter");
-  if (!isChapterAdmin(viewerAccess, chapterId, countryId))
+  const roles =
+    viewerAccess.memberships.find((m) => m.chapterId === chapterId)?.roles ??
+    [];
+  if (!mayRunChatGroups(viewerAccess, { chapterId, countryId, roles }))
     throw new DomainError("notMember");
 
   const members = await membership.listMembersOfChapters([chapterId]);

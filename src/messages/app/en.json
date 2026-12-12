@@ -1958,6 +1958,7 @@
       "self": "That one is you.",
       "startChat": "Start chat",
       "title": "New chat",
+      "titleMissing": "Give the group a name.",
       "tooFew": "Add at least one other person.",
       "tooMany": "A group holds 1,000 people at most."
     },

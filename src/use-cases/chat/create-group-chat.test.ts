@@ -192,12 +192,24 @@ describe("listGroupCandidates", () => {
     ).resolves.toHaveLength(2);
   });
 
-  it("keeps the roster from a pilot of the chapter", async () => {
+  it("gives a pilot of the chapter the roster", async () => {
     roster();
 
     await expect(
       list(
         access({ memberships: [{ chapterId: MUENCHEN, roles: ["pilot"] }] }),
+      ),
+    ).resolves.toHaveLength(2);
+  });
+
+  it("keeps the roster from a passenger of the chapter", async () => {
+    roster();
+
+    await expect(
+      list(
+        access({
+          memberships: [{ chapterId: MUENCHEN, roles: ["passenger"] }],
+        }),
       ),
     ).rejects.toThrow("notMember");
     expect(listMembersOfChapters).not.toHaveBeenCalled();

@@ -42,7 +42,7 @@ export function useGroupRoster(
         settle(
           result.ok
             ? { state: "ready", people: result.people }
-            : { state: "search", failed: result.error !== "notAdmin" },
+            : { state: "search", failed: result.error !== "notAllowed" },
         ),
       () => settle({ state: "search", failed: true }),
     );

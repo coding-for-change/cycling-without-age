@@ -1958,6 +1958,7 @@
       "self": "Det er dig selv.",
       "startChat": "Start chat",
       "title": "Ny chat",
+      "titleMissing": "Giv gruppen et navn.",
       "tooFew": "Tilføj mindst én anden person.",
       "tooMany": "Der er plads til højst 1.000 i en gruppe."
     },

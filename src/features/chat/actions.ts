@@ -440,7 +440,7 @@ export async function startDirectChatAction(
 
 export type GroupCandidateView = PersonSuggestion & { roles: ChapterRole[] };
 
-export type GroupCandidatesError = "notAdmin" | "rateLimited" | "generic";
+export type GroupCandidatesError = "notAllowed" | "rateLimited" | "generic";
 
 const groupCandidatesInput = z.object({ chapterId: id });
 
@@ -479,8 +479,8 @@ export async function listGroupCandidatesAction(
     };
   } catch (error) {
     return actionFailure(error, {
-      notMember: "notAdmin",
-      unknownChapter: "notAdmin",
+      notMember: "notAllowed",
+      unknownChapter: "notAllowed",
     } as const);
   }
 }

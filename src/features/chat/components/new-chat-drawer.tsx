@@ -147,6 +147,12 @@ export function NewChatDrawer({
 
   const headcount = members.length + 1;
   const crowded = headcount > GROUP_ANNOUNCEMENT_THRESHOLD;
+  const missing =
+    title.trim().length === 0
+      ? strings.titleMissing
+      : members.length === 0
+        ? strings.tooFew
+        : null;
   const searchStrings = {
     searching: strings.searching,
     noMatches: strings.noMatches,
@@ -305,16 +311,14 @@ export function NewChatDrawer({
             <Button
               type="submit"
               variant="brand"
-              disabled={
-                pending ||
-                title.trim().length === 0 ||
-                !chapterId ||
-                members.length === 0
-              }
+              disabled={pending || !chapterId || missing !== null}
             >
               {pending ? <Loader2 className="animate-spin" /> : null}
               {strings.createGroup}
             </Button>
+            {missing ? (
+              <p className="text-center text-2sm text-ink-soft">{missing}</p>
+            ) : null}
           </form>
         </TabsContent>
       </Tabs>
