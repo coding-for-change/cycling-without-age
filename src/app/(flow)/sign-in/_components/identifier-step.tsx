@@ -66,7 +66,7 @@ export function IdentifierStep({
   const beginAttempt = useAttempts();
   const { say, oops } = useCharacter();
   const [pending, startTransition] = useTransition();
-  const [value, setValue] = useState(flow.display ?? "");
+  const [typed, setTyped] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const appleAvailable = useSyncExternalStore(
@@ -75,6 +75,7 @@ export function IdentifierStep({
     () => false,
   );
 
+  const value = typed ?? flow.display ?? "";
   const country = (flow.country as CountryCode | null) ?? defaultCountry;
   const isPhone = looksLikePhone(value);
 
@@ -100,10 +101,10 @@ export function IdentifierStep({
 
   const onChange = (next: string) => {
     setError(null);
-    if (!looksLikePhone(next)) return setValue(next);
+    if (!looksLikePhone(next)) return setTyped(next);
 
     const atEnd = input.current?.selectionStart === next.length;
-    setValue(atEnd ? new AsYouType(country).input(next) : next);
+    setTyped(atEnd ? new AsYouType(country).input(next) : next);
   };
 
   const submit = () => {
