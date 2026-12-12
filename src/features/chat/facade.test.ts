@@ -331,10 +331,24 @@ describe("leaving", () => {
       meta: { type: "left", actorUserId: ME },
     });
   });
+
+  it("tells the one who left too, so their other devices drop the chat", async () => {
+    db.conversationMember.findMany.mockResolvedValue([{ userId: OTHER }]);
+
+    await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
+
+    expect(publishToUsers).toHaveBeenCalledWith(
+      expect.arrayContaining([ME]),
+      expect.objectContaining({ type: "member.left", userId: ME }),
+    );
+  });
 });
 
 describe("announcement mode", () => {
   it("refuses to switch off above the threshold", async () => {
+    db.conversation.findUnique.mockResolvedValue(
+      conversation({ announcementOnly: true }),
+    );
     db.conversationMember.findUnique.mockResolvedValue(
       membership({ role: "owner" }),
     );
@@ -360,6 +374,43 @@ describe("announcement mode", () => {
         on: true,
       }),
     ).rejects.toMatchObject({ code: "notOwner" });
+  });
+
+  it("leaves a ride chat to its ride, even for one of its owners", async () => {
+    db.conversation.findUnique.mockResolvedValue(
+      conversation({ origin: "ride" }),
+    );
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({ role: "owner" }),
+    );
+
+    await expect(
+      chat.setAnnouncementOnly({
+        conversationId: CONVERSATION,
+        userId: ME,
+        on: true,
+      }),
+    ).rejects.toMatchObject({ code: "notOwner" });
+    expect(db.conversation.update).not.toHaveBeenCalled();
+  });
+
+  it("writes no second line when the switch is already where it was asked to be", async () => {
+    db.conversation.findUnique.mockResolvedValue(
+      conversation({ announcementOnly: true }),
+    );
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({ role: "owner" }),
+    );
+
+    await chat.setAnnouncementOnly({
+      conversationId: CONVERSATION,
+      userId: ME,
+      on: true,
+    });
+
+    expect(db.conversation.update).not.toHaveBeenCalled();
+    expect(db.chatMessage.create).not.toHaveBeenCalled();
+    expect(publishToUsers).not.toHaveBeenCalled();
   });
 });
 
@@ -847,5 +898,263 @@ describe("continueConversation", () => {
     expect(db.conversation.update).toHaveBeenCalledWith(
       expect.objectContaining({ data: { frozenAt: null } }),
     );
+  });
+});
+
+describe("managing a group", () => {
+  const owner = () =>
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({ role: "owner" }),
+    );
+
+  describe("renameGroup", () => {
+    it("renames the group and says so in it", async () => {
+      owner();
+
+      await expect(
+        chat.renameGroup({
+          conversationId: CONVERSATION,
+          userId: ME,
+          title: "  Sunday \n crew ",
+        }),
+      ).resolves.toEqual({ title: "Sunday crew" });
+
+      expect(db.conversation.update).toHaveBeenCalledWith(
+        expect.objectContaining({ data: { title: "Sunday crew" } }),
+      );
+      expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+        kind: "system",
+        meta: { type: "renamed", actorUserId: ME },
+      });
+      expect(publishToUsers).toHaveBeenCalledWith(
+        [ME, OTHER],
+        expect.objectContaining({
+          type: "conversation.updated",
+          patch: { title: "Sunday crew" },
+        }),
+      );
+    });
+
+    it("writes nothing when the name stays the same", async () => {
+      owner();
+
+      await chat.renameGroup({
+        conversationId: CONVERSATION,
+        userId: ME,
+        title: "Saturday crew",
+      });
+
+      expect(db.conversation.update).not.toHaveBeenCalled();
+      expect(db.chatMessage.create).not.toHaveBeenCalled();
+    });
+
+    it("refuses a member who did not start the group", async () => {
+      await expect(
+        chat.renameGroup({
+          conversationId: CONVERSATION,
+          userId: ME,
+          title: "Mine now",
+        }),
+      ).rejects.toMatchObject({ code: "notOwner" });
+      expect(db.conversation.update).not.toHaveBeenCalled();
+    });
+
+    it("refuses someone outside the group", async () => {
+      db.conversationMember.findUnique.mockResolvedValue(null);
+
+      await expect(
+        chat.renameGroup({
+          conversationId: CONVERSATION,
+          userId: ME,
+          title: "Mine now",
+        }),
+      ).rejects.toMatchObject({ code: "notMember" });
+    });
+
+    it("leaves a ride chat to its ride", async () => {
+      owner();
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ origin: "ride" }),
+      );
+
+      await expect(
+        chat.renameGroup({
+          conversationId: CONVERSATION,
+          userId: ME,
+          title: "Mine now",
+        }),
+      ).rejects.toMatchObject({ code: "notOwner" });
+    });
+
+    it("refuses a direct chat", async () => {
+      owner();
+      db.conversation.findUnique.mockResolvedValue(
+        conversation({ kind: "direct" }),
+      );
+
+      await expect(
+        chat.renameGroup({
+          conversationId: CONVERSATION,
+          userId: ME,
+          title: "Mine now",
+        }),
+      ).rejects.toMatchObject({ code: "notOwner" });
+    });
+
+    it("refuses an empty name", async () => {
+      owner();
+
+      await expect(
+        chat.renameGroup({
+          conversationId: CONVERSATION,
+          userId: ME,
+          title: "   ",
+        }),
+      ).rejects.toThrow();
+      expect(db.conversation.update).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("addMembers", () => {
+    const NEW = "user-neu";
+
+    it("adds whoever is new and says so", async () => {
+      owner();
+
+      await expect(
+        chat.addMembers({
+          conversationId: CONVERSATION,
+          userId: ME,
+          members: [
+            { userId: OTHER, name: "Pernille" },
+            { userId: NEW, name: "Nele" },
+          ],
+        }),
+      ).resolves.toEqual({ added: [NEW] });
+
+      expect(db.conversationMember.createMany).toHaveBeenCalledWith({
+        data: [{ conversationId: CONVERSATION, userId: NEW, role: "member" }],
+        skipDuplicates: true,
+      });
+      expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+        meta: { type: "joined", actorUserId: NEW },
+      });
+    });
+
+    it("does nothing when everyone is in already", async () => {
+      owner();
+
+      await expect(
+        chat.addMembers({
+          conversationId: CONVERSATION,
+          userId: ME,
+          members: [{ userId: OTHER, name: "Pernille" }],
+        }),
+      ).resolves.toEqual({ added: [] });
+      expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+    });
+
+    it("refuses to grow a group past its cap", async () => {
+      owner();
+      db.conversationMember.findMany.mockResolvedValue(
+        Array.from({ length: 1001 }, (_, index) => ({
+          userId: `user-${index}`,
+        })),
+      );
+
+      await expect(
+        chat.addMembers({
+          conversationId: CONVERSATION,
+          userId: ME,
+          members: [{ userId: NEW, name: "Nele" }],
+        }),
+      ).rejects.toMatchObject({ code: "tooManyMembers" });
+      expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+    });
+
+    it("turns to announcements once the group outgrows a conversation", async () => {
+      owner();
+      db.conversationMember.findMany.mockResolvedValue(
+        Array.from({ length: 100 }, (_, index) => ({
+          userId: `user-${index}`,
+        })),
+      );
+
+      await chat.addMembers({
+        conversationId: CONVERSATION,
+        userId: ME,
+        members: [{ userId: NEW, name: "Nele" }],
+      });
+
+      expect(db.conversation.update).toHaveBeenCalledWith(
+        expect.objectContaining({ data: { announcementOnly: true } }),
+      );
+    });
+
+    it("refuses a member who did not start the group", async () => {
+      await expect(
+        chat.addMembers({
+          conversationId: CONVERSATION,
+          userId: ME,
+          members: [{ userId: NEW, name: "Nele" }],
+        }),
+      ).rejects.toMatchObject({ code: "notOwner" });
+      expect(db.conversationMember.createMany).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("removeMember", () => {
+    const remove = () =>
+      chat.removeMember({
+        conversationId: CONVERSATION,
+        userId: ME,
+        member: { userId: OTHER, name: "Pernille" },
+      });
+
+    beforeEach(() =>
+      db.conversationMember.findUnique.mockImplementation(
+        async ({
+          where,
+        }: {
+          where: { conversationId_userId: { userId: string } };
+        }) =>
+          where.conversationId_userId.userId === ME
+            ? membership({ role: "owner" })
+            : membership({ userId: OTHER }),
+      ),
+    );
+
+    it("takes someone out and says so", async () => {
+      await remove();
+
+      expect(db.conversationMember.deleteMany).toHaveBeenCalledWith({
+        where: { conversationId: CONVERSATION, userId: OTHER },
+      });
+      expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+        meta: { type: "departed", actorUserId: OTHER },
+      });
+      expect(publishToUsers).toHaveBeenCalledWith(
+        expect.arrayContaining([OTHER]),
+        expect.objectContaining({ type: "member.left", userId: OTHER }),
+      );
+    });
+
+    it("sends the owner to leave rather than remove themselves", async () => {
+      await expect(
+        chat.removeMember({
+          conversationId: CONVERSATION,
+          userId: ME,
+          member: { userId: ME, name: "Anke" },
+        }),
+      ).rejects.toMatchObject({ code: "self" });
+      expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+    });
+
+    it("refuses a member who did not start the group", async () => {
+      db.conversationMember.findUnique.mockResolvedValue(membership());
+
+      await expect(remove()).rejects.toMatchObject({ code: "notOwner" });
+      expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+    });
   });
 });

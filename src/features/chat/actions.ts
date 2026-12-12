@@ -18,6 +18,12 @@ import {
 import type { ChapterRole } from "@/lib/access";
 import { continueChat } from "@/use-cases/ride-chat";
 import {
+  addGroupMembers,
+  removeGroupMember,
+  renameGroupChat,
+  setGroupAnnouncement,
+} from "@/use-cases/chat/manage-group-chat";
+import {
   GROUP_MAX_MEMBERS,
   GROUP_MIN_OTHER_MEMBERS,
   MUTE_FOREVER,
@@ -34,6 +40,7 @@ export type ChatActionError =
   | "tooLong"
   | "notSender"
   | "editWindowClosed"
+  | "aboveThreshold"
   | "rateLimited"
   | "generic";
 
@@ -53,6 +60,7 @@ const failed = (error: unknown) =>
     tooLong: "tooLong",
     notSender: "notSender",
     editWindowClosed: "editWindowClosed",
+    aboveThreshold: "aboveThreshold",
   } as const);
 
 const id = z.string().min(1).max(64);
@@ -279,7 +287,11 @@ export async function setAnnouncementOnlyAction(
   if (!parsed.success) return GENERIC;
 
   try {
-    await chat.setAnnouncementOnly({ ...parsed.data, userId: session.user.id });
+    await setGroupAnnouncement({
+      ...parsed.data,
+      viewerUserId: session.user.id,
+      viewerAccess: session.access,
+    });
     return { ok: true };
   } catch (error) {
     return failed(error);
@@ -536,5 +548,98 @@ export async function createGroupChatAction(
       notMember: "notReachable",
       notChapterMember: "notReachable",
     } as const);
+  }
+}
+
+export type GroupInfoError =
+  | "notOwner"
+  | "notAdmin"
+  | "notMember"
+  | "tooMany"
+  | "notReachable"
+  | "rateLimited"
+  | "generic";
+
+const groupInfoFailed = (error: unknown) =>
+  actionFailure(error, {
+    notOwner: "notOwner",
+    notMember: "notMember",
+    unknownConversation: "notMember",
+    notChapterMember: "notAdmin",
+    unknownChapter: "notAdmin",
+    tooManyMembers: "tooMany",
+    notReachable: "notReachable",
+    self: "generic",
+  } as const);
+
+const withinGroupEditLimit = (userId: string) =>
+  withinRateLimit(`chat-group-edit:${userId}`, { max: 30, windowMs: 60_000 });
+
+const renameInput = z.object({ conversationId: id, title: groupTitle });
+
+export async function renameGroupAction(
+  input: z.input<typeof renameInput>,
+): Promise<{ ok: true; title: string } | { ok: false; error: GroupInfoError }> {
+  const session = await requireAuth();
+  const parsed = renameInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+  if (!withinGroupEditLimit(session.user.id)) return RATE_LIMITED;
+
+  try {
+    const { title } = await renameGroupChat({
+      ...parsed.data,
+      viewerUserId: session.user.id,
+      viewerAccess: session.access,
+    });
+    return { ok: true, title };
+  } catch (error) {
+    return groupInfoFailed(error);
+  }
+}
+
+const addMembersInput = z.object({
+  conversationId: id,
+  memberUserIds: z.array(id).min(1).max(GROUP_MAX_MEMBERS),
+});
+
+export async function addGroupMembersAction(
+  input: z.input<typeof addMembersInput>,
+): Promise<{ ok: true; added: number } | { ok: false; error: GroupInfoError }> {
+  const session = await requireAuth();
+  const parsed = addMembersInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+  if (!withinGroupEditLimit(session.user.id)) return RATE_LIMITED;
+
+  try {
+    const { added } = await addGroupMembers({
+      viewerUserId: session.user.id,
+      viewerAccess: session.access,
+      ...parsed.data,
+    });
+    return { ok: true, added: added.length };
+  } catch (error) {
+    return groupInfoFailed(error);
+  }
+}
+
+const removeMemberInput = z.object({ conversationId: id, memberUserId: id });
+
+export async function removeGroupMemberAction(
+  input: z.input<typeof removeMemberInput>,
+): Promise<{ ok: true } | { ok: false; error: GroupInfoError }> {
+  const session = await requireAuth();
+  const parsed = removeMemberInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+  if (!withinGroupEditLimit(session.user.id)) return RATE_LIMITED;
+
+  try {
+    await removeGroupMember({
+      viewerUserId: session.user.id,
+      viewerAccess: session.access,
+      ...parsed.data,
+    });
+    return { ok: true };
+  } catch (error) {
+    return groupInfoFailed(error);
   }
 }

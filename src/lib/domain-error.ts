@@ -91,6 +91,7 @@ export type DomainErrorCode =
   | "slugTaken"
   | "titleRequired"
   | "tooLong"
+  | "tooManyMembers"
   | "tooManyPilots"
   | "tooManyRequests"
   | "tooLateToWithdraw"

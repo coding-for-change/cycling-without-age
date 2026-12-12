@@ -1,3 +1,4 @@
+import { conversationChannel, userChannel } from "@/lib/realtime/channels";
 import type { RealtimeEvent } from "@/lib/realtime/events";
 import {
   createChatStream,
@@ -214,5 +215,42 @@ describe("createChatStream", () => {
     expect(chat.handlers.size).toBe(0);
     expect(chat.seen.connect).toEqual([]);
     expect(chat.seen.disconnect).toEqual([]);
+  });
+});
+
+describe("leaving the focused conversation", () => {
+  const left = (conversationId: string, userId = "u1"): RealtimeEvent => ({
+    type: "member.left",
+    conversationId,
+    userId,
+  });
+
+  it("stops listening to who types and reads there once the viewer is out", async () => {
+    const refreshContacts = jest.fn(async () => []);
+    const { unsubscribed, emit, next } = harness({ refreshContacts });
+    await next();
+
+    emit(userChannel("u1"), left("c1"));
+
+    expect(unsubscribed).toContain(conversationChannel("c1"));
+    expect(refreshContacts).toHaveBeenCalled();
+  });
+
+  it("keeps listening when someone else leaves", async () => {
+    const { unsubscribed, emit, next } = harness();
+    await next();
+
+    emit(userChannel("u1"), left("c1", "u2"));
+
+    expect(unsubscribed).not.toContain(conversationChannel("c1"));
+  });
+
+  it("keeps listening when the viewer leaves another conversation", async () => {
+    const { unsubscribed, emit, next } = harness();
+    await next();
+
+    emit(userChannel("u1"), left("c9"));
+
+    expect(unsubscribed).not.toContain(conversationChannel("c1"));
   });
 });

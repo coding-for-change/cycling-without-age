@@ -33,6 +33,7 @@ export const systemMeta = z.object({
     "announcementOff",
     "joined",
     "departed",
+    "renamed",
   ]),
   actorUserId: z.string().nullable(),
 });
@@ -81,6 +82,7 @@ export type MemberView = {
   role: ConversationMemberRole;
   lastReadSeq: number;
   joinedAt: string;
+  mutedUntil: string | null;
 };
 
 const id = z.string().min(1).max(64);
