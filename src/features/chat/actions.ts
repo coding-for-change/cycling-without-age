@@ -358,7 +358,10 @@ export type PersonSuggestion = {
   subtitle: string | null;
 };
 
-const searchInput = z.object({ query: z.string().trim().min(1).max(191) });
+const searchInput = z.object({
+  query: z.string().trim().min(1).max(191),
+  chapterId: id.optional(),
+});
 
 export async function searchPeopleAction(
   input: z.input<typeof searchInput>,
@@ -382,6 +385,7 @@ export async function searchPeopleAction(
       viewerUserId: session.user.id,
       viewerAccess: session.access,
       query: parsed.data.query,
+      chapterId: parsed.data.chapterId,
     });
     return {
       ok: true,

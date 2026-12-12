@@ -315,6 +315,63 @@ describe("searchPeople", () => {
     expect(searchMembersByName).not.toHaveBeenCalled();
   });
 
+  describe("inside one chapter", () => {
+    const inChapter = (query: string, viewerAccess: Access) =>
+      searchPeople({
+        viewerUserId: VIEWER,
+        viewerAccess,
+        query,
+        chapterId: MUENCHEN,
+      });
+    const pilotHere = access({
+      memberships: [
+        { chapterId: MUENCHEN, roles: ["pilot"] },
+        { chapterId: AARHUS, roles: ["pilot"] },
+      ],
+    });
+
+    it("searches only the chosen chapter", async () => {
+      await inChapter("Ma", pilotHere);
+
+      expect(searchMembersByName).toHaveBeenCalledWith([MUENCHEN], "Ma", {
+        limit: 5,
+        excludeUserId: VIEWER,
+      });
+      expect(listMembershipsOfUser).not.toHaveBeenCalled();
+    });
+
+    it("keeps a superadmin to the chosen chapter too", async () => {
+      await inChapter("Ma", access({ role: "superadmin" }));
+
+      expect(searchProfilesByName).not.toHaveBeenCalled();
+      expect(searchMembersByName).toHaveBeenCalledWith(
+        [MUENCHEN],
+        "Ma",
+        expect.anything(),
+      );
+    });
+
+    it("finds nothing for someone who may not run groups there", async () => {
+      await expect(
+        inChapter(
+          "Ma",
+          access({
+            memberships: [{ chapterId: MUENCHEN, roles: ["passenger"] }],
+          }),
+        ),
+      ).resolves.toEqual([]);
+      await expect(inChapter("Ma", access())).resolves.toEqual([]);
+      expect(searchMembersByName).not.toHaveBeenCalled();
+    });
+
+    it("finds nothing in a chapter that does not exist", async () => {
+      getChapterCountryId.mockResolvedValue(null);
+
+      await expect(inChapter("Ma", pilotHere)).resolves.toEqual([]);
+      expect(searchMembersByName).not.toHaveBeenCalled();
+    });
+  });
+
   it("treats an email as an exact lookup", async () => {
     await expect(search("anna@example.com")).resolves.toEqual([
       expect.objectContaining({ userId: TARGET, chapterId: MUENCHEN }),

@@ -21,7 +21,7 @@ const ROLE_ORDER: ChapterRole[] = ["pilot", "admin", "passenger"];
 export type GroupRoster =
   | { state: "loading" }
   | { state: "ready"; people: GroupCandidateView[] }
-  | { state: "search"; failed: boolean };
+  | { state: "search"; failed: boolean; chapterId: string };
 
 type Loaded = { chapterId: string; roster: GroupRoster };
 
@@ -42,9 +42,13 @@ export function useGroupRoster(
         settle(
           result.ok
             ? { state: "ready", people: result.people }
-            : { state: "search", failed: result.error !== "notAllowed" },
+            : {
+                state: "search",
+                failed: result.error !== "notAllowed",
+                chapterId,
+              },
         ),
-      () => settle({ state: "search", failed: true }),
+      () => settle({ state: "search", failed: true, chapterId }),
     );
     return () => {
       live = false;
@@ -76,6 +80,7 @@ export function GroupMemberPicker({
       <SearchFallback
         id={id}
         failed={roster.failed}
+        chapterId={roster.chapterId}
         members={members}
         onChange={onChange}
         strings={strings}
@@ -270,6 +275,7 @@ function RosterPicker({
 function SearchFallback({
   id,
   failed,
+  chapterId,
   members,
   onChange,
   strings,
@@ -277,6 +283,7 @@ function SearchFallback({
 }: {
   id: string;
   failed: boolean;
+  chapterId: string;
   members: PersonSuggestion[];
   onChange: (next: PersonSuggestion[]) => void;
   strings: ChatNewChatStrings;
@@ -296,6 +303,7 @@ function SearchFallback({
       ) : null}
       <PeopleSearch
         id={id}
+        chapterId={chapterId}
         placeholder={strings.searchPlaceholder}
         strings={{ searching: strings.searching, noMatches: strings.noMatches }}
         excludeUserIds={members.map((entry) => entry.userId)}
