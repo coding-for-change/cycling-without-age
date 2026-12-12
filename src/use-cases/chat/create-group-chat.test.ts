@@ -73,6 +73,23 @@ describe("createGroupChat", () => {
     });
   });
 
+  it("passes the announcement choice on", async () => {
+    await createGroupChat({
+      viewerUserId: VIEWER,
+      viewerAccess: access({
+        memberships: [{ chapterId: MUENCHEN, roles: ["pilot"] }],
+      }),
+      title: "News",
+      chapterId: MUENCHEN,
+      memberUserIds: ["user-anna"],
+      announcementOnly: true,
+    });
+
+    expect(createGroup).toHaveBeenCalledWith(
+      expect.objectContaining({ announcementOnly: true }),
+    );
+  });
+
   it("refuses a chapter that does not exist", async () => {
     getChapterCountryId.mockResolvedValue(null);
 
@@ -224,6 +241,12 @@ describe("listGroupCandidates", () => {
         }),
       ),
     ).rejects.toThrow("notMember");
+  });
+
+  it("gives a superadmin the roster of any chapter", async () => {
+    roster();
+
+    await expect(list(access({ role: "superadmin" }))).resolves.toHaveLength(2);
   });
 
   it("refuses a chapter that does not exist", async () => {

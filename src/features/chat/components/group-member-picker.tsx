@@ -13,10 +13,16 @@ import {
   type PersonSuggestion,
 } from "../actions";
 import { ChatAvatar } from "./chat-avatar";
+import {
+  ROLE_ORDER,
+  allPicked,
+  matchingName,
+  pickGroup,
+  pickOne,
+  rolePresets,
+} from "./group-picks";
 import { PeopleSearch } from "./people-search";
 import type { ChatNewChatStrings } from "./strings";
-
-const ROLE_ORDER: ChapterRole[] = ["pilot", "admin", "passenger"];
 
 export type GroupRoster =
   | { state: "loading" }
@@ -129,45 +135,12 @@ function RosterPicker({
     passenger: strings.rolePassenger,
   };
 
-  const byRole = (role: ChapterRole) =>
-    people.filter((person) => person.roles.includes(role));
-
-  const toggleAll = (group: GroupCandidateView[], on: boolean) => {
-    const ids = new Set(group.map((person) => person.userId));
-    onChange(
-      on
-        ? [
-            ...members,
-            ...group
-              .filter((person) => !chosen.has(person.userId))
-              .map(toSuggestion),
-          ]
-        : members.filter((entry) => !ids.has(entry.userId)),
-    );
-  };
-
-  const toggleOne = (person: GroupCandidateView, on: boolean) =>
-    onChange(
-      on
-        ? [...members, toSuggestion(person)]
-        : members.filter((entry) => entry.userId !== person.userId),
-    );
-
-  const presets = [
-    { key: "everyone", label: strings.everyone, group: people },
-    ...ROLE_ORDER.map((role) => ({
-      key: role,
-      label: groupLabel[role],
-      group: byRole(role),
-    })),
-  ].filter((preset) => preset.group.length > 0);
-
-  const needle = filter.trim().toLocaleLowerCase();
-  const visible = needle
-    ? people.filter((person) =>
-        person.name.toLocaleLowerCase().includes(needle),
-      )
-    : people;
+  const presets = rolePresets(people).map(({ key, group }) => ({
+    key,
+    group,
+    label: key === "everyone" ? strings.everyone : groupLabel[key],
+  }));
+  const visible = matchingName(people, filter);
 
   return (
     <div className="flex flex-col gap-3">
@@ -181,15 +154,15 @@ function RosterPicker({
             <span className="text-2sm text-ink-soft">{strings.quickAdd}</span>
             <div className="flex flex-wrap gap-2">
               {presets.map(({ key, label, group }) => {
-                const pressed = group.every((person) =>
-                  chosen.has(person.userId),
-                );
+                const pressed = allPicked(members, group);
                 return (
                   <button
                     key={key}
                     type="button"
                     aria-pressed={pressed}
-                    onClick={() => toggleAll(group, !pressed)}
+                    onClick={() =>
+                      onChange(pickGroup(members, group, !pressed))
+                    }
                     className={cn(
                       "flex h-8 items-center gap-1.5 rounded-full border px-3 text-2sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
                       pressed
@@ -242,7 +215,7 @@ function RosterPicker({
                         <Checkbox
                           checked={checked}
                           onCheckedChange={(next) =>
-                            toggleOne(person, next === true)
+                            onChange(pickOne(members, person, next === true))
                           }
                         />
                         <ChatAvatar
@@ -358,14 +331,3 @@ function RosterSkeleton() {
     </div>
   );
 }
-
-const toSuggestion = ({
-  userId,
-  name,
-  avatarSvg,
-}: GroupCandidateView): PersonSuggestion => ({
-  userId,
-  name,
-  avatarSvg,
-  subtitle: null,
-});

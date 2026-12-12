@@ -1940,6 +1940,7 @@
       "groupTitle": "Gruppenname",
       "groupTitlePlaceholder": "Samstagsrunde",
       "noMatches": "Niemand hier mit diesem Namen.",
+      "notAllowed": "Gruppen dürfen hier nur Pilot:innen und Admins erstellen.",
       "notFound": "Niemand mit dieser E-Mail oder Nummer.",
       "notReachable": "Ihr seid noch in keiner gemeinsamen Ortsgruppe — deshalb bleibt diese Tür zu.",
       "passenger": "Passagier",

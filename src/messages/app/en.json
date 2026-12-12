@@ -1940,6 +1940,7 @@
       "groupTitle": "Group name",
       "groupTitlePlaceholder": "Saturday crew",
       "noMatches": "Nobody here by that name.",
+      "notAllowed": "Only pilots and admins can start groups here.",
       "notFound": "Nobody here with that email or number.",
       "notReachable": "You two don't share a chapter yet, so this door stays shut.",
       "passenger": "Passenger",

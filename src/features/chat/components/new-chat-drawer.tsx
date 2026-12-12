@@ -73,13 +73,15 @@ export function NewChatDrawer({
   const groupMessage = (error: CreateGroupChatError) =>
     error === "notReachable"
       ? strings.notReachable
-      : error === "tooFew"
-        ? strings.tooFew
-        : error === "tooMany"
-          ? strings.tooMany
-          : error === "rateLimited"
-            ? errors.rateLimited
-            : strings.generic;
+      : error === "notAllowed"
+        ? strings.notAllowed
+        : error === "tooFew"
+          ? strings.tooFew
+          : error === "tooMany"
+            ? strings.tooMany
+            : error === "rateLimited"
+              ? errors.rateLimited
+              : strings.generic;
 
   const onSearchError = useCallback(
     (error: PeopleSearchError) =>

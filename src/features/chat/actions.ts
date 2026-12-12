@@ -490,7 +490,12 @@ export async function listGroupCandidatesAction(
 }
 
 export type CreateGroupChatError =
-  "notReachable" | "tooFew" | "tooMany" | "rateLimited" | "generic";
+  | "notReachable"
+  | "notAllowed"
+  | "tooFew"
+  | "tooMany"
+  | "rateLimited"
+  | "generic";
 
 const createGroupActionInput = z.object({
   title: groupTitle,
@@ -539,6 +544,7 @@ export async function createGroupChatAction(
       notReachable: "notReachable",
       notMember: "notReachable",
       notChapterMember: "notReachable",
+      notOwner: "notAllowed",
     } as const);
   }
 }

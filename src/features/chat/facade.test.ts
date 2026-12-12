@@ -363,6 +363,83 @@ describe("announcement mode", () => {
   });
 });
 
+describe("createGroup", () => {
+  const create = (memberUserIds: string[], announcementOnly?: boolean) =>
+    chat.createGroup({
+      title: "Saturday crew",
+      chapterId: CHAPTER,
+      createdByUserId: ME,
+      memberUserIds,
+      announcementOnly,
+    });
+  const created = () => db.conversation.create.mock.calls[0][0].data;
+
+  beforeEach(() => {
+    db.conversation.create.mockResolvedValue({ id: CONVERSATION });
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({
+        role: "owner",
+        conversation: {
+          ...conversation(),
+          _count: { members: 2 },
+          members: [{ userId: ME }, { userId: OTHER }],
+        },
+      }),
+    );
+  });
+
+  it("makes the creator its manager and everyone else a member", async () => {
+    await expect(create([OTHER])).resolves.toMatchObject({
+      id: CONVERSATION,
+      me: { role: "owner" },
+    });
+
+    expect(created()).toMatchObject({
+      kind: "group",
+      title: "Saturday crew",
+      chapterId: CHAPTER,
+      createdByUserId: ME,
+      announcementOnly: false,
+      members: {
+        create: [
+          { userId: ME, role: "owner" },
+          { userId: OTHER, role: "member" },
+        ],
+      },
+    });
+    expect(publishToUsers).toHaveBeenCalledWith([ME, OTHER], {
+      type: "conversation.created",
+      conversationId: CONVERSATION,
+    });
+  });
+
+  it("lets the creator choose to be the only one who writes", async () => {
+    await create([OTHER], true);
+
+    expect(created().announcementOnly).toBe(true);
+  });
+
+  it("keeps a group of exactly 100 open for everyone to write", async () => {
+    await create(Array.from({ length: 99 }, (_, i) => `user-${i}`));
+
+    expect(created().announcementOnly).toBe(false);
+  });
+
+  it("turns a group of more than 100 into announcements, whatever was chosen", async () => {
+    await create(
+      Array.from({ length: 100 }, (_, i) => `user-${i}`),
+      false,
+    );
+
+    expect(created().announcementOnly).toBe(true);
+  });
+
+  it("refuses the creator among the members", async () => {
+    await expect(create([ME, OTHER])).rejects.toThrow();
+    expect(db.conversation.create).not.toHaveBeenCalled();
+  });
+});
+
 describe("reaching past a conversation", () => {
   const foreign = (over: Record<string, unknown> = {}) => ({
     ...storedMessage({ conversationId: "conversation-elsewhere", ...over }),

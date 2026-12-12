@@ -1940,6 +1940,7 @@
       "groupTitle": "Gruppens navn",
       "groupTitlePlaceholder": "Lørdagsholdet",
       "noMatches": "Ingen her med det navn.",
+      "notAllowed": "Kun piloter og administratorer kan oprette grupper her.",
       "notFound": "Ingen med den e-mail eller det nummer.",
       "notReachable": "I deler ikke en afdeling endnu, så den dør forbliver lukket.",
       "passenger": "Passager",
