@@ -201,7 +201,7 @@ export function PasskeyManager({
             aria-label={strings.nameLabel}
             placeholder={strings.namePlaceholder}
             onChange={(event) => setName(event.target.value)}
-            className="h-11 rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0"
+            className="-mx-4 h-11 flex-1 rounded-none border-0 bg-transparent px-4 shadow-none focus-visible:ring-0"
           />
         </SettingsItem>
         <SettingsItem>
