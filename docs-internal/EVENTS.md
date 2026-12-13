@@ -325,9 +325,6 @@ syncs the chat of every ride still ahead that the rider is booked on (`syncRider
 old manager leaves those chats and the new one joins. `member.roleChanged` has a
 `leaveRideCrews` listener: a demotion or removal checks the person's upcoming rides for pilots
 again and syncs every ride chat of the chapter they are in (`use-cases/leave-ride-crews.ts`).
-A removal (`change: "remove"`) also has a `leaveChapterGroups` listener: the person leaves every
-hand-made group of that chapter with a "departed" line, and a group they were the last one in is
-deleted (`use-cases/chat/leave-chapter-groups.ts`).
 `chapter.memberJoined`, `member.invited`, `member.roleChanged` and an approved
 `pilotApplication.decided` have a `followRoleGroups` listener: every group of the chapter tied to
 a role (`conversation.followsRole`) takes the person in when they hold the role and lets go of
@@ -337,7 +334,10 @@ group on their own or was removed (`conversation_opt_out`) is not brought back b
 manager choosing the role again ("Add them all back") or adding them by hand does bring them back
 (`use-cases/chat/follow-role-groups.ts`). The same listener first runs `reviewGroupManagers`
 (`use-cases/chat/review-group-managers.ts`), so someone who may no longer run groups steps down
-before the sync and is then treated like any member, in one job instead of two racing ones.
+before the sync and is then treated like any member, in one job instead of two racing ones. On a
+removal (`change: "remove"`) the same job first takes the person out of every hand-made group
+of the chapter, with a "departed" line, and deletes a group they were the last one in
+(`use-cases/chat/leave-chapter-groups.ts`).
 `countryAdmin.removed` and `superadmin.removed` have a `reviewGroupManagers` listener of their
 own: whoever only ran a group through that role stops managing it. Nobody is ever promoted.
 

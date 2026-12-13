@@ -192,6 +192,43 @@ describe("createGroupChatAction for someone who may not start groups", () => {
     );
   });
 
+  it("hands the chosen role on to the use case", async () => {
+    await createGroupChatAction({
+      title: "All pilots",
+      chapterId: "c1",
+      memberUserIds: ["a"],
+      followsRole: "pilot",
+    });
+
+    expect(createGroup).toHaveBeenCalledWith(
+      expect.objectContaining({ followsRole: "pilot", memberUserIds: ["a"] }),
+    );
+  });
+
+  it("lets a role group start with nobody picked by hand", async () => {
+    await expect(
+      createGroupChatAction({
+        title: "All passengers",
+        chapterId: "c1",
+        memberUserIds: [],
+        followsRole: "passenger",
+      }),
+    ).resolves.toEqual({ ok: true, conversationId: "conv-1" });
+  });
+
+  it("tells a pilot that only admins tie a group to a role", async () => {
+    createGroup.mockRejectedValueOnce(new DomainError("notChapterMember"));
+
+    await expect(
+      createGroupChatAction({
+        title: "All pilots",
+        chapterId: "c1",
+        memberUserIds: [],
+        followsRole: "pilot",
+      }),
+    ).resolves.toEqual({ ok: false, error: "rolesAdminOnly" });
+  });
+
   it("tells a passenger that only pilots and admins start groups", async () => {
     createGroup.mockRejectedValueOnce(new DomainError("notOwner"));
 

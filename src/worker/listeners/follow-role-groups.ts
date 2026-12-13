@@ -1,5 +1,6 @@
 import type { Envelope, EventType } from "@/lib/events/catalog";
 import { followRoleGroups } from "@/use-cases/chat/follow-role-groups";
+import { leaveChapterGroups } from "@/use-cases/chat/leave-chapter-groups";
 import { reviewGroupManagers } from "@/use-cases/chat/review-group-managers";
 
 const ROLE_CHANGES: readonly EventType[] = [
@@ -20,6 +21,8 @@ export async function followRoleGroupsListener({ event }: Envelope) {
     event.type === "member.roleChanged" ||
     event.type === "pilotApplication.decided"
   ) {
+    if (event.type === "member.roleChanged" && event.change === "remove")
+      await leaveChapterGroups(event.userId, event.chapterId);
     await reviewGroupManagers(event.userId);
     await followRoleGroups(event.userId, event.chapterId);
   }

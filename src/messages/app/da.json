@@ -2031,6 +2031,7 @@
       "roleAdmin": "Admins",
       "rolePassenger": "Passagerer",
       "rolePilot": "Piloter",
+      "rolesAdminOnly": "Kun administratorer i afdelingen kan knytte en gruppe til en rolle.",
       "rosterEmpty": "Der er ikke andre i denne afdeling endnu.",
       "rosterFailed": "Afdelingens liste kunne ikke hentes. Du kan stadig søge på navn.",
       "searching": "Leder…",

@@ -492,13 +492,13 @@ describe("followRoleChange", () => {
     expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
   });
 
-  it("lets go of someone added by hand once they leave the chapter", async () => {
+  it("leaves someone added by hand to the chapter removal, which takes them out of every group", async () => {
     db.conversationMember.findUnique.mockResolvedValue(
       membership({ userId: PILOT, viaRole: false }),
     );
 
-    await expect(follow([])).resolves.toBe(true);
-    expect(db.conversationMember.deleteMany).toHaveBeenCalled();
+    await expect(follow([])).resolves.toBe(false);
+    expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
   });
 
   it("always keeps the owner", async () => {

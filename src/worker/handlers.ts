@@ -17,7 +17,6 @@ import {
   followsRoleGroups,
 } from "./listeners/follow-role-groups";
 import { freezeRideChatListener } from "./listeners/freeze-ride-chat";
-import { leaveChapterGroupsListener } from "./listeners/leave-chapter-groups";
 import {
   reviewGroupManagersListener,
   reviewsGroupManagers,
@@ -59,10 +58,7 @@ export const handlers = Object.fromEntries(
         ? { freezeRideChat: freezeRideChatListener }
         : {}),
       ...(type === "member.roleChanged"
-        ? {
-            leaveRideCrews: leaveRideCrewsListener,
-            leaveChapterGroups: leaveChapterGroupsListener,
-          }
+        ? { leaveRideCrews: leaveRideCrewsListener }
         : {}),
       ...(type === "ride.scheduled"
         ? { linkRideRequest: linkRideRequestListener }

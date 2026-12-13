@@ -514,6 +514,7 @@ export async function listGroupCandidatesAction(
 export type CreateGroupChatError =
   | "notReachable"
   | "notAllowed"
+  | "rolesAdminOnly"
   | "tooFew"
   | "tooMany"
   | "rateLimited"
@@ -568,8 +569,7 @@ export async function createGroupChatAction(
     return actionFailure(error, {
       tooManyMembers: "tooMany",
       notReachable: "notReachable",
-      notMember: "notReachable",
-      notChapterMember: "notReachable",
+      notChapterMember: "rolesAdminOnly",
       notOwner: "notAllowed",
     } as const);
   }

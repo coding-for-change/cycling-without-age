@@ -226,7 +226,9 @@ describe("createGroupChat tied to a role", () => {
   it("keeps a pilot of the chapter from tying a group to a role", async () => {
     inChapter({ userId: VIEWER, role: "pilot" });
 
-    await expect(createFollowing(SESSION, [])).rejects.toThrow("notMember");
+    await expect(createFollowing(SESSION, [])).rejects.toThrow(
+      "notChapterMember",
+    );
     expect(createGroup).not.toHaveBeenCalled();
   });
 

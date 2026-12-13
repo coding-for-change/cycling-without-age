@@ -409,7 +409,6 @@ async function followRoleIn(
   { userId, roles, name }: RoleChange,
 ) {
   const holdsRole = roles.includes(role);
-  const inChapter = roles.length > 0;
 
   const change = await transaction(async (tx) => {
     await lockConversation(conversationId, tx);
@@ -436,7 +435,8 @@ async function followRoleIn(
     const leaves =
       member !== null &&
       member.role !== "owner" &&
-      (member.viaRole ? !holdsRole : !inChapter);
+      member.viaRole &&
+      !holdsRole;
     if (!leaves) return null;
     await deleteConversationMember(conversationId, userId, tx);
     return { joined: false, announcing: false };
@@ -1379,6 +1379,7 @@ export async function setFollowsRole({
 
     let added: string[] = [];
     let removed: string[] = [];
+    const size = () => current.length - removed.length + added.length;
     if (role === null) {
       await stampViaRole(conversationId, "all", false, tx);
     } else {
@@ -1400,8 +1401,7 @@ export async function setFollowsRole({
         .map((member) => member.userId);
       if (nowByRole.length)
         await stampViaRole(conversationId, nowByRole, true, tx);
-      const size = current.length - removed.length + added.length;
-      if (size > GROUP_MAX_TOTAL) throw new DomainError("tooManyMembers");
+      if (size() > GROUP_MAX_TOTAL) throw new DomainError("tooManyMembers");
       if (removed.length)
         await deleteConversationMembers(conversationId, removed, tx);
       if (added.length) {
@@ -1429,9 +1429,8 @@ export async function setFollowsRole({
       );
       message = toMessageView(row, dekOf(conversation));
     }
-    const size = current.length - removed.length + added.length;
     const announcing =
-      !conversation.announcementOnly && size > GROUP_ANNOUNCEMENT_THRESHOLD;
+      !conversation.announcementOnly && size() > GROUP_ANNOUNCEMENT_THRESHOLD;
     if (announcing) await stampAnnouncementOnly(conversationId, true, tx);
     return { message, added, removed, announcing };
   });

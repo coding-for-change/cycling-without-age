@@ -2031,6 +2031,7 @@
       "roleAdmin": "Admins",
       "rolePassenger": "Passagiere",
       "rolePilot": "Pilot:innen",
+      "rolesAdminOnly": "Nur Admins der Ortsgruppe können eine Gruppe an eine Rolle binden.",
       "rosterEmpty": "Noch niemand sonst in dieser Ortsgruppe.",
       "rosterFailed": "Die Liste der Ortsgruppe hat nicht geladen. Du kannst trotzdem nach Namen suchen.",
       "searching": "Suche…",

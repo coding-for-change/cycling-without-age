@@ -84,13 +84,15 @@ export function NewChatDrawer({
       ? strings.notReachable
       : error === "notAllowed"
         ? strings.notAllowed
-        : error === "tooFew"
-          ? strings.tooFew
-          : error === "tooMany"
-            ? strings.tooMany
-            : error === "rateLimited"
-              ? errors.rateLimited
-              : strings.generic;
+        : error === "rolesAdminOnly"
+          ? strings.rolesAdminOnly
+          : error === "tooFew"
+            ? strings.tooFew
+            : error === "tooMany"
+              ? strings.tooMany
+              : error === "rateLimited"
+                ? errors.rateLimited
+                : strings.generic;
 
   const onSearchError = useCallback(
     (error: PeopleSearchError) =>

@@ -2031,6 +2031,7 @@
       "roleAdmin": "Admins",
       "rolePassenger": "Passengers",
       "rolePilot": "Pilots",
+      "rolesAdminOnly": "Only admins of the chapter can tie a group to a role.",
       "rosterEmpty": "Nobody else in this chapter yet.",
       "rosterFailed": "The chapter list didn't load. You can still search by name.",
       "searching": "Looking…",

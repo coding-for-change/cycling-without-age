@@ -41,7 +41,7 @@ export async function createGroupChat({
     followsRole !== null &&
     !isChapterAdmin(viewerAccess, chapterId, countryId)
   )
-    throw new DomainError("notMember");
+    throw new DomainError("notChapterMember");
 
   const roster = await membership.listMembersOfChapters([chapterId]);
   const inChapter = new Set(roster.map((m) => m.userId));

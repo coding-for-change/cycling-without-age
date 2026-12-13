@@ -1,4 +1,5 @@
 import { followRoleGroups } from "@/use-cases/chat/follow-role-groups";
+import { leaveChapterGroups } from "@/use-cases/chat/leave-chapter-groups";
 import { reviewGroupManagers } from "@/use-cases/chat/review-group-managers";
 import type { Envelope } from "@/lib/events/catalog";
 import {
@@ -12,9 +13,13 @@ jest.mock("@/use-cases/chat/follow-role-groups", () => ({
 jest.mock("@/use-cases/chat/review-group-managers", () => ({
   reviewGroupManagers: jest.fn(),
 }));
+jest.mock("@/use-cases/chat/leave-chapter-groups", () => ({
+  leaveChapterGroups: jest.fn(),
+}));
 
 const follow = followRoleGroups as jest.Mock;
 const review = reviewGroupManagers as jest.Mock;
+const leave = leaveChapterGroups as jest.Mock;
 
 beforeEach(() => jest.clearAllMocks());
 
@@ -88,5 +93,37 @@ describe("followRoleGroupsListener", () => {
 
     expect(review).toHaveBeenCalledWith("user-pia");
     expect(order).toEqual(["review", "follow"]);
+  });
+
+  it("takes someone removed from the chapter out of its groups, then steps them down and syncs", async () => {
+    const order: string[] = [];
+    leave.mockImplementation(async () => order.push("leave"));
+    review.mockImplementation(async () => order.push("review"));
+    follow.mockImplementation(async () => order.push("follow"));
+
+    await run({
+      type: "member.roleChanged",
+      chapterId: "chapter-faaborg",
+      userId: "user-pia",
+      actorUserId: "user-admin",
+      change: "remove",
+      roles: [],
+    });
+
+    expect(leave).toHaveBeenCalledWith("user-pia", "chapter-faaborg");
+    expect(order).toEqual(["leave", "review", "follow"]);
+  });
+
+  it("leaves the groups alone when roles only change", async () => {
+    await run({
+      type: "member.roleChanged",
+      chapterId: "chapter-faaborg",
+      userId: "user-pia",
+      actorUserId: "user-admin",
+      change: "demote",
+      roles: ["passenger"],
+    });
+
+    expect(leave).not.toHaveBeenCalled();
   });
 });
