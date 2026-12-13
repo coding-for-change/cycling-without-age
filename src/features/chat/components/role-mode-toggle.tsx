@@ -13,14 +13,12 @@ export function RoleModeToggle({
   label,
   strings,
   disabled = false,
-  rolesLocked = false,
 }: {
   value: ChapterRole | null;
   onChange: (role: ChapterRole | null) => void;
   label: string;
   strings: ChatNewChatStrings;
   disabled?: boolean;
-  rolesLocked?: boolean;
 }) {
   const labels = roleGroupLabels(strings);
 
@@ -45,7 +43,6 @@ export function RoleModeToggle({
         <ToggleGroupItem
           key={option.value}
           value={option.value}
-          disabled={rolesLocked && option.value !== HAND_PICKED}
           className="h-9 min-w-0 rounded-md px-2 text-xs font-medium text-ink-soft transition-[background-color,color,box-shadow] hover:bg-transparent hover:text-ink focus-visible:ring-2 focus-visible:ring-ink data-[state=on]:bg-canvas data-[state=on]:text-ink data-[state=on]:shadow-xs"
         >
           <span className="truncate">{option.label}</span>

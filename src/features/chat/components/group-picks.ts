@@ -70,6 +70,9 @@ export const matchingName = (people: GroupCandidateView[], filter: string) => {
 };
 
 type RoleStrings = {
+  followsPilot: string;
+  followsAdmin: string;
+  followsPassenger: string;
   rolePilot: string;
   roleAdmin: string;
   rolePassenger: string;
@@ -92,4 +95,12 @@ export const followsHints = (
   pilot: strings.followsPilotHint,
   admin: strings.followsAdminHint,
   passenger: strings.followsPassengerHint,
+});
+
+export const followsLabels = (
+  strings: RoleStrings,
+): Record<ChapterRole, string> => ({
+  pilot: strings.followsPilot,
+  admin: strings.followsAdmin,
+  passenger: strings.followsPassenger,
 });

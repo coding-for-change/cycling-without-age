@@ -678,8 +678,7 @@ function SettingsSection({
             onChange={setRole}
             label={info.membership}
             strings={strings.newChat}
-            disabled={pending}
-            rolesLocked={!canTie}
+            disabled={pending || !canTie}
           />
           <p className="text-2sm text-ink-soft">
             {conversation.followsRole
@@ -725,7 +724,7 @@ function SettingsSection({
                   </li>
                 ))}
               </ul>
-              {missing.length > 1 ? (
+              {missing.length > 1 && canTie ? (
                 <Button
                   variant="outline"
                   size="sm"

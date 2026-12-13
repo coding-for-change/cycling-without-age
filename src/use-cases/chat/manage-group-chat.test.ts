@@ -295,10 +295,10 @@ describe("setGroupRole", () => {
     ).rejects.toThrow("notChapterMember");
   });
 
-  it("lets an owner in the chapter untie it, admin or not", async () => {
+  it("lets an admin of the chapter untie it", async () => {
     await setGroupRole({
       viewerUserId: OWNER,
-      viewerAccess: access(),
+      viewerAccess: ADMIN,
       conversationId: CONVERSATION,
       role: null,
     });
@@ -306,6 +306,18 @@ describe("setGroupRole", () => {
     expect(setFollowsRole).toHaveBeenCalledWith(
       expect.objectContaining({ role: null, holderUserIds: [] }),
     );
+  });
+
+  it("keeps a manager who is no admin from untying it, since the role is an admin's choice", async () => {
+    await expect(
+      setGroupRole({
+        viewerUserId: OWNER,
+        viewerAccess: access(),
+        conversationId: CONVERSATION,
+        role: null,
+      }),
+    ).rejects.toThrow("notChapterMember");
+    expect(setFollowsRole).not.toHaveBeenCalled();
   });
 
   it("refuses a member who did not start the group", async () => {

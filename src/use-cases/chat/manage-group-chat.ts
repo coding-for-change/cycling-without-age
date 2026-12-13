@@ -122,7 +122,7 @@ export async function setGroupRole({
     administersAny(viewer.viewerAccess, chapterIds),
     membership.listMembersOfChapters(chapterIds),
   ]);
-  if (role !== null && !admin) throw new DomainError("notChapterMember");
+  if (!admin) throw new DomainError("notChapterMember");
 
   const holderUserIds =
     role === null

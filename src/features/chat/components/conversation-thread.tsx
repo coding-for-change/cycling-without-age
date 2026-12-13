@@ -29,6 +29,7 @@ import { loadMessagesAction, markReadAction } from "../actions";
 import type { ChatMessageView } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { ChatComposer } from "./chat-composer";
+import { followsLabels } from "./group-picks";
 import { ConversationInfo, useInfoParam } from "./conversation-info";
 import { RelativeTime } from "./local-time";
 import { formatMessageDay, messageDayKey } from "./message-day";
@@ -258,13 +259,9 @@ export function ConversationThread({
                     { count: conversation.memberCount },
                     language,
                   ),
-                  conversation.followsRole === "pilot"
-                    ? strings.newChat.followsPilot
-                    : conversation.followsRole === "admin"
-                      ? strings.newChat.followsAdmin
-                      : conversation.followsRole === "passenger"
-                        ? strings.newChat.followsPassenger
-                        : null,
+                  conversation.followsRole
+                    ? followsLabels(strings.newChat)[conversation.followsRole]
+                    : null,
                 ]
                   .filter(Boolean)
                   .join(" · ")}

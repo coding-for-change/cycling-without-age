@@ -36,7 +36,7 @@ Namen einzeln eintippen, und neue Pilot:innen kamen nie von selbst dazu. Ziel:
 | Komplette Mitgliederliste und Schnellbuttons | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Gruppe an eine Rolle knüpfen | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Verwalter:in werden / Nachfolge sein | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Rolle einer Gruppe lösen (als Verwalter:in) | ✅ | ✅ | ✅ | ✅ | – |
+| Rolle einer Gruppe lösen (als Verwalter:in) | ✅ | ✅ | ✅ | ❌ | – |
 | In einer Gruppe sein, lesen, schreiben | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 Wer Verwalter:in ist, aber inzwischen nur noch Passagier:in oder gar nicht mehr in der Ortsgruppe,
@@ -69,7 +69,8 @@ URL `?info=1`).
   Benachrichtigungen (8 h / 1 Woche / bis ich es einschalte), „Gruppe verlassen“.
 - **Verwalter:innen** zusätzlich: Namen ändern, „Leute hinzufügen“ (gleiche
   Liste wie beim Erstellen), pro Person Entfernen und Schild-Symbol für Verwalter:in an/aus,
-  „Wer ist drin“ (Rolle wählen, wechseln, lösen), „Nur Verwalter:innen schreiben“.
+  „Wer ist drin“ (Rolle wählen, wechseln, lösen: nur Admins der Ortsgruppe; andere sehen die
+  Einstellung nur), „Nur Verwalter:innen schreiben“. Hinzufügen von Hand darf jede Verwalter:in.
 - **Fehlende Rollenträger:innen** werden mit Namen angezeigt, je mit „Hinzufügen“, bei mehreren
   zusätzlich „Alle wieder hinzufügen“.
 
