@@ -493,27 +493,13 @@ async function followRide(
       !change.announcing
     )
       return;
-    if (added.length || removed.length)
-      await announceMemberChanges(
-        conversationId,
-        memberUserIds,
-        added,
-        removed,
-      );
-    if (change.announcing)
-      await publishToUsers(memberUserIds, {
-        type: "conversation.updated",
-        conversationId,
-        patch: { announcementOnly: true },
-      });
-    if (ride.marksComingsAndGoings && (added.length || removed.length))
-      await markComingsAndGoings(
-        conversationId,
-        memberUserIds,
-        await input.namesOf([...added, ...removed]),
-        added,
-        removed,
-      );
+    await followMemberChanges(conversationId, change, {
+      memberIds: memberUserIds,
+      names:
+        ride.marksComingsAndGoings && (added.length || removed.length)
+          ? await input.namesOf([...added, ...removed])
+          : null,
+    });
   }
 }
 
@@ -938,15 +924,8 @@ export async function setAnnouncementOnly({
   });
   if (!change) return;
 
-  await publishToUsers(change.memberIds, {
-    type: "message.created",
-    conversationId,
-    message: change.message,
-  });
-  await publishToUsers(change.memberIds, {
-    type: "conversation.updated",
-    conversationId,
-    patch: { announcementOnly: on },
+  await publishSystemLine(conversationId, change.message, {
+    announcementOnly: on,
   });
 }
 
@@ -1180,10 +1159,10 @@ export async function addMembers({
 
   await followMemberChanges(
     conversationId,
-    new Map(members.map((member) => [member.userId, member.name])),
-    change.added,
-    [],
-    change.announcing,
+    { added: change.added, removed: [], announcing: change.announcing },
+    {
+      names: new Map(members.map((member) => [member.userId, member.name])),
+    },
   );
   return { added: change.added };
 }
@@ -1213,21 +1192,23 @@ export async function removeMember({
 
   await followMemberChanges(
     conversationId,
-    new Map([[member.userId, member.name]]),
-    [],
-    [member.userId],
-    false,
+    { added: [], removed: [member.userId], announcing: false },
+    { names: new Map([[member.userId, member.name]]) },
   );
 }
 
 async function followMemberChanges(
   conversationId: string,
-  names: Map<string, string>,
-  added: string[],
-  removed: string[],
-  announcing: boolean,
+  {
+    added,
+    removed,
+    announcing,
+  }: { added: string[]; removed: string[]; announcing: boolean },
+  options: { memberIds?: string[]; names: Map<string, string> | null },
 ) {
-  const memberIds = await findMemberUserIds(conversationId);
+  const memberIds =
+    options.memberIds ?? (await findMemberUserIds(conversationId));
+  const { names } = options;
   if (added.length || removed.length)
     await announceMemberChanges(conversationId, memberIds, added, removed);
   if (announcing)
@@ -1236,7 +1217,7 @@ async function followMemberChanges(
       conversationId,
       patch: { announcementOnly: true },
     });
-  if (added.length || removed.length)
+  if (names && (added.length || removed.length))
     await markComingsAndGoings(
       conversationId,
       memberIds,

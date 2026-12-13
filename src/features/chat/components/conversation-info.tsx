@@ -30,7 +30,13 @@ import {
   type PeopleSearchError,
   type PersonSuggestion,
 } from "../actions";
-import { GROUP_ANNOUNCEMENT_THRESHOLD, MUTE_FOREVER } from "../schemas";
+import {
+  GROUP_ANNOUNCEMENT_THRESHOLD,
+  GROUP_TITLE_MAX,
+  MUTE_FOREVER,
+  MUTE_PRESETS,
+  type MutePreset,
+} from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { patchConversation, removeConversation } from "./chat-store";
 import {
@@ -44,8 +50,6 @@ import type { ConversationMemberView } from "./types";
 
 export const INFO_PARAM = "info";
 
-type MutePreset = "8h" | "1w" | "forever";
-const MUTE_PRESETS: MutePreset[] = ["8h", "1w", "forever"];
 const NOT_MUTED = "on";
 
 export function useInfoParam() {
@@ -207,7 +211,7 @@ function NameSection({
         value={conversation.title}
         label={info.name}
         placeholder={info.name}
-        maxLength={120}
+        maxLength={GROUP_TITLE_MAX}
         required
         validate={(next) => next.trim().length > 0}
         undoable={false}

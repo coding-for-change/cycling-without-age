@@ -30,6 +30,7 @@ import {
   chat,
   emoji,
   groupTitle,
+  MUTE_PRESETS,
 } from "./index";
 import type { ChatMessageView, ReactionView } from "./index";
 
@@ -220,7 +221,7 @@ export async function typingAction(
   }
 }
 
-const mutePreset = z.enum(["8h", "1w", "forever"]).nullable();
+const mutePreset = z.enum(MUTE_PRESETS).nullable();
 const muteActionInput = z.object({ conversationId: id, preset: mutePreset });
 
 const MUTE_MS: Record<"8h" | "1w", number> = {

@@ -28,7 +28,7 @@ import {
   type PersonSuggestion,
   type StartDirectChatError,
 } from "../actions";
-import { GROUP_ANNOUNCEMENT_THRESHOLD } from "../schemas";
+import { GROUP_ANNOUNCEMENT_THRESHOLD, GROUP_TITLE_MAX } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { GroupMemberPicker, useGroupRoster } from "./group-member-picker";
 import { PeopleSearch } from "./people-search";
@@ -272,7 +272,7 @@ export function NewChatDrawer({
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder={strings.groupTitlePlaceholder}
-                maxLength={120}
+                maxLength={GROUP_TITLE_MAX}
               />
             </div>
 
