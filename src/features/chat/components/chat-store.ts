@@ -29,6 +29,7 @@ type ChatState = {
   reads: Map<string, Map<string, number>>;
   drafts: Map<string, string>;
   failed: Set<string>;
+  rosters: Map<string, number>;
 };
 
 const emptyState = (): ChatState => ({
@@ -44,6 +45,7 @@ const emptyState = (): ChatState => ({
   reads: new Map(),
   drafts: new Map(),
   failed: new Set(),
+  rosters: new Map(),
 });
 
 let state = emptyState();
@@ -415,6 +417,13 @@ export function setDraft(conversationId: string, text: string): void {
   notify();
 }
 
+const touchRoster = (conversationId: string) => {
+  const rosters = new Map(state.rosters);
+  rosters.set(conversationId, (rosters.get(conversationId) ?? 0) + 1);
+  state = { ...state, rosters };
+  notify();
+};
+
 export function applyEvent(event: RealtimeEvent): void {
   switch (event.type) {
     case "message.created":
@@ -441,11 +450,14 @@ export function applyEvent(event: RealtimeEvent): void {
           ? { memberCount: event.patch.memberCount }
           : {}),
       });
+      if (event.patch.memberCount !== undefined)
+        touchRoster(event.conversationId);
       return;
     }
     case "conversation.created":
       return;
     case "member.role": {
+      touchRoster(event.conversationId);
       if (event.userId !== state.viewerId) return;
       const current = state.conversations.get(event.conversationId);
       if (!current) return;
@@ -459,6 +471,7 @@ export function applyEvent(event: RealtimeEvent): void {
         removeConversation(event.conversationId);
         return;
       }
+      touchRoster(event.conversationId);
       const current = state.conversations.get(event.conversationId);
       if (!current) return;
       patchConversation(event.conversationId, {
@@ -536,6 +549,9 @@ export const useReads = (
   initial: Map<string, number> = NO_READS,
 ): Map<string, number> =>
   useSlice((value) => value.reads.get(conversationId) ?? initial);
+
+export const useRosterVersion = (conversationId: string): number =>
+  useSlice((value) => value.rosters.get(conversationId) ?? 0);
 
 export const useDraft = (conversationId: string): string =>
   useSlice((value) => value.drafts.get(conversationId) ?? "");

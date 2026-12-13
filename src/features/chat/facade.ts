@@ -1330,11 +1330,13 @@ async function changeManager(
     target: { role: string },
   ) => void,
   tx: Prisma.TransactionClient,
+  goneIsFine = false,
 ) {
   await lockConversation(conversationId, tx);
   const conversation = await requireConversation(conversationId, tx);
   const rows = await findMembersOfConversation(conversationId, tx);
   const target = rows.find((row) => row.userId === member.userId);
+  if (!target && goneIsFine) return null;
   if (!target) throw new DomainError("notMember");
   guard(
     conversation,
@@ -1395,7 +1397,7 @@ export async function stepDown(
   member: NamedUser,
 ): Promise<boolean> {
   const message = await transaction((tx) =>
-    changeManager(conversationId, member, false, () => {}, tx),
+    changeManager(conversationId, member, false, () => {}, tx, true),
   );
   if (!message) return false;
   await publishManagerChange(conversationId, message, member.userId, false);

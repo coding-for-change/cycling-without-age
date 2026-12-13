@@ -1609,6 +1609,16 @@ describe("groups without a manager", () => {
       );
     });
 
+    it("does nothing for someone who left the group meanwhile", async () => {
+      rows([{ userId: OTHER, role: "owner" }]);
+
+      await expect(
+        chat.stepDown(CONVERSATION, { userId: ME, name: "Anke" }),
+      ).resolves.toBe(false);
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+      expect(publishToUsers).not.toHaveBeenCalled();
+    });
+
     it("does nothing for someone who does not manage", async () => {
       rows([{ userId: ME }, { userId: OTHER, role: "owner" }]);
 

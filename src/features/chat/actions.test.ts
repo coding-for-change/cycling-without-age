@@ -13,6 +13,7 @@ import {
   renameGroupChat,
   setGroupAnnouncement,
   setGroupManager,
+  takeOverGroupChat,
 } from "@/use-cases/chat/manage-group-chat";
 import {
   addGroupMembersAction,
@@ -26,6 +27,7 @@ import {
   sendMessageAction,
   setAnnouncementOnlyAction,
   setGroupManagerAction,
+  takeOverGroupAction,
   toggleReactionAction,
 } from "@/features/chat/actions";
 
@@ -55,6 +57,7 @@ jest.mock("@/use-cases/chat/manage-group-chat", () => ({
   setGroupAnnouncement: jest.fn(async () => {}),
   setGroupManager: jest.fn(async () => {}),
   leaveGroupChat: jest.fn(async () => {}),
+  takeOverGroupChat: jest.fn(async () => {}),
 }));
 jest.mock("@/features/chat/index", () => ({
   ...jest.requireActual("@/features/chat/schemas"),
@@ -477,5 +480,30 @@ describe("manager actions", () => {
     await expect(
       leaveGroupAction({ conversationId: "conv-1" }),
     ).resolves.toEqual({ ok: false, error: "lastManager" });
+  });
+  it("takes a group over as the signed-in user", async () => {
+    await expect(
+      takeOverGroupAction({ conversationId: "conv-1" }),
+    ).resolves.toEqual({ ok: true });
+
+    expect(takeOverGroupChat).toHaveBeenCalledWith({
+      viewerUserId: "user-bo",
+      viewerAccess: { role: null, countryAdminOf: [], memberships: [] },
+      conversationId: "conv-1",
+    });
+  });
+
+  it.each([
+    ["notChapterMember", "notAdmin"],
+    ["stillManaged", "stillManaged"],
+    ["notMember", "notMember"],
+  ] as const)("names why a takeover is refused: %s", async (code, error) => {
+    (takeOverGroupChat as jest.Mock).mockRejectedValueOnce(
+      new DomainError(code),
+    );
+
+    await expect(
+      takeOverGroupAction({ conversationId: "conv-1" }),
+    ).resolves.toEqual({ ok: false, error });
   });
 });
