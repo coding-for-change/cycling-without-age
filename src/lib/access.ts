@@ -47,17 +47,6 @@ export const isChapterAdmin = (
   hasChapterRole(access, chapterId, "admin") ||
   (chapterCountryId !== null && isCountryAdmin(access, chapterCountryId));
 
-export const mayRunChatGroups = (
-  access: Access,
-  chapter: {
-    chapterId: string;
-    countryId: string | null;
-    roles: ChapterRole[];
-  },
-) =>
-  runsChatGroups(chapter.roles) ||
-  isChapterAdmin(access, chapter.chapterId, chapter.countryId);
-
 /**
  * A record administered from several places at once — a pooled location is
  * run by its country's admins, a pooled trishaw also by its member chapters'.

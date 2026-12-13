@@ -264,9 +264,11 @@ describe("an owner who no longer belongs to the chapter", () => {
   });
 
   it("still manages it while administering the chapter from outside", async () => {
+    listCountryAdmins.mockResolvedValueOnce([{ userId: OWNER }]);
+
     await addGroupMembers({
       viewerUserId: OWNER,
-      viewerAccess: access({ countryAdminOf: ["country-dk"] }),
+      viewerAccess: access(),
       conversationId: CONVERSATION,
       memberUserIds: ["user-pia"],
     });

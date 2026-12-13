@@ -19,14 +19,11 @@ export type ConversationMemberView = Omit<MemberView, "mutedUntil"> & {
   avatarSvg: string | null;
   photoUrl: string | null;
   online: boolean;
-  /** May run the group: a pilot or admin of its chapter, or an admin above. */
   canManage: boolean;
 };
 
 export type GroupManagement = {
-  /** Someone manages the group. */
   managed: boolean;
-  /** The viewer administers its chapter and may take it over while nobody manages it. */
   mayTakeOver: boolean;
 };
 

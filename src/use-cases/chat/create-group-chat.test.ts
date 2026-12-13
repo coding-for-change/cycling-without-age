@@ -1,64 +1,90 @@
+import { admins } from "@/features/admins";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
+import { parseRoles } from "@/lib/access";
 import type { Access } from "@/lib/access";
 import {
   createGroupChat,
   listGroupCandidates,
 } from "@/use-cases/chat/create-group-chat";
 
+jest.mock("@/features/admins", () => ({
+  admins: { superadminsAmong: jest.fn() },
+}));
 jest.mock("@/features/chapters", () => ({
-  chapters: { getChapterCountryId: jest.fn() },
+  chapters: { getChapterCountryId: jest.fn(), listCountryAdmins: jest.fn() },
 }));
 jest.mock("@/features/chat", () => ({
   GROUP_MAX_MEMBERS: 1000,
   chat: { createGroup: jest.fn() },
 }));
 jest.mock("@/features/membership", () => ({
-  membership: { listMembersOfChapters: jest.fn() },
+  membership: { listMembersOfChapters: jest.fn(), getMembersRoles: jest.fn() },
 }));
 
 const getChapterCountryId = chapters.getChapterCountryId as jest.Mock;
+const listCountryAdmins = chapters.listCountryAdmins as jest.Mock;
+const superadminsAmong = admins.superadminsAmong as jest.Mock;
 const createGroup = chat.createGroup as jest.Mock;
 const listMembersOfChapters = membership.listMembersOfChapters as jest.Mock;
+const getMembersRoles = membership.getMembersRoles as jest.Mock;
 
 const VIEWER = "user-bo";
 const MUENCHEN = "chapter-muenchen";
+const SESSION: Access = { role: null, countryAdminOf: [], memberships: [] };
 
-const access = (patch: Partial<Access> = {}): Access => ({
-  role: null,
-  countryAdminOf: [],
-  memberships: [],
-  ...patch,
-});
+type Row = { userId: string; role: string; name?: string };
+let chapterRows: Row[] = [];
 
-const chapterMembers = (...userIds: string[]) =>
-  listMembersOfChapters.mockResolvedValue(
-    userIds.map((userId) => ({
-      userId,
-      organizationId: MUENCHEN,
-      role: userId === VIEWER ? "pilot" : "passenger",
-    })),
-  );
-
-const create = (
-  viewerAccess = access(),
-  memberUserIds = ["user-anna", "user-cara"],
-) =>
-  createGroupChat({
-    viewerUserId: VIEWER,
-    viewerAccess,
-    title: "Saturday crew",
-    chapterId: MUENCHEN,
-    memberUserIds,
-  });
+const inChapter = (...rows: Row[]) => {
+  chapterRows = rows;
+};
 
 beforeEach(() => {
   jest.clearAllMocks();
   getChapterCountryId.mockResolvedValue("country-de");
-  chapterMembers(VIEWER, "user-anna", "user-cara");
+  listCountryAdmins.mockResolvedValue([]);
+  superadminsAmong.mockResolvedValue(new Set());
+  inChapter(
+    { userId: VIEWER, role: "pilot" },
+    { userId: "user-anna", role: "passenger" },
+    { userId: "user-cara", role: "passenger" },
+  );
+  listMembersOfChapters.mockImplementation(async () =>
+    chapterRows.map((row) => ({
+      userId: row.userId,
+      organizationId: MUENCHEN,
+      role: row.role,
+      user: {
+        name: row.name ?? row.userId,
+        email: `${row.userId}@example.org`,
+      },
+    })),
+  );
+  getMembersRoles.mockImplementation(
+    async (ids: string[]) =>
+      new Map(
+        chapterRows
+          .filter((row) => ids.includes(row.userId))
+          .map((row) => [row.userId, parseRoles(row.role)]),
+      ),
+  );
   createGroup.mockResolvedValue({ id: "conv-1" });
 });
+
+const create = (
+  memberUserIds = ["user-anna", "user-cara"],
+  announcementOnly?: boolean,
+) =>
+  createGroupChat({
+    viewerUserId: VIEWER,
+    viewerAccess: SESSION,
+    title: "Saturday crew",
+    chapterId: MUENCHEN,
+    memberUserIds,
+    announcementOnly,
+  });
 
 describe("createGroupChat", () => {
   it("opens the group and makes the creator its owner", async () => {
@@ -74,16 +100,7 @@ describe("createGroupChat", () => {
   });
 
   it("passes the announcement choice on", async () => {
-    await createGroupChat({
-      viewerUserId: VIEWER,
-      viewerAccess: access({
-        memberships: [{ chapterId: MUENCHEN, roles: ["pilot"] }],
-      }),
-      title: "News",
-      chapterId: MUENCHEN,
-      memberUserIds: ["user-anna"],
-      announcementOnly: true,
-    });
+    await create(["user-anna"], true);
 
     expect(createGroup).toHaveBeenCalledWith(
       expect.objectContaining({ announcementOnly: true }),
@@ -98,162 +115,132 @@ describe("createGroupChat", () => {
   });
 
   it("keeps a passenger from starting a group", async () => {
-    listMembersOfChapters.mockResolvedValue([
-      { userId: VIEWER, organizationId: MUENCHEN, role: "passenger" },
-      { userId: "user-anna", organizationId: MUENCHEN, role: "pilot" },
-      { userId: "user-cara", organizationId: MUENCHEN, role: "pilot" },
-    ]);
+    inChapter(
+      { userId: VIEWER, role: "passenger" },
+      { userId: "user-anna", role: "pilot" },
+      { userId: "user-cara", role: "pilot" },
+    );
 
     await expect(create()).rejects.toThrow("notOwner");
     expect(createGroup).not.toHaveBeenCalled();
   });
 
-  it("lets someone who is a pilot here start a group, though a passenger elsewhere", async () => {
-    listMembersOfChapters.mockResolvedValue([
-      { userId: VIEWER, organizationId: MUENCHEN, role: "passenger,pilot" },
-      { userId: "user-anna", organizationId: MUENCHEN, role: "passenger" },
-      { userId: "user-cara", organizationId: MUENCHEN, role: "passenger" },
-    ]);
+  it("lets someone who is a passenger and a pilot here start a group", async () => {
+    inChapter(
+      { userId: VIEWER, role: "passenger,pilot" },
+      { userId: "user-anna", role: "passenger" },
+      { userId: "user-cara", role: "passenger" },
+    );
 
     await expect(create()).resolves.toEqual({ conversationId: "conv-1" });
   });
 
-  it("refuses a creator who does not belong to the chapter", async () => {
-    chapterMembers("user-anna", "user-cara");
+  it("refuses someone who neither belongs to the chapter nor administers it", async () => {
+    inChapter(
+      { userId: "user-anna", role: "pilot" },
+      { userId: "user-cara", role: "pilot" },
+    );
 
-    await expect(create()).rejects.toThrow("notMember");
+    await expect(create()).rejects.toThrow("notOwner");
     expect(createGroup).not.toHaveBeenCalled();
   });
 
-  it("lets a chapter admin open a group without being a member", async () => {
-    chapterMembers("user-anna", "user-cara");
+  it("lets a country admin of the chapter's country open a group without being a member", async () => {
+    inChapter(
+      { userId: "user-anna", role: "pilot" },
+      { userId: "user-cara", role: "pilot" },
+    );
+    listCountryAdmins.mockResolvedValue([{ userId: VIEWER }]);
 
-    await expect(
-      create(
-        access({ memberships: [{ chapterId: MUENCHEN, roles: ["admin"] }] }),
-      ),
-    ).resolves.toEqual({ conversationId: "conv-1" });
+    await expect(create()).resolves.toEqual({ conversationId: "conv-1" });
   });
 
-  it("lets a country admin of the chapter's country open a group", async () => {
-    chapterMembers("user-anna", "user-cara");
+  it("lets a superadmin open a group in any chapter", async () => {
+    inChapter(
+      { userId: "user-anna", role: "pilot" },
+      { userId: "user-cara", role: "pilot" },
+    );
+    superadminsAmong.mockResolvedValue(new Set([VIEWER]));
 
-    await expect(
-      create(access({ countryAdminOf: ["country-de"] })),
-    ).resolves.toEqual({ conversationId: "conv-1" });
+    await expect(create()).resolves.toEqual({ conversationId: "conv-1" });
   });
 
   it("refuses a member who belongs to another chapter", async () => {
-    await expect(
-      create(access(), ["user-anna", "user-elsewhere"]),
-    ).rejects.toThrow("notReachable");
+    await expect(create(["user-anna", "user-elsewhere"])).rejects.toThrow(
+      "notReachable",
+    );
     expect(createGroup).not.toHaveBeenCalled();
   });
 });
 
 describe("listGroupCandidates", () => {
-  const roster = () =>
-    listMembersOfChapters.mockResolvedValue([
-      {
-        userId: VIEWER,
-        role: "admin",
-        user: { name: "Bo", email: "bo@example.org" },
-      },
-      {
-        userId: "user-cara",
-        role: "pilot,admin",
-        user: { name: "Cara", email: "cara@example.org" },
-      },
-      {
-        userId: "user-anna",
-        role: "pilot",
-        user: { name: "Anna", email: "anna@example.org" },
-      },
-    ]);
-
-  const list = (viewerAccess: Access) =>
+  const list = () =>
     listGroupCandidates({
       viewerUserId: VIEWER,
-      viewerAccess,
+      viewerAccess: SESSION,
       chapterId: MUENCHEN,
     });
 
-  it("gives a chapter admin everyone else in the chapter with their roles", async () => {
-    roster();
+  beforeEach(() =>
+    inChapter(
+      { userId: VIEWER, role: "admin", name: "Bo" },
+      { userId: "user-cara", role: "pilot,admin", name: "Cara" },
+      { userId: "user-anna", role: "pilot", name: "Anna" },
+    ),
+  );
 
-    await expect(
-      list(
-        access({ memberships: [{ chapterId: MUENCHEN, roles: ["admin"] }] }),
-      ),
-    ).resolves.toEqual([
+  it("gives a chapter admin everyone else in the chapter with their roles, by name", async () => {
+    await expect(list()).resolves.toEqual([
       {
         userId: "user-anna",
         name: "Anna",
-        email: "anna@example.org",
+        email: "user-anna@example.org",
         roles: ["pilot"],
       },
       {
         userId: "user-cara",
         name: "Cara",
-        email: "cara@example.org",
+        email: "user-cara@example.org",
         roles: ["pilot", "admin"],
       },
     ]);
   });
 
-  it("gives a country admin of the chapter's country the roster", async () => {
-    roster();
-
-    await expect(
-      list(access({ countryAdminOf: ["country-de"] })),
-    ).resolves.toHaveLength(2);
-  });
-
   it("gives a pilot of the chapter the roster", async () => {
-    roster();
+    chapterRows[0] = { userId: VIEWER, role: "pilot", name: "Bo" };
 
-    await expect(
-      list(
-        access({ memberships: [{ chapterId: MUENCHEN, roles: ["pilot"] }] }),
-      ),
-    ).resolves.toHaveLength(2);
+    await expect(list()).resolves.toHaveLength(2);
   });
 
-  it("keeps the roster from a passenger of the chapter", async () => {
-    roster();
+  it("gives a country admin of the chapter's country the roster", async () => {
+    chapterRows = chapterRows.slice(1);
+    listCountryAdmins.mockResolvedValue([{ userId: VIEWER }]);
 
-    await expect(
-      list(
-        access({
-          memberships: [{ chapterId: MUENCHEN, roles: ["passenger"] }],
-        }),
-      ),
-    ).rejects.toThrow("notMember");
-    expect(listMembersOfChapters).not.toHaveBeenCalled();
-  });
-
-  it("keeps the roster from an admin of another chapter", async () => {
-    await expect(
-      list(
-        access({
-          memberships: [{ chapterId: "chapter-berlin", roles: ["admin"] }],
-          countryAdminOf: ["country-dk"],
-        }),
-      ),
-    ).rejects.toThrow("notMember");
+    await expect(list()).resolves.toHaveLength(2);
   });
 
   it("gives a superadmin the roster of any chapter", async () => {
-    roster();
+    chapterRows = chapterRows.slice(1);
+    superadminsAmong.mockResolvedValue(new Set([VIEWER]));
 
-    await expect(list(access({ role: "superadmin" }))).resolves.toHaveLength(2);
+    await expect(list()).resolves.toHaveLength(2);
+  });
+
+  it("keeps the roster from a passenger of the chapter", async () => {
+    chapterRows[0] = { userId: VIEWER, role: "passenger", name: "Bo" };
+
+    await expect(list()).rejects.toThrow("notMember");
+  });
+
+  it("keeps the roster from someone outside the chapter", async () => {
+    chapterRows = chapterRows.slice(1);
+
+    await expect(list()).rejects.toThrow("notMember");
   });
 
   it("refuses a chapter that does not exist", async () => {
     getChapterCountryId.mockResolvedValue(null);
 
-    await expect(list(access({ role: "superadmin" }))).rejects.toThrow(
-      "unknownChapter",
-    );
+    await expect(list()).rejects.toThrow("unknownChapter");
   });
 });

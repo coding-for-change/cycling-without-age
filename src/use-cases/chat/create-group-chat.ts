@@ -1,14 +1,10 @@
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
-import {
-  isChapterAdmin,
-  mayRunChatGroups,
-  parseRoles,
-  runsChatGroups,
-} from "@/lib/access";
+import { parseRoles } from "@/lib/access";
 import type { Access, ChapterRole } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
+import { mayRunGroups } from "./group-scope";
 
 export type CreateGroupChatInput = {
   viewerUserId: string;
@@ -19,25 +15,24 @@ export type CreateGroupChatInput = {
   announcementOnly?: boolean;
 };
 
+const runsGroupsIn = async (chapterId: string, userId: string) => {
+  const countryId = await chapters.getChapterCountryId(chapterId);
+  if (countryId === null) throw new DomainError("unknownChapter");
+  return (await mayRunGroups([chapterId], [userId])).has(userId);
+};
+
 export async function createGroupChat({
   viewerUserId,
-  viewerAccess,
   title,
   chapterId,
   memberUserIds,
   announcementOnly = false,
 }: CreateGroupChatInput): Promise<{ conversationId: string }> {
-  const countryId = await chapters.getChapterCountryId(chapterId);
-  if (countryId === null) throw new DomainError("unknownChapter");
+  if (!(await runsGroupsIn(chapterId, viewerUserId)))
+    throw new DomainError("notOwner");
 
   const roster = await membership.listMembersOfChapters([chapterId]);
   const inChapter = new Set(roster.map((m) => m.userId));
-  const admin = isChapterAdmin(viewerAccess, chapterId, countryId);
-
-  const own = roster.find((m) => m.userId === viewerUserId);
-  if (!own && !admin) throw new DomainError("notMember");
-  if (!admin && !runsChatGroups(parseRoles(own?.role)))
-    throw new DomainError("notOwner");
 
   if (memberUserIds.some((userId) => !inChapter.has(userId)))
     throw new DomainError("notReachable");
@@ -61,18 +56,12 @@ export type GroupCandidate = {
 
 export async function listGroupCandidates({
   viewerUserId,
-  viewerAccess,
   chapterId,
 }: Pick<
   CreateGroupChatInput,
   "viewerUserId" | "viewerAccess" | "chapterId"
 >): Promise<GroupCandidate[]> {
-  const countryId = await chapters.getChapterCountryId(chapterId);
-  if (countryId === null) throw new DomainError("unknownChapter");
-  const roles =
-    viewerAccess.memberships.find((m) => m.chapterId === chapterId)?.roles ??
-    [];
-  if (!mayRunChatGroups(viewerAccess, { chapterId, countryId, roles }))
+  if (!(await runsGroupsIn(chapterId, viewerUserId)))
     throw new DomainError("notMember");
 
   const members = await membership.listMembersOfChapters([chapterId]);

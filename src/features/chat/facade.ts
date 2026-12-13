@@ -854,12 +854,6 @@ export async function setMute(input: MuteInput): Promise<void> {
   );
 }
 
-/**
- * The last manager of a group someone started by hand hands it on as they
- * leave, so a group is never left without anyone to run it: with nobody in it
- * who may take over, they have to add someone first. Only the very last
- * person leaves without.
- */
 export async function leaveGroup({
   conversationId,
   userId,
@@ -869,7 +863,6 @@ export async function leaveGroup({
   conversationId: string;
   userId: string;
   successor?: NamedUser;
-  /** Who may take a group over; everyone in it when left out. */
   eligibleUserIds?: string[];
 }): Promise<void> {
   const { messages, memberIds, promoted } = await transaction(async (tx) => {
@@ -1252,10 +1245,6 @@ export async function removeMember({
   );
 }
 
-/**
- * Up to GROUP_MAX_MANAGERS people manage a group someone started by hand, all
- * with the same rights; at least one always does.
- */
 export async function setManager({
   conversationId,
   userId,
@@ -1353,7 +1342,6 @@ async function followMemberChanges(
     );
 }
 
-/** The hand-made groups this person manages, with the chapter of each. */
 export const listGroupsManagedBy = async (userId: string) =>
   (await findManagedGroups(userId)).map((row) => ({
     conversationId: row.conversationId,
@@ -1415,11 +1403,6 @@ async function publishManagerChange(
   });
 }
 
-/**
- * Someone who may no longer run groups (only a passenger now, out of the
- * chapter, no longer an admin) stops managing this one. The group may be left
- * without a manager; nobody is put in charge without someone deciding so.
- */
 export async function stepDown(
   conversationId: string,
   member: NamedUser,
@@ -1432,10 +1415,6 @@ export async function stepDown(
   return true;
 }
 
-/**
- * An admin of the group's chapter who is in a group nobody manages takes it
- * over. The caller has checked they administer it.
- */
 export async function takeOver(
   conversationId: string,
   member: NamedUser,

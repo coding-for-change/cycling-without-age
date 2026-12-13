@@ -48,7 +48,6 @@ export function inviteStatusOf(
 export const isSuperadmin = async (userId: string) =>
   hasSuperadminRole(await findUserRole(userId));
 
-/** Which of these people are superadmins, in one query. */
 export const superadminsAmong = async (userIds: string[]) =>
   new Set(
     userIds.length

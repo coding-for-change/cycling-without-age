@@ -16,11 +16,6 @@ export async function administersAny(access: Access, chapterIds: string[]) {
   );
 }
 
-/**
- * Which of these people may start, manage or take over a group of these
- * chapters: its pilots and admins, the country admins above it and
- * superadmins. Passengers never do.
- */
 export async function mayRunGroups(
   chapterIds: string[],
   userIds: string[],

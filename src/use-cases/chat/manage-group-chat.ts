@@ -1,7 +1,6 @@
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
 import { profile } from "@/features/profile";
-import { parseRoles, runsChatGroups } from "@/lib/access";
 import type { Access } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
 import { administersAny, chaptersOfGroup, mayRunGroups } from "./group-scope";
@@ -31,15 +30,10 @@ async function ownGroup(conversationId: string, viewer: Viewer) {
   )
     throw new DomainError("notOwner");
 
-  const [admin, roster] = await Promise.all([
-    administersAny(viewer.viewerAccess, chapterIds),
-    membership.listMembersOfChapters(chapterIds),
-  ]);
-  const own = roster.filter((m) => m.userId === viewer.viewerUserId);
-  if (!admin && !own.some((m) => runsChatGroups(parseRoles(m.role))))
-    throw new DomainError("notOwner");
+  const runs = await mayRunGroups(chapterIds, [viewer.viewerUserId]);
+  if (!runs.has(viewer.viewerUserId)) throw new DomainError("notOwner");
 
-  return { chapterIds, roster, admin };
+  return { chapterIds };
 }
 
 export async function renameGroupChat({
@@ -63,7 +57,8 @@ export async function addGroupMembers({
   conversationId: string;
   memberUserIds: string[];
 }): Promise<{ added: string[] }> {
-  const { roster } = await ownGroup(conversationId, viewer);
+  const { chapterIds } = await ownGroup(conversationId, viewer);
+  const roster = await membership.listMembersOfChapters(chapterIds);
   const inChapter = new Set(roster.map((m) => m.userId));
   const wanted = [...new Set(memberUserIds)].filter(
     (userId) => userId !== viewer.viewerUserId,
@@ -137,11 +132,6 @@ export async function setGroupManager({
   });
 }
 
-/**
- * Anyone may leave a group. The last of its managers names who takes over,
- * from the people in it who may run groups; with none of them in it, they
- * add someone first. The facade checks against the group as it stands.
- */
 export async function leaveGroupChat({
   viewerUserId,
   conversationId,
@@ -173,12 +163,6 @@ export async function leaveGroupChat({
   });
 }
 
-/**
- * Which admins may take over a group nobody manages: those who administer its
- * chapter (its chapter admins, the country admins above, superadmins) and are
- * in the group already. Nobody joins a group just to take it over, so no admin
- * reads a conversation they were not part of.
- */
 export async function takeOverGroupChat({
   conversationId,
   ...viewer
