@@ -15,6 +15,8 @@ export const systemMeta = z.object({
     "joined",
     "departed",
     "renamed",
+    "madeManager",
+    "unmadeManager",
   ]),
   actorUserId: z.string().min(1).nullable(),
 });
@@ -84,6 +86,12 @@ export const realtimeEvent = z.discriminatedUnion("type", [
     type: z.literal("member.left"),
     conversationId: z.string().min(1),
     userId: z.string().min(1),
+  }),
+  z.object({
+    type: z.literal("member.role"),
+    conversationId: z.string().min(1),
+    userId: z.string().min(1),
+    role: z.enum(["owner", "member"]),
   }),
   z.object({
     type: z.literal("read"),

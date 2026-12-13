@@ -64,6 +64,7 @@ describe("getConversationView", () => {
         avatarSvg: "<svg />",
         photoUrl: null,
         online: true,
+        canManage: false,
       },
     ]);
   });

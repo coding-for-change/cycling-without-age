@@ -1,18 +1,27 @@
+import { admins } from "@/features/admins";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
 import { profile } from "@/features/profile";
+import { parseRoles } from "@/lib/access";
 import type { Access } from "@/lib/access";
 import {
   addGroupMembers,
+  leaveGroupChat,
   removeGroupMember,
   renameGroupChat,
   setGroupAnnouncement,
+  setGroupManager,
+  takeOverGroupChat,
 } from "@/use-cases/chat/manage-group-chat";
 
+jest.mock("@/features/admins", () => ({
+  admins: { superadminsAmong: jest.fn(async () => new Set()) },
+}));
 jest.mock("@/features/chapters", () => ({
   chapters: {
     getChapterCountryId: jest.fn(),
+    listCountryAdmins: jest.fn(async () => []),
   },
 }));
 jest.mock("@/features/chat", () => ({
@@ -22,10 +31,14 @@ jest.mock("@/features/chat", () => ({
     removeMember: jest.fn(),
     renameGroup: jest.fn(),
     setAnnouncementOnly: jest.fn(),
+    setManager: jest.fn(),
+    leaveGroup: jest.fn(),
+    takeOver: jest.fn(),
+    listMemberUserIds: jest.fn(),
   },
 }));
 jest.mock("@/features/membership", () => ({
-  membership: { listMembersOfChapters: jest.fn() },
+  membership: { listMembersOfChapters: jest.fn(), getMembersRoles: jest.fn() },
 }));
 jest.mock("@/features/profile", () => ({
   profile: { getProfiles: jest.fn() },
@@ -35,9 +48,16 @@ const getConversation = chat.getConversation as jest.Mock;
 const addMembers = chat.addMembers as jest.Mock;
 const removeMember = chat.removeMember as jest.Mock;
 const renameGroup = chat.renameGroup as jest.Mock;
+const setManager = chat.setManager as jest.Mock;
+const leaveGroup = chat.leaveGroup as jest.Mock;
 const listMembersOfChapters = membership.listMembersOfChapters as jest.Mock;
 const getChapterCountryId = chapters.getChapterCountryId as jest.Mock;
 const getProfiles = profile.getProfiles as jest.Mock;
+const getMembersRoles = membership.getMembersRoles as jest.Mock;
+const listMemberUserIds = chat.listMemberUserIds as jest.Mock;
+const takeOver = chat.takeOver as jest.Mock;
+const listCountryAdmins = chapters.listCountryAdmins as jest.Mock;
+const superadminsAmong = admins.superadminsAmong as jest.Mock;
 
 const OWNER = "user-owner";
 const CONVERSATION = "conv-1";
@@ -48,6 +68,9 @@ const access = (patch: Partial<Access> = {}): Access => ({
   countryAdminOf: [],
   memberships: [],
   ...patch,
+});
+const ADMIN = access({
+  memberships: [{ chapterId: FAABORG, roles: ["admin"] }],
 });
 
 const group = (patch: Record<string, unknown> = {}) => ({
@@ -61,6 +84,21 @@ const group = (patch: Record<string, unknown> = {}) => ({
 
 beforeEach(() => {
   jest.clearAllMocks();
+  getMembersRoles.mockImplementation(async (ids: string[]) => {
+    const rows: { userId: string; role: string }[] =
+      await listMembersOfChapters();
+    return new Map(
+      rows
+        .filter((row) => ids.includes(row.userId))
+        .map((row) => [row.userId, parseRoles(row.role)]),
+    );
+  });
+  listMemberUserIds.mockResolvedValue([
+    OWNER,
+    "user-pia",
+    "user-pål",
+    "user-gry",
+  ]);
   getConversation.mockResolvedValue(group());
   getChapterCountryId.mockResolvedValue("country-dk");
   listMembersOfChapters.mockResolvedValue([
@@ -269,6 +307,259 @@ describe("renameGroupChat", () => {
         title: "Mine",
       }),
     ).rejects.toThrow("notOwner");
+  });
+});
+
+describe("setGroupManager", () => {
+  it("names who becomes a manager", async () => {
+    await setGroupManager({
+      viewerUserId: OWNER,
+      viewerAccess: access(),
+      conversationId: CONVERSATION,
+      memberUserId: "user-pia",
+      manager: true,
+    });
+
+    expect(setManager).toHaveBeenCalledWith({
+      conversationId: CONVERSATION,
+      userId: OWNER,
+      member: { userId: "user-pia", name: "name-user-pia" },
+      manager: true,
+    });
+  });
+
+  it("refuses a member who does not manage the group", async () => {
+    getConversation.mockResolvedValue(
+      group({ me: { role: "member", lastReadSeq: 0, mutedUntil: null } }),
+    );
+
+    await expect(
+      setGroupManager({
+        viewerUserId: "user-pia",
+        viewerAccess: access(),
+        conversationId: CONVERSATION,
+        memberUserId: "user-pia",
+        manager: true,
+      }),
+    ).rejects.toThrow("notOwner");
+    expect(setManager).not.toHaveBeenCalled();
+  });
+
+  it("refuses a manager who has left the chapter", async () => {
+    listMembersOfChapters.mockResolvedValue([
+      { userId: "user-pia", role: "pilot" },
+    ]);
+
+    await expect(
+      setGroupManager({
+        viewerUserId: OWNER,
+        viewerAccess: access(),
+        conversationId: CONVERSATION,
+        memberUserId: "user-pia",
+        manager: true,
+      }),
+    ).rejects.toThrow("notOwner");
+  });
+});
+
+describe("leaveGroupChat", () => {
+  it("leaves without anyone to name, telling the group who could take over", async () => {
+    await leaveGroupChat({
+      viewerUserId: "user-pia",
+      conversationId: CONVERSATION,
+    });
+
+    expect(getProfiles).not.toHaveBeenCalled();
+    expect(leaveGroup).toHaveBeenCalledWith({
+      conversationId: CONVERSATION,
+      userId: "user-pia",
+      successor: undefined,
+      eligibleUserIds: [OWNER, "user-pia", "user-pål"],
+    });
+  });
+
+  it("hands over under the successor's name", async () => {
+    await leaveGroupChat({
+      viewerUserId: OWNER,
+      conversationId: CONVERSATION,
+      successorUserId: "user-pia",
+    });
+
+    expect(leaveGroup).toHaveBeenCalledWith(
+      expect.objectContaining({
+        successor: { userId: "user-pia", name: "name-user-pia" },
+      }),
+    );
+  });
+
+  it("refuses someone outside the group", async () => {
+    getConversation.mockResolvedValue(null);
+
+    await expect(
+      leaveGroupChat({ viewerUserId: "user-x", conversationId: CONVERSATION }),
+    ).rejects.toThrow("notMember");
+    expect(leaveGroup).not.toHaveBeenCalled();
+  });
+});
+
+describe("passengers", () => {
+  it("cannot be made a manager", async () => {
+    await expect(
+      setGroupManager({
+        viewerUserId: OWNER,
+        viewerAccess: access(),
+        conversationId: CONVERSATION,
+        memberUserId: "user-gry",
+        manager: true,
+      }),
+    ).rejects.toThrow("notEligible");
+    expect(setManager).not.toHaveBeenCalled();
+  });
+
+  it("can still be stepped down, should one manage from before", async () => {
+    await setGroupManager({
+      viewerUserId: OWNER,
+      viewerAccess: access(),
+      conversationId: CONVERSATION,
+      memberUserId: "user-gry",
+      manager: false,
+    });
+
+    expect(setManager).toHaveBeenCalledWith(
+      expect.objectContaining({ manager: false }),
+    );
+  });
+
+  it("no longer run a group they manage from before", async () => {
+    listMembersOfChapters.mockResolvedValue([
+      { userId: OWNER, role: "passenger" },
+      { userId: "user-pia", role: "pilot" },
+    ]);
+
+    await expect(
+      addGroupMembers({
+        viewerUserId: OWNER,
+        viewerAccess: access(),
+        conversationId: CONVERSATION,
+        memberUserIds: ["user-pia"],
+      }),
+    ).rejects.toThrow("notOwner");
+    expect(addMembers).not.toHaveBeenCalled();
+  });
+});
+
+describe("takeOverGroupChat", () => {
+  const unmanaged = () =>
+    getConversation.mockResolvedValue(
+      group({ me: { role: "member", lastReadSeq: 0, mutedUntil: null } }),
+    );
+
+  it("lets an admin of the chapter who is in the group take it over", async () => {
+    unmanaged();
+
+    await takeOverGroupChat({
+      viewerUserId: OWNER,
+      viewerAccess: ADMIN,
+      conversationId: CONVERSATION,
+    });
+
+    expect(takeOver).toHaveBeenCalledWith(CONVERSATION, {
+      userId: OWNER,
+      name: "name-user-owner",
+    });
+  });
+
+  it("lets a country admin of the chapter's country take it over", async () => {
+    unmanaged();
+
+    await takeOverGroupChat({
+      viewerUserId: OWNER,
+      viewerAccess: access({ countryAdminOf: ["country-dk"] }),
+      conversationId: CONVERSATION,
+    });
+
+    expect(takeOver).toHaveBeenCalled();
+  });
+
+  it("keeps a pilot from taking a group over", async () => {
+    unmanaged();
+
+    await expect(
+      takeOverGroupChat({
+        viewerUserId: "user-pia",
+        viewerAccess: access({
+          memberships: [{ chapterId: FAABORG, roles: ["pilot"] }],
+        }),
+        conversationId: CONVERSATION,
+      }),
+    ).rejects.toThrow("notChapterMember");
+    expect(takeOver).not.toHaveBeenCalled();
+  });
+
+  it("keeps an admin of another chapter from taking it over", async () => {
+    unmanaged();
+
+    await expect(
+      takeOverGroupChat({
+        viewerUserId: OWNER,
+        viewerAccess: access({
+          memberships: [{ chapterId: "chapter-odense", roles: ["admin"] }],
+        }),
+        conversationId: CONVERSATION,
+      }),
+    ).rejects.toThrow("notChapterMember");
+  });
+
+  it("keeps an admin outside the group out", async () => {
+    getConversation.mockResolvedValue(null);
+
+    await expect(
+      takeOverGroupChat({
+        viewerUserId: OWNER,
+        viewerAccess: ADMIN,
+        conversationId: CONVERSATION,
+      }),
+    ).rejects.toThrow("notMember");
+    expect(takeOver).not.toHaveBeenCalled();
+  });
+
+  it("leaves ride chats to their ride", async () => {
+    getConversation.mockResolvedValue(group({ origin: "ride" }));
+
+    await expect(
+      takeOverGroupChat({
+        viewerUserId: OWNER,
+        viewerAccess: ADMIN,
+        conversationId: CONVERSATION,
+      }),
+    ).rejects.toThrow("notChapterMember");
+  });
+});
+
+describe("who may take over when a manager leaves", () => {
+  it("counts a country admin in the group, though not a member of the chapter", async () => {
+    listMemberUserIds.mockResolvedValue([OWNER, "user-gry", "user-country"]);
+    listCountryAdmins.mockResolvedValue([{ userId: "user-country" }]);
+
+    await leaveGroupChat({ viewerUserId: OWNER, conversationId: CONVERSATION });
+
+    expect(leaveGroup.mock.calls[0][0].eligibleUserIds.sort()).toEqual(
+      [OWNER, "user-country"].sort(),
+    );
+  });
+
+  it("counts a superadmin in the group", async () => {
+    listMemberUserIds.mockResolvedValue([OWNER, "user-gry", "user-super"]);
+    superadminsAmong.mockImplementation(
+      async (ids: string[]) => new Set(ids.filter((id) => id === "user-super")),
+    );
+
+    await leaveGroupChat({ viewerUserId: OWNER, conversationId: CONVERSATION });
+
+    expect(leaveGroup.mock.calls[0][0].eligibleUserIds).toContain("user-super");
+    expect(leaveGroup.mock.calls[0][0].eligibleUserIds).not.toContain(
+      "user-gry",
+    );
   });
 });
 
