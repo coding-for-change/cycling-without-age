@@ -331,6 +331,23 @@ describe("leaving", () => {
     expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
   });
 
+  it("deletes the group when its last member leaves, and tells their devices", async () => {
+    db.conversationMember.findMany.mockResolvedValue([]);
+    db.conversation.deleteMany.mockResolvedValue({ count: 1 });
+
+    await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
+
+    expect(db.conversation.deleteMany).toHaveBeenCalledWith({
+      where: { id: CONVERSATION },
+    });
+    expect(db.chatMessage.create).not.toHaveBeenCalled();
+    expect(publishToUsers).toHaveBeenCalledWith([ME], {
+      type: "member.left",
+      conversationId: CONVERSATION,
+      userId: ME,
+    });
+  });
+
   it("writes a system line through the same sequence", async () => {
     await chat.leaveGroup({ conversationId: CONVERSATION, userId: ME });
 
@@ -1353,10 +1370,32 @@ describe("managers", () => {
       await expect(make(false)).rejects.toMatchObject({ code: "lastManager" });
     });
 
+    it("leaves a manager who already is one alone, even with five managers", async () => {
+      db.conversationMember.findUnique.mockImplementation(
+        roleOf({ [ME]: "owner", [OTHER]: "owner" }),
+      );
+      rows([
+        { userId: ME, role: "owner" },
+        { userId: OTHER, role: "owner" },
+        ...Array.from({ length: 3 }, (_, i) => ({
+          userId: `m-${i}`,
+          role: "owner",
+        })),
+      ]);
+
+      await make(true);
+
+      expect(db.conversationMember.updateMany).not.toHaveBeenCalled();
+    });
+
     it("does nothing when nothing changes", async () => {
       db.conversationMember.findUnique.mockImplementation(
         roleOf({ [ME]: "owner", [OTHER]: "owner" }),
       );
+      rows([
+        { userId: ME, role: "owner" },
+        { userId: OTHER, role: "owner" },
+      ]);
 
       await make(true);
 
@@ -1368,6 +1407,7 @@ describe("managers", () => {
       db.conversationMember.findUnique.mockImplementation(
         roleOf({ [ME]: "owner" }),
       );
+      rows([{ userId: ME, role: "owner" }]);
 
       await expect(make(true)).rejects.toMatchObject({ code: "notMember" });
     });

@@ -736,6 +736,7 @@ function LeaveGroup({
     !others.some((member) => member.role === "owner");
   const handsOver = lastManager && heirs.length > 0;
   const stuck = lastManager && heirs.length === 0;
+  const alone = conversation.memberCount <= 1;
 
   const leave = () => {
     haptics.tap();
@@ -774,18 +775,22 @@ function LeaveGroup({
       <AlertDialogContent aria-busy={pending}>
         <AlertDialogHeader>
           <AlertDialogTitle>
-            {stuck
-              ? info.noSuccessorTitle
-              : handsOver
-                ? info.successorTitle
-                : info.leaveTitle}
+            {alone
+              ? info.lastPersonTitle
+              : stuck
+                ? info.noSuccessorTitle
+                : handsOver
+                  ? info.successorTitle
+                  : info.leaveTitle}
           </AlertDialogTitle>
           <AlertDialogDescription className="text-ink-soft">
-            {stuck
-              ? info.noSuccessor
-              : handsOver
-                ? info.successorBody
-                : info.leaveBody}
+            {alone
+              ? info.lastPersonBody
+              : stuck
+                ? info.noSuccessor
+                : handsOver
+                  ? info.successorBody
+                  : info.leaveBody}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {handsOver ? (
@@ -838,7 +843,7 @@ function LeaveGroup({
               className="min-h-11"
             >
               {pending ? <Loader2 className="animate-spin" /> : null}
-              {info.leaveConfirm}
+              {alone ? info.leaveAndDelete : info.leaveConfirm}
             </Button>
           )}
         </AlertDialogFooter>

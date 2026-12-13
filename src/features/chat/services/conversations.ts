@@ -144,6 +144,11 @@ export const stampFrozenAt = (
     select: { id: true },
   });
 
+export const deleteConversationById = (
+  id: string,
+  db: Prisma.TransactionClient = prisma,
+) => db.conversation.deleteMany({ where: { id } });
+
 export const deleteEmptyConversations = (
   db: Prisma.TransactionClient = prisma,
 ) => db.conversation.deleteMany({ where: { members: { none: {} } } });

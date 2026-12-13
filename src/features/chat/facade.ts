@@ -52,6 +52,7 @@ import {
   findConversationWithCounts,
   findConversationsInScope,
   findRideIdsOfMemberChats,
+  deleteConversationById,
   insertConversation,
   lockConversation,
   stampAnnouncementOnly,
@@ -893,12 +894,11 @@ export async function leaveGroup({
           ? heirs.find((row) => row.userId === successor.userId)
           : undefined;
         if (!heir || !successor) throw new DomainError("lastManager");
-        await stampMemberRole(conversationId, [heir.userId], "owner", tx);
-        const row = await appendSystemMessage(
-          { id: conversationId, lastSeq },
-          { type: "madeManager", actorUserId: heir.userId },
+        const row = await stampManager(
+          { ...conversation, lastSeq },
+          successor,
+          true,
           tx,
-          nameBody(conversation, successor.name),
         );
         lastSeq = row.seq;
         views.push(toMessageView(row, dek));
@@ -907,17 +907,18 @@ export async function leaveGroup({
     }
 
     await deleteConversationMember(conversationId, userId, tx);
+    const memberIds = await findMemberUserIds(conversationId, tx);
+    if (!memberIds.length) {
+      await deleteConversationById(conversationId, tx);
+      return { messages: [], memberIds, promoted };
+    }
     const row = await appendSystemMessage(
       { id: conversationId, lastSeq },
       { type: "left", actorUserId: userId },
       tx,
     );
     views.push(toMessageView(row, dek));
-    return {
-      messages: views,
-      memberIds: await findMemberUserIds(conversationId, tx),
-      promoted,
-    };
+    return { messages: views, memberIds, promoted };
   });
 
   for (const message of messages)
@@ -1257,53 +1258,22 @@ export async function setManager({
   manager: boolean;
 }): Promise<void> {
   const message = await transaction(async (tx) => {
-    const conversation = await requireOwnedGroup(conversationId, userId, tx);
-    const target = await findConversationMember(
+    await requireOwnedGroup(conversationId, userId, tx);
+    return changeManager(
       conversationId,
-      member.userId,
-      tx,
-    );
-    if (!target) throw new DomainError("notMember");
-    if ((target.role === "owner") === manager) return null;
-
-    const managers = (
-      await findMembersOfConversation(conversationId, tx)
-    ).filter((row) => row.role === "owner").length;
-    if (manager && managers >= GROUP_MAX_MANAGERS)
-      throw new DomainError("tooManyManagers");
-    if (!manager && managers <= 1) throw new DomainError("lastManager");
-
-    await stampMemberRole(
-      conversationId,
-      [member.userId],
-      manager ? "owner" : "member",
-      tx,
-    );
-    const row = await appendSystemMessage(
-      conversation,
-      {
-        type: manager ? "madeManager" : "unmadeManager",
-        actorUserId: member.userId,
+      member,
+      manager,
+      (_, managers, target) => {
+        if ((target.role === "owner") === manager) return;
+        if (manager && managers >= GROUP_MAX_MANAGERS)
+          throw new DomainError("tooManyManagers");
+        if (!manager && managers <= 1) throw new DomainError("lastManager");
       },
       tx,
-      nameBody(conversation, member.name),
     );
-    return toMessageView(row, dekOf(conversation));
   });
-  if (!message) return;
-
-  const memberIds = await findMemberUserIds(conversationId);
-  await publishToUsers(memberIds, {
-    type: "message.created",
-    conversationId,
-    message,
-  });
-  await publishToUsers(memberIds, {
-    type: "member.role",
-    conversationId,
-    userId: member.userId,
-    role: manager ? "owner" : "member",
-  });
+  if (message)
+    await publishManagerChange(conversationId, message, member.userId, manager);
 }
 
 const nameBody = (
@@ -1354,7 +1324,11 @@ async function changeManager(
   conversationId: string,
   member: NamedUser,
   manager: boolean,
-  guard: (conversation: ConversationRecord, managers: number) => void,
+  guard: (
+    conversation: ConversationRecord,
+    managers: number,
+    target: { role: string },
+  ) => void,
   tx: Prisma.TransactionClient,
 ) {
   await lockConversation(conversationId, tx);
@@ -1362,16 +1336,30 @@ async function changeManager(
   const rows = await findMembersOfConversation(conversationId, tx);
   const target = rows.find((row) => row.userId === member.userId);
   if (!target) throw new DomainError("notMember");
-  guard(conversation, rows.filter((row) => row.role === "owner").length);
+  guard(
+    conversation,
+    rows.filter((row) => row.role === "owner").length,
+    target,
+  );
   if ((target.role === "owner") === manager) return null;
 
+  const row = await stampManager(conversation, member, manager, tx);
+  return toMessageView(row, dekOf(conversation));
+}
+
+async function stampManager(
+  conversation: ConversationRecord,
+  member: NamedUser,
+  manager: boolean,
+  tx: Prisma.TransactionClient,
+) {
   await stampMemberRole(
-    conversationId,
+    conversation.id,
     [member.userId],
     manager ? "owner" : "member",
     tx,
   );
-  const row = await appendSystemMessage(
+  return appendSystemMessage(
     conversation,
     {
       type: manager ? "madeManager" : "unmadeManager",
@@ -1380,7 +1368,6 @@ async function changeManager(
     tx,
     nameBody(conversation, member.name),
   );
-  return toMessageView(row, dekOf(conversation));
 }
 
 async function publishManagerChange(
