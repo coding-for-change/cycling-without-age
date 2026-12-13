@@ -15,6 +15,7 @@ import {
   createGroupChat,
   listGroupCandidates,
 } from "@/use-cases/chat/create-group-chat";
+import { chapterRole } from "@/lib/access";
 import type { ChapterRole } from "@/lib/access";
 import { continueChat } from "@/use-cases/ride-chat";
 import {
@@ -24,6 +25,7 @@ import {
   renameGroupChat,
   setGroupAnnouncement,
   setGroupManager,
+  setGroupRole,
   takeOverGroupChat,
 } from "@/use-cases/chat/manage-group-chat";
 import {
@@ -470,7 +472,7 @@ const groupCandidatesInput = z.object({ chapterId: id });
 export async function listGroupCandidatesAction(
   input: z.input<typeof groupCandidatesInput>,
 ): Promise<
-  | { ok: true; people: GroupCandidateView[] }
+  | { ok: true; people: GroupCandidateView[]; tiesRoles: boolean }
   | { ok: false; error: GroupCandidatesError }
 > {
   const session = await requireAuth();
@@ -485,13 +487,14 @@ export async function listGroupCandidatesAction(
     return RATE_LIMITED;
 
   try {
-    const people = await listGroupCandidates({
+    const { people, tiesRoles } = await listGroupCandidates({
       viewerUserId: session.user.id,
       viewerAccess: session.access,
       chapterId: parsed.data.chapterId,
     });
     return {
       ok: true,
+      tiesRoles,
       people: people.map((person) => ({
         userId: person.userId,
         name: person.name,
@@ -520,6 +523,7 @@ const createGroupActionInput = z.object({
   title: groupTitle,
   chapterId: id,
   memberUserIds: z.array(id).max(GROUP_MAX_MEMBERS + 1),
+  followsRole: chapterRole.nullable().default(null),
   announcementOnly: z.boolean().default(false),
 });
 
@@ -543,7 +547,8 @@ export async function createGroupChatAction(
   const memberUserIds = [...new Set(parsed.data.memberUserIds)].filter(
     (userId) => userId !== session.user.id,
   );
-  if (memberUserIds.length < GROUP_MIN_OTHER_MEMBERS)
+  const { followsRole, announcementOnly } = parsed.data;
+  if (followsRole === null && memberUserIds.length < GROUP_MIN_OTHER_MEMBERS)
     return { ok: false, error: "tooFew" };
   if (memberUserIds.length > GROUP_MAX_MEMBERS)
     return { ok: false, error: "tooMany" };
@@ -555,11 +560,13 @@ export async function createGroupChatAction(
       title: parsed.data.title,
       chapterId: parsed.data.chapterId,
       memberUserIds,
-      announcementOnly: parsed.data.announcementOnly,
+      followsRole,
+      announcementOnly,
     });
     return { ok: true, conversationId };
   } catch (error) {
     return actionFailure(error, {
+      tooManyMembers: "tooMany",
       notReachable: "notReachable",
       notMember: "notReachable",
       notChapterMember: "notReachable",
@@ -668,6 +675,31 @@ export async function removeGroupMemberAction(
       ...parsed.data,
     });
     return { ok: true };
+  } catch (error) {
+    return groupInfoFailed(error);
+  }
+}
+
+const groupRoleInput = z.object({
+  conversationId: id,
+  role: chapterRole.nullable(),
+});
+
+export async function setGroupRoleAction(
+  input: z.input<typeof groupRoleInput>,
+): Promise<{ ok: true; added: number } | { ok: false; error: GroupInfoError }> {
+  const session = await requireAuth();
+  const parsed = groupRoleInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+  if (!withinGroupEditLimit(session.user.id)) return RATE_LIMITED;
+
+  try {
+    const { added } = await setGroupRole({
+      viewerUserId: session.user.id,
+      viewerAccess: session.access,
+      ...parsed.data,
+    });
+    return { ok: true, added };
   } catch (error) {
     return groupInfoFailed(error);
   }

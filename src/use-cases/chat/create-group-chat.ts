@@ -1,7 +1,7 @@
 import { chapters } from "@/features/chapters";
-import { chat } from "@/features/chat";
+import { GROUP_MAX_MEMBERS, chat } from "@/features/chat";
 import { membership } from "@/features/membership";
-import { parseRoles } from "@/lib/access";
+import { isChapterAdmin, parseRoles } from "@/lib/access";
 import type { Access, ChapterRole } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
 import { mayRunGroups } from "./group-scope";
@@ -12,24 +12,36 @@ export type CreateGroupChatInput = {
   title: string;
   chapterId: string;
   memberUserIds: string[];
+  followsRole?: ChapterRole | null;
   announcementOnly?: boolean;
 };
 
-const runsGroupsIn = async (chapterId: string, userId: string) => {
+const countryOf = async (chapterId: string) => {
   const countryId = await chapters.getChapterCountryId(chapterId);
   if (countryId === null) throw new DomainError("unknownChapter");
-  return (await mayRunGroups([chapterId], [userId])).has(userId);
+  return countryId;
 };
+
+const runsGroupsIn = async (chapterId: string, userId: string) =>
+  (await mayRunGroups([chapterId], [userId])).has(userId);
 
 export async function createGroupChat({
   viewerUserId,
+  viewerAccess,
   title,
   chapterId,
   memberUserIds,
+  followsRole = null,
   announcementOnly = false,
 }: CreateGroupChatInput): Promise<{ conversationId: string }> {
+  const countryId = await countryOf(chapterId);
   if (!(await runsGroupsIn(chapterId, viewerUserId)))
     throw new DomainError("notOwner");
+  if (
+    followsRole !== null &&
+    !isChapterAdmin(viewerAccess, chapterId, countryId)
+  )
+    throw new DomainError("notMember");
 
   const roster = await membership.listMembersOfChapters([chapterId]);
   const inChapter = new Set(roster.map((m) => m.userId));
@@ -37,11 +49,28 @@ export async function createGroupChat({
   if (memberUserIds.some((userId) => !inChapter.has(userId)))
     throw new DomainError("notReachable");
 
+  const roleMemberUserIds =
+    followsRole === null
+      ? []
+      : roster
+          .filter((m) => parseRoles(m.role).includes(followsRole))
+          .map((m) => m.userId);
+  const members = [
+    ...new Set([
+      ...roleMemberUserIds.filter((userId) => userId !== viewerUserId),
+      ...memberUserIds,
+    ]),
+  ];
+  if (members.length > GROUP_MAX_MEMBERS)
+    throw new DomainError("tooManyMembers");
+
   const conversation = await chat.createGroup({
     title,
     chapterId,
     createdByUserId: viewerUserId,
-    memberUserIds,
+    memberUserIds: members,
+    followsRole,
+    roleMemberUserIds,
     announcementOnly,
   });
   return { conversationId: conversation.id };
@@ -56,16 +85,18 @@ export type GroupCandidate = {
 
 export async function listGroupCandidates({
   viewerUserId,
+  viewerAccess,
   chapterId,
 }: Pick<
   CreateGroupChatInput,
   "viewerUserId" | "viewerAccess" | "chapterId"
->): Promise<GroupCandidate[]> {
+>): Promise<{ people: GroupCandidate[]; tiesRoles: boolean }> {
+  const countryId = await countryOf(chapterId);
   if (!(await runsGroupsIn(chapterId, viewerUserId)))
     throw new DomainError("notMember");
 
   const members = await membership.listMembersOfChapters([chapterId]);
-  return members
+  const people = members
     .filter((m) => m.userId !== viewerUserId)
     .map((m) => ({
       userId: m.userId,
@@ -74,4 +105,8 @@ export async function listGroupCandidates({
       roles: parseRoles(m.role),
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
+  return {
+    people,
+    tiesRoles: isChapterAdmin(viewerAccess, chapterId, countryId),
+  };
 }

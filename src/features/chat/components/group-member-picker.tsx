@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { ChapterRole } from "@/lib/access";
 import { cn } from "@/lib/utils";
 import {
@@ -16,6 +17,7 @@ import { ChatAvatar } from "./chat-avatar";
 import {
   ROLE_ORDER,
   allPicked,
+  holdersOf,
   matchingName,
   pickGroup,
   pickOne,
@@ -24,9 +26,11 @@ import {
 import { PeopleSearch } from "./people-search";
 import type { ChatNewChatStrings } from "./strings";
 
+const HAND_PICKED = "hand";
+
 export type GroupRoster =
   | { state: "loading" }
-  | { state: "ready"; people: GroupCandidateView[] }
+  | { state: "ready"; people: GroupCandidateView[]; tiesRoles: boolean }
   | { state: "search"; failed: boolean; chapterId: string };
 
 type Loaded = { chapterId: string; roster: GroupRoster };
@@ -47,7 +51,11 @@ export function useGroupRoster(
       (result) =>
         settle(
           result.ok
-            ? { state: "ready", people: result.people }
+            ? {
+                state: "ready",
+                people: result.people,
+                tiesRoles: result.tiesRoles,
+              }
             : {
                 state: "search",
                 failed: result.error !== "notAllowed",
@@ -64,9 +72,19 @@ export function useGroupRoster(
   return loaded?.chapterId === chapterId ? loaded.roster : { state: "loading" };
 }
 
+export const roleHolders = (
+  roster: GroupRoster,
+  role: ChapterRole | null,
+): GroupCandidateView[] =>
+  role === null || roster.state !== "ready"
+    ? []
+    : holdersOf(roster.people, role);
+
 export function GroupMemberPicker({
   id,
   roster,
+  followsRole = null,
+  onFollowsRoleChange,
   lockedUserIds = [],
   members,
   onChange,
@@ -75,6 +93,8 @@ export function GroupMemberPicker({
 }: {
   id: string;
   roster: GroupRoster;
+  followsRole?: ChapterRole | null;
+  onFollowsRoleChange?: (role: ChapterRole | null) => void;
   lockedUserIds?: string[];
   members: PersonSuggestion[];
   onChange: (next: PersonSuggestion[]) => void;
@@ -101,6 +121,8 @@ export function GroupMemberPicker({
     <RosterPicker
       id={id}
       people={roster.people}
+      followsRole={followsRole}
+      onFollowsRoleChange={onFollowsRoleChange}
       lockedUserIds={lockedUserIds}
       members={members}
       onChange={onChange}
@@ -112,6 +134,8 @@ export function GroupMemberPicker({
 function RosterPicker({
   id,
   people,
+  followsRole,
+  onFollowsRoleChange,
   lockedUserIds,
   members,
   onChange,
@@ -119,6 +143,8 @@ function RosterPicker({
 }: {
   id: string;
   people: GroupCandidateView[];
+  followsRole: ChapterRole | null;
+  onFollowsRoleChange?: (role: ChapterRole | null) => void;
   lockedUserIds: string[];
   members: PersonSuggestion[];
   onChange: (next: PersonSuggestion[]) => void;
@@ -140,8 +166,19 @@ function RosterPicker({
     admin: strings.roleAdmin,
     passenger: strings.rolePassenger,
   };
+  const followsHint: Record<ChapterRole, string> = {
+    pilot: strings.followsPilotHint,
+    admin: strings.followsAdminHint,
+    passenger: strings.followsPassengerHint,
+  };
 
-  const locked = new Set(lockedUserIds);
+  const locked = new Set([
+    ...lockedUserIds,
+    ...(followsRole ? holdersOf(people, followsRole) : []).map(
+      (person) => person.userId,
+    ),
+  ]);
+
   const open = (group: GroupCandidateView[]) =>
     group.filter((person) => !locked.has(person.userId));
   const presets = rolePresets(people).map(({ key, group }) => ({
@@ -153,46 +190,90 @@ function RosterPicker({
 
   return (
     <div className="flex flex-col gap-3">
+      {onFollowsRoleChange ? (
+        <div className="flex flex-col gap-1.5">
+          <span className="text-2sm text-ink-soft">{strings.membersMode}</span>
+          <ToggleGroup
+            type="single"
+            value={followsRole ?? HAND_PICKED}
+            onValueChange={(next) => {
+              if (!next) return;
+              onFollowsRoleChange(
+                next === HAND_PICKED ? null : (next as ChapterRole),
+              );
+            }}
+            aria-label={strings.membersMode}
+            spacing={0.5}
+            className="grid w-full auto-cols-fr grid-flow-col rounded-lg bg-canvas-deep p-0.5"
+          >
+            {[
+              { value: HAND_PICKED, label: strings.handPicked },
+              ...ROLE_ORDER.map((role) => ({
+                value: role,
+                label: groupLabel[role],
+              })),
+            ].map((option) => (
+              <ToggleGroupItem
+                key={option.value}
+                value={option.value}
+                className="h-9 min-w-0 rounded-md px-2 text-xs font-medium text-ink-soft transition-[background-color,color,box-shadow] hover:bg-transparent hover:text-ink focus-visible:ring-2 focus-visible:ring-ink data-[state=on]:bg-canvas data-[state=on]:text-ink data-[state=on]:shadow-xs"
+              >
+                <span className="truncate">{option.label}</span>
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          {followsRole ? (
+            <p className="rounded-lg bg-mint-tint px-3 py-2 text-2sm text-ink">
+              {followsHint[followsRole]}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
       {people.length === 0 ? (
         <p className="rounded-lg border border-line px-3 py-3 text-2sm text-ink-soft">
           {strings.rosterEmpty}
         </p>
       ) : (
         <>
-          <div className="flex flex-col gap-1.5">
-            <span className="text-2sm text-ink-soft">{strings.quickAdd}</span>
-            <div className="flex flex-wrap gap-2">
-              {presets.map(({ key, label, group }) => {
-                const pressed = allPicked(members, open(group));
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={pressed}
-                    onClick={() =>
-                      onChange(pickGroup(members, open(group), !pressed))
-                    }
-                    className={cn(
-                      "flex h-8 items-center gap-1.5 rounded-full border px-3 text-2sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                      pressed
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-line bg-canvas text-ink hover:bg-canvas-deep",
-                    )}
-                  >
-                    {label}
-                    <span
+          {followsRole ? (
+            <span className="text-2sm text-ink-soft">{strings.alsoAdd}</span>
+          ) : (
+            <div className="flex flex-col gap-1.5">
+              <span className="text-2sm text-ink-soft">{strings.quickAdd}</span>
+              <div className="flex flex-wrap gap-2">
+                {presets.map(({ key, label, group }) => {
+                  const pressed = allPicked(members, open(group));
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={pressed}
+                      onClick={() =>
+                        onChange(pickGroup(members, open(group), !pressed))
+                      }
                       className={cn(
-                        "tabular-nums",
-                        pressed ? "opacity-80" : "text-ink-soft",
+                        "flex h-8 items-center gap-1.5 rounded-full border px-3 text-2sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                        pressed
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-line bg-canvas text-ink hover:bg-canvas-deep",
                       )}
                     >
-                      {group.length}
-                    </span>
-                  </button>
-                );
-              })}
+                      {label}
+                      <span
+                        className={cn(
+                          "tabular-nums",
+                          pressed ? "opacity-80" : "text-ink-soft",
+                        )}
+                      >
+                        {group.length}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="overflow-hidden rounded-lg border border-line bg-canvas">
             <div className="flex items-center gap-2 border-b border-line px-3">

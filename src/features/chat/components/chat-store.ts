@@ -449,6 +449,9 @@ export function applyEvent(event: RealtimeEvent): void {
         ...(event.patch.memberCount !== undefined
           ? { memberCount: event.patch.memberCount }
           : {}),
+        ...(event.patch.followsRole !== undefined
+          ? { followsRole: event.patch.followsRole }
+          : {}),
       });
       if (event.patch.memberCount !== undefined)
         touchRoster(event.conversationId);

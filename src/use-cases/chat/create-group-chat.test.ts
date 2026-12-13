@@ -95,6 +95,8 @@ describe("createGroupChat", () => {
       chapterId: MUENCHEN,
       createdByUserId: VIEWER,
       memberUserIds: ["user-anna", "user-cara"],
+      followsRole: null,
+      roleMemberUserIds: [],
       announcementOnly: false,
     });
   });
@@ -173,11 +175,73 @@ describe("createGroupChat", () => {
   });
 });
 
+describe("createGroupChat tied to a role", () => {
+  const ADMIN: Access = {
+    ...SESSION,
+    memberships: [{ chapterId: MUENCHEN, roles: ["admin"] }],
+  };
+
+  beforeEach(() =>
+    inChapter(
+      { userId: VIEWER, role: "admin,pilot" },
+      { userId: "user-anna", role: "pilot" },
+      { userId: "user-cara", role: "passenger" },
+      { userId: "user-dina", role: "pilot,admin" },
+    ),
+  );
+
+  const createFollowing = (viewerAccess: Access, memberUserIds: string[]) =>
+    createGroupChat({
+      viewerUserId: VIEWER,
+      viewerAccess,
+      title: "All pilots",
+      chapterId: MUENCHEN,
+      memberUserIds,
+      followsRole: "pilot",
+      announcementOnly: true,
+    });
+
+  it("brings in every holder of the role, plus the hand-picked, and counts a creator who holds it as in by the role", async () => {
+    await createFollowing(ADMIN, ["user-cara"]);
+
+    expect(createGroup).toHaveBeenCalledWith({
+      title: "All pilots",
+      chapterId: MUENCHEN,
+      createdByUserId: VIEWER,
+      memberUserIds: ["user-anna", "user-dina", "user-cara"],
+      followsRole: "pilot",
+      roleMemberUserIds: [VIEWER, "user-anna", "user-dina"],
+      announcementOnly: true,
+    });
+  });
+
+  it("lets a role group start with nobody picked by hand", async () => {
+    inChapter({ userId: VIEWER, role: "admin" });
+
+    await expect(createFollowing(ADMIN, [])).resolves.toEqual({
+      conversationId: "conv-1",
+    });
+  });
+
+  it("keeps a pilot of the chapter from tying a group to a role", async () => {
+    inChapter({ userId: VIEWER, role: "pilot" });
+
+    await expect(createFollowing(SESSION, [])).rejects.toThrow("notMember");
+    expect(createGroup).not.toHaveBeenCalled();
+  });
+
+  it("refuses a hand-picked member from another chapter", async () => {
+    await expect(createFollowing(ADMIN, ["user-elsewhere"])).rejects.toThrow(
+      "notReachable",
+    );
+  });
+});
+
 describe("listGroupCandidates", () => {
-  const list = () =>
+  const list = (viewerAccess: Access = SESSION) =>
     listGroupCandidates({
       viewerUserId: VIEWER,
-      viewerAccess: SESSION,
+      viewerAccess,
       chapterId: MUENCHEN,
     });
 
@@ -189,41 +253,58 @@ describe("listGroupCandidates", () => {
     ),
   );
 
-  it("gives a chapter admin everyone else in the chapter with their roles, by name", async () => {
-    await expect(list()).resolves.toEqual([
-      {
-        userId: "user-anna",
-        name: "Anna",
-        email: "user-anna@example.org",
-        roles: ["pilot"],
-      },
-      {
-        userId: "user-cara",
-        name: "Cara",
-        email: "user-cara@example.org",
-        roles: ["pilot", "admin"],
-      },
-    ]);
+  it("gives a chapter admin everyone else in the chapter with their roles, by name, and lets them tie roles", async () => {
+    await expect(
+      list({
+        ...SESSION,
+        memberships: [{ chapterId: MUENCHEN, roles: ["admin"] }],
+      }),
+    ).resolves.toEqual({
+      people: [
+        {
+          userId: "user-anna",
+          name: "Anna",
+          email: "user-anna@example.org",
+          roles: ["pilot"],
+        },
+        {
+          userId: "user-cara",
+          name: "Cara",
+          email: "user-cara@example.org",
+          roles: ["pilot", "admin"],
+        },
+      ],
+      tiesRoles: true,
+    });
   });
 
-  it("gives a pilot of the chapter the roster", async () => {
+  it("gives a pilot of the chapter the roster but no role ties", async () => {
     chapterRows[0] = { userId: VIEWER, role: "pilot", name: "Bo" };
 
-    await expect(list()).resolves.toHaveLength(2);
+    const result = await list();
+    expect(result.people).toHaveLength(2);
+    expect(result.tiesRoles).toBe(false);
   });
 
   it("gives a country admin of the chapter's country the roster", async () => {
     chapterRows = chapterRows.slice(1);
     listCountryAdmins.mockResolvedValue([{ userId: VIEWER }]);
 
-    await expect(list()).resolves.toHaveLength(2);
+    await expect(
+      list({ ...SESSION, countryAdminOf: ["country-de"] }),
+    ).resolves.toMatchObject({ tiesRoles: true });
   });
 
   it("gives a superadmin the roster of any chapter", async () => {
     chapterRows = chapterRows.slice(1);
     superadminsAmong.mockResolvedValue(new Set([VIEWER]));
 
-    await expect(list()).resolves.toHaveLength(2);
+    await expect(
+      list({ ...SESSION, role: "superadmin" }),
+    ).resolves.toMatchObject({
+      people: [{ userId: "user-anna" }, { userId: "user-cara" }],
+      tiesRoles: true,
+    });
   });
 
   it("keeps the roster from a passenger of the chapter", async () => {

@@ -12,6 +12,7 @@ import {
   renameGroupChat,
   setGroupAnnouncement,
   setGroupManager,
+  setGroupRole,
   takeOverGroupChat,
 } from "@/use-cases/chat/manage-group-chat";
 
@@ -31,6 +32,7 @@ jest.mock("@/features/chat", () => ({
     removeMember: jest.fn(),
     renameGroup: jest.fn(),
     setAnnouncementOnly: jest.fn(),
+    setFollowsRole: jest.fn(),
     setManager: jest.fn(),
     leaveGroup: jest.fn(),
     takeOver: jest.fn(),
@@ -50,6 +52,7 @@ const removeMember = chat.removeMember as jest.Mock;
 const renameGroup = chat.renameGroup as jest.Mock;
 const setManager = chat.setManager as jest.Mock;
 const leaveGroup = chat.leaveGroup as jest.Mock;
+const setFollowsRole = chat.setFollowsRole as jest.Mock;
 const listMembersOfChapters = membership.listMembersOfChapters as jest.Mock;
 const getChapterCountryId = chapters.getChapterCountryId as jest.Mock;
 const getProfiles = profile.getProfiles as jest.Mock;
@@ -126,8 +129,8 @@ describe("addGroupMembers", () => {
       conversationId: CONVERSATION,
       userId: OWNER,
       members: [
-        { userId: "user-pia", name: "name-user-pia" },
-        { userId: "user-gry", name: "name-user-gry" },
+        { userId: "user-pia", name: "name-user-pia", roles: ["pilot"] },
+        { userId: "user-gry", name: "name-user-gry", roles: ["passenger"] },
       ],
     });
   });
@@ -220,6 +223,108 @@ describe("removeGroupMember", () => {
   });
 });
 
+describe("setGroupRole", () => {
+  it("ties the group to a role with every holder, the owner too", async () => {
+    await setGroupRole({
+      viewerUserId: OWNER,
+      viewerAccess: ADMIN,
+      conversationId: CONVERSATION,
+      role: "pilot",
+    });
+
+    expect(setFollowsRole).toHaveBeenCalledWith(
+      expect.objectContaining({
+        conversationId: CONVERSATION,
+        userId: OWNER,
+        role: "pilot",
+        holderUserIds: ["user-pia", "user-pål"],
+      }),
+    );
+  });
+
+  it("hands the facade a way to name whoever comes and goes", async () => {
+    await setGroupRole({
+      viewerUserId: OWNER,
+      viewerAccess: ADMIN,
+      conversationId: CONVERSATION,
+      role: "pilot",
+    });
+
+    const { namesOf } = setFollowsRole.mock.calls[0][0];
+    await expect(namesOf(["user-pia"])).resolves.toEqual(
+      new Map([["user-pia", "name-user-pia"]]),
+    );
+  });
+
+  it("lets a country admin of the chapter's country tie it", async () => {
+    await setGroupRole({
+      viewerUserId: OWNER,
+      viewerAccess: access({ countryAdminOf: ["country-dk"] }),
+      conversationId: CONVERSATION,
+      role: "admin",
+    });
+
+    expect(setFollowsRole).toHaveBeenCalled();
+  });
+
+  it("keeps an owner who is no admin from tying it to a role", async () => {
+    await expect(
+      setGroupRole({
+        viewerUserId: OWNER,
+        viewerAccess: access({
+          memberships: [{ chapterId: FAABORG, roles: ["pilot"] }],
+        }),
+        conversationId: CONVERSATION,
+        role: "pilot",
+      }),
+    ).rejects.toThrow("notChapterMember");
+    expect(setFollowsRole).not.toHaveBeenCalled();
+  });
+
+  it("keeps an admin of another chapter from tying it to a role", async () => {
+    await expect(
+      setGroupRole({
+        viewerUserId: OWNER,
+        viewerAccess: access({
+          memberships: [{ chapterId: "chapter-odense", roles: ["admin"] }],
+          countryAdminOf: ["country-de"],
+        }),
+        conversationId: CONVERSATION,
+        role: "pilot",
+      }),
+    ).rejects.toThrow("notChapterMember");
+  });
+
+  it("lets an owner in the chapter untie it, admin or not", async () => {
+    await setGroupRole({
+      viewerUserId: OWNER,
+      viewerAccess: access(),
+      conversationId: CONVERSATION,
+      role: null,
+    });
+
+    expect(setFollowsRole).toHaveBeenCalledWith(
+      expect.objectContaining({ role: null, holderUserIds: [] }),
+    );
+  });
+
+  it("refuses a member who did not start the group", async () => {
+    getConversation.mockResolvedValue(
+      group({ me: { role: "member", lastReadSeq: 0, mutedUntil: null } }),
+    );
+
+    await expect(
+      setGroupRole({
+        viewerUserId: "user-pål",
+        viewerAccess: ADMIN,
+        conversationId: CONVERSATION,
+        role: "pilot",
+      }),
+    ).rejects.toThrow("notOwner");
+    expect(setFollowsRole).not.toHaveBeenCalled();
+  });
+});
+
 describe("an owner who no longer belongs to the chapter", () => {
   beforeEach(() =>
     listMembersOfChapters.mockResolvedValue([
@@ -261,6 +366,18 @@ describe("an owner who no longer belongs to the chapter", () => {
       }),
     ).rejects.toThrow("notOwner");
     expect(renameGroup).not.toHaveBeenCalled();
+  });
+
+  it("may not even untie it", async () => {
+    await expect(
+      setGroupRole({
+        viewerUserId: OWNER,
+        viewerAccess: access(),
+        conversationId: CONVERSATION,
+        role: null,
+      }),
+    ).rejects.toThrow("notOwner");
+    expect(setFollowsRole).not.toHaveBeenCalled();
   });
 
   it("still manages it while administering the chapter from outside", async () => {

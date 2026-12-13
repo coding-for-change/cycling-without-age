@@ -78,6 +78,7 @@ export async function getConversationView(
         role: member.role,
         lastReadSeq: member.lastReadSeq,
         joinedAt: member.joinedAt,
+        viaRole: member.viaRole,
         name: person?.name ?? "",
         avatarSvg: person ? avatarSvg(avatarSeed(person.email)) : null,
         photoUrl: person ? (photos.get(member.userId) ?? null) : null,
