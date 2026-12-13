@@ -76,6 +76,7 @@ import {
   stampLastRead,
   stampMemberRole,
   stampMutedUntil,
+  findGroupsOfMemberInChapter,
 } from "./services/members";
 import {
   deleteMessagesOlderThan,
@@ -1310,6 +1311,37 @@ async function followMemberChanges(
       added,
       removed,
     );
+}
+
+export async function leaveGroupsOfChapter(
+  chapterId: string,
+  member: NamedUser,
+): Promise<number> {
+  const rows = await findGroupsOfMemberInChapter(member.userId, chapterId);
+  for (const { conversationId } of rows) {
+    const outcome = await transaction(async (tx) => {
+      await lockConversation(conversationId, tx);
+      if (!(await findConversationMember(conversationId, member.userId, tx)))
+        return null;
+      await deleteConversationMember(conversationId, member.userId, tx);
+      if ((await findMemberUserIds(conversationId, tx)).length) return "left";
+      await deleteConversationById(conversationId, tx);
+      return "deleted";
+    });
+    if (outcome === "deleted")
+      await publishToUsers([member.userId], {
+        type: "member.left",
+        conversationId,
+        userId: member.userId,
+      });
+    if (outcome === "left")
+      await followMemberChanges(
+        conversationId,
+        { added: [], removed: [member.userId], announcing: false },
+        { names: new Map([[member.userId, member.name]]) },
+      );
+  }
+  return rows.length;
 }
 
 export const listGroupsManagedBy = async (userId: string) =>

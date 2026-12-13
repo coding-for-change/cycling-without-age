@@ -198,3 +198,16 @@ export const findManagedGroups = (
       conversation: { select: { chapterId: true } },
     },
   });
+
+export const findGroupsOfMemberInChapter = (
+  userId: string,
+  chapterId: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversationMember.findMany({
+    where: {
+      userId,
+      conversation: { kind: "group", origin: "manual", chapterId },
+    },
+    select: { conversationId: true },
+  });

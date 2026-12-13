@@ -1563,6 +1563,74 @@ describe("managers", () => {
   });
 });
 
+describe("leaveGroupsOfChapter", () => {
+  const leave = () =>
+    chat.leaveGroupsOfChapter(CHAPTER, { userId: OTHER, name: "Pernille" });
+
+  it("takes someone out of every hand-made group of the chapter and says so", async () => {
+    db.conversationMember.findMany
+      .mockResolvedValueOnce([{ conversationId: CONVERSATION }])
+      .mockResolvedValue([{ userId: ME }]);
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({ userId: OTHER }),
+    );
+
+    await expect(leave()).resolves.toBe(1);
+
+    expect(db.conversationMember.findMany.mock.calls[0][0]).toMatchObject({
+      where: {
+        userId: OTHER,
+        conversation: { kind: "group", origin: "manual", chapterId: CHAPTER },
+      },
+    });
+    expect(db.conversationMember.deleteMany).toHaveBeenCalledWith({
+      where: { conversationId: CONVERSATION, userId: OTHER },
+    });
+    expect(db.conversation.deleteMany).not.toHaveBeenCalled();
+    expect(publishToUsers).toHaveBeenCalledWith([ME, OTHER], {
+      type: "member.left",
+      conversationId: CONVERSATION,
+      userId: OTHER,
+    });
+    expect(db.chatMessage.create.mock.calls[0][0].data).toMatchObject({
+      meta: { type: "departed", actorUserId: OTHER },
+    });
+  });
+
+  it("deletes a group they were the last one in", async () => {
+    db.conversationMember.findMany
+      .mockResolvedValueOnce([{ conversationId: CONVERSATION }])
+      .mockResolvedValue([]);
+    db.conversationMember.findUnique.mockResolvedValue(
+      membership({ userId: OTHER }),
+    );
+
+    await leave();
+
+    expect(db.conversation.deleteMany).toHaveBeenCalledWith({
+      where: { id: CONVERSATION },
+    });
+    expect(publishToUsers).toHaveBeenCalledWith([OTHER], {
+      type: "member.left",
+      conversationId: CONVERSATION,
+      userId: OTHER,
+    });
+    expect(db.chatMessage.create).not.toHaveBeenCalled();
+  });
+
+  it("does nothing for a group they already left", async () => {
+    db.conversationMember.findMany.mockResolvedValueOnce([
+      { conversationId: CONVERSATION },
+    ]);
+    db.conversationMember.findUnique.mockResolvedValue(null);
+
+    await leave();
+
+    expect(db.conversationMember.deleteMany).not.toHaveBeenCalled();
+    expect(publishToUsers).not.toHaveBeenCalled();
+  });
+});
+
 describe("groups without a manager", () => {
   const rows = (list: { userId: string; role?: string }[]) =>
     db.conversationMember.findMany.mockResolvedValue(

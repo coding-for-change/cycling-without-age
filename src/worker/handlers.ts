@@ -13,6 +13,7 @@ import {
   recordsActivityFor,
 } from "./listeners/record-activity";
 import { freezeRideChatListener } from "./listeners/freeze-ride-chat";
+import { leaveChapterGroupsListener } from "./listeners/leave-chapter-groups";
 import {
   reviewGroupManagersListener,
   reviewsGroupManagers,
@@ -51,7 +52,10 @@ export const handlers = Object.fromEntries(
         ? { freezeRideChat: freezeRideChatListener }
         : {}),
       ...(type === "member.roleChanged"
-        ? { leaveRideCrews: leaveRideCrewsListener }
+        ? {
+            leaveRideCrews: leaveRideCrewsListener,
+            leaveChapterGroups: leaveChapterGroupsListener,
+          }
         : {}),
       ...(type === "ride.scheduled"
         ? { linkRideRequest: linkRideRequestListener }
