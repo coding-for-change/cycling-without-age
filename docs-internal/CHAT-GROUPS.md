@@ -33,7 +33,7 @@ Namen einzeln eintippen, und neue Pilot:innen kamen nie von selbst dazu. Ziel:
 | Gruppe erstellen | ✅ jede Ortsgruppe | ✅ im eigenen Land | ✅ eigene | ✅ eigene | ❌ |
 | Gruppe über mehrere Ortsgruppen erstellen | ❌ vorerst | ❌ vorerst | ❌ | ❌ | ❌ |
 | Gruppe ohne Verwaltung übernehmen (wenn selbst Mitglied) | ✅ | ✅ im eigenen Land | ✅ eigene | ❌ | ❌ |
-| Komplette Mitgliederliste und Schnellbuttons | ✅ | ✅ | ✅ | ❌ nur Namenssuche | ❌ |
+| Komplette Mitgliederliste und Schnellbuttons | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Gruppe an eine Rolle knüpfen | ✅ | ✅ | ✅ | ❌ | ❌ |
 | Verwalter:in werden / Nachfolge sein | ✅ | ✅ | ✅ | ✅ | ❌ |
 | Rolle einer Gruppe lösen (als Verwalter:in) | ✅ | ✅ | ✅ | ✅ | – |
@@ -67,7 +67,7 @@ URL `?info=1`).
 
 - **Alle Mitglieder** sehen: Name, Mitglieder mit „Verwaltet die Gruppe“ / „Automatisch dabei“,
   Benachrichtigungen (8 h / 1 Woche / bis ich es einschalte), „Gruppe verlassen“.
-- **Verwalter:innen** zusätzlich: Namen ändern (mit Rückgängig), „Leute hinzufügen“ (gleiche
+- **Verwalter:innen** zusätzlich: Namen ändern, „Leute hinzufügen“ (gleiche
   Liste wie beim Erstellen), pro Person Entfernen und Schild-Symbol für Verwalter:in an/aus,
   „Wer ist drin“ (Rolle wählen, wechseln, lösen), „Nur Verwalter:innen schreiben“.
 - **Fehlende Rollenträger:innen** werden mit Namen angezeigt, je mit „Hinzufügen“, bei mehreren
@@ -100,16 +100,23 @@ Grundsatz: **Das System holt niemanden zurück, der gegangen ist. Ein Mensch dar
 - **Ist niemand Geeignetes in der Gruppe, muss sie zuerst jemanden hinzufügen.** Der Dialog
   „Bevor du gehst“ erklärt das und öffnet direkt „Leute hinzufügen“. Danach steht die neue Person
   als Nachfolge zur Wahl.
-- Nur wer als Allerletzte:r in der Gruppe ist, geht ohne Nachfolge.
+- Nur wer als Allerletzte:r in der Gruppe ist, geht ohne Nachfolge. Der Dialog fragt dann
+  „Gruppe löschen?“: Mit „Verlassen und löschen“ wird die Gruppe samt Nachrichten sofort gelöscht.
+- Fahrt-Chats lassen sich nicht verlassen; wer drin ist, bestimmt die Fahrt. Stummschalten geht.
 
 ### 4.5 Gruppe ohne Verwaltung ✅
 
 Trotz 4.4 kann eine Gruppe ihre Verwaltung verlieren, ohne dass jemand „Verlassen“ klickt:
 
 - das Konto der letzten Verwalter:in wird gelöscht,
-- sie wird aus der Ortsgruppe entfernt oder ist dort nur noch Passagier:in,
+- sie ist in der Ortsgruppe nur noch Passagier:in,
 - sie verliert ihre Rolle als Länder-Admin oder Superadmin (bei Gruppen, die sie nur darüber
   verwalten durfte).
+
+**Wer aus der Ortsgruppe entfernt wird, verlässt auch alle ihre Gruppen** (von Hand erstellte
+und Rollen-Gruppen): Systemzeile „… ist nicht mehr dabei“, der Chat verschwindet auf den Geräten
+der Person, eine Gruppe ohne weitere Mitglieder wird gelöscht. War sie die letzte Verwalter:in,
+gilt danach dasselbe wie unten.
 
 **Was das System dann tut:** Wer nicht mehr verwalten darf, verliert die Verwaltung automatisch
 (Systemzeile „… verwaltet die Gruppe nicht mehr“). **Es wird niemand automatisch zur Verwalter:in

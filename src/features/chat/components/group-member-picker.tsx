@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { ChapterRole } from "@/lib/access";
 import { cn } from "@/lib/utils";
 import {
@@ -14,19 +13,20 @@ import {
   type PersonSuggestion,
 } from "../actions";
 import { ChatAvatar } from "./chat-avatar";
+import { RoleModeToggle } from "./role-mode-toggle";
 import {
   ROLE_ORDER,
   allPicked,
+  followsHints,
   holdersOf,
   matchingName,
   pickGroup,
   pickOne,
+  roleGroupLabels,
   rolePresets,
 } from "./group-picks";
 import { PeopleSearch } from "./people-search";
 import type { ChatNewChatStrings } from "./strings";
-
-const HAND_PICKED = "hand";
 
 export type GroupRoster =
   | { state: "loading" }
@@ -161,16 +161,8 @@ function RosterPicker({
     admin: strings.admin,
     passenger: strings.passenger,
   };
-  const groupLabel: Record<ChapterRole, string> = {
-    pilot: strings.rolePilot,
-    admin: strings.roleAdmin,
-    passenger: strings.rolePassenger,
-  };
-  const followsHint: Record<ChapterRole, string> = {
-    pilot: strings.followsPilotHint,
-    admin: strings.followsAdminHint,
-    passenger: strings.followsPassengerHint,
-  };
+  const groupLabel = roleGroupLabels(strings);
+  const followsHint = followsHints(strings);
 
   const locked = new Set([
     ...lockedUserIds,
@@ -193,35 +185,12 @@ function RosterPicker({
       {onFollowsRoleChange ? (
         <div className="flex flex-col gap-1.5">
           <span className="text-2sm text-ink-soft">{strings.membersMode}</span>
-          <ToggleGroup
-            type="single"
-            value={followsRole ?? HAND_PICKED}
-            onValueChange={(next) => {
-              if (!next) return;
-              onFollowsRoleChange(
-                next === HAND_PICKED ? null : (next as ChapterRole),
-              );
-            }}
-            aria-label={strings.membersMode}
-            spacing={0.5}
-            className="grid w-full auto-cols-fr grid-flow-col rounded-lg bg-canvas-deep p-0.5"
-          >
-            {[
-              { value: HAND_PICKED, label: strings.handPicked },
-              ...ROLE_ORDER.map((role) => ({
-                value: role,
-                label: groupLabel[role],
-              })),
-            ].map((option) => (
-              <ToggleGroupItem
-                key={option.value}
-                value={option.value}
-                className="h-9 min-w-0 rounded-md px-2 text-xs font-medium text-ink-soft transition-[background-color,color,box-shadow] hover:bg-transparent hover:text-ink focus-visible:ring-2 focus-visible:ring-ink data-[state=on]:bg-canvas data-[state=on]:text-ink data-[state=on]:shadow-xs"
-              >
-                <span className="truncate">{option.label}</span>
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
+          <RoleModeToggle
+            value={followsRole}
+            onChange={onFollowsRoleChange}
+            label={strings.membersMode}
+            strings={strings}
+          />
           {followsRole ? (
             <p className="rounded-lg bg-mint-tint px-3 py-2 text-2sm text-ink">
               {followsHint[followsRole]}

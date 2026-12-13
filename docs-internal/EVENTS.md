@@ -325,6 +325,9 @@ syncs the chat of every ride still ahead that the rider is booked on (`syncRider
 old manager leaves those chats and the new one joins. `member.roleChanged` has a
 `leaveRideCrews` listener: a demotion or removal checks the person's upcoming rides for pilots
 again and syncs every ride chat of the chapter they are in (`use-cases/leave-ride-crews.ts`).
+A removal (`change: "remove"`) also has a `leaveChapterGroups` listener: the person leaves every
+hand-made group of that chapter with a "departed" line, and a group they were the last one in is
+deleted (`use-cases/chat/leave-chapter-groups.ts`).
 `chapter.memberJoined`, `member.invited`, `member.roleChanged` and an approved
 `pilotApplication.decided` have a `followRoleGroups` listener: every group of the chapter tied to
 a role (`conversation.followsRole`) takes the person in when they hold the role and lets go of

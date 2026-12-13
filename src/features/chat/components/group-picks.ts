@@ -68,3 +68,28 @@ export const matchingName = (people: GroupCandidateView[], filter: string) => {
       )
     : people;
 };
+
+type RoleStrings = {
+  rolePilot: string;
+  roleAdmin: string;
+  rolePassenger: string;
+  followsPilotHint: string;
+  followsAdminHint: string;
+  followsPassengerHint: string;
+};
+
+export const roleGroupLabels = (
+  strings: RoleStrings,
+): Record<ChapterRole, string> => ({
+  pilot: strings.rolePilot,
+  admin: strings.roleAdmin,
+  passenger: strings.rolePassenger,
+});
+
+export const followsHints = (
+  strings: RoleStrings,
+): Record<ChapterRole, string> => ({
+  pilot: strings.followsPilotHint,
+  admin: strings.followsAdminHint,
+  passenger: strings.followsPassengerHint,
+});

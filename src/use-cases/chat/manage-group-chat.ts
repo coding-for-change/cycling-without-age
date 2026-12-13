@@ -109,11 +109,6 @@ export async function removeGroupMember({
   });
 }
 
-/**
- * Tying a group to a role, or filling it up again, is an admin's call, as
- * when it is created; untying it is any manager's, so one who has since lost
- * the admin role can still freeze the group as it is.
- */
 export async function setGroupRole({
   conversationId,
   role,

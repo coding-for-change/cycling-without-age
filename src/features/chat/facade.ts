@@ -393,13 +393,6 @@ export type RoleChange = {
   name: string;
 };
 
-/**
- * A group tied to a role takes in whoever gains the role and lets go of
- * whoever it took in that way once they lose it. People added by hand stay
- * while they belong to the chapter, its managers always stay, and someone who
- * left or was removed is not brought back. Says whether anything changed, so
- * a caller can read the roles again and settle a race.
- */
 export async function followRoleChange(change: RoleChange): Promise<boolean> {
   let changed = false;
   for (const group of await findRoleGroupsOfChapter(change.chapterId)) {
@@ -450,22 +443,14 @@ async function followRoleIn(
   });
   if (!change) return false;
 
-  const memberIds = await findMemberUserIds(conversationId);
-  const added = change.joined ? [userId] : [];
-  const removed = change.joined ? [] : [userId];
-  await announceMemberChanges(conversationId, memberIds, added, removed);
-  if (change.announcing)
-    await publishToUsers(memberIds, {
-      type: "conversation.updated",
-      conversationId,
-      patch: { announcementOnly: true },
-    });
-  await markComingsAndGoings(
+  await followMemberChanges(
     conversationId,
-    memberIds,
-    new Map([[userId, name]]),
-    added,
-    removed,
+    {
+      added: change.joined ? [userId] : [],
+      removed: change.joined ? [] : [userId],
+      announcing: change.announcing,
+    },
+    { names: new Map([[userId, name]]) },
   );
   return true;
 }
@@ -1290,11 +1275,6 @@ export async function renameGroup({
   return { title: next };
 }
 
-/**
- * A manager adding someone overrides an earlier opt-out. In a role group,
- * whoever holds its role joins as one the role brought, and leaves with it;
- * anyone else added by hand stays until they leave or are removed.
- */
 export async function addMembers({
   conversationId,
   userId,
@@ -1347,7 +1327,6 @@ export async function addMembers({
   return { added: change.added };
 }
 
-/** Someone a manager removes is not brought back by the role the group follows. */
 export async function removeMember({
   conversationId,
   userId,

@@ -32,7 +32,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { useDrawerParam } from "@/hooks/use-drawer-param";
 import type { ChapterRole } from "@/lib/access";
 import { formatMessage } from "@/lib/i18n/format";
@@ -59,6 +58,8 @@ import {
   MUTE_PRESETS,
   type MutePreset,
 } from "../schemas";
+import { followsHints } from "./group-picks";
+import { RoleModeToggle } from "./role-mode-toggle";
 import { ChatAvatar } from "./chat-avatar";
 import { patchConversation, removeConversation } from "./chat-store";
 import {
@@ -72,8 +73,6 @@ import type { ConversationMemberView, GroupManagement } from "./types";
 
 export const INFO_PARAM = "info";
 
-const ROLE_ORDER: ChapterRole[] = ["pilot", "admin", "passenger"];
-const HAND_PICKED = "hand";
 const NOT_MUTED = "on";
 
 export function useInfoParam() {
@@ -634,16 +633,7 @@ function SettingsSection({
   const canTie = roster.state === "ready" && roster.tiesRoles;
   const crowded = conversation.memberCount > GROUP_ANNOUNCEMENT_THRESHOLD;
 
-  const groupLabel: Record<ChapterRole, string> = {
-    pilot: strings.newChat.rolePilot,
-    admin: strings.newChat.roleAdmin,
-    passenger: strings.newChat.rolePassenger,
-  };
-  const followsHint: Record<ChapterRole, string> = {
-    pilot: strings.newChat.followsPilotHint,
-    admin: strings.newChat.followsAdminHint,
-    passenger: strings.newChat.followsPassengerHint,
-  };
+  const followsHint = followsHints(strings.newChat);
 
   const setRole = (role: ChapterRole | null) =>
     startTransition(async () => {
@@ -683,36 +673,14 @@ function SettingsSection({
     <>
       {canTie || conversation.followsRole !== null ? (
         <Section title={info.membership}>
-          <ToggleGroup
-            type="single"
-            value={conversation.followsRole ?? HAND_PICKED}
+          <RoleModeToggle
+            value={conversation.followsRole}
+            onChange={setRole}
+            label={info.membership}
+            strings={strings.newChat}
             disabled={pending}
-            onValueChange={(next) => {
-              if (!next) return;
-              const role = next === HAND_PICKED ? null : (next as ChapterRole);
-              if (role !== conversation.followsRole) setRole(role);
-            }}
-            aria-label={info.membership}
-            spacing={0.5}
-            className="grid w-full auto-cols-fr grid-flow-col rounded-lg bg-canvas-deep p-0.5"
-          >
-            {[
-              { value: HAND_PICKED, label: strings.newChat.handPicked },
-              ...ROLE_ORDER.map((role) => ({
-                value: role,
-                label: groupLabel[role],
-              })),
-            ].map((option) => (
-              <ToggleGroupItem
-                key={option.value}
-                value={option.value}
-                disabled={!canTie && option.value !== HAND_PICKED}
-                className="h-9 min-w-0 rounded-md px-2 text-xs font-medium text-ink-soft transition-[background-color,color,box-shadow] hover:bg-transparent hover:text-ink focus-visible:ring-2 focus-visible:ring-ink data-[state=on]:bg-canvas data-[state=on]:text-ink data-[state=on]:shadow-xs"
-              >
-                <span className="truncate">{option.label}</span>
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
+            rolesLocked={!canTie}
+          />
           <p className="text-2sm text-ink-soft">
             {conversation.followsRole
               ? followsHint[conversation.followsRole]

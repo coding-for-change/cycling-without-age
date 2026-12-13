@@ -734,7 +734,6 @@ model Conversation {
   rideId String? @unique
   ride   Ride?   @relation(fields: [rideId], references: [id], onDelete: SetNull)
 
-  /// The chapter role whose holders this group follows, when an admin tied it to one.
   followsRole String? @db.VarChar(16)
 
   members  ConversationMember[]
@@ -757,7 +756,6 @@ model ConversationMember {
   lastReadSeq    Int                    @default(0)
   lastReadAt     DateTime?
   mutedUntil     DateTime?
-  /// Came in because they hold the role the group follows, and leaves when they lose it.
   viaRole        Boolean                @default(false)
 
   @@id([conversationId, userId])
@@ -765,7 +763,6 @@ model ConversationMember {
   @@map("conversation_member")
 }
 
-/// Someone who left a role group, so holding the role does not bring them back.
 model ConversationOptOut {
   conversationId String
   conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
