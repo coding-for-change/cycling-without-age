@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { useCharacter } from "@/components/character";
 import { haptics } from "@/lib/native/haptics";
@@ -19,6 +19,8 @@ import { finishSignIn } from "./finish-sign-in";
 import { sendCode, verifyCode } from "./one-time-code";
 
 const RESEND_AFTER_MS = 30_000;
+const CODE_LENGTH = 6;
+const SLOTS = Array.from({ length: CODE_LENGTH }, (_, index) => index);
 
 type Strings = {
   title: string;
@@ -48,6 +50,7 @@ export function CodeStep({
   const [notice, setNotice] = useState<string | null>(null);
   const [canResend, setCanResend] = useState(false);
   const [pending, startTransition] = useTransition();
+  const codeInput = useRef<HTMLInputElement>(null);
 
   const { channel, identifier, display } = flow;
 
@@ -59,6 +62,10 @@ export function CodeStep({
     const timer = setTimeout(() => setCanResend(true), RESEND_AFTER_MS);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (error && !pending) codeInput.current?.focus();
+  }, [error, pending]);
 
   if (!identifier || !channel) return <Step title={strings.title} />;
 
@@ -145,14 +152,17 @@ export function CodeStep({
           {strings.label}
         </label>
         <InputOTP
+          ref={codeInput}
           id="code"
-          maxLength={6}
+          maxLength={CODE_LENGTH}
           value={code}
           disabled={pending}
           onChange={(next) => {
             setError(null);
             setCode(next);
-            if (next.length === 6) verify(next);
+            if (next.length < CODE_LENGTH) return;
+            codeInput.current?.blur();
+            verify(next);
           }}
           autoFocus
           // Explicit although input-otp already defaults to both: SMS
@@ -165,7 +175,7 @@ export function CodeStep({
           aria-describedby={error ? "code-error" : undefined}
         >
           <InputOTPGroup className="gap-2">
-            {[0, 1, 2, 3, 4, 5].map((index) => (
+            {SLOTS.map((index) => (
               <InputOTPSlot
                 key={index}
                 index={index}
