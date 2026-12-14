@@ -52,6 +52,8 @@ function snapshot(): FlowState {
 
 const serverSnapshot = () => EMPTY;
 
+const NEVER_CHANGES = () => () => {};
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => {
@@ -67,6 +69,8 @@ function commit(next: FlowState) {
 
 type FlowContext = {
   flow: FlowState;
+  /** False until the browser has read sessionStorage; `flow` is empty before that. */
+  restored: boolean;
   update: (patch: Partial<FlowState>) => void;
   reset: () => void;
 };
@@ -83,6 +87,11 @@ const Context = createContext<FlowContext | null>(null);
  */
 export function FlowStateProvider({ children }: { children: ReactNode }) {
   const flow = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
+  const restored = useSyncExternalStore(
+    NEVER_CHANGES,
+    () => true,
+    () => false,
+  );
 
   const update = useCallback((patch: Partial<FlowState>) => {
     const next = { ...snapshot(), ...patch };
@@ -99,7 +108,10 @@ export function FlowStateProvider({ children }: { children: ReactNode }) {
     commit(EMPTY);
   }, []);
 
-  const value = useMemo(() => ({ flow, update, reset }), [flow, update, reset]);
+  const value = useMemo(
+    () => ({ flow, restored, update, reset }),
+    [flow, restored, update, reset],
+  );
 
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }

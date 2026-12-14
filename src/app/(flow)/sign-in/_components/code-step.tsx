@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth-client";
 import { useCharacter } from "@/components/character";
 import { haptics } from "@/lib/native/haptics";
 import { formatMessage } from "@/lib/i18n/format";
@@ -14,10 +13,14 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { Step } from "../../_components/step";
+import { useAttempts } from "../../_components/use-attempts";
 import { useFlow } from "../../_components/flow-state";
 import { finishSignIn } from "./finish-sign-in";
+import { sendCode, verifyCode } from "./one-time-code";
 
 const RESEND_AFTER_MS = 30_000;
+const CODE_LENGTH = 6;
+const SLOTS = Array.from({ length: CODE_LENGTH }, (_, index) => index);
 
 type Strings = {
   title: string;
@@ -39,24 +42,30 @@ export function CodeStep({
   locale: Locale;
 }) {
   const router = useRouter();
-  const { flow, update } = useFlow();
+  const { flow, restored, update } = useFlow();
+  const beginAttempt = useAttempts();
   const { say, oops } = useCharacter();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [canResend, setCanResend] = useState(false);
   const [pending, startTransition] = useTransition();
+  const codeInput = useRef<HTMLInputElement>(null);
 
   const { channel, identifier, display } = flow;
 
   useEffect(() => {
-    if (!identifier) router.replace("/sign-in");
-  }, [identifier, router]);
+    if (restored && !identifier) router.replace("/sign-in");
+  }, [restored, identifier, router]);
 
   useEffect(() => {
     const timer = setTimeout(() => setCanResend(true), RESEND_AFTER_MS);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => {
+    if (error && !pending) codeInput.current?.focus();
+  }, [error, pending]);
 
   if (!identifier || !channel) return <Step title={strings.title} />;
 
@@ -70,20 +79,16 @@ export function CodeStep({
 
   const verify = (value: string) => {
     setError(null);
+    const signal = beginAttempt();
     startTransition(async () => {
-      const { error: verifyError } =
-        channel === "email"
-          ? await authClient.signIn.emailOtp({ email: identifier, otp: value })
-          : await authClient.phoneNumber.verify({
-              phoneNumber: identifier,
-              code: value,
-            });
+      const failure = await verifyCode({ channel, identifier }, value, signal);
+      if (signal.aborted) return;
 
-      if (verifyError) {
+      if (failure) {
         return failWith(
-          verifyError.status === 429
+          failure.status === 429
             ? "rateLimited"
-            : verifyError.status === 400
+            : failure.status === 400
               ? "invalid"
               : "generic",
         );
@@ -99,18 +104,14 @@ export function CodeStep({
   const resend = () => {
     setCanResend(false);
     setError(null);
+    const signal = beginAttempt();
     startTransition(async () => {
-      const { error: sendError } =
-        channel === "email"
-          ? await authClient.emailOtp.sendVerificationOtp({
-              email: identifier,
-              type: "sign-in",
-            })
-          : await authClient.phoneNumber.sendOtp({ phoneNumber: identifier });
-      // Scheduled before the failure return: a failed send must not leave the
-      // button disabled for the rest of the page's life.
+      const failure = await sendCode({ channel, identifier }, signal);
+      // Scheduled before any return: a failed or abandoned send must not leave
+      // the button disabled for the rest of the page's life.
       setTimeout(() => setCanResend(true), RESEND_AFTER_MS);
-      if (sendError) return failWith("generic");
+      if (signal.aborted) return;
+      if (failure) return failWith("generic");
       setNotice(strings.resent);
     });
   };
@@ -151,14 +152,17 @@ export function CodeStep({
           {strings.label}
         </label>
         <InputOTP
+          ref={codeInput}
           id="code"
-          maxLength={6}
+          maxLength={CODE_LENGTH}
           value={code}
           disabled={pending}
           onChange={(next) => {
             setError(null);
             setCode(next);
-            if (next.length === 6) verify(next);
+            if (next.length < CODE_LENGTH) return;
+            codeInput.current?.blur();
+            verify(next);
           }}
           autoFocus
           // Explicit although input-otp already defaults to both: SMS
@@ -171,7 +175,7 @@ export function CodeStep({
           aria-describedby={error ? "code-error" : undefined}
         >
           <InputOTPGroup className="gap-2">
-            {[0, 1, 2, 3, 4, 5].map((index) => (
+            {SLOTS.map((index) => (
               <InputOTPSlot
                 key={index}
                 index={index}
