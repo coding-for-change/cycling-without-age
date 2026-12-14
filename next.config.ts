@@ -6,8 +6,6 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["prom-client", "@sentry/core"],
   outputFileTracingExcludes: {
     "*": [
-      "decrypted.json",
-      "dump.yml",
       "Dockerfile",
       "docs/**/*",
       "docs-internal/**/*",

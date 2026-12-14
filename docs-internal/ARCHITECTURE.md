@@ -27,8 +27,9 @@ You must strictly adhere to these four layers. Imports may only flow downward.
 
 - **Role**: Runs domain events off the request path. A boundary layer like `actions.ts`:
   no session, no HTTP, calls Use Cases and Facades but never Services.
-- **Law**: Ships in the same Docker image as the app, started with `node worker.js`
-  instead of `node server.js`. Never runs inside the Next.js server process.
+- **Law**: Ships in the same Docker image as the app, started with `worker.js` instead of
+  `server.js` (the command is in infra-v2's compose template; transcoding has its own image,
+  see "Worker role split"). Never runs inside the Next.js server process.
 
 Business writes announce themselves by emitting a domain event inside their own
 transaction (`lib/events`, the transactional outbox), and listeners registered in
@@ -924,8 +925,8 @@ and keeps the token only if the code's `sub` is the signed-in user's Apple ID.
 
 better-auth's web redirect with the Services ID stays configured on the server, though no screen
 starts it: Apple answers with a `form_post` from `https://appleid.apple.com` (hence the
-`trustedOrigins` entry and the Caddy `log_skip` for the callback, whose query carries the name and
-email), and better-auth stores the refresh token on the `account` row itself. Offering Apple on
+`trustedOrigins` entry; the callback's query carries the name and email, so the proxy in
+infra-v2 must keep it out of its access log), and better-auth stores the refresh token on the `account` row itself. Offering Apple on
 the website again is only a matter of showing the button there.
 
 Apple requires a deleted account's tokens to be revoked. `deleteAccount` calls
@@ -1926,8 +1927,9 @@ CRC32 on presigned `UploadPart` URLs is something a browser PUT cannot satisfy.
 `WORKER_ROLE` (`events` · `media` · `all`, default `all`) decides which queues a worker
 process consumes. Production runs two containers from two images: `worker`
 (`WORKER_ROLE=events`, the app image) and `media-worker` (`WORKER_ROLE=media`, the
-`media-worker` Docker target with a pinned static ffmpeg/ffprobe, `cpus: 2`,
-`mem_limit: 1536m`, a scratch volume, concurrency 1, 5-minute lock). A transcode can take
+`media-worker` Docker target with a pinned static ffmpeg/ffprobe, concurrency 1, 5-minute
+lock; its CPU and memory limits and the scratch volume are set in infra-v2, role
+`cycling_without_age`). A transcode can take
 minutes of CPU; on its own container it can neither starve mail and push delivery nor the
 web app. Only the events role registers the maintenance schedulers and the queue gauges.
 Local development runs `all`, using the ffmpeg on `PATH` (`FFMPEG_PATH`/`FFPROBE_PATH`).

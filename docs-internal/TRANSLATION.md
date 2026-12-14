@@ -50,7 +50,8 @@ app can't use, such as broken ICU, a deleted placeholder or a missing plural for
 Tolgee and re-run the job. GitHub doesn't start the CI workflow for PRs a bot opens, which is
 why the pull job runs the checks itself.
 
-The workflow reads `TOLGEE_API_KEY` from the vault: a project API key with the `translations.view`,
+The workflow reads the repo secret `TOLGEE_API_KEY`, which infra-v2 sets from its vault
+(`github_repo_secrets`): a project API key with the `translations.view`,
 `translations.edit`, `keys.edit` and `keys.delete` scopes. Only the sync workflow gets this key;
 it never leaves GitHub Actions.
 
@@ -69,9 +70,9 @@ For someone who edits texts directly on the site:
 1. Translator mode needs a non-production deployment. The **Deploy Feature Branch** workflow
    that offered it was removed with the move to infra-v2, so there is no one-click way to start
    one at the moment. Such a build gets
-   `NEXT_PUBLIC_TRANSLATOR_MODE=1`, and the server gets `TOLGEE_READ_KEY` / `TOLGEE_PROJECT_ID`
-   from the vault. `TOLGEE_READ_KEY` is a separate project API key with only `translations.view`,
-   because it sits in plain text in the feature server's `.env`. The deploy fails if it's missing.
+   `NEXT_PUBLIC_TRANSLATOR_MODE=1`, and the server needs `TOLGEE_READ_KEY` / `TOLGEE_PROJECT_ID`
+   in its runtime environment. `TOLGEE_READ_KEY` is a separate project API key with only
+   `translations.view`. infra-v2 passes neither to production, and should not.
 2. The translator installs the **Tolgee Tools** extension (Chrome or Firefox), opens the feature
    URL, and enters their own personal API key in the extension.
 3. They hold **Alt** (⌥ on a Mac), move the mouse over a text and click it. The first Alt press

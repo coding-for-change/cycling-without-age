@@ -6,11 +6,12 @@ name: Deploy
 # previous slot). The server side (compose file, runtime secrets, Redis, Caddy) lives in
 # infra-v2, role `cycling_without_age`.
 #
-# Secrets:
-#   - .config/secrets.yml (inline vault, repo secret ANSIBLE_VAULT_PASSWORD): only the
-#     build-time keys in BUILD_KEYS. Runtime secrets are in infra-v2's vault.
+# Secrets (this repo keeps no vault, infra-v2 sets all of them with its `github` role):
+#   - repo secret SENTRY_AUTH_TOKEN: source map upload and the Sentry release. The build and
+#     the deploy work without it, only the Sentry steps are skipped.
 #   - org secrets REGISTRY_*, DEPLOY_APP_ID, DEPLOY_APP_PRIVATE_KEY (this repo is in
 #     `github_secret_repos` of infra-v2)
+# Runtime secrets are in infra-v2's vault and never reach this workflow.
 #
 # This repo is public and may not call a workflow of the private infra-v2, so the deploy
 # job starts infra-v2's deploy-dispatch.yml through the API and waits for it. The deploy
@@ -31,9 +32,11 @@ concurrency:
 env:
   # The Docker registry of the infrastructure, the same for every project
   REGISTRY: docker-registry.codingforchange.com
-  # Keys read out of .config/secrets.yml, all masked in the logs
-  BUILD_KEYS: >-
-    NEXT_PUBLIC_MAPBOX_TOKEN SENTRY_AUTH_TOKEN NEXT_PUBLIC_SENTRY_DSN
+  # Both end up in the browser bundle, so they are public by design
+  NEXT_PUBLIC_MAPBOX_TOKEN: pk.eyJ1IjoiamFrb2IxMjM0NSIsImEiOiJjbTRteXdvNDMwMnJvMnhzbjBwYjUwZW9tIn0.3U6S6cChqBvHTm24ZWlRtg
+  NEXT_PUBLIC_SENTRY_DSN: https://6992f14a0a7d48f4d0f6f990834a92aa@o4508716582764544.ingest.us.sentry.io/4512120678580224
+  # Origin of /videos/welcome-*.mp4. Empty: the app serves them from its own public/ folder
+  NEXT_PUBLIC_MEDIA_URL: ""
   SENTRY_ORG: codingforchange
   SENTRY_PROJECT: cycling-without-age
   APP_URL: https://cwa.codingforchange.com
@@ -51,44 +54,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Decrypt the build secrets
+      # Job-level `if` cannot read secrets, so the Sentry steps and the sentry job go by this
+      - name: Check for the Sentry token
         id: secrets
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
-          if ! command -v ansible-playbook &> /dev/null; then
-            pipx install ansible-core
-          fi
-          SECRETS_DIR="$RUNNER_TEMP/secrets"
-          mkdir -p "$SECRETS_DIR" && chmod 700 "$SECRETS_DIR"
-          echo "SECRETS_DIR=$SECRETS_DIR" >> "$GITHUB_ENV"
-          echo "${{ secrets.ANSIBLE_VAULT_PASSWORD }}" > "$SECRETS_DIR/.vault_pass"
-
-          # The file uses inline !vault tags rather than full-file encryption, so a tiny
-          # playbook parses it.
-          cat << EOF > "$SECRETS_DIR/dump.yml"
-          - hosts: localhost
-            gather_facts: false
-            vars_files:
-              - $GITHUB_WORKSPACE/.config/secrets.yml
-            tasks:
-              - copy:
-                  content: "{{ vars | to_nice_json }}"
-                  dest: $SECRETS_DIR/decrypted.json
-          EOF
-          ansible-playbook "$SECRETS_DIR/dump.yml" --vault-password-file "$SECRETS_DIR/.vault_pass"
-
-          # Keep only the build keys, so nothing else from the vault is on the runner
-          jq --arg keys "$BUILD_KEYS" '. as $all | reduce ($keys | split(" ")[] | select(. != "")) as $k ({}; .[$k] = ($all[$k] // ""))' \
-            "$SECRETS_DIR/decrypted.json" > "$SECRETS_DIR/build.json"
-          rm -f "$SECRETS_DIR/decrypted.json" "$SECRETS_DIR/.vault_pass"
-
-          # Register the values with GitHub Actions to mask them in the (public) logs
-          for key in $BUILD_KEYS; do
-            value=$(jq -r --arg k "$key" '.[$k]' "$SECRETS_DIR/build.json")
-            while IFS= read -r line; do
-              if [ -n "$line" ]; then echo "::add-mask::$line"; fi
-            done <<< "$value"
-          done
-          if [ -n "$(jq -r '.SENTRY_AUTH_TOKEN' "$SECRETS_DIR/build.json")" ]; then
+          if [ -n "$SENTRY_AUTH_TOKEN" ]; then
             echo "has_sentry_token=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_sentry_token=false" >> "$GITHUB_OUTPUT"
@@ -103,9 +75,9 @@ jobs:
       - name: Create Sentry release
         if: steps.secrets.outputs.has_sentry_token == 'true'
         continue-on-error: true
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
-          SENTRY_AUTH_TOKEN="$(jq -r '.SENTRY_AUTH_TOKEN' "$SECRETS_DIR/build.json")"
-          export SENTRY_AUTH_TOKEN
           sentry release create "$SENTRY_ORG/${{ github.sha }}" --project cycling-without-age,cwa-worker
           sentry release set-commits "$SENTRY_ORG/${{ github.sha }}" --auto
 
@@ -124,17 +96,17 @@ jobs:
 
       # Tag = commit sha only. No `latest`: the nightly prune deletes by digest and would
       # take the running image's manifest with it. The image names must match what the
-      # infra-v2 role (cycling_without_age) pulls: localhost:5000/cwa and localhost:5000/cwa-media-worker, both
-      # with the same tag.
+      # infra-v2 role (cycling_without_age) pulls: cwa and cwa-media-worker, both with the
+      # same tag.
       - name: Build and push the images
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
-          SENTRY_AUTH_TOKEN="$(jq -r '.SENTRY_AUTH_TOKEN' "$SECRETS_DIR/build.json")"
-          export SENTRY_AUTH_TOKEN
-
           BUILD_ARGS=(
             --build-arg NEXT_PUBLIC_APP_URL="$APP_URL"
-            --build-arg NEXT_PUBLIC_MAPBOX_TOKEN="$(jq -r '.NEXT_PUBLIC_MAPBOX_TOKEN' "$SECRETS_DIR/build.json")"
-            --build-arg NEXT_PUBLIC_SENTRY_DSN="$(jq -r '.NEXT_PUBLIC_SENTRY_DSN' "$SECRETS_DIR/build.json")"
+            --build-arg NEXT_PUBLIC_MAPBOX_TOKEN="$NEXT_PUBLIC_MAPBOX_TOKEN"
+            --build-arg NEXT_PUBLIC_MEDIA_URL="$NEXT_PUBLIC_MEDIA_URL"
+            --build-arg NEXT_PUBLIC_SENTRY_DSN="$NEXT_PUBLIC_SENTRY_DSN"
             --build-arg NEXT_PUBLIC_SENTRY_ENVIRONMENT=production
             --build-arg SENTRY_RELEASE=${{ github.sha }}
             --build-arg SENTRY_ORG="$SENTRY_ORG"
@@ -160,10 +132,6 @@ jobs:
             -t "$REGISTRY/cwa-media-worker:${{ github.sha }}" \
             --push \
             .
-
-      - name: Clean up the secrets
-        if: always()
-        run: rm -rf "$RUNNER_TEMP/secrets"
 
   deploy:
     name: Deploy
@@ -215,8 +183,6 @@ jobs:
           echo "Result: ${STATE#* }" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "${STATE#* }" = success ]
 
-  # The Sentry token is in the vault file, so the job decrypts it again (job outputs cannot
-  # carry secrets).
   sentry:
     name: Finalize the Sentry release
     needs: [build, deploy]
@@ -224,32 +190,10 @@ jobs:
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
       - name: Finalize and mark the deploy
+        env:
+          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
         run: |
-          if ! command -v ansible-playbook &> /dev/null; then
-            pipx install ansible-core
-          fi
-          SECRETS_DIR="$RUNNER_TEMP/secrets"
-          mkdir -p "$SECRETS_DIR" && chmod 700 "$SECRETS_DIR"
-          echo "${{ secrets.ANSIBLE_VAULT_PASSWORD }}" > "$SECRETS_DIR/.vault_pass"
-          cat << EOF > "$SECRETS_DIR/dump.yml"
-          - hosts: localhost
-            gather_facts: false
-            vars_files:
-              - $GITHUB_WORKSPACE/.config/secrets.yml
-            tasks:
-              - copy:
-                  content: "{{ {'t': SENTRY_AUTH_TOKEN} | to_json }}"
-                  dest: $SECRETS_DIR/token.json
-          EOF
-          ansible-playbook "$SECRETS_DIR/dump.yml" --vault-password-file "$SECRETS_DIR/.vault_pass" > /dev/null
-          SENTRY_AUTH_TOKEN=$(jq -r .t "$SECRETS_DIR/token.json")
-          rm -rf "$SECRETS_DIR"
-          echo "::add-mask::$SENTRY_AUTH_TOKEN"
-          export SENTRY_AUTH_TOKEN
           curl https://cli.sentry.dev/install -fsS | bash -s -- --version 0.45.0
           export PATH="$HOME/.local/bin:$PATH"
           sentry release finalize "$SENTRY_ORG/${{ github.sha }}"

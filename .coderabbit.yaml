@@ -108,8 +108,9 @@ reviews:
         browser. Flag: a select/include or return value carrying Passkey,
         Account, Session, Verification, Device tokens, or other users' email,
         phone or address past the facade; `process.env.*` read in a Client
-        Component; a secret named `NEXT_PUBLIC_*` (today only APP_URL,
-        MAPBOX_TOKEN and the store URLs are public on purpose); raw error
+        Component; a secret named `NEXT_PUBLIC_*` (public on purpose today: APP_URL,
+        MAPBOX_TOKEN, MEDIA_URL, the store URLs, SENTRY_* and TOLGEE_PROJECT_ID /
+        TRANSLATOR_MODE); raw error
         messages, stack traces or Prisma errors returned to the client
         instead of a coded result.
 
@@ -190,20 +191,22 @@ reviews:
         with it. Flag PII added to a model without a reason in the PR.
 
     # ------------------------------------------------------- CI, deploy, infra --
-    - path: "{.github/**,Dockerfile,docker-compose*.yml,.config/**,scripts/**,.husky/**}"
+    - path: "{.github/**,Dockerfile,docker-compose*.yml,scripts/**,.husky/**}"
       instructions: |
         - Workflows: flag `pull_request_target`, a third-party action pinned to
           a tag instead of a SHA, `${{ github.event.* }}` or other untrusted
           text interpolated into `run:`, a secret echoed or written to a file
-          that outlives the step, a job with no `permissions:` block, and any
-          new host key acceptance at deploy time.
+          that outlives the step, a job with no `permissions:` block, and a
+          runtime secret added here: those belong in infra-v2's vault, this
+          repo only reads build-time secrets that infra-v2 sets on GitHub.
         - Dockerfile: running as root, a secret in a build ARG or ENV
-          (anything not NEXT_PUBLIC_* is baked into the image), copying .env
-          or .vault_pass, dropping `npm ci`.
-        - Compose and Caddy: a port bound to 0.0.0.0 instead of 127.0.0.1,
-          Redis or the worker exposed, a removed healthcheck, the worker
-          running migrations alongside the app.
-        - .config/secrets.yml: every value is a `!vault` tag. Flag plaintext.
+          (anything not NEXT_PUBLIC_* is baked into the image), copying .env,
+          dropping `npm ci`.
+        - docker-compose.yml is the local dev stack only. The production
+          compose file, Caddy and the runtime secrets live in infra-v2 (role
+          `cycling_without_age`). Flag a change that relies on a new env var,
+          port, health path or start command without saying that infra-v2
+          needs the matching change.
 
     # ----------------------------------------------------------------- native --
     - path: "{ios/**,android/**,capacitor.config.ts,src/lib/native/**}"

@@ -12,9 +12,7 @@ android
 native
 assets
 capacitor.config.ts
-.vault_pass
 .cursor
-.config
 .claude
 .playwright-mcp
 .github
@@ -24,8 +22,6 @@ ios
 docs-internal
 *.log
 tsconfig.tsbuildinfo
-decrypted.json
-dump.yml
 Dockerfile
 scripts
 !scripts/docker-runtime-deps.mjs

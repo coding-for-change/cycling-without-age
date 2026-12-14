@@ -86,11 +86,13 @@ export function WelcomeCarousel({
               {}
               {index === 0 && videoDrivesStory ? (
                 <span
+                  key="video"
                   ref={videoBar}
                   className="block h-full origin-left scale-x-0 rounded-full bg-ink"
                 />
               ) : (
                 <span
+                  key="fill"
                   data-filled={index <= current}
                   className="block h-full origin-left scale-x-0 rounded-full bg-ink data-[filled=true]:scale-x-100"
                 />

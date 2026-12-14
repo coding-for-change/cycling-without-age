@@ -33,6 +33,21 @@ Notifications and anything else driven by a domain event only happen while the w
 
 A pre-commit hook (husky + lint-staged) formats staged files with Prettier.
 
+## Deployment and secrets
+
+A push to `main` builds the images `cwa` and `cwa-media-worker` and asks
+[infra-v2](https://github.com/coding-for-change/infra-v2) to deploy them
+([deploy.yml](.github/workflows/deploy.yml)). Everything on the server belongs to infra-v2's role
+`cycling_without_age`: the compose file, Caddy, Redis and every runtime secret. This repo holds
+no secrets.
+
+- A new runtime variable is added in infra-v2 (`vars/main.yml` of the role, plus a vault entry if
+  it is secret) and takes effect with the next deploy.
+- A `NEXT_PUBLIC_*` variable is fixed at build time: add an `ARG` to the [Dockerfile](Dockerfile)
+  and a `--build-arg` to `deploy.yml`.
+- The two secrets the workflows read (`SENTRY_AUTH_TOKEN`, `TOLGEE_API_KEY`) are set on GitHub by
+  infra-v2 (`github_repo_secrets`).
+
 ## Native apps (iOS / Android)
 
 `ios/` and `android/` are thin [Capacitor](https://capacitorjs.com) shells: the WebView loads the
