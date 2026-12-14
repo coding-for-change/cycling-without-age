@@ -92,7 +92,7 @@ describe("rescheduleRide", () => {
     const order: string[] = [];
     submit.mockImplementation(async () => {
       order.push("submit");
-      return { id: "request-1", rideId: "ride-2" };
+      return { id: "request-1", rideId: null };
     });
     cancelSeat.mockImplementation(async (_ride, passengerId) => {
       order.push(`cancel:${passengerId}`);
@@ -103,6 +103,25 @@ describe("rescheduleRide", () => {
 
     expect(order).toEqual(["submit", "cancel:mother"]);
     expect(cancelSeat).toHaveBeenCalledWith("ride-1", "mother", CARER, NOW);
+    expect(result).toEqual({
+      id: "request-1",
+      rideId: null,
+      oldSeatsKept: false,
+    });
+  });
+
+  it("hands the held seats to the new ride's write, and gives none up after it", async () => {
+    submit.mockResolvedValue({ id: "request-1", rideId: "ride-2" });
+    const result = await rescheduleRide("ride-1", INPUT, CARER, NOW);
+    expect(submit).toHaveBeenCalledWith(
+      INPUT,
+      CARER,
+      NOW,
+      expect.objectContaining({
+        releaseSeats: { rideId: "ride-1", passengerIds: ["mother"] },
+      }),
+    );
+    expect(cancelSeat).not.toHaveBeenCalled();
     expect(result).toEqual({
       id: "request-1",
       rideId: "ride-2",
@@ -117,6 +136,7 @@ describe("rescheduleRide", () => {
     await rescheduleRide("ride-1", INPUT, CARER, NOW);
     expect(submit).toHaveBeenCalledWith(INPUT, CARER, NOW, {
       replacesRideIds: ["ride-1", "ride-1-back"],
+      releaseSeats: { rideId: "ride-1", passengerIds: ["mother"] },
     });
   });
 

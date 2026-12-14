@@ -2908,6 +2908,7 @@
           "rateLimited": "That was a lot at once. Please wait a moment and try again.",
           "rideClosed": "This event isn't taking bookings anymore.",
           "rideFull": "This event filled up in the meantime. We're sorry.",
+          "riderBooked": "This rider is already booked on a ride at that time.",
           "riderNotInChapter": "This rider rides with another chapter.",
           "unknownPassenger": "That rider isn't one you book for.",
           "unknownRide": "This event isn't available anymore."
@@ -3246,6 +3247,7 @@
       "errors": {
         "notAssigned": "You're not on this ride anymore.",
         "notPilot": "Only pilots of this chapter can sign up.",
+        "pilotBooked": "You're already on another ride at that time.",
         "pilotNotReady": "Finish your training first, then you can sign up.",
         "rateLimited": "That was a lot at once. Wait a moment and try again.",
         "rideClosed": "This ride isn't open anymore.",
@@ -3607,12 +3609,14 @@
       "otherLegScheduled": "The other half of this round trip is still going ahead. Cancel it first, or keep this ride.",
       "partOfRoundTrip": "This ride is one leg of a round trip, so it stays a functional ride.",
       "photosEventOnly": "Only event rides have photos.",
+      "pilotBooked": "This pilot is already on a ride at that time.",
       "pilotsFull": "This ride has all the pilots it needs.",
       "pleasureLimit": "A pleasure ride takes at most 2 passengers, 1 trishaw and 1 pilot.",
       "rateLimited": "Too many requests. Wait a moment and try again.",
       "rideClosed": "This ride is no longer going ahead, so it can't be changed.",
       "rideFull": "This ride is full.",
       "rideNotCancelled": "Cancel the ride before you delete it.",
+      "riderBooked": "This passenger is already on a ride at that time.",
       "riderNotInChapter": "This passenger belongs to another chapter.",
       "rosterChanged": "Someone else changed the riders in the meantime. Reload and try again.",
       "titleRequired": "Give the event ride a title.",
@@ -3762,6 +3766,7 @@
       "search": "Type a time"
     },
     "people": {
+      "busy": "Already on a ride at this time",
       "count": "{count} / {max}",
       "full": "That's the most this ride takes ({max}).",
       "search": "Search by name",

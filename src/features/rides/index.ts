@@ -13,6 +13,7 @@ export type {
   RideCalendarRow,
   RideFeedRow,
   RideScope,
+  SeatRelease,
   TrishawRideRow,
 } from "./facade";
 export * from "./schemas";

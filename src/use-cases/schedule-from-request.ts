@@ -6,6 +6,7 @@ import {
   rideInput,
   rides,
   type ScheduleRideData,
+  type SeatRelease,
 } from "@/features/rides";
 import { DomainError } from "@/lib/domain-error";
 import { scheduleRideAt } from "./schedule-ride";
@@ -71,9 +72,16 @@ export async function scheduleFromRequest(
  * a ride when a trishaw that takes its riders is free for the window. The
  * bikes are picked under their locks inside the ride's own write, never
  * checked first and booked after. `null` when nothing is free, so the request
- * stays on the list for an admin.
+ * stays on the list for an admin. A request that moves a ride hands the old
+ * seats to the ride's write (`releaseSeats`), so they go only if it is booked.
  */
-export async function scheduleAutomatically(requestId: string) {
+export async function scheduleAutomatically(
+  requestId: string,
+  {
+    replacesRideIds = [],
+    releaseSeats = null,
+  }: { replacesRideIds?: string[]; releaseSeats?: SeatRelease | null } = {},
+) {
   const request = await rideRequests.requirePending(requestId);
   const riders = ridersOf(request);
   if (!riders.length) return null;
@@ -132,6 +140,8 @@ export async function scheduleAutomatically(requestId: string) {
         opensForSignUp: settings.pilotsMaySelfAssign,
         requestId,
         pickTrishaws: { candidates, count: 1 },
+        replacesRideIds,
+        releaseSeats,
       }),
     );
   } catch (error) {

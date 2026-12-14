@@ -74,6 +74,7 @@ import {
 import { LazyRideMap } from "@/features/rides/components/ride-map-lazy";
 import { ridePhotoUpload } from "@/features/rides/components/ride-photo-upload";
 import type { TrishawOption } from "@/features/rides/components/trishaw-options";
+import { withBusy } from "@/features/rides/components/busy-choices";
 import {
   WhenField,
   type WhenFieldStrings,
@@ -137,6 +138,10 @@ export type ScheduleChapter = {
 };
 
 type CrewMember = PersonOption & { chapterId: string };
+
+type BusyCrew = { pilots: Set<string>; passengers: Set<string> };
+
+const NOBODY_BUSY: BusyCrew = { pilots: new Set(), passengers: new Set() };
 
 export type RequestPrefill = {
   id: string;
@@ -348,6 +353,7 @@ function ScheduleRideSheet({
   const [fetched, setFetched] = useState<{
     key: string;
     options: TrishawOption[] | null;
+    busy: BusyCrew | null;
   } | null>(null);
   const [routed, setRouted] = useState<{
     key: string;
@@ -378,7 +384,13 @@ function ScheduleRideSheet({
       );
       if (!live) return;
       const options = result?.ok ? result.options : null;
-      setFetched({ key: lookupKey, options });
+      const busy = result?.ok
+        ? {
+            pilots: new Set(result.busyPilotIds),
+            passengers: new Set(result.busyPassengerIds),
+          }
+        : null;
+      setFetched({ key: lookupKey, options, busy });
       if (!options) return;
       setKnown(options);
       const free = options
@@ -431,6 +443,7 @@ function ScheduleRideSheet({
 
   const loading = fetched?.key !== lookupKey;
   const options = fetched?.options;
+  const busy = (loading ? null : fetched?.busy) ?? NOBODY_BUSY;
   const free = new Set(
     (options ?? [])
       .filter((option) => option.blocked === null)
@@ -978,6 +991,8 @@ function ScheduleRideSheet({
                   ids: request?.passengerIds ?? [],
                   hint: requestStrings.requestedRider,
                 }}
+                busy={busy}
+                busyHint={people.busy}
                 passengerIds={passengerIds}
                 onPassengers={setPassengerIds}
                 pilotIds={pilotIds}
@@ -1359,6 +1374,8 @@ function CrewRows({
   crew,
   chapterId,
   requested,
+  busy,
+  busyHint,
   passengerIds,
   onPassengers,
   pilotIds,
@@ -1372,6 +1389,8 @@ function CrewRows({
   crew: Promise<ScheduleCrew>;
   chapterId: string;
   requested: { ids: string[]; hint: string };
+  busy: BusyCrew;
+  busyHint: string;
   passengerIds: string[];
   onPassengers: (ids: string[]) => void;
   pilotIds: string[];
@@ -1390,10 +1409,15 @@ function CrewRows({
     <>
       <FieldRow label={passengerStrings.label}>
         <PeoplePicker
-          options={ofChapter(passengers).map((person) =>
-            requested.ids.includes(person.id)
-              ? { ...person, disabled: true, hint: requested.hint }
-              : person,
+          options={withBusy(
+            ofChapter(passengers).map((person) =>
+              requested.ids.includes(person.id)
+                ? { ...person, disabled: true, hint: requested.hint }
+                : person,
+            ),
+            busy.passengers,
+            busyHint,
+            passengerIds.filter((id) => !requested.ids.includes(id)),
           )}
           value={passengerIds}
           onChange={(ids) =>
@@ -1406,7 +1430,7 @@ function CrewRows({
       </FieldRow>
       <FieldRow label={pilotStrings.label}>
         <PeoplePicker
-          options={ofChapter(pilots)}
+          options={withBusy(ofChapter(pilots), busy.pilots, busyHint, pilotIds)}
           value={pilotIds}
           onChange={onPilots}
           strings={pilotStrings}

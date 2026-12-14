@@ -58,6 +58,12 @@ import {
   findLatestRideForPilot,
   findPastRidesForList,
   findReservations,
+  findBusyCrewOfChapter,
+  findPilotCommitments,
+  findPilotWindowsBetween,
+  findRiderCommitments,
+  lockPilots,
+  lockRiders,
   findUpcomingRidesForList,
   findFinishableRideForPilot,
   findRideById,
@@ -545,6 +551,19 @@ export const bookedTrishawIds = async (
     ),
   );
 
+export async function busyCrewIds(
+  chapterId: string,
+  windows: { startsAt: Date; endsAt: Date }[],
+  exceptRideIds: string[] = [],
+) {
+  const { userIds, passengerIds } = await findBusyCrewOfChapter(
+    chapterId,
+    windows,
+    exceptRideIds,
+  );
+  return { pilotIds: new Set(userIds), passengerIds: new Set(passengerIds) };
+}
+
 type Actor = string | null;
 type RidePair = Extract<DomainEvent, { type: "ride.cancelled" }>["pair"];
 type Tx = Prisma.TransactionClient;
@@ -609,6 +628,12 @@ type RosterEntry = RideDetailRow["roster"][number];
 const seatedOn = (ride: { roster: RosterEntry[] }) =>
   ride.roster.filter((entry) => entry.attendance !== "cancelled");
 
+const riderIdsOn = (ride: RideDetailRow) =>
+  seatedOn(ride).flatMap(({ passenger }) => (passenger ? [passenger.id] : []));
+
+const pilotIdsOn = (ride: RideDetailRow) =>
+  ride.assignments.map((assignment) => assignment.user.id);
+
 const entryOf = (ride: RideDetailRow, passengerId: string) =>
   ride.roster.find(({ passenger }) => passenger?.id === passengerId);
 
@@ -662,6 +687,13 @@ async function requireScheduled(id: string, tx: Tx) {
 /** Trishaws a ride may take, and how many of them it needs. */
 export type TrishawPick = { candidates: string[]; count: number };
 
+/** The seats a new ride takes over: given up on the old ride as it is booked. */
+export type SeatRelease = {
+  rideId: string;
+  passengerIds: string[];
+  actorUserId: string;
+};
+
 /**
  * Picks free trishaws while holding their locks, so a ride scheduled without
  * an admin choosing the bikes can never take one another write is booking.
@@ -696,6 +728,39 @@ async function reserveOrRefuse(
   if (conflicts.length) throw new DomainError("trishawReserved");
 }
 
+type Window = { startsAt: Date; endsAt: Date };
+type Seating = {
+  pilotIds?: string[];
+  passengerIds?: string[];
+  windows: Window[];
+};
+
+async function refuseDoubleBooking(
+  tx: Tx,
+  seatings: Seating[],
+  exceptRideIds: string[] = [],
+) {
+  await lockPilots(
+    tx,
+    seatings.flatMap(({ pilotIds = [] }) => pilotIds),
+  );
+  await lockRiders(
+    tx,
+    seatings.flatMap(({ passengerIds = [] }) => passengerIds),
+  );
+  for (const { pilotIds = [], passengerIds = [], windows } of seatings) {
+    if (
+      (await findPilotCommitments(pilotIds, windows, exceptRideIds, tx)).length
+    )
+      throw new DomainError("pilotBooked");
+    if (
+      (await findRiderCommitments(passengerIds, windows, exceptRideIds, tx))
+        .length
+    )
+      throw new DomainError("riderBooked");
+  }
+}
+
 /**
  * Scheduling commits the equipment: lifecycle phase 2C reserves the trishaw for
  * the ride's window, after which it is "no longer available to others". A
@@ -709,6 +774,11 @@ async function reserveOrRefuse(
  *
  * A round trip is two rows written together: both windows are checked under
  * the same lock, so the way there can never be booked without the way back.
+ *
+ * A ride that replaces another gives up the riders' seats on the old one in
+ * the same write: either the riders move, or nothing is written and the old
+ * seats stand. The old ride is locked first, as every write locks rides
+ * before trishaws.
  */
 export async function scheduleRide(
   input: RideData,
@@ -719,12 +789,16 @@ export async function scheduleRide(
     requestId = null,
     pickTrishaws = null,
     demandLeadHours = null,
+    replacesRideIds = [],
+    releaseSeats = null,
   }: {
     opensForSignUp?: boolean;
     staffingLeadHours?: number | null;
     requestId?: string | null;
     pickTrishaws?: TrishawPick | null;
     demandLeadHours?: number | null;
+    replacesRideIds?: string[];
+    releaseSeats?: SeatRelease | null;
   } = {},
 ) {
   const {
@@ -748,11 +822,26 @@ export async function scheduleRide(
   };
   return rideWrite(async (tx, emit) => {
     await requireRidePhotos(photoFileIds, actorUserId, null, tx);
+    if (releaseSeats)
+      for (const passengerId of releaseSeats.passengerIds)
+        await giveUpSeat(
+          tx,
+          emit,
+          releaseSeats.rideId,
+          passengerId,
+          releaseSeats.actorUserId,
+          now,
+        );
     const windows = [data, ...(returnLeg ? [returnLeg] : [])];
     const reserved = pickTrishaws
       ? await pickFreeUnderLock(tx, pickTrishaws, windows)
       : trishawIds;
     if (!pickTrishaws) await reserveOrRefuse(tx, trishawIds, windows);
+    await refuseDoubleBooking(
+      tx,
+      [{ pilotIds, passengerIds, windows }],
+      replacesRideIds,
+    );
 
     const ride = await insertRide(data, reserved, tx);
     await insertRideLogEntry(
@@ -998,6 +1087,15 @@ export async function rescheduleRide(
         [to],
         movingIds,
       );
+    await refuseDoubleBooking(
+      tx,
+      moves.map(({ leg, to }) => ({
+        pilotIds: pilotIdsOn(leg),
+        passengerIds: riderIdsOn(leg),
+        windows: [to],
+      })),
+      movingIds,
+    );
 
     let updated = null;
     const pairOf = (legId: string): RidePair =>
@@ -1358,6 +1456,11 @@ export async function assignVolunteer(
     const ride = await requireScheduled(rideId, tx);
     if (isAssigned(ride, userId, role)) return false;
     requireRoom(ride, "pilots", await pilotsOn(ride, tx));
+    await refuseDoubleBooking(
+      tx,
+      [{ pilotIds: [userId], windows: [ride] }],
+      [ride.id],
+    );
     const self = actorUserId === userId;
     await insertAssignment(
       { rideId, userId, role, assignedByUserId: self ? null : actorUserId },
@@ -1429,6 +1532,11 @@ export async function bookRider(
     if (isBooked(ride, passengerId)) return false;
     const seated = seatedOn(ride);
     requireRoom(ride, "passengers", seated.length);
+    await refuseDoubleBooking(
+      tx,
+      [{ passengerIds: [passengerId], windows: [ride] }],
+      [ride.id],
+    );
 
     const before = at === undefined ? undefined : seated[at];
     await takeSeat(
@@ -1738,6 +1846,12 @@ export async function listOpenRidesForPilot(
 ) {
   if (!chapterIds.length) return [];
   const until = new Date(now.getTime() + OPEN_RIDES_DAYS * DAY_MS);
+  const committed = await findPilotWindowsBetween(userId, now, until);
+  const free = (ride: OpenRideRow) =>
+    !committed.some(
+      (window) =>
+        window.startsAt < ride.endsAt && window.endsAt > ride.startsAt,
+    );
   const open: OpenRideRow[] = [];
   let after: RideCursor | undefined;
   while (open.length < OPEN_RIDES_ON_PAGE) {
@@ -1749,7 +1863,11 @@ export async function listOpenRidesForPilot(
       OPEN_RIDES_BATCH,
       after,
     );
-    open.push(...(await withPilotsOn(rows)).filter(stillNeedsPilots));
+    open.push(
+      ...(await withPilotsOn(rows)).filter(
+        (ride) => stillNeedsPilots(ride) && free(ride),
+      ),
+    );
     if (rows.length < OPEN_RIDES_BATCH) break;
     after = rows[rows.length - 1];
   }
@@ -1803,12 +1921,19 @@ export async function selfAssign(
     if ((await pilotsOn(ride, tx)) >= ride.requiredPilots)
       throw new DomainError("rideFullyStaffed");
     const other = await otherLegOf(ride, tx);
+    const legIds = [ride.id, ...(other ? [other.id] : [])];
+    await refuseDoubleBooking(
+      tx,
+      [{ pilotIds: [userId], windows: [ride] }],
+      legIds,
+    );
     const legs = [
       ride,
       ...(other &&
       other.startsAt > now &&
       !isAssigned(other, userId, "pilot") &&
-      (await pilotsOn(other, tx)) < other.requiredPilots
+      (await pilotsOn(other, tx)) < other.requiredPilots &&
+      !(await findPilotCommitments([userId], [other], legIds, tx)).length
         ? [other]
         : []),
     ];
@@ -2102,6 +2227,11 @@ export async function bookSeats(
       seatedOn(ride).length + fresh.length > ride.capacity
     )
       throw new DomainError("rideFull");
+    await refuseDoubleBooking(
+      tx,
+      [{ passengerIds: fresh, windows: [ride] }],
+      [ride.id],
+    );
     const refilled =
       seatedOn(ride).length === 0 &&
       ride.roster.some((entry) => entry.attendance === "cancelled");
@@ -2197,41 +2327,52 @@ export async function cancelSeat(
   actorUserId: string,
   now = new Date(),
 ) {
-  return rideWrite(async (tx, emit) => {
-    const ride = await requireScheduled(rideId, tx);
-    if (ride.startsAt <= now) throw new DomainError("rideClosed");
-    const legs = await seatLegs(ride, passengerId, now, tx);
-    if (!legs[0].entry) throw new DomainError("unknownPassenger");
-    const leaving = legs.filter(({ entry }) => entry?.attendance === "booked");
-    const leftEmpty = (leg: RideDetailRow) => seatedOn(leg).length === 1;
-    const oneMessage =
-      leaving.length === 2 &&
-      leftEmpty(leaving[0].leg) === leftEmpty(leaving[1].leg);
-    const leavingLegs = oneMessage ? leaving.map(({ leg }) => leg) : [];
-    for (const { leg, entry } of leaving) {
-      await updateRosterEntry(
-        entry!.id,
-        { attendance: "cancelled", cancelledAt: now },
-        tx,
-      );
-      await record(
-        tx,
-        emit,
-        leg,
-        actorUserId,
-        "seatCancelled",
-        { passengerId },
-        {
-          type: "ride.riderRemoved",
-          passengerId,
-          self: true,
-          rosterNowEmpty: leftEmpty(leg),
-          pair: pairOfLegs(leavingLegs, leg),
-        },
-      );
-    }
-    return leaving.length > 0;
-  });
+  return rideWrite((tx, emit) =>
+    giveUpSeat(tx, emit, rideId, passengerId, actorUserId, now),
+  );
+}
+
+async function giveUpSeat(
+  tx: Tx,
+  emit: Emit,
+  rideId: string,
+  passengerId: string,
+  actorUserId: string,
+  now: Date,
+) {
+  const ride = await requireScheduled(rideId, tx);
+  if (ride.startsAt <= now) throw new DomainError("rideClosed");
+  const legs = await seatLegs(ride, passengerId, now, tx);
+  if (!legs[0].entry) throw new DomainError("unknownPassenger");
+  const leaving = legs.filter(({ entry }) => entry?.attendance === "booked");
+  const leftEmpty = (leg: RideDetailRow) => seatedOn(leg).length === 1;
+  const oneMessage =
+    leaving.length === 2 &&
+    leftEmpty(leaving[0].leg) === leftEmpty(leaving[1].leg);
+  const leavingLegs = oneMessage ? leaving.map(({ leg }) => leg) : [];
+  for (const { leg, entry } of leaving) {
+    await updateRosterEntry(
+      entry!.id,
+      { attendance: "cancelled", cancelledAt: now },
+      tx,
+    );
+    await record(
+      tx,
+      emit,
+      leg,
+      actorUserId,
+      "seatCancelled",
+      { passengerId },
+      {
+        type: "ride.riderRemoved",
+        passengerId,
+        self: true,
+        rosterNowEmpty: leftEmpty(leg),
+        pair: pairOfLegs(leavingLegs, leg),
+      },
+    );
+  }
+  return leaving.length > 0;
 }
 
 /** Lifecycle 6B: a rider on the roster is marked as here, or not after all. */

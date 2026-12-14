@@ -215,6 +215,8 @@ beforeEach(() => {
   db.ride.update.mockResolvedValue(scheduled());
   db.ride.findMany.mockResolvedValue([]);
   db.rideTrishaw.findMany.mockResolvedValue([]);
+  db.rideAssignment.findMany.mockResolvedValue([]);
+  db.rideRosterEntry.findMany.mockResolvedValue([]);
   db.rideLogEntry.create.mockResolvedValue({ id: "log-1" });
   db.$queryRaw.mockResolvedValue([]);
 });
@@ -4527,5 +4529,369 @@ describe("a rider's account on a ride", () => {
     db.ride.findFirst.mockResolvedValue(ride("booked"));
     const seen = await rides.getRideForPassengers("ride-1", ["passenger-1"]);
     expect(seen?.assignments[0].user.phoneNumber).toBe("+49 1");
+  });
+});
+
+describe("a person on two rides at once", () => {
+  const BEFORE = new Date("2026-09-01T08:00:00Z");
+  const pilot = (id: string) => ({ role: "pilot", user: { id } });
+  const elsewhere = { rideId: "ride-elsewhere" };
+  const pilotBusy = () =>
+    db.rideAssignment.findMany.mockResolvedValue([
+      { userId: "pilot-1", ...elsewhere },
+    ]);
+  const riderBusy = () =>
+    db.rideRosterEntry.findMany.mockResolvedValue([
+      { passengerId: "passenger-1", ...elsewhere },
+    ]);
+  const commitmentsAsked = (mock: jest.Mock) => mock.mock.calls[0][0].where;
+
+  beforeEach(() => db.ride.findUnique.mockResolvedValue(scheduled()));
+
+  it("refuses to schedule a pilot who is already on an overlapping ride", async () => {
+    pilotBusy();
+    expect(
+      await codeOf(schedule({ ...base, pilotIds: ["pilot-1"] }, ADMIN)),
+    ).toBe("pilotBooked");
+    expect(db.ride.create).not.toHaveBeenCalled();
+    expect(emitted).toEqual([]);
+  });
+
+  it("refuses to schedule a passenger who is already on an overlapping ride", async () => {
+    riderBusy();
+    expect(
+      await codeOf(schedule({ ...base, passengerIds: ["passenger-1"] }, ADMIN)),
+    ).toBe("riderBooked");
+    expect(db.ride.create).not.toHaveBeenCalled();
+  });
+
+  it("leaves the rides a rider is moving away from out of the check", async () => {
+    await rides.scheduleRide(
+      rideInput.parse({ ...base, passengerIds: ["passenger-1"] }),
+      null,
+      { replacesRideIds: ["ride-old"] },
+    );
+    expect(commitmentsAsked(db.rideRosterEntry.findMany).ride.id).toEqual({
+      notIn: ["ride-old"],
+    });
+  });
+
+  describe("a ride that replaces another", () => {
+    const old = (overrides: Record<string, unknown> = {}) =>
+      scheduled({
+        id: "ride-old",
+        model: "pleasure",
+        roster: [
+          {
+            id: "entry-old",
+            position: 0,
+            attendance: "booked",
+            passenger: { id: "passenger-1" },
+          },
+        ],
+        ...overrides,
+      });
+    const move = () =>
+      rides.scheduleRide(
+        rideInput.parse({ ...base, passengerIds: ["passenger-1"] }),
+        null,
+        {
+          replacesRideIds: ["ride-old"],
+          releaseSeats: {
+            rideId: "ride-old",
+            passengerIds: ["passenger-1"],
+            actorUserId: "carer-1",
+          },
+        },
+      );
+
+    beforeEach(() => jest.useFakeTimers().setSystemTime(BEFORE));
+
+    it("gives the old seat up in the write that books the new one", async () => {
+      db.ride.findUnique.mockResolvedValue(old());
+      await move();
+      expect(db.$transaction).toHaveBeenCalledTimes(1);
+      expect(db.rideRosterEntry.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { id: "entry-old" },
+          data: { attendance: "cancelled", cancelledAt: expect.any(Date) },
+        }),
+      );
+      expect(
+        db.rideRosterEntry.update.mock.invocationCallOrder[0],
+      ).toBeLessThan(db.ride.create.mock.invocationCallOrder[0]);
+      expect(emitted[0]).toEqual(
+        expect.objectContaining({
+          type: "ride.riderRemoved",
+          rideId: "ride-old",
+          actorUserId: "carer-1",
+          self: true,
+        }),
+      );
+      expect(eventTypes()).toContain("ride.scheduled");
+    });
+
+    it("books nothing when the old seat can no longer be given up", async () => {
+      db.ride.findUnique.mockResolvedValue(old({ status: "cancelled" }));
+      expect(await codeOf(move())).toBe("rideClosed");
+      expect(db.ride.create).not.toHaveBeenCalled();
+      expect(db.rideRosterEntry.update).not.toHaveBeenCalled();
+    });
+
+    it("locks the old ride before any trishaw", async () => {
+      db.ride.findUnique.mockResolvedValue(old());
+      await rides.scheduleRide(
+        rideInput.parse({ ...base, passengerIds: ["passenger-1"] }),
+        null,
+        {
+          pickTrishaws: { candidates: [TRISHAW], count: 1 },
+          releaseSeats: {
+            rideId: "ride-old",
+            passengerIds: ["passenger-1"],
+            actorUserId: "carer-1",
+          },
+        },
+      );
+      const [first, second] = lockedSql();
+      expect(first).toContain("FROM `ride`");
+      expect(second).toContain("FROM `trishaw`");
+    });
+  });
+
+  it("locks the people before it looks for their other rides", async () => {
+    await schedule(
+      {
+        ...base,
+        requiredPilots: 2,
+        pilotIds: ["pilot-2", "pilot-1"],
+        passengerIds: ["passenger-1"],
+      },
+      ADMIN,
+    );
+    expect(lockedSql()).toEqual([
+      expect.stringContaining("FROM `user`"),
+      expect.stringContaining("FROM `passenger`"),
+    ]);
+    expect(db.$queryRaw.mock.calls[0][0].values).toEqual([
+      "pilot-1",
+      "pilot-2",
+    ]);
+    expect(db.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
+      db.rideAssignment.findMany.mock.invocationCallOrder[0],
+    );
+  });
+
+  it("checks both legs of a round trip", async () => {
+    const back = {
+      startsAt: new Date("2026-09-08T11:00:00Z"),
+      endsAt: new Date("2026-09-08T12:00:00Z"),
+    };
+    await schedule(
+      {
+        ...base,
+        model: "functional",
+        destinationName: "Arzt",
+        returnLeg: back,
+        pilotIds: ["pilot-1"],
+      },
+      ADMIN,
+    );
+    expect(commitmentsAsked(db.rideAssignment.findMany).ride.OR).toEqual([
+      { startsAt: { lt: base.endsAt }, endsAt: { gt: base.startsAt } },
+      { startsAt: { lt: back.endsAt }, endsAt: { gt: back.startsAt } },
+    ]);
+  });
+
+  it("counts only rides still going ahead, and lets one start as another ends", async () => {
+    await schedule(
+      { ...base, pilotIds: ["pilot-1"], passengerIds: ["passenger-1"] },
+      ADMIN,
+    );
+    const overlapOnly = {
+      status: { not: "cancelled" },
+      startsAt: { lt: base.endsAt },
+      endsAt: { gt: base.startsAt },
+    };
+    expect(commitmentsAsked(db.rideAssignment.findMany)).toEqual({
+      userId: { in: ["pilot-1"] },
+      ride: overlapOnly,
+    });
+    expect(commitmentsAsked(db.rideRosterEntry.findMany)).toEqual({
+      passengerId: { in: ["passenger-1"] },
+      attendance: { not: "cancelled" },
+      ride: overlapOnly,
+    });
+  });
+
+  it("refuses an admin adding a pilot who is busy elsewhere", async () => {
+    pilotBusy();
+    expect(
+      await codeOf(rides.assignVolunteer("ride-1", "pilot-1", ADMIN)),
+    ).toBe("pilotBooked");
+    expect(commitmentsAsked(db.rideAssignment.findMany).ride.id).toEqual({
+      notIn: ["ride-1"],
+    });
+    expect(db.rideAssignment.create).not.toHaveBeenCalled();
+  });
+
+  it("refuses a pilot signing up for a ride that clashes with their own", async () => {
+    pilotBusy();
+    expect(await codeOf(rides.selfAssign("ride-1", "pilot-1", BEFORE))).toBe(
+      "pilotBooked",
+    );
+    expect(db.rideAssignment.create).not.toHaveBeenCalled();
+  });
+
+  it("leaves the way back out when only it clashes", async () => {
+    const legs = [
+      scheduled({
+        id: "ride-there",
+        returnLeg: { id: "ride-back", status: "scheduled" },
+      }),
+      scheduled({
+        id: "ride-back",
+        startsAt: new Date("2026-09-08T11:00:00Z"),
+        endsAt: new Date("2026-09-08T12:00:00Z"),
+        returnLegOf: { id: "ride-there", status: "scheduled" },
+      }),
+    ];
+    db.ride.findUnique.mockImplementation(({ where }) =>
+      Promise.resolve(legs.find((leg) => leg.id === where.id) ?? null),
+    );
+    db.rideAssignment.findMany
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([{ userId: "pilot-1", ...elsewhere }]);
+    expect(await rides.selfAssign("ride-there", "pilot-1", BEFORE)).toBe(true);
+    expect(
+      db.rideAssignment.create.mock.calls.map(([args]) => args.data.rideId),
+    ).toEqual(["ride-there"]);
+  });
+
+  it("refuses an admin booking a passenger who is busy elsewhere", async () => {
+    riderBusy();
+    expect(await codeOf(rides.bookRider("ride-1", "passenger-1", ADMIN))).toBe(
+      "riderBooked",
+    );
+    expect(db.rideRosterEntry.create).not.toHaveBeenCalled();
+  });
+
+  it("refuses an event seat for a passenger who is busy elsewhere", async () => {
+    db.ride.findUnique.mockResolvedValue(
+      scheduled({ announced: true, capacity: 3 }),
+    );
+    riderBusy();
+    expect(
+      await codeOf(
+        rides.bookSeats(
+          "ride-1",
+          ["passenger-2", "passenger-1"],
+          "carer",
+          BEFORE,
+        ),
+      ),
+    ).toBe("riderBooked");
+    expect(db.rideRosterEntry.create).not.toHaveBeenCalled();
+    expect(emitted).toEqual([]);
+  });
+
+  it("refuses to move a ride onto another ride of its pilot or passenger", async () => {
+    const later = {
+      startsAt: new Date("2026-09-09T08:00:00Z"),
+      endsAt: new Date("2026-09-09T10:00:00Z"),
+    };
+    db.ride.findUnique.mockResolvedValue(
+      scheduled({
+        assignments: [pilot("pilot-1")],
+        roster: [
+          ...riders("passenger-1"),
+          {
+            id: "gone",
+            position: 5,
+            attendance: "cancelled",
+            passenger: { id: "passenger-9" },
+          },
+        ],
+      }),
+    );
+    pilotBusy();
+    expect(await codeOf(rides.rescheduleRide("ride-1", later, ADMIN))).toBe(
+      "pilotBooked",
+    );
+    expect(commitmentsAsked(db.rideAssignment.findMany).ride).toEqual(
+      expect.objectContaining({
+        startsAt: { lt: later.endsAt },
+        endsAt: { gt: later.startsAt },
+        id: { notIn: ["ride-1"] },
+      }),
+    );
+    expect(db.ride.update).not.toHaveBeenCalled();
+
+    db.rideAssignment.findMany.mockResolvedValue([]);
+    riderBusy();
+    expect(await codeOf(rides.rescheduleRide("ride-1", later, ADMIN))).toBe(
+      "riderBooked",
+    );
+    expect(
+      db.rideRosterEntry.findMany.mock.calls.at(-1)![0].where.passengerId,
+    ).toEqual({ in: ["passenger-1"] });
+    expect(db.ride.update).not.toHaveBeenCalled();
+  });
+
+  it("asks nothing when nobody is put on the ride", async () => {
+    await schedule(base, ADMIN);
+    expect(db.rideAssignment.findMany).not.toHaveBeenCalled();
+    expect(db.rideRosterEntry.findMany).not.toHaveBeenCalled();
+  });
+
+  it("hides open rides that clash with one the pilot is on, but not one right after", async () => {
+    const row = (id: string, startsAt: string, endsAt: string) => ({
+      id,
+      chapterId: CHAPTER,
+      startsAt: new Date(startsAt),
+      endsAt: new Date(endsAt),
+      requiredPilots: 1,
+      _count: { roster: 0 },
+      assignments: [],
+    });
+    db.rideAssignment.findMany.mockResolvedValue([
+      {
+        ride: {
+          startsAt: new Date("2026-09-08T08:00:00Z"),
+          endsAt: new Date("2026-09-08T10:00:00Z"),
+        },
+      },
+    ]);
+    db.ride.findMany.mockResolvedValue([
+      row("clash", "2026-09-08T09:00:00Z", "2026-09-08T11:00:00Z"),
+      row("after", "2026-09-08T10:00:00Z", "2026-09-08T12:00:00Z"),
+    ]);
+    const open = await rides.listOpenRidesForPilot(
+      "pilot-1",
+      [CHAPTER],
+      BEFORE,
+    );
+    expect(open.map((ride) => ride.id)).toEqual(["after"]);
+    expect(commitmentsAsked(db.rideAssignment.findMany)).toEqual(
+      expect.objectContaining({
+        userId: "pilot-1",
+        ride: expect.objectContaining({ status: { not: "cancelled" } }),
+      }),
+    );
+  });
+
+  it("names the chapter's own busy people for a window", async () => {
+    db.rideAssignment.findMany.mockResolvedValue([{ userId: "pilot-1" }]);
+    db.rideRosterEntry.findMany.mockResolvedValue([
+      { passengerId: "passenger-1" },
+    ]);
+    const busy = await rides.busyCrewIds(CHAPTER, [base], ["ride-1"]);
+    expect([...busy.pilotIds]).toEqual(["pilot-1"]);
+    expect([...busy.passengerIds]).toEqual(["passenger-1"]);
+    expect(commitmentsAsked(db.rideAssignment.findMany).user).toEqual({
+      members: { some: { organizationId: CHAPTER } },
+    });
+    expect(commitmentsAsked(db.rideRosterEntry.findMany).passenger).toEqual({
+      chapterId: CHAPTER,
+    });
   });
 });
