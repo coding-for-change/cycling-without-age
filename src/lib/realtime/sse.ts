@@ -123,31 +123,44 @@ export function createChatStream({
 
       write(`retry: ${RETRY_MS}\n\n`);
 
+      let leaveFocus: (() => void) | null = null;
+
+      const reloadContacts = () =>
+        refreshContacts &&
+        void refreshContacts()
+          .then((ids) => {
+            contacts.clear();
+            for (const id of ids) contacts.add(id);
+          })
+          .catch((error) =>
+            log.warn(
+              { site: "contacts", reason: reasonOf(error) },
+              "chat stream contact refresh failed",
+            ),
+          );
+
       offs.push(
         subscribe(userChannel(userId), (event) => {
-          if (event.type === "conversation.created" && refreshContacts)
-            void refreshContacts()
-              .then((ids) => {
-                contacts.clear();
-                for (const id of ids) contacts.add(id);
-              })
-              .catch((error) =>
-                log.warn(
-                  { site: "contacts", reason: reasonOf(error) },
-                  "chat stream contact refresh failed",
-                ),
-              );
+          if (event.type === "conversation.created") reloadContacts();
+          if (event.type === "member.left" && event.userId === userId) {
+            if (event.conversationId === focus && leaveFocus) {
+              leaveFocus();
+              leaveFocus = null;
+            }
+            reloadContacts();
+          }
           send(event);
         }),
       );
 
-      if (focus)
-        offs.push(
-          subscribe(conversationChannel(focus), (event) => {
-            if (event.type === "typing" && event.userId === userId) return;
-            send(event);
-          }),
-        );
+      if (focus) {
+        const off = subscribe(conversationChannel(focus), (event) => {
+          if (event.type === "typing" && event.userId === userId) return;
+          send(event);
+        });
+        leaveFocus = off;
+        offs.push(off);
+      }
 
       offs.push(
         subscribe(PRESENCE_CHANNEL, (event) => {

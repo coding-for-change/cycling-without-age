@@ -67,6 +67,7 @@ export function useGroupRoster(
 export function GroupMemberPicker({
   id,
   roster,
+  lockedUserIds = [],
   members,
   onChange,
   strings,
@@ -74,6 +75,7 @@ export function GroupMemberPicker({
 }: {
   id: string;
   roster: GroupRoster;
+  lockedUserIds?: string[];
   members: PersonSuggestion[];
   onChange: (next: PersonSuggestion[]) => void;
   strings: ChatNewChatStrings;
@@ -87,6 +89,7 @@ export function GroupMemberPicker({
         id={id}
         failed={roster.failed}
         chapterId={roster.chapterId}
+        lockedUserIds={lockedUserIds}
         members={members}
         onChange={onChange}
         strings={strings}
@@ -98,6 +101,7 @@ export function GroupMemberPicker({
     <RosterPicker
       id={id}
       people={roster.people}
+      lockedUserIds={lockedUserIds}
       members={members}
       onChange={onChange}
       strings={strings}
@@ -108,12 +112,14 @@ export function GroupMemberPicker({
 function RosterPicker({
   id,
   people,
+  lockedUserIds,
   members,
   onChange,
   strings,
 }: {
   id: string;
   people: GroupCandidateView[];
+  lockedUserIds: string[];
   members: PersonSuggestion[];
   onChange: (next: PersonSuggestion[]) => void;
   strings: ChatNewChatStrings;
@@ -135,6 +141,9 @@ function RosterPicker({
     passenger: strings.rolePassenger,
   };
 
+  const locked = new Set(lockedUserIds);
+  const open = (group: GroupCandidateView[]) =>
+    group.filter((person) => !locked.has(person.userId));
   const presets = rolePresets(people).map(({ key, group }) => ({
     key,
     group,
@@ -154,14 +163,14 @@ function RosterPicker({
             <span className="text-2sm text-ink-soft">{strings.quickAdd}</span>
             <div className="flex flex-wrap gap-2">
               {presets.map(({ key, label, group }) => {
-                const pressed = allPicked(members, group);
+                const pressed = allPicked(members, open(group));
                 return (
                   <button
                     key={key}
                     type="button"
                     aria-pressed={pressed}
                     onClick={() =>
-                      onChange(pickGroup(members, group, !pressed))
+                      onChange(pickGroup(members, open(group), !pressed))
                     }
                     className={cn(
                       "flex h-8 items-center gap-1.5 rounded-full border px-3 text-2sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
@@ -208,12 +217,21 @@ function RosterPicker({
             ) : (
               <ul className="max-h-64 overflow-y-auto overscroll-contain py-1">
                 {visible.map((person) => {
-                  const checked = chosen.has(person.userId);
+                  const fixed = locked.has(person.userId);
+                  const checked = fixed || chosen.has(person.userId);
                   return (
                     <li key={person.userId}>
-                      <label className="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-canvas-deep">
+                      <label
+                        className={cn(
+                          "flex items-center gap-3 px-3 py-2",
+                          fixed
+                            ? "cursor-default"
+                            : "cursor-pointer hover:bg-canvas-deep",
+                        )}
+                      >
                         <Checkbox
                           checked={checked}
+                          disabled={fixed}
                           onCheckedChange={(next) =>
                             onChange(pickOne(members, person, next === true))
                           }
@@ -249,6 +267,7 @@ function SearchFallback({
   id,
   failed,
   chapterId,
+  lockedUserIds,
   members,
   onChange,
   strings,
@@ -257,6 +276,7 @@ function SearchFallback({
   id: string;
   failed: boolean;
   chapterId: string;
+  lockedUserIds: string[];
   members: PersonSuggestion[];
   onChange: (next: PersonSuggestion[]) => void;
   strings: ChatNewChatStrings;
@@ -279,7 +299,10 @@ function SearchFallback({
         chapterId={chapterId}
         placeholder={strings.searchPlaceholder}
         strings={{ searching: strings.searching, noMatches: strings.noMatches }}
-        excludeUserIds={members.map((entry) => entry.userId)}
+        excludeUserIds={[
+          ...lockedUserIds,
+          ...members.map((entry) => entry.userId),
+        ]}
         onPick={add}
         onError={onSearchError}
       />

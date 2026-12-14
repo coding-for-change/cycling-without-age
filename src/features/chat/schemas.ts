@@ -7,6 +7,9 @@ export const MAX_MESSAGE_CHARS = 4000;
 export const GROUP_ANNOUNCEMENT_THRESHOLD = 100;
 
 export const GROUP_MAX_MEMBERS = 1000;
+export const GROUP_TITLE_MAX = 120;
+export const MUTE_PRESETS = ["8h", "1w", "forever"] as const;
+export type MutePreset = (typeof MUTE_PRESETS)[number];
 export const GROUP_MIN_OTHER_MEMBERS = 1;
 export const CONVERSATION_PAGE_SIZE = 50;
 export const MESSAGE_PAGE_SIZE = 50;
@@ -33,6 +36,7 @@ export const systemMeta = z.object({
     "announcementOff",
     "joined",
     "departed",
+    "renamed",
   ]),
   actorUserId: z.string().nullable(),
 });
@@ -81,6 +85,7 @@ export type MemberView = {
   role: ConversationMemberRole;
   lastReadSeq: number;
   joinedAt: string;
+  mutedUntil: string | null;
 };
 
 const id = z.string().min(1).max(64);
@@ -120,7 +125,7 @@ export const emoji = z
 export const groupTitle = z
   .string()
   .transform((value) => value.replace(/\s+/g, " ").trim())
-  .pipe(z.string().min(1).max(120));
+  .pipe(z.string().min(1).max(GROUP_TITLE_MAX));
 
 export const toggleReactionInput = z.object({
   messageId: id,

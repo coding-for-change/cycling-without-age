@@ -13,7 +13,7 @@ import { displayOf, visiblePhotoUrls, type ChatDisplay } from "./chat-inbox";
 
 const MEMBER_DISPLAY_LIMIT = 200;
 
-export type ConversationMemberView = MemberView & {
+export type ConversationMemberView = Omit<MemberView, "mutedUntil"> & {
   name: string;
   avatarSvg: string | null;
   photoUrl: string | null;
@@ -58,7 +58,10 @@ export async function getConversationView(
     members: shown.map((member) => {
       const person = people.get(member.userId);
       return {
-        ...member,
+        userId: member.userId,
+        role: member.role,
+        lastReadSeq: member.lastReadSeq,
+        joinedAt: member.joinedAt,
         name: person?.name ?? "",
         avatarSvg: person ? avatarSvg(avatarSeed(person.email)) : null,
         photoUrl: person ? (photos.get(member.userId) ?? null) : null,
