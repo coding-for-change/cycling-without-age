@@ -11,7 +11,11 @@ import {
   searchPeople,
   startDirectChatWithUser,
 } from "@/use-cases/chat/start-direct-chat";
-import { createGroupChat } from "@/use-cases/chat/create-group-chat";
+import {
+  createGroupChat,
+  listGroupCandidates,
+} from "@/use-cases/chat/create-group-chat";
+import type { ChapterRole } from "@/lib/access";
 import { continueChat } from "@/use-cases/ride-chat";
 import {
   GROUP_MAX_MEMBERS,
@@ -354,7 +358,10 @@ export type PersonSuggestion = {
   subtitle: string | null;
 };
 
-const searchInput = z.object({ query: z.string().trim().min(1).max(191) });
+const searchInput = z.object({
+  query: z.string().trim().min(1).max(191),
+  chapterId: id.optional(),
+});
 
 export async function searchPeopleAction(
   input: z.input<typeof searchInput>,
@@ -378,6 +385,7 @@ export async function searchPeopleAction(
       viewerUserId: session.user.id,
       viewerAccess: session.access,
       query: parsed.data.query,
+      chapterId: parsed.data.chapterId,
     });
     return {
       ok: true,
@@ -434,16 +442,66 @@ export async function startDirectChatAction(
   }
 }
 
+export type GroupCandidateView = PersonSuggestion & { roles: ChapterRole[] };
+
+export type GroupCandidatesError = "notAllowed" | "rateLimited" | "generic";
+
+const groupCandidatesInput = z.object({ chapterId: id });
+
+export async function listGroupCandidatesAction(
+  input: z.input<typeof groupCandidatesInput>,
+): Promise<
+  | { ok: true; people: GroupCandidateView[] }
+  | { ok: false; error: GroupCandidatesError }
+> {
+  const session = await requireAuth();
+  const parsed = groupCandidatesInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+  if (
+    !withinRateLimit(`chat-roster:${session.user.id}`, {
+      max: 30,
+      windowMs: 60_000,
+    })
+  )
+    return RATE_LIMITED;
+
+  try {
+    const people = await listGroupCandidates({
+      viewerUserId: session.user.id,
+      viewerAccess: session.access,
+      chapterId: parsed.data.chapterId,
+    });
+    return {
+      ok: true,
+      people: people.map((person) => ({
+        userId: person.userId,
+        name: person.name,
+        avatarSvg: avatarSvg(avatarSeed(person.email)),
+        subtitle: null,
+        roles: person.roles,
+      })),
+    };
+  } catch (error) {
+    return actionFailure(error, {
+      notMember: "notAllowed",
+      unknownChapter: "notAllowed",
+    } as const);
+  }
+}
+
 export type CreateGroupChatError =
-  "notReachable" | "tooFew" | "tooMany" | "rateLimited" | "generic";
+  | "notReachable"
+  | "notAllowed"
+  | "tooFew"
+  | "tooMany"
+  | "rateLimited"
+  | "generic";
 
 const createGroupActionInput = z.object({
   title: groupTitle,
   chapterId: id,
-  memberUserIds: z
-    .array(id)
-    .min(1)
-    .max(GROUP_MAX_MEMBERS + 1),
+  memberUserIds: z.array(id).max(GROUP_MAX_MEMBERS + 1),
+  announcementOnly: z.boolean().default(false),
 });
 
 export async function createGroupChatAction(
@@ -478,6 +536,7 @@ export async function createGroupChatAction(
       title: parsed.data.title,
       chapterId: parsed.data.chapterId,
       memberUserIds,
+      announcementOnly: parsed.data.announcementOnly,
     });
     return { ok: true, conversationId };
   } catch (error) {
@@ -485,6 +544,7 @@ export async function createGroupChatAction(
       notReachable: "notReachable",
       notMember: "notReachable",
       notChapterMember: "notReachable",
+      notOwner: "notAllowed",
     } as const);
   }
 }

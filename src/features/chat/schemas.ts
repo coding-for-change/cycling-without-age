@@ -7,7 +7,7 @@ export const MAX_MESSAGE_CHARS = 4000;
 export const GROUP_ANNOUNCEMENT_THRESHOLD = 100;
 
 export const GROUP_MAX_MEMBERS = 1000;
-export const GROUP_MIN_OTHER_MEMBERS = 2;
+export const GROUP_MIN_OTHER_MEMBERS = 1;
 export const CONVERSATION_PAGE_SIZE = 50;
 export const MESSAGE_PAGE_SIZE = 50;
 export const EDIT_WINDOW_MS = 15 * 60_000;
@@ -156,13 +156,14 @@ export const createGroupInput = z
         (ids) => new Set(ids).size === ids.length,
         "members must be unique",
       ),
+    announcementOnly: z.boolean().default(false),
   })
   .refine(
     ({ createdByUserId, memberUserIds }) =>
       !memberUserIds.includes(createdByUserId),
     "members must not include the creator",
   );
-export type CreateGroupInput = z.infer<typeof createGroupInput>;
+export type CreateGroupInput = z.input<typeof createGroupInput>;
 
 export const getOrCreateDirectInput = z
   .object({

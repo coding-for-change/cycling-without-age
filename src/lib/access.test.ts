@@ -9,6 +9,7 @@ import {
   isChapterAdmin,
   isCountryAdmin,
   isSuperAdmin,
+  mayRunChatGroups,
   parseRoles,
   resolveActiveScope,
   resolveAdminScope,
@@ -146,6 +147,48 @@ describe("role inheritance", () => {
     expect(isCountryAdmin(none, DE)).toBe(false);
     expect(adminOf(none, BERLIN)).toBe(false);
     expect(hasChapterRole(none, BERLIN, "passenger")).toBe(false);
+  });
+});
+
+describe("mayRunChatGroups", () => {
+  const inChapter = (
+    chapterId: string,
+    roles: Access["memberships"][number]["roles"],
+  ) => ({
+    chapterId,
+    countryId: countryOf[chapterId],
+    roles,
+  });
+
+  it("lets pilots and admins of the chapter run its groups", () => {
+    expect(mayRunChatGroups(berlinPilot, inChapter(BERLIN, ["pilot"]))).toBe(
+      true,
+    );
+    expect(mayRunChatGroups(berlinAdmin, inChapter(BERLIN, ["admin"]))).toBe(
+      true,
+    );
+  });
+
+  it("keeps a plain passenger out", () => {
+    expect(
+      mayRunChatGroups(aarhusPassenger, inChapter(AARHUS, ["passenger"])),
+    ).toBe(false);
+  });
+
+  it("lets an admin above run groups where they only ride along", () => {
+    const deAdminRiding: Access = {
+      ...deAdmin,
+      memberships: [{ chapterId: BERLIN, roles: ["passenger"] }],
+    };
+    expect(
+      mayRunChatGroups(deAdminRiding, inChapter(BERLIN, ["passenger"])),
+    ).toBe(true);
+    expect(mayRunChatGroups(superadmin, inChapter(AARHUS, ["passenger"]))).toBe(
+      true,
+    );
+    expect(mayRunChatGroups(deAdmin, inChapter(AARHUS, ["passenger"]))).toBe(
+      false,
+    );
   });
 });
 

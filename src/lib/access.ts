@@ -36,6 +36,9 @@ export const hasChapterRole = (
     (m) => m.chapterId === chapterId && m.roles.includes(role),
   );
 
+export const runsChatGroups = (roles: ChapterRole[]) =>
+  roles.includes("pilot") || roles.includes("admin");
+
 export const isChapterAdmin = (
   access: Access,
   chapterId: string,
@@ -43,6 +46,17 @@ export const isChapterAdmin = (
 ) =>
   hasChapterRole(access, chapterId, "admin") ||
   (chapterCountryId !== null && isCountryAdmin(access, chapterCountryId));
+
+export const mayRunChatGroups = (
+  access: Access,
+  chapter: {
+    chapterId: string;
+    countryId: string | null;
+    roles: ChapterRole[];
+  },
+) =>
+  runsChatGroups(chapter.roles) ||
+  isChapterAdmin(access, chapter.chapterId, chapter.countryId);
 
 /**
  * A record administered from several places at once — a pooled location is

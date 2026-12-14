@@ -8,6 +8,7 @@ import {
   hasChapterRole,
   isCountryAdmin,
   isSuperAdmin,
+  mayRunChatGroups,
 } from "@/lib/access";
 import type { Access } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
@@ -138,15 +139,41 @@ export type SearchInput = {
   viewerUserId: string;
   viewerAccess: Access;
   query: string;
+  chapterId?: string;
 };
+
+async function searchChapter({
+  viewerUserId,
+  viewerAccess,
+  query,
+  chapterId,
+}: SearchInput & { chapterId: string }): Promise<PersonMatch[]> {
+  if (query.length < PEOPLE_SEARCH_MIN_CHARS) return [];
+  const countryId = await chapters.getChapterCountryId(chapterId);
+  if (countryId === null) return [];
+  const roles =
+    viewerAccess.memberships.find((m) => m.chapterId === chapterId)?.roles ??
+    [];
+  if (!mayRunChatGroups(viewerAccess, { chapterId, countryId, roles }))
+    return [];
+  return withChapterNames(
+    await membership.searchMembersByName([chapterId], query, {
+      limit: PEOPLE_SEARCH_LIMIT,
+      excludeUserId: viewerUserId,
+    }),
+  );
+}
 
 export async function searchPeople({
   viewerUserId,
   viewerAccess,
   query,
+  chapterId,
 }: SearchInput): Promise<PersonMatch[]> {
   const trimmed = query.trim();
   const viewer = { viewerUserId, viewerAccess };
+  if (chapterId !== undefined)
+    return searchChapter({ ...viewer, query: trimmed, chapterId });
 
   if (contactSchema.safeParse(trimmed).success) {
     try {
