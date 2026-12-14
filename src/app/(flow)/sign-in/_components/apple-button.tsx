@@ -1,11 +1,11 @@
 "use client";
 
 import { useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { haptics } from "@/lib/native/haptics";
 import { clearOfflineCaches } from "@/lib/offline-caches";
+import { finishSignIn } from "./finish-sign-in";
 import { signInWithApple } from "./sign-in-with-apple";
 
 /** Apple's "white with outline" style, the same size as the Google button. */
@@ -16,7 +16,6 @@ export function AppleButton({
   label: string;
   failed: string;
 }) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
 
   return (
@@ -33,7 +32,7 @@ export function AppleButton({
             toast.error(failed);
           } else if (outcome === "signedIn") {
             haptics.success();
-            router.replace("/onboarding");
+            await finishSignIn();
           }
         })
       }
