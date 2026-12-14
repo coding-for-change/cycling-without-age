@@ -3940,6 +3940,7 @@
         "rateLimited": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut."
       },
       "google": "Weiter mit Google",
+      "googleFailed": "Die Anmeldung mit Google hat nicht geklappt. Versuchen Sie es erneut oder nutzen Sie Ihre E-Mail-Adresse.",
       "label": "E-Mail-Adresse oder Telefonnummer",
       "passkey": "Passkey verwenden",
       "placeholder": "sie@beispiel.de",

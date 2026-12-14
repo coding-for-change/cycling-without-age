@@ -3940,6 +3940,7 @@
         "rateLimited": "For mange forsøg. Prøv igen om et minut."
       },
       "google": "Fortsæt med Google",
+      "googleFailed": "Login med Google virkede ikke. Prøv igen, eller brug din e-mailadresse.",
       "label": "E-mail eller telefonnummer",
       "passkey": "Brug en adgangsnøgle",
       "placeholder": "dig@eksempel.dk",

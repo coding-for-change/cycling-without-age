@@ -950,6 +950,44 @@ Apple requires a deleted account's tokens to be revoked. `deleteAccount` calls
 both client ids (the row does not record which one issued it). When Apple cannot be reached the
 deletion still goes ahead and a warning is logged.
 
+### Sign in with Google
+
+better-auth's `google` provider is configured from `lib/google.ts` only when `GOOGLE_CLIENT_ID`
+and `GOOGLE_CLIENT_SECRET` are set; otherwise the button is not rendered. The sign-in page hands
+the client only the public client IDs (`GoogleClientIds`), never the secret.
+
+The website signs in with better-auth's redirect, as before. Inside the apps that redirect cannot
+work: Google answers sign-ins from a WebView with `403 disallowed_useragent`, and a page that
+escapes to the system browser leaves its session there. So the apps sign in natively through
+`@/lib/native/google-sign-in` and the in-app `GoogleSignInPlugin`, and send the ID token to
+better-auth's ID-token sign-in, like Sign in with Apple. `googleSignInMode` decides per screen:
+the website redirects, an app with the plugin signs in natively, and an app build from before the
+plugin shows no Google button. The server tells "in the app" apart by the `CWA-Native` user agent
+(`isNativeUserAgent`), so the website renders the button right away.
+
+| Platform | Native sign-in | Token's `aud` |
+| --- | --- | --- |
+| Android | Credential Manager (`GoogleSignInPlugin.java`), asked with the website's client ID | `GOOGLE_CLIENT_ID` |
+| iOS | `ASWebAuthenticationSession` with PKCE against Google's authorization and token endpoints (`GoogleSignInPlugin.swift`), no Google SDK | `GOOGLE_IOS_CLIENT_ID` |
+
+`googleProviderOptions` therefore accepts both client IDs (the website's first, because
+better-auth starts the redirect with the first). Both apps hand Google the SHA-256 of a random
+nonce and better-auth the raw one; `requireRawNonce` (`lib/id-token-nonce.ts`, shared with Apple)
+refuses an ID token without that pair. The check only runs on the ID-token sign-in: better-auth's
+redirect callback reads the ID token it fetched from Google itself. `lib/social-providers.ts` puts
+`requireRawNonce` in front of better-auth's own signature, issuer, audience and age check for both
+providers; `social-providers.test.ts` runs exactly that wiring in a real better-auth instance
+against a simulated Google key set (forged, replayed, expired and foreign tokens, account linking).
+The iOS app turns `GOOGLE_IOS_CLIENT_ID` into its redirect scheme, so the server accepts only
+`<letters, digits, dashes>.apps.googleusercontent.com` and otherwise hides Google in the iOS app.
+
+Google Cloud needs three OAuth clients in the same project: the existing web client
+(`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`), an iOS client for the bundle ID
+`com.codingforchange.cwa` (`GOOGLE_IOS_CLIENT_ID`; without it only the iOS app hides Google) and
+an Android client for the package `com.codingforchange.cwa` with the SHA-1 of every signing key
+that installs the app (debug key, Play App Signing key). The Android client is only registered in
+Google Cloud; the app never sends its ID.
+
 ### Pilot status & celebration
 
 `/pilot` reads the facades rather than `session.access`, because a freshly approved pilot's
