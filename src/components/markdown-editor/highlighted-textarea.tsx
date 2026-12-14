@@ -63,7 +63,7 @@ export function HighlightedTextarea({
             {token.value}
           </span>
         ))}
-        {"\n"}
+        <span>{"\n"}</span>
       </pre>
       <Control
         {...props}

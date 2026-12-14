@@ -19,6 +19,20 @@ describe("better-auth's admin endpoints", () => {
     expect(isBlockedOverHttp(path, true)).toBe(true);
   });
 
+  it.each([
+    "/organization/leave",
+    "/organization/list-members",
+    "/organization/get-full-organization",
+    "/organization/list",
+    "/organization/set-active",
+  ])("refuses the chapter endpoint %s over HTTP", (path) => {
+    expect(isBlockedOverHttp(path, true)).toBe(true);
+  });
+
+  it("still lets the server read chapters through auth.api", () => {
+    expect(isBlockedOverHttp("/organization/list-members", false)).toBe(false);
+  });
+
   it("still lets the server provision accounts through auth.api", () => {
     expect(isBlockedOverHttp("/admin/create-user", false)).toBe(false);
   });
@@ -27,7 +41,6 @@ describe("better-auth's admin endpoints", () => {
     "/passkey/verify-authentication",
     "/sign-in/email-otp",
     "/get-session",
-    "/organization/list",
   ])("leaves %s alone", (path) => {
     expect(isBlockedOverHttp(path, true)).toBe(false);
   });

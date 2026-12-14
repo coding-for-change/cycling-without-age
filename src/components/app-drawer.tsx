@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/drawer";
 import { PortalContainer } from "@/components/portal-container";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { usePageSettled } from "@/hooks/use-page-settled";
 import { cn } from "@/lib/utils";
 
 export function AppDrawer({
@@ -34,13 +35,14 @@ export function AppDrawer({
   bodyClassName?: string;
 }) {
   const mobile = useIsMobile();
+  const settled = usePageSettled();
   const direction = mobile ? "bottom" : "right";
   const [container, setContainer] = useState<HTMLElement | null>(null);
 
   return (
     <Drawer
       key={direction}
-      open={open}
+      open={open && settled}
       onOpenChange={onOpenChange}
       direction={direction}
       dismissible={dismissible}

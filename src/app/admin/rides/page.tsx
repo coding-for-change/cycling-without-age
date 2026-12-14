@@ -55,7 +55,10 @@ export default function RidesPage({ searchParams }: PageProps) {
       <Suspense fallback={<RidesSkeleton />}>
         <RidesFrame
           tabs={
-            <Suspense fallback={<RideTabsSkeleton />}>
+            <Suspense
+              key="tabs"
+              fallback={<RideTabsSkeleton />}
+            >
               <RideTabs
                 searchParams={searchParams}
                 current="rides"
@@ -69,6 +72,7 @@ export default function RidesPage({ searchParams }: PageProps) {
           }
           body={
             <Suspense
+              key="body"
               fallback={
                 <Suspense fallback={<RideWeekSkeleton />}>
                   <RidesBodyFallback />
