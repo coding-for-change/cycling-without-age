@@ -145,8 +145,10 @@ client-only: call them from client components; the wrappers are SSR-safe
   between tabs. Swipe-back is WKWebView's own gesture, off by default
   (`ios/App/App/AppViewController.swift`); `<NativeSwipeBack />` turns it on through
   `@/lib/native/swipe-back` (the in-app `SwipeBackPlugin`) only on a drill-down below a tab root
-  (`isDrillDown` in `src/app/(member)/nav.ts`), never between tabs. Never animate a popstate on
-  top of it. Capacitor forces `scrollView.bounces = false`; `AppViewController` turns the rubber
+  (`isDrillDown` in `src/app/(member)/nav.ts`), never between tabs and never while an overlay is
+  open, so an edge swipe on the account sheet closes it (`useEdgeSwipe`) instead of moving the
+  page behind it. Never animate a popstate on top of it. Capacitor forces
+  `scrollView.bounces = false`; `AppViewController` turns the rubber
   band back on and CSS limits it to `data-shell="ios"`. On iOS phones the member top bar
   (`data-slot="member-top-bar"`) is `position: fixed` and `[data-member-inset]` pads for it, so
   only content stretches. The WebView ground starts as `#ffffff` (`backgroundColor` in

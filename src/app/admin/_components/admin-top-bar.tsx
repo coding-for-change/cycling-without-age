@@ -21,6 +21,7 @@ import { useEdgeSwipe } from "@/hooks/use-edge-swipe";
 import { useScrolled } from "@/hooks/use-scrolled";
 import type { Locale } from "@/lib/i18n";
 import type { ScopeArg } from "@/lib/commands";
+import { useOverlayOpen } from "@/lib/native/overlay";
 import type { ResolvedNavItem } from "../nav";
 import type { ScopeChoice } from "../scopes";
 import { readScopeArg } from "./scope-url";
@@ -53,8 +54,12 @@ export function AdminTopBar({
   const searchParams = useSearchParams();
   const { toggleSidebar, isMobile, openMobile, setOpenMobile } = useSidebar();
   const scrolled = useScrolled();
+  const overlayOpen = useOverlayOpen();
 
-  useEdgeSwipe(() => setOpenMobile(true), isMobile && !openMobile);
+  useEdgeSwipe(
+    () => setOpenMobile(true),
+    isMobile && !openMobile && !overlayOpen,
+  );
 
   const activeScope = readScopeArg(
     searchParams,
