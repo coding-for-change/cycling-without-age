@@ -29,6 +29,8 @@ import {
   systemMeta,
   toggleReactionInput,
 } from "./schemas";
+import { chapterRole } from "@/lib/access";
+import type { ChapterRole } from "@/lib/access";
 import type {
   ChatMessageView,
   ConversationSummary,
@@ -53,9 +55,11 @@ import {
   findConversationsInScope,
   findRideIdsOfMemberChats,
   deleteConversationById,
+  findRoleGroupsOfChapter,
   insertConversation,
   lockConversation,
   stampAnnouncementOnly,
+  stampFollowsRole,
   stampTitle,
   stampFrozenAt,
   stampLastMessage,
@@ -64,6 +68,8 @@ import {
   countUnreadMemberships,
   deleteConversationMember,
   deleteConversationMembers,
+  deleteOptOuts,
+  stampViaRole,
   insertConversationMembers,
   findContactUserIds,
   findConversationMember,
@@ -73,6 +79,8 @@ import {
   findMembershipOfUser,
   findMembershipsChangedSince,
   findMembershipsOfUser,
+  hasOptedOut,
+  insertOptOut,
   stampLastRead,
   stampMemberRole,
   stampMutedUntil,
@@ -198,6 +206,7 @@ const toScopedSummary = (
           ?.userId ?? null)
       : null,
   memberCount: conversation._count.members,
+  followsRole: chapterRole.safeParse(conversation.followsRole).data ?? null,
   lastMessage,
 });
 
@@ -227,12 +236,14 @@ const toMemberView = (member: {
   role: MemberView["role"];
   lastReadSeq: number;
   joinedAt: Date;
+  viaRole: boolean;
   mutedUntil: Date | null;
 }): MemberView => ({
   userId: member.userId,
   role: member.role,
   lastReadSeq: member.lastReadSeq,
   joinedAt: member.joinedAt.toISOString(),
+  viaRole: member.viaRole,
   mutedUntil: iso(member.mutedUntil),
 });
 
@@ -331,9 +342,17 @@ export async function getOrCreateDirect(input: GetOrCreateDirectInput) {
 }
 
 export async function createGroup(input: CreateGroupInput) {
-  const { title, chapterId, createdByUserId, memberUserIds, announcementOnly } =
-    createGroupInput.parse(input);
+  const {
+    title,
+    chapterId,
+    createdByUserId,
+    memberUserIds,
+    followsRole,
+    roleMemberUserIds,
+    announcementOnly,
+  } = createGroupInput.parse(input);
   const { wrapped, keyVersion } = wrapDek(generateDek());
+  const viaRole = new Set(roleMemberUserIds);
 
   const created = await insertConversation({
     kind: "group",
@@ -342,12 +361,21 @@ export async function createGroup(input: CreateGroupInput) {
     createdByUserId,
     dek: wrapped,
     keyVersion,
+    followsRole,
     announcementOnly:
       announcementOnly ||
       memberUserIds.length + 1 > GROUP_ANNOUNCEMENT_THRESHOLD,
     members: [
-      { userId: createdByUserId, role: "owner" as const },
-      ...memberUserIds.map((userId) => ({ userId, role: "member" as const })),
+      {
+        userId: createdByUserId,
+        role: "owner" as const,
+        viaRole: viaRole.has(createdByUserId),
+      },
+      ...memberUserIds.map((userId) => ({
+        userId,
+        role: "member" as const,
+        viaRole: viaRole.has(userId),
+      })),
     ],
   });
 
@@ -356,6 +384,75 @@ export async function createGroup(input: CreateGroupInput) {
     conversationId: created.id,
   });
   return readSummary(created.id, createdByUserId);
+}
+
+export type RoleChange = {
+  chapterId: string;
+  userId: string;
+  roles: ChapterRole[];
+  name: string;
+};
+
+export async function followRoleChange(change: RoleChange): Promise<boolean> {
+  let changed = false;
+  for (const group of await findRoleGroupsOfChapter(change.chapterId)) {
+    const role = chapterRole.safeParse(group.followsRole);
+    if (!role.success) continue;
+    if (await followRoleIn(group.id, role.data, change)) changed = true;
+  }
+  return changed;
+}
+
+async function followRoleIn(
+  conversationId: string,
+  role: ChapterRole,
+  { userId, roles, name }: RoleChange,
+) {
+  const holdsRole = roles.includes(role);
+
+  const change = await transaction(async (tx) => {
+    await lockConversation(conversationId, tx);
+    const conversation = await requireConversation(conversationId, tx);
+    if (conversation.frozenAt) return null;
+    const member = await findConversationMember(conversationId, userId, tx);
+
+    if (holdsRole && !member) {
+      if (await hasOptedOut(conversationId, userId, tx)) return null;
+      const count = (await findMemberUserIds(conversationId, tx)).length;
+      if (count >= GROUP_MAX_TOTAL) return null;
+      await insertConversationMembers(
+        conversationId,
+        [{ userId, role: "member", viaRole: true }],
+        tx,
+      );
+      const announcing =
+        !conversation.announcementOnly &&
+        count + 1 > GROUP_ANNOUNCEMENT_THRESHOLD;
+      if (announcing) await stampAnnouncementOnly(conversationId, true, tx);
+      return { joined: true, announcing };
+    }
+
+    const leaves =
+      member !== null &&
+      member.role !== "owner" &&
+      member.viaRole &&
+      !holdsRole;
+    if (!leaves) return null;
+    await deleteConversationMember(conversationId, userId, tx);
+    return { joined: false, announcing: false };
+  });
+  if (!change) return false;
+
+  await followMemberChanges(
+    conversationId,
+    {
+      added: change.joined ? [userId] : [],
+      removed: change.joined ? [] : [userId],
+      announcing: change.announcing,
+    },
+    { names: new Map([[userId, name]]) },
+  );
+  return true;
 }
 
 export type RideChat = {
@@ -913,6 +1010,8 @@ export async function leaveGroup({
       await deleteConversationById(conversationId, tx);
       return { messages: [], memberIds, promoted };
     }
+    if (conversation.origin === "manual")
+      await insertOptOut(conversationId, userId, tx);
     const row = await appendSystemMessage(
       { id: conversationId, lastSeq },
       { type: "left", actorUserId: userId },
@@ -1183,7 +1282,7 @@ export async function addMembers({
 }: {
   conversationId: string;
   userId: string;
-  members: NamedUser[];
+  members: (NamedUser & { roles: ChapterRole[] })[];
 }): Promise<{ added: string[] }> {
   const change = await transaction(async (tx) => {
     const conversation = await requireOwnedGroup(conversationId, userId, tx);
@@ -1194,11 +1293,22 @@ export async function addMembers({
     if (have.size + added.length > GROUP_MAX_TOTAL)
       throw new DomainError("tooManyMembers");
     if (!added.length) return null;
+    const followed = chapterRole.safeParse(conversation.followsRole).data;
+    const rolesOf = new Map(
+      members.map((member) => [member.userId, member.roles]),
+    );
     await insertConversationMembers(
       conversationId,
-      added.map((memberId) => ({ userId: memberId, role: "member" as const })),
+      added.map((memberId) => ({
+        userId: memberId,
+        role: "member" as const,
+        viaRole:
+          followed !== undefined &&
+          (rolesOf.get(memberId) ?? []).includes(followed),
+      })),
       tx,
     );
+    await deleteOptOuts(conversationId, added, tx);
     const announcing =
       !conversation.announcementOnly &&
       have.size + added.length > GROUP_ANNOUNCEMENT_THRESHOLD;
@@ -1236,6 +1346,7 @@ export async function removeMember({
     );
     if (!target) return false;
     await deleteConversationMember(conversationId, member.userId, tx);
+    await insertOptOut(conversationId, member.userId, tx);
     return true;
   });
   if (!removed) return;
@@ -1245,6 +1356,95 @@ export async function removeMember({
     { added: [], removed: [member.userId], announcing: false },
     { names: new Map([[member.userId, member.name]]) },
   );
+}
+
+export async function setFollowsRole({
+  conversationId,
+  userId,
+  role,
+  holderUserIds,
+  namesOf,
+}: {
+  conversationId: string;
+  userId: string;
+  role: ChapterRole | null;
+  holderUserIds: string[];
+  namesOf: (userIds: string[]) => Promise<Map<string, string>>;
+}): Promise<{ added: number }> {
+  const change = await transaction(async (tx) => {
+    const conversation = await requireOwnedGroup(conversationId, userId, tx);
+    const retied = conversation.followsRole !== role;
+    if (!retied && role === null) return null;
+    const current = await findMembersOfConversation(conversationId, tx);
+
+    let added: string[] = [];
+    let removed: string[] = [];
+    const size = () => current.length - removed.length + added.length;
+    if (role === null) {
+      await stampViaRole(conversationId, "all", false, tx);
+    } else {
+      const have = new Set(current.map((member) => member.userId));
+      const holding = new Set(holderUserIds);
+      removed = retied
+        ? current
+            .filter(
+              (member) =>
+                member.viaRole &&
+                member.role !== "owner" &&
+                !holding.has(member.userId),
+            )
+            .map((member) => member.userId)
+        : [];
+      added = [...holding].filter((holderId) => !have.has(holderId));
+      const nowByRole = current
+        .filter((member) => holding.has(member.userId) && !member.viaRole)
+        .map((member) => member.userId);
+      if (nowByRole.length)
+        await stampViaRole(conversationId, nowByRole, true, tx);
+      if (size() > GROUP_MAX_TOTAL) throw new DomainError("tooManyMembers");
+      if (removed.length)
+        await deleteConversationMembers(conversationId, removed, tx);
+      if (added.length) {
+        await insertConversationMembers(
+          conversationId,
+          added.map((holderId) => ({
+            userId: holderId,
+            role: "member" as const,
+            viaRole: true,
+          })),
+          tx,
+        );
+        await deleteOptOuts(conversationId, added, tx);
+      }
+    }
+    if (!retied && !added.length) return null;
+
+    let message: ChatMessageView | null = null;
+    if (retied) {
+      await stampFollowsRole(conversationId, role, tx);
+      const row = await appendSystemMessage(
+        conversation,
+        { type: "roleChanged", actorUserId: userId },
+        tx,
+      );
+      message = toMessageView(row, dekOf(conversation));
+    }
+    const announcing =
+      !conversation.announcementOnly && size() > GROUP_ANNOUNCEMENT_THRESHOLD;
+    if (announcing) await stampAnnouncementOnly(conversationId, true, tx);
+    return { message, added, removed, announcing };
+  });
+  if (!change) return { added: 0 };
+
+  if (change.message)
+    await publishSystemLine(conversationId, change.message, {
+      followsRole: role,
+    });
+  if (change.added.length || change.removed.length || change.announcing)
+    await followMemberChanges(conversationId, change, {
+      names: await namesOf([...change.added, ...change.removed]),
+    });
+  return { added: change.added.length };
 }
 
 export async function setManager({

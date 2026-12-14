@@ -110,6 +110,7 @@ export async function readConversationAsAdmin(
         role: member.role,
         lastReadSeq: member.lastReadSeq,
         joinedAt: member.joinedAt,
+        viaRole: member.viaRole,
         name: person?.name ?? "",
         avatarSvg: person ? avatarSvg(avatarSeed(person.email)) : null,
       };

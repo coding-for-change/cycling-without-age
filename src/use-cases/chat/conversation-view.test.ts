@@ -42,6 +42,7 @@ beforeEach(() => {
       role: "owner",
       lastReadSeq: 4,
       joinedAt: "2026-12-01T10:00:00.000Z",
+      viaRole: true,
       mutedUntil: "9999-12-31T00:00:00.000Z",
     },
   ]);
@@ -60,6 +61,7 @@ describe("getConversationView", () => {
         role: "owner",
         lastReadSeq: 4,
         joinedAt: "2026-12-01T10:00:00.000Z",
+        viaRole: true,
         name: "Anna",
         avatarSvg: "<svg />",
         photoUrl: null,

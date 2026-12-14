@@ -14,6 +14,7 @@ import {
   setGroupAnnouncement,
   setGroupManager,
   takeOverGroupChat,
+  setGroupRole,
 } from "@/use-cases/chat/manage-group-chat";
 import {
   addGroupMembersAction,
@@ -28,6 +29,7 @@ import {
   setAnnouncementOnlyAction,
   setGroupManagerAction,
   takeOverGroupAction,
+  setGroupRoleAction,
   toggleReactionAction,
 } from "@/features/chat/actions";
 
@@ -55,6 +57,7 @@ jest.mock("@/use-cases/chat/manage-group-chat", () => ({
   removeGroupMember: jest.fn(async () => {}),
   renameGroupChat: jest.fn(async ({ title }: { title: string }) => ({ title })),
   setGroupAnnouncement: jest.fn(async () => {}),
+  setGroupRole: jest.fn(async () => ({ added: 2 })),
   setGroupManager: jest.fn(async () => {}),
   leaveGroupChat: jest.fn(async () => {}),
   takeOverGroupChat: jest.fn(async () => {}),
@@ -189,6 +192,43 @@ describe("createGroupChatAction for someone who may not start groups", () => {
     );
   });
 
+  it("hands the chosen role on to the use case", async () => {
+    await createGroupChatAction({
+      title: "All pilots",
+      chapterId: "c1",
+      memberUserIds: ["a"],
+      followsRole: "pilot",
+    });
+
+    expect(createGroup).toHaveBeenCalledWith(
+      expect.objectContaining({ followsRole: "pilot", memberUserIds: ["a"] }),
+    );
+  });
+
+  it("lets a role group start with nobody picked by hand", async () => {
+    await expect(
+      createGroupChatAction({
+        title: "All passengers",
+        chapterId: "c1",
+        memberUserIds: [],
+        followsRole: "passenger",
+      }),
+    ).resolves.toEqual({ ok: true, conversationId: "conv-1" });
+  });
+
+  it("tells a pilot that only admins tie a group to a role", async () => {
+    createGroup.mockRejectedValueOnce(new DomainError("notChapterMember"));
+
+    await expect(
+      createGroupChatAction({
+        title: "All pilots",
+        chapterId: "c1",
+        memberUserIds: [],
+        followsRole: "pilot",
+      }),
+    ).resolves.toEqual({ ok: false, error: "rolesAdminOnly" });
+  });
+
   it("tells a passenger that only pilots and admins start groups", async () => {
     createGroup.mockRejectedValueOnce(new DomainError("notOwner"));
 
@@ -207,19 +247,23 @@ describe("listGroupCandidatesAction", () => {
   afterAll(() => signedInAs("user-bo"));
 
   it("sends names, avatars and roles, never an email", async () => {
-    candidates.mockResolvedValue([
-      {
-        userId: "user-anna",
-        name: "Anna",
-        email: "anna@example.org",
-        roles: ["pilot", "admin"],
-      },
-    ]);
+    candidates.mockResolvedValue({
+      people: [
+        {
+          userId: "user-anna",
+          name: "Anna",
+          email: "anna@example.org",
+          roles: ["pilot", "admin"],
+        },
+      ],
+      tiesRoles: false,
+    });
 
     const result = await listGroupCandidatesAction({ chapterId: "c1" });
 
     expect(result).toEqual({
       ok: true,
+      tiesRoles: false,
       people: [
         {
           userId: "user-anna",
@@ -249,7 +293,7 @@ describe("listGroupCandidatesAction", () => {
 
   it("allows thirty rosters a minute and parks the thirty-first", async () => {
     signedInAs("user-eli");
-    candidates.mockResolvedValue([]);
+    candidates.mockResolvedValue({ people: [], tiesRoles: false });
 
     for (let i = 0; i < 30; i++)
       await expect(
@@ -291,6 +335,7 @@ describe("group info actions", () => {
   const renameGroup = renameGroupChat as jest.Mock;
   const add = addGroupMembers as jest.Mock;
   const remove = removeGroupMember as jest.Mock;
+  const role = setGroupRole as jest.Mock;
 
   it("renames as the signed-in user, never as whoever the client names", async () => {
     await expect(
@@ -371,6 +416,34 @@ describe("group info actions", () => {
       conversationId: "conv-1",
       memberUserId: "a",
     });
+  });
+
+  it("ties a group to a role with the session's access, and refuses unknown roles", async () => {
+    await expect(
+      setGroupRoleAction({ conversationId: "conv-1", role: "pilot" }),
+    ).resolves.toEqual({ ok: true, added: 2 });
+    expect(role).toHaveBeenCalledWith({
+      viewerUserId: "user-bo",
+      viewerAccess: { role: null, countryAdminOf: [], memberships: [] },
+      conversationId: "conv-1",
+      role: "pilot",
+    });
+
+    await expect(
+      setGroupRoleAction({
+        conversationId: "conv-1",
+        role: "superadmin" as never,
+      }),
+    ).resolves.toEqual({ ok: false, error: "generic" });
+    expect(role).toHaveBeenCalledTimes(1);
+  });
+
+  it("tells an owner who is no admin why the role stays", async () => {
+    role.mockRejectedValueOnce(new DomainError("notChapterMember"));
+
+    await expect(
+      setGroupRoleAction({ conversationId: "conv-1", role: "pilot" }),
+    ).resolves.toEqual({ ok: false, error: "notAdmin" });
   });
 
   it("parks a burst of group edits", async () => {

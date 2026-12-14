@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { useDrawerParam } from "@/hooks/use-drawer-param";
+import type { ChapterRole } from "@/lib/access";
 import { formatMessage } from "@/lib/i18n/format";
 import { haptics } from "@/lib/native/haptics";
 import {
@@ -42,6 +43,7 @@ import {
   renameGroupAction,
   setAnnouncementOnlyAction,
   setGroupManagerAction,
+  setGroupRoleAction,
   takeOverGroupAction,
   setMuteAction,
   type GroupInfoError,
@@ -56,6 +58,8 @@ import {
   MUTE_PRESETS,
   type MutePreset,
 } from "../schemas";
+import { followsHints } from "./group-picks";
+import { RoleModeToggle } from "./role-mode-toggle";
 import { ChatAvatar } from "./chat-avatar";
 import { patchConversation, removeConversation } from "./chat-store";
 import {
@@ -152,8 +156,12 @@ export function ConversationInfo({
         {owner ? (
           <SettingsSection
             conversation={conversation}
-            strings={strings}
+            memberIds={members.map((member) => member.userId)}
+            viewerId={viewerId}
             language={language}
+            roster={roster}
+            strings={strings}
+            onChanged={() => router.refresh()}
           />
         ) : null}
         <MuteSection
@@ -397,9 +405,9 @@ function MembersSection({
                   ? info.you
                   : member.name || strings.deletedAccount}
               </span>
-              {member.role === "owner" ? (
+              {member.role === "owner" || member.viaRole ? (
                 <span className="truncate text-2sm text-ink-soft">
-                  {info.owner}
+                  {member.role === "owner" ? info.owner : info.viaRole}
                 </span>
               ) : null}
             </span>
@@ -581,16 +589,70 @@ function AddMembers({
 
 function SettingsSection({
   conversation,
-  strings,
+  memberIds,
+  viewerId,
   language,
+  roster,
+  strings,
+  onChanged,
 }: {
   conversation: ConversationSummary;
-  strings: ChatStrings;
+  memberIds: string[];
+  viewerId: string;
   language: string;
+  roster: GroupRoster;
+  strings: ChatStrings;
+  onChanged: () => void;
 }) {
   const info = strings.info;
   const [pending, startTransition] = useTransition();
+  const followsRole = conversation.followsRole;
+  const missing =
+    followsRole && roster.state === "ready"
+      ? roster.people.filter(
+          (person) =>
+            person.userId !== viewerId &&
+            person.roles.includes(followsRole) &&
+            !memberIds.includes(person.userId),
+        )
+      : [];
+
+  const addBack = (person: { userId: string; name: string }) =>
+    startTransition(async () => {
+      const result = await addGroupMembersAction({
+        conversationId: conversation.id,
+        memberUserIds: [person.userId],
+      });
+      const done = formatMessage(
+        info.addedOne,
+        { name: person.name },
+        language,
+      );
+      if (report(result, strings, language, done)) onChanged();
+    });
+  const canTie = roster.state === "ready" && roster.tiesRoles;
   const crowded = conversation.memberCount > GROUP_ANNOUNCEMENT_THRESHOLD;
+
+  const followsHint = followsHints(strings.newChat);
+
+  const setRole = (role: ChapterRole | null) =>
+    startTransition(async () => {
+      const result = await setGroupRoleAction({
+        conversationId: conversation.id,
+        role,
+      });
+      const done =
+        role === conversation.followsRole
+          ? formatMessage(
+              info.refilled,
+              { count: result.ok ? result.added : 0 },
+              language,
+            )
+          : info.membershipSaved;
+      if (!report(result, strings, language, done)) return;
+      patchConversation(conversation.id, { followsRole: role });
+      onChanged();
+    });
 
   const setAnnouncement = (on: boolean) =>
     startTransition(async () => {
@@ -608,21 +670,93 @@ function SettingsSection({
     });
 
   return (
-    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line px-3 py-3">
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="text-sm font-medium text-ink">
-          {info.announcement}
+    <>
+      {canTie || conversation.followsRole !== null ? (
+        <Section title={info.membership}>
+          <RoleModeToggle
+            value={conversation.followsRole}
+            onChange={setRole}
+            label={info.membership}
+            strings={strings.newChat}
+            disabled={pending || !canTie}
+          />
+          <p className="text-2sm text-ink-soft">
+            {conversation.followsRole
+              ? followsHint[conversation.followsRole]
+              : info.unlinkHint}
+          </p>
+          {missing.length > 0 && followsRole ? (
+            <div className="flex flex-col gap-2 rounded-lg bg-canvas-deep px-3 py-3">
+              <p className="text-2sm text-ink">
+                {formatMessage(
+                  info.missing,
+                  { count: missing.length },
+                  language,
+                )}
+              </p>
+              <ul className="flex max-h-64 flex-col overflow-y-auto overscroll-contain">
+                {missing.map((person) => (
+                  <li
+                    key={person.userId}
+                    className="flex min-h-11 items-center gap-3"
+                  >
+                    <ChatAvatar
+                      svg={person.avatarSvg}
+                      size="sm"
+                    />
+                    <span className="min-w-0 flex-1 truncate text-sm text-ink">
+                      {person.name}
+                    </span>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={pending}
+                      onClick={() => addBack(person)}
+                      aria-label={formatMessage(
+                        info.addOneLabel,
+                        { name: person.name },
+                        language,
+                      )}
+                    >
+                      <UserPlus aria-hidden />
+                      {info.addOne}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+              {missing.length > 1 && canTie ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  disabled={pending}
+                  onClick={() => setRole(followsRole)}
+                  className="self-start"
+                >
+                  {pending ? <Loader2 className="animate-spin" /> : null}
+                  {info.refill}
+                </Button>
+              ) : null}
+            </div>
+          ) : null}
+        </Section>
+      ) : null}
+
+      <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line px-3 py-3">
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="text-sm font-medium text-ink">
+            {info.announcement}
+          </span>
+          <span className="text-2sm text-ink-soft">
+            {crowded ? info.aboveThreshold : info.announcementBody}
+          </span>
         </span>
-        <span className="text-2sm text-ink-soft">
-          {crowded ? info.aboveThreshold : info.announcementBody}
-        </span>
-      </span>
-      <Switch
-        checked={conversation.announcementOnly}
-        disabled={pending || (crowded && conversation.announcementOnly)}
-        onCheckedChange={setAnnouncement}
-      />
-    </label>
+        <Switch
+          checked={conversation.announcementOnly}
+          disabled={pending || (crowded && conversation.announcementOnly)}
+          onCheckedChange={setAnnouncement}
+        />
+      </label>
+    </>
   );
 }
 

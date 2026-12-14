@@ -1,7 +1,8 @@
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
 import { profile } from "@/features/profile";
-import type { Access } from "@/lib/access";
+import { parseRoles } from "@/lib/access";
+import type { Access, ChapterRole } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
 import { administersAny, chaptersOfGroup, mayRunGroups } from "./group-scope";
 
@@ -59,11 +60,11 @@ export async function addGroupMembers({
 }): Promise<{ added: string[] }> {
   const { chapterIds } = await ownGroup(conversationId, viewer);
   const roster = await membership.listMembersOfChapters(chapterIds);
-  const inChapter = new Set(roster.map((m) => m.userId));
+  const rolesOf = new Map(roster.map((m) => [m.userId, parseRoles(m.role)]));
   const wanted = [...new Set(memberUserIds)].filter(
     (userId) => userId !== viewer.viewerUserId,
   );
-  if (wanted.some((userId) => !inChapter.has(userId)))
+  if (wanted.some((userId) => !rolesOf.has(userId)))
     throw new DomainError("notReachable");
 
   const names = await namesOf(wanted);
@@ -73,6 +74,7 @@ export async function addGroupMembers({
     members: wanted.map((userId) => ({
       userId,
       name: names.get(userId) ?? "",
+      roles: rolesOf.get(userId) ?? [],
     })),
   });
 }
@@ -104,6 +106,37 @@ export async function removeGroupMember({
     conversationId,
     userId: viewer.viewerUserId,
     member: { userId: memberUserId, name },
+  });
+}
+
+export async function setGroupRole({
+  conversationId,
+  role,
+  ...viewer
+}: Viewer & {
+  conversationId: string;
+  role: ChapterRole | null;
+}): Promise<{ added: number }> {
+  const { chapterIds } = await ownGroup(conversationId, viewer);
+  const [admin, roster] = await Promise.all([
+    administersAny(viewer.viewerAccess, chapterIds),
+    membership.listMembersOfChapters(chapterIds),
+  ]);
+  if (!admin) throw new DomainError("notChapterMember");
+
+  const holderUserIds =
+    role === null
+      ? []
+      : roster
+          .filter((m) => parseRoles(m.role).includes(role))
+          .map((m) => m.userId);
+
+  return chat.setFollowsRole({
+    conversationId,
+    userId: viewer.viewerUserId,
+    role,
+    holderUserIds,
+    namesOf,
   });
 }
 

@@ -65,6 +65,7 @@ const conversation = (chapterId: string | null) => ({
   lastMessageAt: "2026-09-17T10:00:00.000Z",
   otherUserId: null,
   memberCount: 3,
+  followsRole: null,
   lastMessage: null,
 });
 
@@ -125,6 +126,7 @@ describe("readConversationAsAdmin", () => {
           role: "member",
           lastReadSeq: 2,
           joinedAt: "2026-09-01T10:00:00.000Z",
+          viaRole: false,
           mutedUntil: "9999-12-31T00:00:00.000Z",
         },
       ],
@@ -142,6 +144,7 @@ describe("readConversationAsAdmin", () => {
         role: "member",
         lastReadSeq: 2,
         joinedAt: "2026-09-01T10:00:00.000Z",
+        viaRole: false,
         name: "Anna",
         avatarSvg: "<svg>anna@example.org</svg>",
       },

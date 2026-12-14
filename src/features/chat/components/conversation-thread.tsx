@@ -29,6 +29,7 @@ import { loadMessagesAction, markReadAction } from "../actions";
 import type { ChatMessageView } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { ChatComposer } from "./chat-composer";
+import { followsLabels } from "./group-picks";
 import { ConversationInfo, useInfoParam } from "./conversation-info";
 import { RelativeTime } from "./local-time";
 import { formatMessageDay, messageDayKey } from "./message-day";
@@ -252,11 +253,18 @@ export function ConversationThread({
               ? peerOnline
                 ? strings.thread.online
                 : strings.thread.offline
-              : formatMessage(
-                  strings.newChat.people,
-                  { count: conversation.memberCount },
-                  language,
-                )}
+              : [
+                  formatMessage(
+                    strings.newChat.people,
+                    { count: conversation.memberCount },
+                    language,
+                  ),
+                  conversation.followsRole
+                    ? followsLabels(strings.newChat)[conversation.followsRole]
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
           </span>
         </div>
 

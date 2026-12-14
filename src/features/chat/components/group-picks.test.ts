@@ -1,6 +1,7 @@
 import type { GroupCandidateView, PersonSuggestion } from "../actions";
 import {
   allPicked,
+  followsLabels,
   matchingName,
   pickGroup,
   pickOne,
@@ -113,5 +114,27 @@ describe("matchingName", () => {
 
   it("shows nobody when no name matches", () => {
     expect(matchingName(people, "zz")).toEqual([]);
+  });
+});
+
+describe("followsLabels", () => {
+  it("names the role a group follows", () => {
+    const labels = followsLabels({
+      followsPilot: "All pilots",
+      followsAdmin: "All admins",
+      followsPassenger: "All passengers",
+      rolePilot: "Pilots",
+      roleAdmin: "Admins",
+      rolePassenger: "Passengers",
+      followsPilotHint: "",
+      followsAdminHint: "",
+      followsPassengerHint: "",
+    });
+
+    expect(labels).toEqual({
+      pilot: "All pilots",
+      admin: "All admins",
+      passenger: "All passengers",
+    });
   });
 });
