@@ -1,10 +1,9 @@
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
 import { profile } from "@/features/profile";
-import { parseRoles, runsChatGroups } from "@/lib/access";
 import type { Access } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
-import { administersAny, chaptersOfGroup } from "./group-scope";
+import { administersAny, chaptersOfGroup, mayRunGroups } from "./group-scope";
 
 type Viewer = { viewerUserId: string; viewerAccess: Access };
 
@@ -31,15 +30,10 @@ async function ownGroup(conversationId: string, viewer: Viewer) {
   )
     throw new DomainError("notOwner");
 
-  const [admin, roster] = await Promise.all([
-    administersAny(viewer.viewerAccess, chapterIds),
-    membership.listMembersOfChapters(chapterIds),
-  ]);
-  const own = roster.filter((m) => m.userId === viewer.viewerUserId);
-  if (!admin && !own.some((m) => runsChatGroups(parseRoles(m.role))))
-    throw new DomainError("notOwner");
+  const runs = await mayRunGroups(chapterIds, [viewer.viewerUserId]);
+  if (!runs.has(viewer.viewerUserId)) throw new DomainError("notOwner");
 
-  return { chapterIds, roster, admin };
+  return { chapterIds };
 }
 
 export async function renameGroupChat({
@@ -63,7 +57,8 @@ export async function addGroupMembers({
   conversationId: string;
   memberUserIds: string[];
 }): Promise<{ added: string[] }> {
-  const { roster } = await ownGroup(conversationId, viewer);
+  const { chapterIds } = await ownGroup(conversationId, viewer);
+  const roster = await membership.listMembersOfChapters(chapterIds);
   const inChapter = new Set(roster.map((m) => m.userId));
   const wanted = [...new Set(memberUserIds)].filter(
     (userId) => userId !== viewer.viewerUserId,
@@ -109,5 +104,86 @@ export async function removeGroupMember({
     conversationId,
     userId: viewer.viewerUserId,
     member: { userId: memberUserId, name },
+  });
+}
+
+export async function setGroupManager({
+  conversationId,
+  memberUserId,
+  manager,
+  ...viewer
+}: Viewer & {
+  conversationId: string;
+  memberUserId: string;
+  manager: boolean;
+}): Promise<void> {
+  const { chapterIds } = await ownGroup(conversationId, viewer);
+  if (
+    manager &&
+    !(await mayRunGroups(chapterIds, [memberUserId])).has(memberUserId)
+  )
+    throw new DomainError("notEligible");
+  const name = (await namesOf([memberUserId])).get(memberUserId) ?? "";
+  await chat.setManager({
+    conversationId,
+    userId: viewer.viewerUserId,
+    member: { userId: memberUserId, name },
+    manager,
+  });
+}
+
+export async function leaveGroupChat({
+  viewerUserId,
+  conversationId,
+  successorUserId,
+}: {
+  viewerUserId: string;
+  conversationId: string;
+  successorUserId?: string;
+}): Promise<void> {
+  const conversation = await chat.getConversation(conversationId, viewerUserId);
+  if (!conversation) throw new DomainError("notMember");
+  const eligibleUserIds = [
+    ...(await mayRunGroups(
+      chaptersOfGroup(conversation),
+      await chat.listMemberUserIds(conversationId),
+    )),
+  ];
+  const successor = successorUserId
+    ? {
+        userId: successorUserId,
+        name: (await namesOf([successorUserId])).get(successorUserId) ?? "",
+      }
+    : undefined;
+  await chat.leaveGroup({
+    conversationId,
+    userId: viewerUserId,
+    successor,
+    eligibleUserIds,
+  });
+}
+
+export async function takeOverGroupChat({
+  conversationId,
+  ...viewer
+}: Viewer & { conversationId: string }): Promise<void> {
+  const conversation = await chat.getConversation(
+    conversationId,
+    viewer.viewerUserId,
+  );
+  if (!conversation) throw new DomainError("notMember");
+  const chapterIds = chaptersOfGroup(conversation);
+  if (
+    conversation.kind !== "group" ||
+    conversation.origin !== "manual" ||
+    !(await administersAny(viewer.viewerAccess, chapterIds))
+  )
+    throw new DomainError("notChapterMember");
+
+  const name =
+    (await namesOf([viewer.viewerUserId])).get(viewer.viewerUserId) ?? "";
+  await chat.takeOver(conversationId, {
+    userId: viewer.viewerUserId,
+    name,
   });
 }

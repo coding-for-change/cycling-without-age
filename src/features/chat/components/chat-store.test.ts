@@ -214,6 +214,63 @@ describe("applyEvent", () => {
     expect(snapshot().conversations.get("c1")?.memberCount).toBe(3);
   });
 
+  it("makes the viewer a manager when they are handed the group", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    applyEvent({
+      type: "member.role",
+      conversationId: "c1",
+      userId: "me",
+      role: "owner",
+    });
+
+    expect(snapshot().conversations.get("c1")?.me.role).toBe("owner");
+  });
+
+  it("ignores someone else becoming a manager", () => {
+    setConversations([conversation({ kind: "group" })]);
+    const before = snapshot().conversations.get("c1");
+
+    applyEvent({
+      type: "member.role",
+      conversationId: "c1",
+      userId: "u2",
+      role: "owner",
+    });
+
+    expect(snapshot().conversations.get("c1")).toBe(before);
+  });
+
+  it("marks the member list stale when roles or members change", () => {
+    setConversations([conversation({ kind: "group", memberCount: 4 })]);
+    const version = () => snapshot().rosters.get("c1") ?? 0;
+
+    applyEvent({
+      type: "member.role",
+      conversationId: "c1",
+      userId: "u2",
+      role: "owner",
+    });
+    expect(version()).toBe(1);
+
+    applyEvent({ type: "member.left", conversationId: "c1", userId: "u2" });
+    expect(version()).toBe(2);
+
+    applyEvent({
+      type: "conversation.updated",
+      conversationId: "c1",
+      patch: { memberCount: 5 },
+    });
+    expect(version()).toBe(3);
+
+    applyEvent({
+      type: "conversation.updated",
+      conversationId: "c1",
+      patch: { title: "Sunday crew" },
+    });
+    expect(version()).toBe(3);
+  });
+
   it("patches only the fields the event carries", () => {
     setConversations([conversation({ kind: "group", title: "Saturday crew" })]);
 

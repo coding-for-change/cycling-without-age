@@ -23,6 +23,7 @@ import {
 import {
   findSuperadminCandidates,
   findUserRole,
+  findUserRoles,
   lockSuperadminCandidates,
   updateUserRole,
 } from "./services/superadmins";
@@ -46,6 +47,15 @@ export function inviteStatusOf(
 
 export const isSuperadmin = async (userId: string) =>
   hasSuperadminRole(await findUserRole(userId));
+
+export const superadminsAmong = async (userIds: string[]) =>
+  new Set(
+    userIds.length
+      ? (await findUserRoles(userIds))
+          .filter((user) => hasSuperadminRole(user.role))
+          .map((user) => user.id)
+      : [],
+  );
 
 export async function createInvite(input: CreateInviteInput) {
   const data = createInviteInput.parse(input);

@@ -182,3 +182,32 @@ export const countUnreadMemberships = async (
       AND (m.mutedUntil IS NULL OR m.mutedUntil < ${now})`;
   return Number(rows[0]?.unread ?? 0);
 };
+
+export const findManagedGroups = (
+  userId: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversationMember.findMany({
+    where: {
+      userId,
+      role: "owner",
+      conversation: { kind: "group", origin: "manual" },
+    },
+    select: {
+      conversationId: true,
+      conversation: { select: { chapterId: true } },
+    },
+  });
+
+export const findGroupsOfMemberInChapter = (
+  userId: string,
+  chapterId: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversationMember.findMany({
+    where: {
+      userId,
+      conversation: { kind: "group", origin: "manual", chapterId },
+    },
+    select: { conversationId: true },
+  });

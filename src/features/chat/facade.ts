@@ -14,6 +14,7 @@ import {
   CONVERSATION_PAGE_SIZE,
   EDIT_WINDOW_MS,
   GROUP_ANNOUNCEMENT_THRESHOLD,
+  GROUP_MAX_MANAGERS,
   GROUP_MAX_MEMBERS,
   MAX_MESSAGE_CHARS,
   MESSAGE_PAGE_SIZE,
@@ -51,6 +52,7 @@ import {
   findConversationWithCounts,
   findConversationsInScope,
   findRideIdsOfMemberChats,
+  deleteConversationById,
   insertConversation,
   lockConversation,
   stampAnnouncementOnly,
@@ -66,6 +68,7 @@ import {
   findContactUserIds,
   findConversationMember,
   findMemberUserIds,
+  findManagedGroups,
   findMembersOfConversation,
   findMembershipOfUser,
   findMembershipsChangedSince,
@@ -73,6 +76,7 @@ import {
   stampLastRead,
   stampMemberRole,
   stampMutedUntil,
+  findGroupsOfMemberInChapter,
 } from "./services/members";
 import {
   deleteMessagesOlderThan,
@@ -855,36 +859,82 @@ export async function setMute(input: MuteInput): Promise<void> {
 export async function leaveGroup({
   conversationId,
   userId,
+  successor,
+  eligibleUserIds,
 }: {
   conversationId: string;
   userId: string;
+  successor?: NamedUser;
+  eligibleUserIds?: string[];
 }): Promise<void> {
-  const { message, memberIds } = await transaction(async (tx) => {
+  const { messages, memberIds, promoted } = await transaction(async (tx) => {
     await lockConversation(conversationId, tx);
     const conversation = await requireConversation(conversationId, tx);
     if (conversation.kind === "direct")
       throw new DomainError("cannotLeaveDirect");
     if (conversation.origin === "ride")
       throw new DomainError("cannotLeaveRide");
-    await requireMembership(conversationId, userId, tx);
+    const membership = await requireMembership(conversationId, userId, tx);
+    const dek = dekOf(conversation);
+    const views: ChatMessageView[] = [];
+    let lastSeq = conversation.lastSeq;
+
+    let promoted: string | null = null;
+    if (conversation.origin === "manual" && membership.role === "owner") {
+      const others = (
+        await findMembersOfConversation(conversationId, tx)
+      ).filter((row) => row.userId !== userId);
+      const managed = others.some((row) => row.role === "owner");
+      const eligible = eligibleUserIds && new Set(eligibleUserIds);
+      const heirs = others.filter(
+        (row) => !eligible || eligible.has(row.userId),
+      );
+      if (!managed && others.length) {
+        if (!heirs.length) throw new DomainError("noSuccessor");
+        const heir = successor
+          ? heirs.find((row) => row.userId === successor.userId)
+          : undefined;
+        if (!heir || !successor) throw new DomainError("lastManager");
+        const row = await stampManager(
+          { ...conversation, lastSeq },
+          successor,
+          true,
+          tx,
+        );
+        lastSeq = row.seq;
+        views.push(toMessageView(row, dek));
+        promoted = heir.userId;
+      }
+    }
 
     await deleteConversationMember(conversationId, userId, tx);
+    const memberIds = await findMemberUserIds(conversationId, tx);
+    if (!memberIds.length) {
+      await deleteConversationById(conversationId, tx);
+      return { messages: [], memberIds, promoted };
+    }
     const row = await appendSystemMessage(
-      conversation,
+      { id: conversationId, lastSeq },
       { type: "left", actorUserId: userId },
       tx,
     );
-    return {
-      message: toMessageView(row, dekOf(conversation)),
-      memberIds: await findMemberUserIds(conversationId, tx),
-    };
+    views.push(toMessageView(row, dek));
+    return { messages: views, memberIds, promoted };
   });
 
-  await publishToUsers(memberIds, {
-    type: "message.created",
-    conversationId,
-    message,
-  });
+  for (const message of messages)
+    await publishToUsers(memberIds, {
+      type: "message.created",
+      conversationId,
+      message,
+    });
+  if (promoted)
+    await publishToUsers(memberIds, {
+      type: "member.role",
+      conversationId,
+      userId: promoted,
+      role: "owner",
+    });
   await publishToUsers([...memberIds, userId], {
     type: "member.left",
     conversationId,
@@ -1197,6 +1247,42 @@ export async function removeMember({
   );
 }
 
+export async function setManager({
+  conversationId,
+  userId,
+  member,
+  manager,
+}: {
+  conversationId: string;
+  userId: string;
+  member: NamedUser;
+  manager: boolean;
+}): Promise<void> {
+  const message = await transaction(async (tx) => {
+    await requireOwnedGroup(conversationId, userId, tx);
+    return changeManager(
+      conversationId,
+      member,
+      manager,
+      (_, managers, target) => {
+        if ((target.role === "owner") === manager) return;
+        if (manager && managers >= GROUP_MAX_MANAGERS)
+          throw new DomainError("tooManyManagers");
+        if (!manager && managers <= 1) throw new DomainError("lastManager");
+      },
+      tx,
+    );
+  });
+  if (message)
+    await publishManagerChange(conversationId, message, member.userId, manager);
+}
+
+const nameBody = (
+  conversation: { id: string; dek: Uint8Array; keyVersion: number },
+  name: string,
+) =>
+  name ? encryptText(dekOf(conversation), name, conversation.id) : EMPTY_BODY;
+
 async function followMemberChanges(
   conversationId: string,
   {
@@ -1225,4 +1311,148 @@ async function followMemberChanges(
       added,
       removed,
     );
+}
+
+export async function leaveGroupsOfChapter(
+  chapterId: string,
+  member: NamedUser,
+): Promise<number> {
+  const rows = await findGroupsOfMemberInChapter(member.userId, chapterId);
+  for (const { conversationId } of rows) {
+    const outcome = await transaction(async (tx) => {
+      await lockConversation(conversationId, tx);
+      if (!(await findConversationMember(conversationId, member.userId, tx)))
+        return null;
+      await deleteConversationMember(conversationId, member.userId, tx);
+      if ((await findMemberUserIds(conversationId, tx)).length) return "left";
+      await deleteConversationById(conversationId, tx);
+      return "deleted";
+    });
+    if (outcome === "deleted")
+      await publishToUsers([member.userId], {
+        type: "member.left",
+        conversationId,
+        userId: member.userId,
+      });
+    if (outcome === "left")
+      await followMemberChanges(
+        conversationId,
+        { added: [], removed: [member.userId], announcing: false },
+        { names: new Map([[member.userId, member.name]]) },
+      );
+  }
+  return rows.length;
+}
+
+export const listGroupsManagedBy = async (userId: string) =>
+  (await findManagedGroups(userId)).map((row) => ({
+    conversationId: row.conversationId,
+    chapterId: row.conversation.chapterId,
+  }));
+
+type ConversationRecord = Awaited<ReturnType<typeof requireConversation>>;
+
+async function changeManager(
+  conversationId: string,
+  member: NamedUser,
+  manager: boolean,
+  guard: (
+    conversation: ConversationRecord,
+    managers: number,
+    target: { role: string },
+  ) => void,
+  tx: Prisma.TransactionClient,
+  goneIsFine = false,
+) {
+  await lockConversation(conversationId, tx);
+  const conversation = await requireConversation(conversationId, tx);
+  const rows = await findMembersOfConversation(conversationId, tx);
+  const target = rows.find((row) => row.userId === member.userId);
+  if (!target && goneIsFine) return null;
+  if (!target) throw new DomainError("notMember");
+  guard(
+    conversation,
+    rows.filter((row) => row.role === "owner").length,
+    target,
+  );
+  if ((target.role === "owner") === manager) return null;
+
+  const row = await stampManager(conversation, member, manager, tx);
+  return toMessageView(row, dekOf(conversation));
+}
+
+async function stampManager(
+  conversation: ConversationRecord,
+  member: NamedUser,
+  manager: boolean,
+  tx: Prisma.TransactionClient,
+) {
+  await stampMemberRole(
+    conversation.id,
+    [member.userId],
+    manager ? "owner" : "member",
+    tx,
+  );
+  return appendSystemMessage(
+    conversation,
+    {
+      type: manager ? "madeManager" : "unmadeManager",
+      actorUserId: member.userId,
+    },
+    tx,
+    nameBody(conversation, member.name),
+  );
+}
+
+async function publishManagerChange(
+  conversationId: string,
+  message: ChatMessageView,
+  userId: string,
+  manager: boolean,
+) {
+  const memberIds = await findMemberUserIds(conversationId);
+  await publishToUsers(memberIds, {
+    type: "message.created",
+    conversationId,
+    message,
+  });
+  await publishToUsers(memberIds, {
+    type: "member.role",
+    conversationId,
+    userId,
+    role: manager ? "owner" : "member",
+  });
+}
+
+export async function stepDown(
+  conversationId: string,
+  member: NamedUser,
+): Promise<boolean> {
+  const message = await transaction((tx) =>
+    changeManager(conversationId, member, false, () => {}, tx, true),
+  );
+  if (!message) return false;
+  await publishManagerChange(conversationId, message, member.userId, false);
+  return true;
+}
+
+export async function takeOver(
+  conversationId: string,
+  member: NamedUser,
+): Promise<void> {
+  const message = await transaction((tx) =>
+    changeManager(
+      conversationId,
+      member,
+      true,
+      (conversation, managers) => {
+        if (conversation.kind !== "group" || conversation.origin !== "manual")
+          throw new DomainError("notOwner");
+        if (managers > 0) throw new DomainError("stillManaged");
+      },
+      tx,
+    ),
+  );
+  if (message)
+    await publishManagerChange(conversationId, message, member.userId, true);
 }

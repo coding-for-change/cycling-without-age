@@ -8,6 +8,7 @@ import {
   type ComponentProps,
 } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowDown, ChevronLeft, Info, Megaphone } from "lucide-react";
 import type { MarkdownToolLabels } from "@/components/markdown-editor";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
@@ -42,6 +43,7 @@ import {
   useIsOnline,
   useMessages,
   useReads,
+  useRosterVersion,
   useTypingUsers,
 } from "./chat-store";
 import { KeepChattingButton } from "./keep-chatting-button";
@@ -77,6 +79,8 @@ function FailedRow({
   );
 }
 
+const ROSTER_REFRESH_MS = 300;
+
 export function ConversationThread({
   view,
   home,
@@ -96,8 +100,18 @@ export function ConversationThread({
   const viewerId = view.viewerId;
   const timeZone = useViewerTimeZone();
   const infoPanel = useInfoParam();
+  const router = useRouter();
+  const rosterVersion = useRosterVersion(conversationId);
+  const seenRoster = useRef(rosterVersion);
 
   useEffect(() => lockWebViewScroll(), []);
+
+  useEffect(() => {
+    if (rosterVersion === seenRoster.current) return;
+    seenRoster.current = rosterVersion;
+    const timer = setTimeout(() => router.refresh(), ROSTER_REFRESH_MS);
+    return () => clearTimeout(timer);
+  }, [rosterVersion, router]);
 
   const initialReads = useMemo(
     () =>
@@ -264,6 +278,7 @@ export function ConversationThread({
         <ConversationInfo
           conversation={conversation}
           members={view.members}
+          management={view.management}
           viewerId={viewerId}
           home={home}
           strings={strings}

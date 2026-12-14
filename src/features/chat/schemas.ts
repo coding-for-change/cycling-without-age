@@ -3,10 +3,11 @@ import { z } from "zod";
 export const MAX_MESSAGE_CHARS = 4000;
 
 // Above 100 members a group turns into an announcement channel by itself, and
-// the owner cannot switch that off again until it shrinks.
+// its managers cannot switch that off again until it shrinks.
 export const GROUP_ANNOUNCEMENT_THRESHOLD = 100;
 
 export const GROUP_MAX_MEMBERS = 1000;
+export const GROUP_MAX_MANAGERS = 5;
 export const GROUP_TITLE_MAX = 120;
 export const MUTE_PRESETS = ["8h", "1w", "forever"] as const;
 export type MutePreset = (typeof MUTE_PRESETS)[number];
@@ -37,6 +38,8 @@ export const systemMeta = z.object({
     "joined",
     "departed",
     "renamed",
+    "madeManager",
+    "unmadeManager",
   ]),
   actorUserId: z.string().nullable(),
 });

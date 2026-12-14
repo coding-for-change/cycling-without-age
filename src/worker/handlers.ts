@@ -13,6 +13,11 @@ import {
   recordsActivityFor,
 } from "./listeners/record-activity";
 import { freezeRideChatListener } from "./listeners/freeze-ride-chat";
+import { leaveChapterGroupsListener } from "./listeners/leave-chapter-groups";
+import {
+  reviewGroupManagersListener,
+  reviewsGroupManagers,
+} from "./listeners/review-group-managers";
 import { leaveRideCrewsListener } from "./listeners/leave-ride-crews";
 import { linkRideRequestListener } from "./listeners/link-ride-request";
 import { moveHandedOverRequestsListener } from "./listeners/move-handed-over-requests";
@@ -40,11 +45,17 @@ export const handlers = Object.fromEntries(
       ...(recordsActivityFor(type) ? { recordActivity } : {}),
       ...(type === "chat.messageSent" ? { chatNotify: notifyChatMessage } : {}),
       ...(syncsRideChat(type) ? { syncRideChat: syncRideChatListener } : {}),
+      ...(reviewsGroupManagers(type)
+        ? { reviewGroupManagers: reviewGroupManagersListener }
+        : {}),
       ...(type === "ride.completed" || type === "ride.cancelled"
         ? { freezeRideChat: freezeRideChatListener }
         : {}),
       ...(type === "member.roleChanged"
-        ? { leaveRideCrews: leaveRideCrewsListener }
+        ? {
+            leaveRideCrews: leaveRideCrewsListener,
+            leaveChapterGroups: leaveChapterGroupsListener,
+          }
         : {}),
       ...(type === "ride.scheduled"
         ? { linkRideRequest: linkRideRequestListener }
