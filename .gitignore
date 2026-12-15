@@ -54,3 +54,4 @@ next-env.d.ts
 .gstack/
 .playwright-mcp/
 /public/serwist/
+/native/build/
