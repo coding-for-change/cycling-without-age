@@ -1,0 +1,4254 @@
+{
+  "account": {
+    "appearance": {
+      "body": "Tamni način rada navečer je ugodniji za oči. Sustav prati postavke tvog uređaja.",
+      "title": "Izgled"
+    },
+    "calendar": {
+      "addTo": "Dodaj u",
+      "apps": {
+        "apple": "Apple Kalendar",
+        "google": "Google kalendar",
+        "outlook": "Outlook.com",
+        "outlookWork": "Outlook za posao ili školu"
+      },
+      "body": "Tvoje vožnje, u kalendaru koji već koristiš. Pretplati se jednom i sve se dalje ažurira samo: nove vožnje se pojave, pomaknute se pomaknu, a otkazane su označene kao otkazane.",
+      "cadence": "Kalendari provjeravaju promjene vlastitim tempom — obično u roku od nekoliko sati, a Google ponekad tek nakon jednog dana.",
+      "cancel": "Zadrži",
+      "checked": "Kalendar ju je zadnji put preuzeo {when}.",
+      "copied": "Kopirano",
+      "copy": "Kopiraj poveznicu",
+      "disable": {
+        "body": "Poveznica prestaje raditi, a kalendari koji je koriste više se ne ažuriraju. Novu možeš izraditi bilo kada.",
+        "confirm": "Isključi",
+        "done": "Poveznica na kalendar je isključena.",
+        "open": "Isključi",
+        "title": "Isključiti poveznicu na kalendar?"
+      },
+      "enable": "Izradi moju poveznicu na kalendar",
+      "enabled": "Tvoja poveznica na kalendar je spremna.",
+      "errors": {
+        "generic": "Nije uspjelo. Pokušaj ponovno.",
+        "rateLimited": "Pričekaj trenutak pa pokušaj ponovno."
+      },
+      "googleOnPhone": "Koristiš Google kalendar? Google dodaje kalendar putem poveznice samo na računalu: kopiraj poveznicu, ondje otvori calendar.google.com i odaberi Drugi kalendari → Iz URL-a.",
+      "link": "Tvoja poveznica na kalendar",
+      "otherApps": "Neka druga aplikacija? Kopiraj poveznicu i potraži „Pretplati se na kalendar“ ili „Dodaj putem URL-a“.",
+      "private": "Svatko tko ima ovu poveznicu može vidjeti kada su i gdje tvoje vožnje. Zadrži je za sebe i izradi novu ako ipak dospije u tuđe ruke.",
+      "reset": {
+        "body": "Trenutačna poveznica odmah prestaje raditi. Kalendari koji je koriste ne ažuriraju se dok ne dodaš novu.",
+        "confirm": "Izradi novu poveznicu",
+        "done": "Nova poveznica je spremna. Ponovno je dodaj u svoj kalendar.",
+        "open": "Nova poveznica",
+        "title": "Izraditi novu poveznicu?"
+      },
+      "title": "Kalendar",
+      "waiting": "Još je nijedan kalendar nije preuzeo."
+    },
+    "danger": {
+      "body": "Odjavom sve ostaje sačuvano. Brisanjem nestaju tvoj račun, tvoji ogranci i tvoja povijest — već odvožene vožnje ostaju u evidenciji.",
+      "delete": {
+        "blocked": "Još uvijek vodiš ogranak ili državu. Najprije to predaj nekom drugom — tada je ovaj gumb tvoj.",
+        "body": "S računom nestaju tvoje uloge, zahtjevi i povijest. Već odvožene vožnje ostaju u evidenciji.",
+        "done": "Tvoj račun je izbrisan. Hvala ti na vjetru u kosi.",
+        "errors": {
+          "generic": "Nije uspjelo. Pokušaj ponovno.",
+          "handOverAdmin": "Najprije predaj svoju administratorsku ulogu.",
+          "rateLimited": "Pričekaj trenutak pa pokušaj ponovno.",
+          "managesRiders": "Sada se brineš o nekome tko ovdje nije naveden. Ponovno učitaj stranicu i provjeri još jednom."
+        },
+        "label": "Upiši {word} za potvrdu",
+        "open": "Izbriši račun",
+        "riders": "{count, plural, =1 {Osoba o kojoj se brineš} one {Osobe o kojima se brineš} few {Osobe o kojima se brineš} other {Osobe o kojima se brineš}}: {names}, sa svim rezervacijama",
+        "submit": "Izbriši račun",
+        "title": "Zauvijek izbrisati tvoj račun?",
+        "word": "DELETE",
+        "bodyWithRiders": "S računom nestaju tvoje uloge, zahtjevi i povijest. Već odvožene vožnje ostaju u evidenciji. Kako bi se osobe o kojima se brineš mogle i dalje voziti, zamoli njihov ogranak da ih preda nekom drugom prije nego što izbrišeš račun."
+      },
+      "title": "Odjava ili brisanje"
+    },
+    "description": "Tvoji podaci, tvoj jezik, kako te kontaktiramo i kako se prijavljuješ.",
+    "field": {
+      "edit": "Uredi",
+      "errors": {
+        "generic": "Nije uspjelo. Pokušaj ponovno."
+      },
+      "invalid": "Ovo ne izgleda ispravno.",
+      "saved": "Spremljeno.",
+      "undo": "Poništi",
+      "undone": "Vraćeno."
+    },
+    "language": {
+      "body": "E-poruke i obavijesti također stižu na ovom jeziku.",
+      "title": "Jezik"
+    },
+    "legal": {
+      "title": "Pravne informacije"
+    },
+    "notifications": {
+      "body": "Ono najvažnije — potvrđena vožnja, odgovor ogranka — uvijek stiže do tebe. Ovo su dodaci.",
+      "chat": {
+        "email": {
+          "hint": "Samo kad tvoj mobitel nije dostupan: jedna e-poruka s onim što ti je promaknulo.",
+          "label": "Poruke e-poštom"
+        },
+        "push": {
+          "hint": "Kratka vibracija kad ti netko piše — osim ako ti je taj chat već otvoren.",
+          "label": "Poruke"
+        }
+      },
+      "email": {
+        "hint": "Iste novosti, u tvom sandučiću.",
+        "label": "E-pošta"
+      },
+      "permissionDenied": "Tvoj mobitel blokira obavijesti. Dopusti ih u Postavkama pa pokušaj ponovno.",
+      "push": {
+        "hint": "Signal na mobitelu kad se nešto dogodi.",
+        "label": "Push"
+      },
+      "title": "Obavijesti"
+    },
+    "passkeys": {
+      "add": "Dodaj pristupni ključ",
+      "added": "Pristupni ključ je dodan.",
+      "back": "Natrag",
+      "body": "Uz pristupni ključ (passkey) prijavljuje te tvoj vlastiti uređaj — otiskom prsta, licem ili PIN-om. Ništa za pamtiti, ništa za upisivati.",
+      "empty": "Još nema pristupnih ključeva. Dodaj jedan i ovaj će te uređaj prepoznati.",
+      "failed": "Nije uspjelo. Pokušaj ponovno.",
+      "nameLabel": "Daj naziv ovom pristupnom ključu (neobavezno)",
+      "namePlaceholder": "Naziv (neobavezno)",
+      "remove": "Ukloni",
+      "removeBody": "Za prijavu na tom uređaju trebat će ti drugi pristupni ključ ili kôd poslan e-poštom ili SMS-om.",
+      "removeConfirm": "Ukloniti {name}?",
+      "signInAgain": "Prošlo je dosta vremena. Prijavi se ponovno prije dodavanja pristupnog ključa.",
+      "signInAgainAction": "Prijavi se ponovno",
+      "synced": "Sinkronizirano",
+      "thisDevice": "Ovaj uređaj",
+      "title": "Pristupni ključevi (passkey)",
+      "unnamed": "Pristupni ključ"
+    },
+    "perspective": {
+      "title": "Prikaz kao"
+    },
+    "profile": {
+      "birthDate": "Rođendan",
+      "birthDatePlaceholder": "Dodaj svoj rođendan",
+      "gender": "Spol",
+      "genderPlaceholder": "Nije navedeno",
+      "genders": {
+        "female": "Žensko",
+        "male": "Muško",
+        "other": "Drugo"
+      },
+      "invalidBirthDate": "Taj rođendan ne izgleda ispravno. Provjeri godinu.",
+      "name": "Ime",
+      "namePlaceholder": "Tvoje ime",
+      "title": "Profil"
+    },
+    "status": {
+      "saved": "Spremljeno {when}",
+      "saving": "Spremanje"
+    },
+    "support": {
+      "body": "Reci nam što se dogodilo i mi ćemo to istražiti. Snimke zaslona nisu potrebne — tehnički detalji stižu sami.",
+      "drawer": {
+        "cancel": "Odustani",
+        "description": "Rečenica ili dvije sasvim su dovoljne. Poruka ide izravno ljudima koji to mogu popraviti.",
+        "done": "Hvala ti. To pomaže više nego što misliš.",
+        "failed": "Poruka nije poslana. Pokušaj ponovno za koji trenutak.",
+        "placeholder": "Nakon dodira na Spremi u mom profilu zaslon je ostao prazan.",
+        "submit": "Pošalji",
+        "title": "Reci nam što se dogodilo",
+        "tooShort": "Još nekoliko riječi, molimo — najmanje deset znakova."
+      },
+      "guides": "Vodiči",
+      "open": "Prijavi problem",
+      "title": "Nešto ne radi?"
+    },
+    "title": "Račun"
+  },
+  "admin": {
+    "chapters": {
+      "cancel": "Odustani",
+      "create": {
+        "addCountry": "Dodaj državu: {country}",
+        "address": {
+          "hint": "Upiši adresu ili naziv doma za starije.",
+          "label": "Pronađi adresu",
+          "noResults": "Ništa nije pronađeno. Pokušaj s ulicom ili mjestom.",
+          "placeholder": "Ulica, dom za starije ili mjesto",
+          "searching": "Pretraživanje"
+        },
+        "changeAddress": "Traži ponovno",
+        "counter": "{count} / {max}",
+        "countryAdded": "{country} je sada dio pokreta.",
+        "countryDetected": "Prepoznato iz adrese.",
+        "countryMissing": "{country} još nije u sustavu.",
+        "done": {
+          "another": "Pokreni još jedan",
+          "body": "Ispiši plakat za zid doma za starije ili otvori ogranak i dodaj njegove ljude.",
+          "open": "Otvori ogranak",
+          "title": "{name} je na karti."
+        },
+        "dragHint": "Povuci pribadaču za fino podešavanje. Adresa je prati.",
+        "intro": "Naziv i adresa sve su što treba. Ostalo može doći kasnije.",
+        "logoPreview": "Kako će izgledati",
+        "needCountryAdmin": "Zamoli superadministratora da najprije doda državu {country}.",
+        "optional": "Neobavezno",
+        "overlap": "Preklapa se s ogrankom {name}, udaljenim {distance}.",
+        "pending": "Izrada",
+        "radius": "Koliko daleko vozi",
+        "radiusValue": "{distance} oko pribadače",
+        "shortcut": "⌘↵",
+        "slugChecking": "Provjera",
+        "slugDone": "Gotovo",
+        "slugEdit": "Uredi",
+        "slugFree": "Slobodno",
+        "slugTaken": "Zauzeto",
+        "submit": "Izradi ogranak",
+        "webAddress": "Web-adresa"
+      },
+      "created": "{name} je na karti.",
+      "detail": {
+        "about": "O ogranku",
+        "back": "Natrag na ogranke",
+        "country": "Država",
+        "createdLabel": "Pokrenuto",
+        "delete": {
+          "body": "S ogrankom nestaje sve što mu pripada. To se ne može poništiti.",
+          "done": "{name} više ne postoji.",
+          "label": "Upiši {word} za potvrdu",
+          "open": "Izbriši ogranak",
+          "submit": "Izbriši ogranak",
+          "title": "Zauvijek izbrisati {name}?",
+          "word": "DELETE"
+        },
+        "edit": "Uredi",
+        "history": "Povijest",
+        "historyEmpty": "Još nema ničega za ispričati. Svaka promjena ogranka završi ovdje.",
+        "invalidUrl": "To nije web-adresa.",
+        "joinLink": "Poveznica za pridruživanje",
+        "location": "Lokacija",
+        "members": "Članovi",
+        "passengers": "Putnici",
+        "pending": "Čeka odobrenje",
+        "people": "Ljudi",
+        "placeholders": {
+          "careHome": "Dodaj dom za starije",
+          "description": "Reci ljudima čime se ogranak bavi",
+          "logo": "Zalijepi web-adresu logotipa"
+        },
+        "properties": "Svojstva",
+        "radius": "Koliko daleko vozi",
+        "saved": "Spremljeno {when}",
+        "saving": "Spremanje",
+        "sections": {
+          "booking": "Rezervacije i vrijeme vožnji",
+          "notifications": "Obavijesti i podsjetnici"
+        },
+        "slug": "Web-adresa",
+        "started": "Pokrenuto {date}",
+        "timeZone": "Vremenska zona",
+        "timeZoneHint": "Vremena vožnji prikazuju se u ovoj zoni. Ona prati pribadaču, osim ako je ne postaviš ovdje.",
+        "undo": "Poništi",
+        "undone": "Vraćeno."
+      },
+      "edit": "Uredi ogranak",
+      "empty": "Još nema ogranaka. Pokreni prvi.",
+      "errors": {
+        "generic": "Nije uspjelo. Pokušaj ponovno.",
+        "slugTaken": "Ta je web-adresa zauzeta. Odaberi drugu."
+      },
+      "fields": {
+        "address": "Adresa",
+        "careHomeName": "Dom za starije",
+        "city": "Grad",
+        "country": "Država",
+        "description": "Opis",
+        "latitude": "Geografska širina",
+        "location": "Lokacija",
+        "logo": "Web-adresa logotipa",
+        "longitude": "Geografska dužina",
+        "name": "Naziv ogranka",
+        "serviceRadiusKm": "Koliko daleko vozi (km)",
+        "slug": "Web-adresa"
+      },
+      "mapLabel": "Karta ogranaka",
+      "mapUnavailable": "Karti treba Mapbox token. Postavi NEXT_PUBLIC_MAPBOX_TOKEN da je vidiš.",
+      "new": "Novi ogranak",
+      "open": "Otvori ogranak",
+      "save": "Spremi ogranak",
+      "saved": "Spremljeno.",
+      "views": {
+        "list": "Popis",
+        "map": "Karta"
+      }
+    },
+    "commands": {
+      "chapterMap": "Prikaži ogranke na karti",
+      "dialogDescription": "Skoči na stranicu, promijeni perspektivu ili pokreni radnju s tipkovnice.",
+      "dialogTitle": "Naredbena traka",
+      "empty": "Ništa se tako ne zove.",
+      "groups": {
+        "account": "Račun",
+        "create": "Izradi",
+        "navigate": "Idi na",
+        "perspective": "Perspektiva",
+        "scope": "Opseg"
+      },
+      "hint": "za sve",
+      "joinPool": "Pridruži se poolu rikši",
+      "language": "Jezik: {name}",
+      "newChapter": "Pokreni novi ogranak",
+      "newCountry": "Dodaj novu državu",
+      "newLocation": "Dodaj lokaciju za čuvanje",
+      "newPool": "Izradi pool rikši",
+      "newRide": "Zakaži vožnju",
+      "newTrishaw": "Dodaj rikšu",
+      "newTrishawType": "Dodaj model rikše",
+      "open": "Otvori naredbenu traku",
+      "placeholder": "Potraži stranicu ili radnju",
+      "ridesList": "Vožnje kao popis",
+      "signOut": "Odjava",
+      "theme": "Izgled: {name}",
+      "toggleSidebar": "Prikaži ili sakrij bočnu traku",
+      "viewAsAdmin": "Prikaži kao administrator",
+      "viewAsPassenger": "Prikaži kao putnik",
+      "viewAsPilot": "Prikaži kao pilot",
+      "newCourse": "Izradi tečaj obuke",
+      "inviteSuperadmin": "Pozovi superadministratora"
+    },
+    "countries": {
+      "admins": "Administratori države",
+      "appoint": "Dodaj administratora države",
+      "appointBody": "Šaljemo pozivnicu e-poštom i otvaramo račun ako ga osoba još nema. Administrator države postaje nakon što prihvati pozivnicu pristupnim ključem.",
+      "appointed": "Pozivnica je poslana na {email}.",
+      "appointLabel": "Adresa e-pošte",
+      "appointNameLabel": "Ime",
+      "appointNamePlaceholder": "Ime i prezime",
+      "appointPlaceholder": "ime@primjer.hr",
+      "appointShort": "Dodaj administratora",
+      "cancel": "Odustani",
+      "confirmRemoveAdmin": "Ukloniti ulogu administratora države za: {name}?",
+      "confirmRevokeInvite": "Povući pozivnicu za: {name}?",
+      "created": "{name} je sada dio pokreta.",
+      "delete": {
+        "body": "S ovom državom nestaju svi njezini ogranci i sve što im pripada. To se ne može poništiti.",
+        "done": "{name} više ne postoji.",
+        "label": "Upiši {word} za potvrdu",
+        "open": "Izbriši državu",
+        "submit": "Izbriši državu",
+        "title": "Zauvijek izbrisati {name}?",
+        "word": "DELETE"
+      },
+      "edit": "Uredi državu",
+      "empty": "Još nema država.",
+      "errors": {
+        "alreadyAdmin": "Ta osoba već vodi ovu državu.",
+        "codeTaken": "Taj je kôd države zauzet.",
+        "generic": "Nije uspjelo. Pokušaj ponovno.",
+        "inviteClosed": "Ta je pozivnica već prihvaćena ili povučena."
+      },
+      "fields": {
+        "code": "Kôd države",
+        "name": "Naziv države"
+      },
+      "nameHint": "Tako se prikazuje u bočnoj traci i na stranicama ogranaka.",
+      "new": "Nova država",
+      "pendingInvite": "{name} · pozivnica poslana",
+      "pick": {
+        "empty": "Nijedna se država tako ne zove.",
+        "label": "Država",
+        "placeholder": "Upiši državu"
+      },
+      "removeAdmin": "Ukloni: {name}",
+      "revoked": "Pozivnica je povučena.",
+      "revokeInvite": "Povuci pozivnicu za: {name}",
+      "save": "Spremi državu",
+      "saved": "Spremljeno."
+    },
+    "deletion": {
+      "chapters": "{count, plural, one {# ogranak} few {# ogranka} other {# ogranaka}}",
+      "consequences": "Time se zauvijek briše i:",
+      "damages": "{count, plural, one {# prijava štete} few {# prijave štete} other {# prijava štete}}",
+      "history": "{count, plural, one {# zapis u povijesti} few {# zapisa u povijesti} other {# zapisa u povijesti}}",
+      "lookedAfter": "{count, plural, one {# putnik o kojem se brinu} few {# putnika o kojima se brinu} other {# putnika o kojima se brinu}}",
+      "locations": "{count, plural, one {# lokacija za čuvanje} few {# lokacije za čuvanje} other {# lokacija za čuvanje}}",
+      "members": "{count, plural, one {# članstvo (račun ostaje)} few {# članstva (računi ostaju)} other {# članstava (računi ostaju)}}",
+      "models": "{count, plural, one {# model rikše} few {# modela rikše} other {# modela rikše}}",
+      "passengers": "{count, plural, one {# putnik} few {# putnika} other {# putnika}}",
+      "pending": "{count, plural, one {# otvorena prijava} few {# otvorene prijave} other {# otvorenih prijava}}",
+      "pilots": "{count, plural, one {# dodjela pilota} few {# dodjele pilota} other {# dodjela pilota}}",
+      "riders": "{count, plural, one {# rezervacija putnika} few {# rezervacije putnika} other {# rezervacija putnika}}",
+      "rides": "{count, plural, one {# vožnja, uključujući prošle} few {# vožnje, uključujući prošle} other {# vožnji, uključujući prošle}}",
+      "roles": "{count, plural, one {# članstvo u ogranku} few {# članstva u ograncima} other {# članstava u ograncima}}",
+      "trishaws": "{count, plural, one {# rikša} few {# rikše} other {# rikša}}",
+      "lessons": "{count, plural, one {# lekcija} few {# lekcije} other {# lekcija}}",
+      "questions": "{count, plural, one {# pitanje u kvizu} few {# pitanja u kvizu} other {# pitanja u kvizu}}",
+      "enrollments": "{count, plural, one {napredak # pilota} few {napredak # pilota} other {napredak # pilota}}",
+      "completions": "{count, plural, one {# položen tečaj} few {# položena tečaja} other {# položenih tečajeva}}"
+    },
+    "history": {
+      "accountClaimed": "Ova je osoba preuzela račun",
+      "accountCreated": "{actor}: račun otvoren",
+      "applicationApproved": "{actor}: prijava odobrena",
+      "applicationRejected": "{actor}: prijava odbijena",
+      "applicationSubmitted": "{actor}: prijava za pilota u ovom ogranku",
+      "change": "{from} → {to}",
+      "chapterCreated": "{actor}: ogranak stavljen na kartu",
+      "chapterDeleted": "{actor}: izbrisan ogranak {name}",
+      "chapterUpdated": "{actor} – promjena: {field}",
+      "countryAdminAppointed": "{actor}: ova osoba imenovana administratorom države",
+      "countryAdminRemoved": "{actor}: ovoj osobi oduzeta uloga administratora države",
+      "superadminGranted": "{actor}: ova osoba imenovana superadministratorom",
+      "superadminRemoved": "{actor}: ovoj osobi oduzeta uloga superadministratora",
+      "countryDeleted": "{actor}: izbrisana država {name}",
+      "emailSent": "Poslana je e-poruka — {template}",
+      "fields": {
+        "careHomeName": "dom za starije",
+        "city": "mjesto",
+        "description": "opis",
+        "location": "lokacija",
+        "logo": "logotip",
+        "name": "naziv",
+        "serviceRadiusKm": "doseg vožnji"
+      },
+      "invited": "{actor}: pozivnica poslana",
+      "memberRemoved": "{actor}: ova osoba uklonjena iz ogranka",
+      "nothing": "ništa",
+      "roleGranted": "{actor} dodjeljuje novu ulogu",
+      "roleRevoked": "{actor} oduzima ulogu",
+      "showMore": "Prikaži više",
+      "someone": "Netko",
+      "templates": {
+        "applicationSubmitted": "Nova prijava",
+        "approval": "Odobreno",
+        "countryAdminAppointed": "Administrator države",
+        "countryAdminRemoved": "Administrator države više nije na dužnosti",
+        "damageReported": "Prijavljena šteta",
+        "invite": "Pozivnica",
+        "memberJoined": "Novi član",
+        "poolAccessDecided": "Odgovor na zahtjev za pool",
+        "poolAccessRequested": "Zahtjev za pool",
+        "rejection": "Odbijeno",
+        "rideAnnounced": "Događanje najavljeno",
+        "rideAssigned": "Pilot dodijeljen",
+        "rideBooked": "Mjesto rezervirano",
+        "rideBookingCancelled": "Mjesto otkazano",
+        "rideCancelled": "Vožnja otkazana",
+        "rideChanged": "Vožnja izmijenjena",
+        "rideOpened": "Otvorena vožnja",
+        "ridePilotFound": "Pilot pronađen",
+        "ridePilotWithdrew": "Pilot se odjavio",
+        "rideSignedUp": "Prijava na vožnju",
+        "rideUnderstaffed": "Vožnja bez pilota",
+        "roleChanged": "Promjena uloge",
+        "welcome": "Dobro došli",
+        "careRequested": "Zahtjev za skrb",
+        "careDecided": "Odgovor na zahtjev za skrb",
+        "careLinked": "Skrbnik povezan",
+        "careInvited": "Pozivnica za skrbnika",
+        "rideRequestSubmitted": "Novi zahtjev za vožnju",
+        "rideRequestWithdrawn": "Zahtjev za vožnju povučen",
+        "rideRequestDeclined": "Zahtjev za vožnju odbijen",
+        "rideRequestScheduled": "Zahtjev za vožnju zakazan",
+        "riderHandedOver": "Putnik preuzet",
+        "riderHandedAway": "Putnik predan",
+        "rideReminder": "Podsjetnik za putnika",
+        "pilotReminder": "Podsjetnik za pilota",
+        "rideNoDemand": "Nema rezervacija",
+        "rideRosterRefilled": "Putnik opet sudjeluje",
+        "adminInvite": "Pozivnica za administratora",
+        "superadminRemoved": "Superadministrator više nije na dužnosti"
+      },
+      "you": "Ti",
+      "riderHandedOver": "{direction, select, in {{self, select, yes {Prebacuješ} other {{actor} prebacuje}} {riderGone, select, yes {bivšeg putnika} other {putnika {rider}}} na ovaj račun od {previousGone, select, yes {bivšeg člana} other {člana {previous}}}} other {{self, select, yes {Prebacuješ} other {{actor} prebacuje}} {riderGone, select, yes {bivšeg putnika} other {putnika {rider}}} na {nextGone, select, yes {bivšeg člana} other {člana {next}}}}}",
+      "trainingPassed": "{actor} uspješno završava tečaj {name}",
+      "trainingExemptionGranted": "{actor} oslobađa ovu osobu od {scope, select, all {svih tečajeva} other {tečaja {name}}}",
+      "trainingExemptionRevoked": "{actor} povlači oslobođenje od {scope, select, all {svih tečajeva} other {tečaja {name}}}",
+      "inPersonTrainingConfirmed": "{actor} potvrđuje obuku uživo"
+    },
+    "members": {
+      "actions": "Radnje: {name}",
+      "caretaker": "Skrbnik · {count}",
+      "columns": {
+        "joined": "Član od",
+        "person": "Osoba",
+        "phone": "Telefon",
+        "role": "Uloga"
+      },
+      "demote": "Oduzmi administratorska prava",
+      "demoteBody": "Osoba ostaje u ogranku — samo više ne odlučuje u njegovo ime.",
+      "demoted": "{name} više nema administratorska prava.",
+      "demoteTitle": "Oduzeti administratorska prava osobi {name}?",
+      "empty": "Još nema članova. Odobri prijavu pilota i ovdje će se pojaviti prvo ime.",
+      "errors": {
+        "alreadyDecided": "Netko je o ovome već odlučio.",
+        "generic": "Nije uspjelo. Pokušaj ponovno.",
+        "lastAdmin": "Ogranak ne može ostati bez posljednjeg administratora. Prvo dodaj još jednog.",
+        "self": "Ne možeš promijeniti vlastitu ulogu. Zamoli drugog administratora."
+      },
+      "history": "Povijest",
+      "invite": {
+        "cancel": "Odustani",
+        "description": "Osoba dobiva e-poruku s poveznicom za pridruživanje ogranku {chapter}.",
+        "email": "E-adresa",
+        "emailPlaceholder": "ana@primjer.hr",
+        "errors": {
+          "generic": "Nije uspjelo. Pokušaj ponovno.",
+          "invalid": "Provjeri ime i e-adresu."
+        },
+        "name": "Ime osobe",
+        "namePlaceholder": "Ana Horvat",
+        "open": "Pozovi nekoga",
+        "role": {
+          "admin": "Administrator ogranka",
+          "pilot": "Pilot"
+        },
+        "roleHint": {
+          "admin": "Vodi ogranak, odobrava nove pilote i poziva ljude.",
+          "pilot": "Okreće pedale i vodi putnike na vožnju."
+        },
+        "sending": "Šaljem…",
+        "sent": "Pozivnica poslana: {name}.",
+        "submit": "Pošalji pozivnicu",
+        "title": "Pozovi nekoga",
+        "skipTraining": "Preskoči obuku (iskusan pilot)",
+        "skipTrainingHint": "Osoba može odmah voziti: svaki tečaj računa se kao završen, a ova pozivnica potvrđuje obuku uživo."
+      },
+      "promote": "Postavi za administratora ogranka",
+      "promoteBody": "Osoba može odobravati pilote, rezervirati vožnje i vidjeti podatke svih članova.",
+      "promoted": "{name} ima ulogu administratora ogranka.",
+      "promoteTitle": "Dodijeliti ulogu administratora ogranka osobi {name}?",
+      "remove": "Ukloni iz ogranka",
+      "removeBody": "Pristup ogranku se ukida. Već odvožene vožnje ostaju u evidenciji.",
+      "removed": "{name} više nije u ogranku.",
+      "removeTitle": "Ukloniti osobu {name} iz ogranka?",
+      "title": "Svi u ogranku",
+      "training": {
+        "title": "Obuka",
+        "description": "Tečajevi koje ovaj pilot mora položiti i obuka uživo koju potvrđuje administrator.",
+        "descriptionInPerson": "Obuka uživo koju administrator potvrđuje prije nego što ovaj pilot počne voziti.",
+        "ready": "Može voziti",
+        "notReady": "Još ne može voziti",
+        "inPerson": "Obuka uživo",
+        "inPersonBy": "Potvrda: {name} · {date}",
+        "inPersonSystem": "Sustav (migracija) · {date}",
+        "inPersonWaiting": "Čeka potvrdu administratora",
+        "confirm": "Potvrdi",
+        "revoke": "Opozovi",
+        "confirmed": "Obuka uživo potvrđena.",
+        "revoked": "Potvrda obuke uživo opozvana.",
+        "experienced": "Iskusan pilot — preskoči obuku",
+        "experiencedHint": "Svaki tečaj računa se kao završen. Obuku uživo ipak treba potvrditi.",
+        "experiencedOn": "Oslobođenje od svih tečajeva je uključeno.",
+        "experiencedOff": "Oslobođenje od obuke opozvano.",
+        "exempt": "Oslobodi",
+        "revokeExemption": "Opozovi oslobođenje",
+        "exempted": "{course}: oslobođenje odobreno.",
+        "exemptionRevoked": "{course}: oslobođenje opozvano.",
+        "grantedBy": "{reason} · odobrenje: {name} · {date}",
+        "grantedBySystem": "{reason} · Sustav (migracija) · {date}",
+        "reasons": {
+          "experienced": "Iskusan pilot",
+          "manual": "Oslobođenje",
+          "migration": "Vožnje prije uvođenja obuke"
+        },
+        "coveredByBlanket": "Obuhvaćeno oslobođenjem za iskusne pilote",
+        "currentLesson": "Trenutačno: {lesson}",
+        "attempts": "{count, plural, =0 {Još nema pokušaja kviza} one {# pokušaj kviza} few {# pokušaja kviza} other {# pokušaja kviza}}",
+        "passedOn": "Položeno {date}",
+        "startedOn": "Započeto {date}",
+        "noCourses": "Još nijedan tečaj nije obvezan. Dovoljna je obuka uživo.",
+        "inPersonConfirmed": "Potvrđeno",
+        "inPersonOpen": "Nije potvrđeno",
+        "details": "Pojedinosti: {name}",
+        "formerAdmin": "bivši administrator"
+      }
+    },
+    "nav": {
+      "admins": "Administratori",
+      "bikes": "Rikše",
+      "chapters": "Ogranci",
+      "chat": "Poruke",
+      "countries": "Države",
+      "help": "Pomoć",
+      "locations": "Lokacije za čuvanje",
+      "members": "Članovi",
+      "overview": "Pregled",
+      "passengers": "Putnici",
+      "reports": "Izvješća",
+      "rides": "Vožnje",
+      "myChapter": "Moj ogranak",
+      "training": "Obuka"
+    },
+    "navGroups": {
+      "footer": "Račun",
+      "main": "Rad u ogranku",
+      "organisation": "Organizacija"
+    },
+    "navLabel": "Administratorski odjeljci",
+    "newRide": "Zakaži vožnju",
+    "openMenu": "Otvori izbornik",
+    "overview": {
+      "activity": {
+        "empty": "Ovdje se još ništa nije dogodilo. Svaka promjena u tvojim ograncima pojavit će se ovdje.",
+        "title": "Nedavna aktivnost"
+      },
+      "attention": {
+        "application": {
+          "action": "Pregledaj",
+          "text": "{name} želi biti pilot u ogranku {chapter}"
+        },
+        "damage": {
+          "action": "Provjeri",
+          "grounded": "Izvan uporabe",
+          "text": "{trishaw}: {description}"
+        },
+        "empty": {
+          "body": "Trenutačno te ništa ne čeka. Novi zahtjevi i nedovršeni poslovi pojavit će se ovdje.",
+          "title": "Sve je riješeno"
+        },
+        "finish": {
+          "action": "Zaključi",
+          "text": "{ride} je gotova i još je treba zaključiti"
+        },
+        "more": "{count, plural, one {još #} few {još #} other {još #}}",
+        "notReady": {
+          "action": "Otvori",
+          "coursesDone": "{name} ima završene tečajeve, još nedostaje obuka uživo",
+          "someone": "Pilot",
+          "text": "{name} još ne može voziti"
+        },
+        "request": {
+          "action": "Pregledaj",
+          "someone": "Netko",
+          "text": "{name} traži vožnju za {date}"
+        },
+        "title": "Traži tvoju pažnju",
+        "unstaffed": {
+          "action": "Popuni",
+          "text": "{ride} treba još {missing, plural, one {# pilota} few {# pilota} other {# pilota}}"
+        }
+      },
+      "showAll": "Prikaži sve · još {count}",
+      "showLess": "Prikaži manje",
+      "week": {
+        "empty": "Nema vožnji u sljedećih sedam dana.",
+        "open": "Otvori kalendar",
+        "title": "Ovaj tjedan"
+      }
+    },
+    "pages": {
+      "admins": {
+        "title": "Administratori",
+        "body": "Tko vodi platformu i tko se brine o pojedinoj državi. Ovo vidi samo superadministrator."
+      },
+      "bikes": {
+        "body": "Svaka rikša o kojoj se brine tvoj ogranak, tko ju je zadnji vozio i kada je sljedeći servis.",
+        "title": "Rikše"
+      },
+      "chapters": {
+        "body": "Ogranci o kojima se brineš i oni koje možeš pokrenuti. Ogranak je mjesto, dom za starije i volonteri oko njega.",
+        "title": "Ogranci"
+      },
+      "countries": {
+        "body": "Sve države u pokretu i administratori koji ih vode. Ovo vidi samo superadministrator.",
+        "title": "Države"
+      },
+      "help": {
+        "body": "Vodiči za administratore ogranaka i način da dođeš do nekoga kad vodič nije dovoljan.",
+        "title": "Pomoć"
+      },
+      "locations": {
+        "body": "Gdje se čuvaju vaše rikše, kako se ulazi i koje poolove tvoj ogranak dijeli.",
+        "title": "Lokacije"
+      },
+      "members": {
+        "body": "Piloti, administratori ogranka i ljudi koji čekaju odobrenje. Odobravanje se obavlja upravo ovdje.",
+        "title": "Članovi"
+      },
+      "overview": {
+        "body": "Kad se vožnje rezerviraju, ovdje se pojavljuje tjedan pred tobom — današnje vožnje, piloti koji ih voze i sve što još čeka na tebe.",
+        "title": "Pregled"
+      },
+      "passengers": {
+        "body": "Ljudi s kojima tvoj ogranak vozi — uključujući one za koje rezervira član obitelji ili skrbnik.",
+        "title": "Putnici"
+      },
+      "reports": {
+        "body": "Odvožene vožnje, volonterski sati, prijeđeni kilometri — brojke koje ogranku trebaju kad netko pita čime se bavi.",
+        "title": "Izvješća"
+      },
+      "rides": {
+        "body": "Svaka vožnja koju je tvoj ogranak rezervirao, od zahtjeva do mahanja na rastanku pred vratima. Još ništa nije rezervirano.",
+        "title": "Vožnje"
+      },
+      "myChapter": {
+        "title": "Moj ogranak",
+        "body": "Odaberi ogranak o kojem se brineš. Na njegovoj su stranici poveznica za pridruživanje, vrijeme vožnji, pravila rezervacije i sve ostalo na čemu ogranak počiva."
+      },
+      "training": {
+        "title": "Obuka",
+        "body": "Tečajevi i videozapisi koji nove pilote pripremaju za vožnju."
+      }
+    },
+    "passengers": {
+      "add": {
+        "added": "{name} je na popisu.",
+        "pickupMissing": "Odaberi adresu s popisa ili odaberi dom za starije.",
+        "another": "Odmah zatim dodaj još nekoga",
+        "anotherHint": "Obrazac ostaje otvoren za sljedećeg stanara.",
+        "body": "Za nekoga tko se prijavljuje na vratima, a ne na mobitelu. Račun se kasnije može preuzeti istom e-adresom ili brojem.",
+        "contact": "E-adresa ili telefonski broj",
+        "errors": {
+          "exists": "Ta e-adresa ili taj broj već ima račun.",
+          "tooMany": "Jedna se osoba može brinuti o najviše 10 ljudi.",
+          "generic": "Nije uspjelo. Pokušaj ponovno.",
+          "invalid": "Provjeri podatke — nešto nije sasvim u redu."
+        },
+        "helper": "Netko pomaže ovoj osobi",
+        "helperContact": "E-adresa ili telefonski broj skrbnika",
+        "helperName": "Ime skrbnika",
+        "helperRelationship": "Odnos",
+        "open": "Dodaj putnika",
+        "submit": "Dodaj putnika",
+        "title": "Dodaj putnika",
+        "helperNext": {
+          "title": "Što slijedi",
+          "existing": "Ako {helper} već koristi aplikaciju, stiže zahtjev za skrb koji se može prihvatiti ili odbiti. {passenger} se dodaje nakon prihvaćanja.",
+          "fresh": "{channel, select, phone {Ako ne, {helper} dobiva račun u kojem se {passenger} već nalazi. Ne možemo slati SMS poruke, pa javi da se prijava obavlja ovim brojem.} other {Ako ne, {helper} dobiva račun u kojem se {passenger} već nalazi, a e-poštom šaljemo pozivnicu za prijavu.}}",
+          "someone": "ova osoba"
+        },
+        "sent": "{channel, select, phone {Spremljeno. Skrbnik ({helper}) treba se prijaviti svojim brojem; putnik: {name}.} other {Zahtjev za skrb je poslan. Skrbnik: {helper} · putnik: {name}.}}"
+      },
+      "columns": {
+        "born": "Datum rođenja",
+        "caretaker": "Skrbnik",
+        "chapter": "Ogranak",
+        "joined": "Član od",
+        "name": "Ime",
+        "pickup": "Polazište",
+        "via": "putem: {name}"
+      },
+      "empty": "Još nema putnika. Dodaj prvoga ili pričekaj da se netko pridruži putem stranice ogranka.",
+      "pickChapter": "Odaberi jedan ogranak da mu dodaš putnika.",
+      "detail": {
+        "back": "Putnici",
+        "managedBy": "Skrbnik: {name}",
+        "chapter": "Ogranak",
+        "born": "Datum rođenja",
+        "profile": "Profil",
+        "properties": "Pojedinosti",
+        "gender": "Spol",
+        "pickup": "Polazište",
+        "delete": {
+          "open": "Ukloni iz ogranka",
+          "title": "Ukloniti osobu {name} iz ogranka?",
+          "body": "Profil i fotografija nestaju zajedno s osobom, a ona se uklanja sa svih vožnji na kojima je imala rezervaciju. Same vožnje ostaju. Skrbnik ovdje više ne može rezervirati za tu osobu.",
+          "label": "Upiši {word} za potvrdu",
+          "word": "REMOVE",
+          "submit": "Ukloni iz ogranka",
+          "done": "{name} više nije u ogranku.",
+          "errors": {
+            "generic": "Nije uspjelo. Pokušaj ponovno."
+          }
+        },
+        "history": "Povijest",
+        "historyEmpty": "Još ništa. Ovdje će se prikazati primopredaja nekom drugom.",
+        "handedOver": "{self, select, yes {Prebacuješ} other {{actor} prebacuje}} {riderGone, select, yes {bivšeg putnika} other {putnika {rider}}} od {previousGone, select, yes {bivšeg člana} other {člana {previous}}} na {nextGone, select, yes {bivšeg člana} other {člana {next}}}"
+      },
+      "waiting": {
+        "title": "Čeka se odgovor",
+        "row": "Upit poslan: {caretaker} · {date}"
+      },
+      "handOver": {
+        "open": "Predaj…",
+        "title": "Predaja putnika: {rider}",
+        "body": "Odaberi tko odsad rezervira vožnje za putnika. Putnik: {rider}. Rezervacije, profil i povijest ostaju kakvi jesu.",
+        "modeLabel": "Tko preuzima",
+        "member": "Netko iz ogranka",
+        "invite": "Netko novi",
+        "picker": {
+          "label": "Član",
+          "placeholder": "Odaberi člana",
+          "search": "Pretraži članove",
+          "empty": "Nije pronađen nijedan član",
+          "count": "{count} od {max}",
+          "full": "Jedna po jedna osoba"
+        },
+        "noMembers": "U ogranku {chapter} još nitko drugi ne može preuzeti. Pozovi nekoga novog.",
+        "name": "Ime",
+        "contact": "E-adresa ili broj mobitela",
+        "contactHint": "Osoba dobiva pozivnicu i ovime se prijavljuje.",
+        "invalid": "Unesi ime i valjanu e-adresu ili broj mobitela.",
+        "submit": "Predaj",
+        "done": "Novi skrbnik: {name} · putnik: {rider}",
+        "invited": "{name} ima pozivnicu i sada je skrbnik · putnik: {rider}",
+        "errors": {
+          "notChapterMember": "Ta osoba nije član putnikova ogranka. Prvo mu se mora pridružiti.",
+          "sameManager": "Ta se osoba već brine o ovom putniku.",
+          "passengerChapterMismatch": "Ta se osoba već brine o putnicima iz drugog ogranka.",
+          "tooManyRiders": "Ta se osoba već brine o najvećem broju putnika koji jedan račun može imati.",
+          "unknownPassenger": "Ovog putnika više nije moguće predati. Ponovno učitaj stranicu.",
+          "rateLimited": "To je puno primopredaja zaredom. Pričekaj malo i pokušaj ponovno."
+        }
+      }
+    },
+    "person": {
+      "back": "Natrag na članove",
+      "contact": "Kontakt",
+      "delete": {
+        "body": "Račun, uloge, zahtjevi i povijest nestaju zajedno s osobom. Već odvožene vožnje ostaju u evidenciji.",
+        "done": "Račun je izbrisan: {name}.",
+        "errors": {
+          "generic": "Nije uspjelo. Pokušaj ponovno.",
+          "self": "Ne možeš izbrisati vlastiti račun.",
+          "managesRiders": "Ovaj se račun sada brine o putnicima koji nisu bili na popisu. Ponovno učitaj i provjeri još jednom."
+        },
+        "label": "Upiši {word} za potvrdu",
+        "open": "Izbriši korisnika",
+        "submit": "Izbriši korisnika",
+        "title": "Trajno izbrisati račun osobe {name}?",
+        "word": "DELETE"
+      },
+      "history": "Povijest",
+      "historyEmpty": "Još nema ničega. Svako odobrenje, promjena uloge i e-poruka pojavit će se ovdje.",
+      "joined": "Član od {date}",
+      "noEmail": "Nema e-adrese",
+      "noPhone": "Nema telefonskog broja",
+      "noRoles": "Još nema uloge",
+      "roles": "Uloge",
+      "overview": {
+        "label": "Pregled",
+        "training": "Obuka",
+        "ready": "Spreman",
+        "notReady": "Nije spreman",
+        "readyIn": "Spreman u {ready} od {total}",
+        "percentDone": "Završeno {percent} obuke",
+        "rides": "Vožnje",
+        "upcoming": "{count, plural, =0 {Nema planiranih} one {# nadolazeća} few {# nadolazeće} other {# nadolazećih}}",
+        "lastRide": "Posljednja vožnja",
+        "noRide": "Još nema vožnje",
+        "attention": "Traži pozornost",
+        "allGood": "Sve je u redu",
+        "more": "{count, plural, one {još #} few {još #} other {još #}}",
+        "items": {
+          "inPerson": "Obuka uživo nije potvrđena",
+          "notStarted": "{course} – nije započeto",
+          "inProgress": "{course} – nije završeno"
+        }
+      },
+      "profile": "Profil",
+      "caretaker": {
+        "title": "Brine se za",
+        "relationship": "Odnos: {relationship}",
+        "handOverHint": "Brisanjem ovog računa brišu se i ovdje navedeni putnici koji nemaju vlastiti račun. Najprije ih s njihove stranice predaj nekom drugom kako bi se i dalje mogli voziti."
+      },
+      "carer": {
+        "title": "Skrbnik",
+        "none": "Samostalno rezervira svoje vožnje.",
+        "open": "Poveži skrbnika…",
+        "drawerTitle": "Poveži skrbnika za putnika {rider}",
+        "drawerBody": "Odaberi nekoga iz ogranka {chapter} tko će rezervirati vožnje za putnika {rider}. Ta osoba dobiva zahtjev i ništa se ne mijenja dok ne pristane. {rider} zadržava svoj račun i dalje vidi svoje vožnje.",
+        "noMembers": "U ogranku {chapter} još nema nikoga drugog koga možeš povezati. Skrbnik se najprije treba pridružiti ogranku.",
+        "submit": "Pošalji zahtjev",
+        "done": "Zahtjev je poslan: {name} treba potvrditi skrb za putnika {rider}",
+        "pending": "Čeka se odgovor: {name}",
+        "errors": {
+          "unknownPassenger": "{rider} već ima skrbnika. Ponovno učitaj stranicu.",
+          "sameManager": "{rider} ne može biti vlastiti skrbnik."
+        }
+      }
+    },
+    "perspectives": {
+      "admin": "Administrator",
+      "passenger": "Putnik",
+      "pilot": "Pilot"
+    },
+    "reports": {
+      "filters": {
+        "label": "Filtri izvješća",
+        "timeframe": "Razdoblje",
+        "presets": {
+          "7d": "7D",
+          "30d": "30D",
+          "90d": "90D",
+          "ytd": "Ove god.",
+          "12m": "12M",
+          "all": "Sve"
+        },
+        "presetNames": {
+          "7d": "Posljednjih 7 dana",
+          "30d": "Posljednjih 30 dana",
+          "90d": "Posljednjih 90 dana",
+          "ytd": "Od početka godine",
+          "12m": "Posljednjih 12 mjeseci",
+          "all": "Cijelo razdoblje"
+        },
+        "custom": "Prilagođeno",
+        "customTitle": "Odaberi raspon datuma",
+        "apply": "Primijeni",
+        "cancel": "Odustani",
+        "scope": "Opseg",
+        "open": "Filtri",
+        "sheetTitle": "Filtri",
+        "period": "{from} – {to}",
+        "comparing": "U usporedbi s {from} – {to}",
+        "updated": "Ažurirano {time}"
+      },
+      "kpis": {
+        "label": "Ključni pokazatelji",
+        "rides": "Vožnje",
+        "trips": "Izleti",
+        "riders": "Putnici",
+        "hours": "Sati",
+        "cancellations": "Otkazivanja",
+        "ridesHint": "Jedna vožnja po putniku na izletu",
+        "new": "Novi",
+        "previous": "{value} u prethodnom razdoblju",
+        "rate": "{rate} izleta",
+        "select": "Prikaži na grafikonu: {metric}"
+      },
+      "trend": {
+        "title": "Aktivnost kroz vrijeme",
+        "previous": "Prethodno razdoblje",
+        "total": "Ukupno",
+        "models": {
+          "event": "Događanje",
+          "pleasure": "Užitak",
+          "functional": "Funkcionalna"
+        },
+        "weekOf": "Tjedan od {date}",
+        "zoom": "Klikni stupac za uvećanje",
+        "zoomTo": "Uvećaj na {period}",
+        "label": "{metric} po {grain, select, day {danu} week {tjednu} other {mjesecu}}"
+      },
+      "empty": {
+        "title": "Još nema vožnji",
+        "body": "Nema vožnji između {from} i {to}. Dulje razdoblje možda će reći više.",
+        "showYear": "Prikaži 12 mjeseci"
+      },
+      "overview": {
+        "title": "Posljednjih 30 dana",
+        "subtitle": "U usporedbi s prethodnih 30 dana",
+        "open": "Otvori izvješća"
+      },
+      "map": {
+        "title": "Gdje se vozilo",
+        "label": "Karta ogranaka, veličina prema broju vožnji",
+        "hint": "Veličina mjehurića pokazuje broj vožnji. Zumiraj s Ctrl/⌘ + pomicanje ili s dva prsta, odaberi ogranak da ga otvoriš.",
+        "unavailable": "Karti treba Mapbox token. Ljestvica i dalje prikazuje svaki ogranak."
+      },
+      "rankings": {
+        "title": "Ljestvica",
+        "tabsLabel": "Što se rangira",
+        "metricLabel": "Rangiraj prema",
+        "tabs": {
+          "chapters": "Ogranci",
+          "countries": "Države",
+          "pilots": "Piloti",
+          "riders": "Putnici"
+        },
+        "metrics": {
+          "rides": "Vožnje",
+          "hours": "Sati",
+          "perPilot": "Po pilotu"
+        },
+        "values": {
+          "rides": "{value}",
+          "hours": "{value} h",
+          "perPilot": "{value} po pilotu"
+        },
+        "seeAll": "Prikaži sve",
+        "open": "Otvori: {name}",
+        "up": "Gore za {count, plural, one {# mjesto} few {# mjesta} other {# mjesta}}",
+        "down": "Dolje za {count, plural, one {# mjesto} few {# mjesta} other {# mjesta}}",
+        "same": "Isto mjesto kao u prošlom razdoblju",
+        "new": "Novo",
+        "newAria": "Novo na ljestvici u ovom razdoblju",
+        "empty": {
+          "title": "Još nema ničega za rangiranje",
+          "body": "Ljestvica se puni čim u ovom razdoblju završe vožnje."
+        },
+        "drawer": {
+          "chapters": "Svi ogranci",
+          "countries": "Sve države",
+          "pilots": "Svi piloti",
+          "riders": "Svi putnici",
+          "description": "{period}, u usporedbi s prethodnim razdobljem. Sortiraj po bilo kojem stupcu."
+        },
+        "columns": {
+          "rank": "#",
+          "name": "Naziv",
+          "rides": "Vožnje",
+          "trips": "Izleti",
+          "hours": "Sati",
+          "activePilots": "Aktivni piloti",
+          "perPilot": "Vožnje po pilotu",
+          "change": "Promjena"
+        }
+      },
+      "cancellations": {
+        "title": "Otkazivanja",
+        "rate": "Stopa otkazivanja",
+        "count": "{count, plural, one {# otkazan izlet} few {# otkazana izleta} other {# otkazanih izleta}}",
+        "points": "{points} p. b.",
+        "byCategory": "Zašto su izleti otkazani",
+        "share": "{share} otkazivanja",
+        "categories": {
+          "weather": "Vrijeme",
+          "rider": "Putnik",
+          "facility": "Dom za starije",
+          "volunteers": "Nema dostupnog pilota",
+          "equipment": "Problem s rikšom",
+          "noRiders": "Nema putnika",
+          "other": "Ostalo",
+          "uncategorised": "Razlog nije naveden"
+        },
+        "empty": {
+          "title": "Nema otkazivanja",
+          "body": "Svaki planirani izlet u ovom razdoblju je održan. Vjetar u kosi, svaki put."
+        }
+      },
+      "models": {
+        "title": "Vrste vožnji",
+        "share": "{share} vožnji",
+        "hours": "{value} h na cesti",
+        "names": {
+          "event": "Događanje",
+          "pleasure": "Užitak",
+          "functional": "Funkcionalna"
+        },
+        "empty": {
+          "title": "Još nema vožnji",
+          "body": "Kad u ovom razdoblju završe vožnje, vidjet ćeš kako se dijele na vožnje na događanjima, vožnje iz užitka i funkcionalne vožnje."
+        }
+      },
+      "people": {
+        "title": "Ljudi",
+        "window": "Posljednjih 12 mjeseci",
+        "windowHint": "Aktivan znači barem jedna vožnja u posljednjih 12 mjeseci, bez obzira na razdoblje odabrano gore.",
+        "pilots": "Piloti",
+        "riders": "Putnici",
+        "active": "{count, plural, one {# aktivan} few {# aktivna} other {# aktivnih}}",
+        "inactive": "{count, plural, one {# neaktivan} few {# neaktivna} other {# neaktivnih}}",
+        "activeShare": "{share} aktivnih",
+        "newRiders": "Novi putnici",
+        "newRidersHint": "Prva vožnja ikad u odabranom razdoblju",
+        "empty": {
+          "title": "Još nema pilota ni putnika",
+          "body": "Piloti i putnici pojavljuju se ovdje čim se pridruže nekom ogranku u ovom opsegu."
+        }
+      },
+      "delta": {
+        "up": "{value} više nego u prethodnom razdoblju",
+        "down": "{value} manje nego u prethodnom razdoblju",
+        "flat": "Isto kao u prethodnom razdoblju",
+        "none": "Nema usporedbe"
+      }
+    },
+    "requests": {
+      "approve": "Odobri",
+      "approveBody": "Osoba dobiva e-poruku s tri koraka do prve vožnje.",
+      "approved": "{name} je u ekipi.",
+      "approveTitle": "Dobrodošlica u ekipu: {name}?",
+      "body": "Svi ovdje žele biti piloti u tvom ogranku. Pročitaj, odluči, i još iste minute javljamo im odluku.",
+      "columns": {
+        "applied": "Upit poslan",
+        "chapter": "Ogranak",
+        "person": "Osoba"
+      },
+      "count": "Na čekanju: {count}",
+      "empty": "Nitko ne čeka. Sljedeća osoba koja poželi biti pilot pojavit će se upravo ovdje.",
+      "noteLabel": "Poruka za osobu {name} (neobavezno)",
+      "notePlaceholder": "Datum obuke, broj telefona, lijepa riječ.",
+      "reject": "Odbij",
+      "rejectBody": "Osoba dobiva e-poruku i može se javiti drugom ogranku.",
+      "rejected": "Odluka je javljena: {name}.",
+      "rejectTitle": "Odbiti zahtjev: {name}?",
+      "title": "Čekaju odobrenje"
+    },
+    "roles": {
+      "chapterAdmin": "Administrator ogranka",
+      "countryAdmin": "Administrator države",
+      "passenger": "Putnik",
+      "pilot": "Pilot",
+      "superadmin": "Superadministrator"
+    },
+    "scope": {
+      "all": "Svi ogranci",
+      "allInCountry": "Svi ogranci – {country}",
+      "label": "Opseg",
+      "perspective": "Perspektiva",
+      "switchLabel": "Promijeni perspektivu ili ogranak"
+    },
+    "settings": {
+      "joinLink": {
+        "body": "Tko god otvori ovu poveznicu dolazi na stranicu tvog ogranka i može se ondje pridružiti. Ispiši plakat za zid doma za starije.",
+        "copied": "Poveznica je kopirana.",
+        "copy": "Kopiraj poveznicu",
+        "downloadPng": "Spremi QR kod kao PNG",
+        "poster": "Ispiši plakat"
+      },
+      "notifications": {
+        "applicationPush": {
+          "hint": "Isključi, a kartica i dalje čeka u sandučiću — uz e-poruku dvije minute kasnije, osim ako ju je netko već pročitao u aplikaciji.",
+          "label": "Prijave pilota zuje na mobitelu"
+        },
+        "body": "Tko doznaje za novo lice i što piše u pošti tvog ogranka kad stigne.",
+        "damagePush": {
+          "hint": "Pilot prijavi škripavu kočnicu ili probušenu gumu. Šteta zbog koje rikša ide izvan uporabe uvijek stiže svim administratorima, bez obzira na ovu postavku.",
+          "label": "I manja šteta stiže do tebe"
+        },
+        "field": {
+          "edit": "Uredi",
+          "errors": {
+            "generic": "To nije uspjelo. Pokušaj ponovno."
+          },
+          "invalid": "To ne izgleda ispravno.",
+          "saved": "Spremljeno.",
+          "undo": "Poništi",
+          "undone": "Vraćeno."
+        },
+        "memberJoined": {
+          "hint": "Kartica čeka u administratorskom sandučiću kad god se pridruži novi putnik.",
+          "label": "Netko se pridruži ogranku"
+        },
+        "replyTo": {
+          "hint": "Kad netko odgovori na bilo koju poruku ogranka, odgovor stiže ovamo.",
+          "invalid": "To nije adresa e-pošte.",
+          "label": "Adresa za odgovore",
+          "placeholder": "bok@primjer.hr"
+        },
+        "title": "Obavijesti",
+        "welcomeNote": {
+          "hint": "Nekoliko tvojih redaka, istaknutih u poruci dobrodošlice koju dobiva svaki novi pilot i putnik.",
+          "label": "Riječ dobrodošlice",
+          "placeholder": "Vozimo utorkom u dva i uvijek ima kolača."
+        },
+        "requestPush": {
+          "label": "Zahtjevi za vožnju zuje na mobitelu",
+          "hint": "Isključi, a novi zahtjevi i dalje čekaju u sandučiću — uz e-poruku dvije minute kasnije, osim ako ih je netko već pročitao u aplikaciji."
+        }
+      },
+      "postRide": {
+        "body": "Što piloti vide kad završe vožnju: kamo vratiti rikšu, što provjeriti, koga nazvati.",
+        "hint": "Markdown radi: **podebljano**, popisi, poveznice.",
+        "label": "Upute nakon vožnje",
+        "placeholder": "Uključi punjač, obriši sjedalo i vrati ključ u sef.",
+        "title": "Nakon vožnje"
+      },
+      "reminders": {
+        "body": "Kad putnici i piloti dobivaju podsjetnik na nadolazeću vožnju i kad se prijavljuje vožnja na koju nitko nije rezerviran.",
+        "demand": {
+          "hint": "Administratori doznaju za vožnju s praznim popisom putnika, kako bi se mogla na vrijeme otkazati.",
+          "label": "Upozori na prazne vožnje"
+        },
+        "hours": "{count, plural, one {# sat prije} few {# sata prije} other {# sati prije}}",
+        "minutes": "{count, plural, one {# minuta prije} few {# minute prije} other {# minuta prije}}",
+        "days": "{count, plural, one {# dan prije} few {# dana prije} other {# dana prije}}",
+        "rider": {
+          "hint": "Putnici, ili oni koji rezerviraju za njih, doznaju da se vožnja bliži i mogu je otkazati ako su se planovi promijenili.",
+          "label": "Podsjeti putnike"
+        },
+        "title": "Podsjetnici",
+        "volunteer": {
+          "hint": "Piloti još jednom dobivaju vožnju, uz mjesto preuzimanja rikše.",
+          "label": "Podsjeti pilote"
+        }
+      },
+      "staffing": {
+        "body": "Kako piloti pronalaze vožnje i kad doznaješ za vožnju kojoj još nedostaje pilota.",
+        "lead": {
+          "days": "{count, plural, one {# dan prije} few {# dana prije} other {# dana prije}}",
+          "hint": "Toliko prije vožnje kojoj još trebaju piloti administratori dobivaju obavijest. Od tada se piloti ne mogu odjaviti u aplikaciji, nego te zovu.",
+          "hours": "{count, plural, one {# sat prije} few {# sata prije} other {# sati prije}}",
+          "label": "Upozori na vožnje bez pilota"
+        },
+        "requiredPilots": {
+          "hint": "Što traži nova vožnja. Možeš promijeniti za svaku vožnju.",
+          "label": "Piloti po vožnji",
+          "option": "{count, plural, one {# pilot} few {# pilota} other {# pilota}}"
+        },
+        "selfAssign": {
+          "hint": "Piloti vide vožnje kojima još nedostaje pilot i zauzimaju mjesto bez pitanja.",
+          "label": "Piloti se sami prijavljuju"
+        },
+        "title": "Raspored pilota"
+      },
+      "hours": {
+        "title": "Vrijeme vožnji",
+        "body": "Kad tvoj ogranak vozi. Tjedni prikaz zasjenjuje ostatak, a planiranje upozorava kad vožnja ispadne izvan tog vremena.",
+        "unset": "Još nema vremena, pa se svaki sat računa kao otvoren.",
+        "closed": "Zatvoreno",
+        "addWindow": "Dodaj vrijeme",
+        "from": "Od",
+        "to": "Do",
+        "add": "Dodaj",
+        "cancel": "Odustani",
+        "remove": "Ukloni {range}",
+        "copyMonday": "Kopiraj ponedjeljak na radne dane",
+        "invalid": "Ta se vremena preklapaju, završavaju prije početka ili su kraća od 30 minuta.",
+        "closures": {
+          "title": "Zatvoreni dani",
+          "body": "Blagdani i slobodni dani. Tjedni prikaz ih zasjenjuje, a planiranje upozorava.",
+          "date": "Datum",
+          "reason": "Razlog",
+          "reasonPlaceholder": "Badnjak",
+          "add": "Dodaj zatvoreni dan",
+          "empty": "Nema nadolazećih zatvorenih dana.",
+          "remove": "Ukloni {date}",
+          "added": "Označeno kao zatvoreno: {date}.",
+          "removed": "Ponovno otvoreno: {date}."
+        },
+        "warnings": {
+          "outsideHours": "Izvan vremena vožnji ({hours})",
+          "closed": "Ogranak je taj dan zatvoren",
+          "closedReason": "Ogranak je taj dan zatvoren: {reason}",
+          "shortNotice": "Kraća najava nego u vašim pravilima rezervacije ({notice})",
+          "beyondHorizon": "Dalje unaprijed nego što primate rezervacije ({horizon})"
+        },
+        "shade": "Izvan vremena vožnji"
+      },
+      "booking": {
+        "body": "Koliko se unaprijed planiraju vožnje i od čega kreće nova vožnja.",
+        "leadTime": {
+          "label": "Najkraća najava",
+          "hint": "Koliko prije vožnje ona treba biti rezervirana. Planiranje upozorava kad je najava kraća."
+        },
+        "horizon": {
+          "label": "Koliko unaprijed",
+          "hint": "Najdalje unaprijed što se vožnja može rezervirati."
+        },
+        "rideMinutes": {
+          "label": "Uobičajeno trajanje vožnje",
+          "hint": "Od toga kreće nova vožnja u planiranju."
+        },
+        "stayMinutes": {
+          "label": "Vrijeme na odredištu",
+          "hint": "Za vožnju tamo i natrag: koliko putnici ostaju prije povratka."
+        },
+        "noNotice": "Bez minimuma",
+        "hours": "{count, plural, one {# sat} few {# sata} other {# sati}}",
+        "days": "{count, plural, one {# dan} few {# dana} other {# dana}}",
+        "method": {
+          "label": "Način planiranja",
+          "hint": "Tko zahtjev za vožnju pretvara u vožnju. Uz „Automatski“ zahtjev se rezervira čim stigne ako je u to vrijeme slobodna rikša; svaki drugi zahtjev čeka administratora.",
+          "options": {
+            "scheduler": "Odlučuje administrator",
+            "auto": "Automatski kad je rikša slobodna"
+          }
+        }
+      }
+    },
+    "table": {
+      "all": "Sve",
+      "ascending": "Uzlazno",
+      "clearSearch": "Očisti pretragu",
+      "columns": "Stupci",
+      "descending": "Silazno",
+      "filterAria": "Filtriraj po stupcu {column}",
+      "next": "Sljedeća",
+      "noResults": "Nema rezultata.",
+      "page": "Stranica {page}",
+      "pageInfo": "{from}–{to} od {total}",
+      "previous": "Prethodna",
+      "search": "Pretraži…",
+      "sort": "Sortiraj",
+      "sortAria": "Sortiraj po stupcu {column}"
+    },
+    "user": {
+      "account": "Račun",
+      "menuLabel": "Tvoj račun"
+    },
+    "rideRequests": {
+      "title": "Zahtjevi za vožnju",
+      "tabs": {
+        "label": "Vožnje i zahtjevi za vožnju",
+        "rides": "Vožnje",
+        "requests": "Zahtjevi za vožnju"
+      },
+      "waiting": "{count, plural, one {# zahtjev čeka} few {# zahtjeva čekaju} other {# zahtjeva čeka}}",
+      "statuses": {
+        "pending": "Na čekanju",
+        "scheduled": "Zakazano",
+        "declined": "Odbijeno",
+        "withdrawn": "Povučeno",
+        "lapsed": "Isteklo",
+        "closed": "Zatvoreno"
+      },
+      "filter": {
+        "label": "Prikaži zahtjeve",
+        "all": "Svi"
+      },
+      "empty": {
+        "pending": "Nema zahtjeva na čekanju. Novi stižu ovamo čim netko zatraži vožnju.",
+        "other": "Ovdje nema zahtjeva."
+      },
+      "columns": {
+        "when": "Željeni termin",
+        "riders": "Putnici",
+        "model": "Vožnja",
+        "where": "Gdje",
+        "asked": "Poslano",
+        "status": "Status",
+        "chapter": "Ogranak"
+      },
+      "detail": {
+        "back": "Zahtjevi za vožnju",
+        "asked": "{name} · zahtjev poslan {when}",
+        "someone": "Bivši član",
+        "request": "Zahtjev",
+        "when": "Željeni termin",
+        "from": "Od",
+        "to": "Do",
+        "model": "Vožnja",
+        "note": "{name} piše",
+        "riders": "Putnici",
+        "requester": "Zahtjev šalje",
+        "noPhone": "Na računu nema telefonskog broja",
+        "history": "Povijest",
+        "lines": {
+          "submitted": "{self, select, yes {Vožnja zatražena – ti} other {Vožnja zatražena – {name}}}",
+          "scheduled": "{self, select, yes {Zakazano – ti} other {Zakazano – {name}}}",
+          "scheduledAuto": "Zakazano automatski",
+          "declined": "{self, select, yes {Odbijeno – ti} other {Odbijeno – {name}}}",
+          "withdrawn": "{self, select, yes {Zahtjev povučen – ti} other {Zahtjev povučen – {name}}}",
+          "closed": "Zatvoreno jer je putnik ili osoba koja je poslala zahtjev otišla"
+        },
+        "seeRide": "Otvori vožnju",
+        "rideGone": "Vožnja je u međuvremenu izbrisana.",
+        "decision": "Odluka",
+        "schedule": "Zakaži…",
+        "decline": "Odbij…",
+        "pendingHint": "Zakazivanje otvara ladicu vožnje s popunjenim podacima iz zahtjeva. Ništa nije rezervirano dok ne spremiš.",
+        "decided": {
+          "scheduled": "Zakazano {when}",
+          "declined": "Odbijeno {when}",
+          "withdrawn": "Povučeno {when}",
+          "closed": "Zatvoreno {when}"
+        },
+        "conflicts": "Prije nego što odlučiš",
+        "noConflicts": "Unutar vremena vožnji, najavljeno dovoljno unaprijed i bez drugih vožnji.",
+        "conflict": {
+          "outsideHours": "Izvan vremena vožnji",
+          "closedDate": "Ogranak je taj dan zatvoren",
+          "shortNotice": "Kratak rok: {hours, plural, one {# sat} few {# sata} other {# sati}} unaprijed",
+          "beyondHorizon": "Dalje unaprijed nego što primate rezervacije",
+          "ridesThen": "{count, plural, one {# druga vožnja} few {# druge vožnje} other {# drugih vožnji}} u tom terminu"
+        },
+        "lapsed": "Traženi termin je prošao. Vožnju i dalje možeš zakazati za neki drugi termin ili odbiti zahtjev.",
+        "rideCancelled": "Vožnja je u međuvremenu otkazana."
+      },
+      "decline": {
+        "title": "Odbij zahtjev",
+        "body": "{name} dobiva poruku. Rečenica o razlogu olakšava slanje novog zahtjeva.",
+        "note": "Poruka za: {name}",
+        "placeholder": "To jutro nijedan pilot nije slobodan — bi li odgovarao četvrtak?",
+        "submit": "Odbij zahtjev",
+        "done": "Zahtjev je odbijen",
+        "bodyNobody": "Nitko ne dobiva e-poruku: osoba koja je poslala zahtjev je otišla. Bilješka ostaje u povijesti zahtjeva.",
+        "noteNobody": "Bilješka za povijest"
+      },
+      "schedule": {
+        "fromRequest": "Zahtjev šalje: {name}",
+        "done": "Vožnja je zakazana. {name} dobiva potvrdu.",
+        "note": "Ovo je osoba koja je poslala zahtjev napisala ogranku. Piloti vide samo ono što upišeš u poruku za pilote.",
+        "stale": "Ovaj zahtjev više ne čeka: netko ga je povukao ili je o njemu već odlučeno. Zatvori ladicu da vidiš što se dogodilo.",
+        "requestedRider": "Navedeno u zahtjevu"
+      },
+      "errors": {
+        "requestNotPending": "O ovom zahtjevu netko je već odlučio. Učitaj ponovno da vidiš što se dogodilo.",
+        "unknownRequest": "Ovaj zahtjev više ne postoji."
+      }
+    },
+    "training": {
+      "status": {
+        "uploading": "Prenosi se",
+        "queued": "U redu čekanja",
+        "processing": "Obrađuje se",
+        "ready": "Spremno",
+        "failed": "Neuspjelo"
+      },
+      "failure": {
+        "unsupportedFormat": "Ova datoteka nije u videoformatu koji možemo reproducirati. Pokušaj s MP4, MOV ili WebM.",
+        "noVideoStream": "Datoteka nema sliku, samo zvuk ili metapodatke.",
+        "tooLong": "Video je dulji nego što ograničenje dopušta.",
+        "tooLarge": "Razlučivost, broj sličica u sekundi ili veličina videa prelaze ograničenje (4K, 60 fps).",
+        "sourceMissing": "Prenesena datoteka je nestala. Prenesi je ponovno.",
+        "transcodeFailed": "Nešto je pošlo po zlu pri pripremi videa. Pokušaj ponovno.",
+        "timeout": "Priprema videa trajala je predugo. Pokušaj ponovno."
+      },
+      "errors": {
+        "unknownTrainingVideo": "Ovaj video više ne postoji.",
+        "uploadRejected": "Prijenos je odbijen. Provjeri vrstu i veličinu datoteke.",
+        "videoNotFailed": "Ponovno se može pokušati samo s neuspjelim videom.",
+        "videoNotReady": "Video još nije spreman.",
+        "videoNotUploading": "Ovaj je prijenos već završen ili otkazan.",
+        "rateLimited": "Previše prijenosa odjednom. Pričekaj nekoliko minuta i pokušaj ponovno.",
+        "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",
+        "courseEmpty": "Dodaj barem jednu lekciju prije objave.",
+        "courseLanguageTaken": "Ovaj tečaj već postoji na tom jeziku.",
+        "invalidFile": "Ta se datoteka ovdje ne može koristiti. Prenesi je ponovno.",
+        "quizInvalid": "Neka pitanja u kvizu još nisu dovršena. Ispravi ih prije objave.",
+        "unknownTrainingCourse": "Ovaj tečaj više ne postoji.",
+        "unknownTrainingLesson": "Ova lekcija više ne postoji.",
+        "unknownTrainingQuestion": "Ovo pitanje više ne postoji.",
+        "videoInUse": "Lekcije još koriste ovaj video. Najprije za njih odaberi drugi video.",
+        "videoNotAllowed": "Ovaj video nije dostupan za ovu lekciju.",
+        "familyNotAllowed": "Ovaj se tečaj ovdje ne može učiniti obveznim niti se od njega može izuzeti.",
+        "unknownTrainingRequirement": "Ovaj uvjet više ne postoji.",
+        "notMember": "Ova osoba nije ni pilot ni kandidat u ovom ogranku.",
+        "unknownChapter": "Ovaj ogranak više ne postoji.",
+        "elementKindMismatch": "To ne odgovara ovoj vrsti elementa.",
+        "courseFull": "U ovaj tečaj ne stane više elemenata.",
+        "quizFull": "U ovaj kviz ne stane više pitanja.",
+        "scopeAmbiguous": "Najprije pri vrhu odaberi ogranak ili državu."
+      },
+      "upload": {
+        "invalid": {
+          "type": "Ovu vrstu videa ne prihvaćamo.",
+          "size": "Veće od {size}.",
+          "duration": "Dulje od {duration}.",
+          "empty": "Ova je datoteka prazna."
+        },
+        "new": "Prenesi novi",
+        "select": "Odaberi postojeći",
+        "hint": "MP4, MOV ili WebM · do {size}",
+        "dropFiles": "Povuci i ispusti videe",
+        "dropRelease": "Ispusti za prijenos"
+      },
+      "tray": {
+        "label": "Prijenosi",
+        "active": "{count, plural, one {Prenosi se # video} few {Prenose se # videa} other {Prenosi se # videa}}",
+        "processing": "{count, plural, one {Priprema se # video} few {Pripremaju se # videa} other {Priprema se # videa}}",
+        "idle": "{count, plural, one {# prijenos} few {# prijenosa} other {# prijenosa}}",
+        "collapse": "Sažmi prijenose",
+        "expand": "Proširi prijenose",
+        "progress": "{percent} · {loaded} od {total}",
+        "remaining": "još {time}",
+        "calculating": "Procjena vremena…",
+        "starting": "Pokretanje…",
+        "paused": "Pauzirano · {percent}",
+        "finishing": "Dovršavanje prijenosa…",
+        "queued": "Čeka na pripremu…",
+        "transcoding": "Priprema videa · {percent}",
+        "ready": "Spremno za korištenje",
+        "cancelled": "Otkazano",
+        "pause": "Pauziraj",
+        "resume": "Nastavi",
+        "cancel": "Otkaži prijenos",
+        "retry": "Pokušaj ponovno",
+        "dismiss": "Sakrij",
+        "interrupted": "Prijenos je prekinut",
+        "resumePick": "Odaberi istu datoteku za nastavak",
+        "wrongFile": "To je druga datoteka. Ponovno odaberi „{name}“.",
+        "leaveWarning": "Videi se još prenose. Svejedno izaći?",
+        "errors": {
+          "network": "Veza je prekinuta. Provjeri mrežu i pokušaj ponovno.",
+          "invalid": "Ova se datoteka ne može prenijeti."
+        }
+      },
+      "courses": {
+        "emptyTitle": "Još nema tečajeva",
+        "empty": "Tečaj čini nekoliko kratkih lekcija, svaka s videom i malo teksta, te kviz na kraju. Izradi prvi i novi piloti mogu početi čim bude objavljen."
+      },
+      "library": {
+        "archived": "Arhivirano",
+        "owners": {
+          "global": "Globalno — svi ogranci svugdje",
+          "country": "{name} — svi ogranci u državi",
+          "chapter": "{name} — samo ovaj ogranak"
+        },
+        "pick": {
+          "title": "Odaberi video",
+          "search": "Pretraži videe",
+          "allLanguages": "Svi jezici",
+          "languageFilter": "Jezik",
+          "none": "Nijedan video ne odgovara tvojoj pretrazi.",
+          "empty": "Još nema videa. Prenesi prvi i odmah će se pojaviti ovdje.",
+          "cancel": "Odustani",
+          "done": "Gotovo",
+          "selected": "Odabrano",
+          "uploading": "Prenosi se · {percent}",
+          "preparing": "Priprema se · {percent}",
+          "queued": "Čeka …",
+          "failed": "Neuspjelo",
+          "notReady": "Može se odabrati kad bude spreman"
+        }
+      },
+      "detail": {
+        "back": "Biblioteka",
+        "title": "Naslov",
+        "description": "O ovom videu",
+        "descriptionPlaceholder": "Još ništa nije napisano. Dodaj što piloti ovdje uče …",
+        "preview": "Pretpregled",
+        "properties": "Svojstva",
+        "status": "Status",
+        "language": "Jezik",
+        "owner": "Biblioteka",
+        "duration": "Trajanje",
+        "resolution": "Razlučivost",
+        "renditions": "Kvalitete",
+        "uploaded": "Dodano",
+        "size": "Izvorna datoteka",
+        "processingTitle": "Video se priprema",
+        "processingBody": "Od prenesene datoteke izrađujemo verzije za svaki zaslon. Možeš napustiti ovu stranicu, priprema se nastavlja.",
+        "queuedBody": "Čeka na red. Obično traje samo trenutak.",
+        "uploadingBody": "Datoteka se još prenosi.",
+        "failedTitle": "Video se nije mogao pripremiti",
+        "retry": "Pokušaj ponovno",
+        "retryDone": "Pokušavamo ponovno. Potrajat će nekoliko minuta.",
+        "posterFromFrame": "Koristi trenutačnu sličicu kao naslovnu sliku",
+        "posterDone": "Naslovna slika uskoro će se ažurirati.",
+        "posterHint": "Pauziraj ondje gdje slika najviše govori pa iskoristi tu sličicu.",
+        "readOnly": "Ovaj video pripada biblioteci: {owner}. Mijenjati ga mogu samo njezini administratori.",
+        "archive": "Arhiviraj",
+        "restore": "Vrati",
+        "archiveHint": "Arhivirani video ostaje u tečajevima koji ga koriste, ali ga se ne može odabrati za nove lekcije.",
+        "archivedDone": "{name}: arhivirano.",
+        "restoredDone": "{name}: vraćeno u biblioteku.",
+        "archivedBadge": "Arhivirano",
+        "cancel": "Odustani",
+        "delete": {
+          "open": "Izbriši video",
+          "title": "Izbrisati {name}?",
+          "body": "Video i sve njegove pripremljene verzije trajno se uklanjaju.",
+          "label": "Upiši {word} za potvrdu",
+          "word": "DELETE",
+          "submit": "Izbriši video",
+          "done": "{name}: izbrisano."
+        }
+      },
+      "create": {
+        "open": "Novi tečaj",
+        "title": "Novi tečaj",
+        "body": "Počni s naslovom i jezikom. Lekcije i kviz slijede nakon toga, na stranici tečaja.",
+        "kindLabel": "Što izrađuješ?",
+        "kinds": {
+          "family": "Novi tečaj",
+          "translation": "Prijevod"
+        },
+        "family": "Prijevod tečaja",
+        "familyHint": "Piloti dobivaju tečaj na svom jeziku. Računa se položen tečaj na bilo kojem jeziku.",
+        "language": "Jezik",
+        "languageTaken": "{language} (već postoji)",
+        "courseTitle": "Naslov",
+        "titlePlaceholder": "npr. Osnovna obuka za pilote",
+        "owner": "Biblioteka",
+        "ownerHint": "Tko može koristiti ovaj tečaj. Vlasnik odlučuje o lekcijama i kvizu.",
+        "submit": "Izradi tečaj",
+        "created": "„{name}“ čeka svoju prvu lekciju.",
+        "titleRequired": "Daj tečaju naslov.",
+        "familyRequired": "Odaberi tečaj koji želiš prevesti.",
+        "noFreeLanguage": "Ovaj tečaj već postoji na svim jezicima."
+      },
+      "course": {
+        "back": "Tečajevi",
+        "title": "Naslov",
+        "summary": "Sažetak",
+        "summaryPlaceholder": "Dvije rečenice o tome što piloti ovdje uče …",
+        "lessonCount": "{count, plural, =0 {Još nema lekcija} one {# lekcija} few {# lekcije} other {# lekcija}}",
+        "newLesson": "Nova lekcija",
+        "noVideo": "Čitanje",
+        "orderSaved": "Redoslijed je spremljen.",
+        "properties": "Svojstva",
+        "language": "Jezik",
+        "languages": "Jezici",
+        "owner": "Biblioteka",
+        "published": "Objavljeno",
+        "publishedHint": "Piloti vide tečaj čim je objavljen. Kasnije izmjene vidljive su odmah.",
+        "questionCount": "{count, plural, =0 {Još nema pitanja} one {# pitanje} few {# pitanja} other {# pitanja}}",
+        "danger": "Opasna zona",
+        "dangerHint": "Brisanjem se ovaj jezik trajno uklanja. Ostali jezici tečaja ostaju.",
+        "cancel": "Odustani",
+        "delete": {
+          "open": "Izbriši tečaj",
+          "title": "Izbrisati {name}?",
+          "body": "Tečaj na ovom jeziku, njegove lekcije i njegov kviz trajno se uklanjaju. Videi ostaju u biblioteci.",
+          "label": "Upiši {word} za potvrdu",
+          "word": "DELETE",
+          "submit": "Izbriši tečaj",
+          "done": "{name}: izbrisano."
+        },
+        "elements": "Lekcije i kvizovi",
+        "elementsHint": "Piloti ih prolaze ovim redoslijedom. Kviz je kontrolna točka: ono što slijedi otvara se tek kad je položen.",
+        "addElement": "Dodaj element",
+        "addElementHere": "Dodaj element ovdje",
+        "kinds": {
+          "lesson": "Lekcija",
+          "quiz": "Kviz"
+        },
+        "newQuiz": "Novi kviz",
+        "dragElement": "Premjesti: {name}",
+        "noElements": "Ovdje još nema ničega. Počni s lekcijom, a zatim dodaj kviz kao kontrolnu točku.",
+        "addLanguage": "Dodaj jezik",
+        "managedBy": "Upravlja: {owner}. Mijenjati ga mogu samo tamošnji administratori.",
+        "managedByRequire": "Upravlja: {owner}. Mijenjati ga mogu samo tamošnji administratori, ali ga u popisu tečajeva možeš učiniti obveznim za: {scope}.",
+        "consequenceQuizzes": "{count, plural, one {# kviz} few {# kviza} other {# kvizova}}",
+        "progress": {
+          "title": "Napredak",
+          "description": "{count, plural, =0 {{scope}: još nijedan pilot nije počeo.} one {{scope}: # pilot} few {{scope}: # pilota} other {{scope}: # pilota}}",
+          "privacy": "Odaberi ogranak da vidiš pojedine pilote. Za više ogranaka vidiš samo ukupne brojke.",
+          "empty": "Ovdje još nema pilota.",
+          "statuses": {
+            "passed": "Položeno",
+            "exempt": "Izuzeto",
+            "inProgress": "U tijeku",
+            "notStarted": "Nije započeto"
+          },
+          "columns": {
+            "pilot": "Pilot",
+            "status": "Status",
+            "progress": "Napredak",
+            "current": "Trenutačno na",
+            "attempts": "Pokušaji kviza",
+            "lastActivity": "Zadnja aktivnost"
+          },
+          "unnamed": "Pilot bez imena"
+        }
+      },
+      "lesson": {
+        "title": "Naslov",
+        "body": "Tekst lekcije",
+        "bodyPlaceholder": "Što bi piloti trebali zapamtiti? Dovoljno je nekoliko redaka …",
+        "video": "Video",
+        "videoNone": "Još nema videa. Odaberi ga iz biblioteke ili ostavi ovo kao lekciju za čitanje.",
+        "videoRemove": "Ukloni video",
+        "videoSet": "Video je postavljen.",
+        "attachment": "Materijal",
+        "attachmentLabels": {
+          "add": "Dodaj PDF",
+          "hint": "Ispusti PDF ovdje, do 20 MB",
+          "name": "Materijal (PDF)",
+          "remove": "Ukloni materijal",
+          "open": "Otvori u novoj kartici",
+          "uploading": "Prenosi se …",
+          "failed": "Taj se PDF nije mogao prenijeti."
+        },
+        "readOnly": "Ova lekcija pripada biblioteci: {owner}. Mijenjati je mogu samo tamošnji administratori.",
+        "cancel": "Odustani",
+        "delete": {
+          "open": "Izbriši lekciju",
+          "title": "Izbrisati {name}?",
+          "body": "Lekcija i napredak svih u njoj uklanjaju se. Video ostaje u biblioteci.",
+          "label": "Upiši {word} za potvrdu",
+          "word": "DELETE",
+          "submit": "Izbriši lekciju",
+          "done": "Lekcija {name} je izbrisana."
+        },
+        "titlePlaceholder": "Kočenje na nizbrdici",
+        "videoUploading": "Prijenos · {percent}",
+        "videoPreparing": "Priprema · {percent}",
+        "videoPending": "Dodaje se u lekciju čim bude spreman.",
+        "videoReplace": "Zamijeni",
+        "videoRemoved": "Video je uklonjen.",
+        "videoArchived": "Arhivirano u biblioteci"
+      },
+      "quiz": {
+        "body": "Za prolaz svaki odgovor mora biti točan. Piloti mogu pokušavati koliko god puta žele.",
+        "preview": "Pregledaj kao pilot",
+        "add": "Dodaj pitanje",
+        "emptyTitle": "Još nema pitanja",
+        "empty": "Pitaj ono što je na cesti zaista važno: kočenje, deka za putnika, što učiniti kad pada kiša.",
+        "number": "Pitanje {number}",
+        "kindLabel": "Vrsta odgovora",
+        "kinds": {
+          "single": "Jedan odgovor",
+          "multiple": "Više odgovora"
+        },
+        "prompt": "Pitanje",
+        "promptPlaceholder": "Što provjeravaš prije svake vožnje?",
+        "options": "Odgovori",
+        "optionPlaceholder": "Odgovor {number}",
+        "addOption": "Dodaj odgovor",
+        "removeOption": "Ukloni odgovor {number}",
+        "markCorrect": "Označi odgovor {number} kao točan",
+        "correct": "Točno",
+        "explanation": "Objašnjenje",
+        "explanationPlaceholder": "Prikazuje se nakon pokušaja: zašto je ovo točan odgovor?",
+        "delete": "Izbriši pitanje",
+        "deleted": "Pitanje je izbrisano.",
+        "drag": "Premjesti pitanje {number}",
+        "readOnly": "Ovaj kviz mogu mijenjati samo administratori ({owner}).",
+        "issues": {
+          "promptMissing": "Napiši pitanje.",
+          "tooFewOptions": "Dodaj barem dva odgovora.",
+          "optionTextMissing": "Svaki odgovor treba tekst.",
+          "noCorrect": "Označi točan odgovor.",
+          "singleNeedsOneCorrect": "Kod jednog odgovora označi točno jedan kao točan."
+        },
+        "settings": "Postavke",
+        "shuffle": "Promiješaj",
+        "shuffleHint": "Pitanja i odgovori pri svakom pokušaju dolaze novim redoslijedom.",
+        "draw": "Po pokušaju",
+        "drawAll": "Sva pitanja",
+        "drawCount": "{count, plural, one {# pitanje} few {# pitanja} other {# pitanja}}",
+        "questions": "Pitanja",
+        "untitled": "Pitanje bez teksta",
+        "needsWork": "Treba doraditi"
+      },
+      "picker": {
+        "trainingIncomplete": "Obuka nije dovršena",
+        "inPersonMissing": "Nedostaje obuka uživo"
+      },
+      "progress": {
+        "statuses": {
+          "passed": "Položeno",
+          "exempt": "Izuzeto",
+          "inProgress": "U tijeku",
+          "notStarted": "Nije započeto"
+        }
+      },
+      "list": {
+        "columns": {
+          "course": "Tečaj",
+          "languages": "Jezici",
+          "owner": "Vlasnik",
+          "status": "Status",
+          "required": "Obavezno u",
+          "elements": "Sadržaj"
+        },
+        "scopes": {
+          "global": "Globalno",
+          "country": "Država",
+          "chapter": "Ogranak"
+        },
+        "published": "Objavljeno",
+        "draft": "Skica",
+        "partly": "Objavljeno {published} od {total}",
+        "statuses": {
+          "published": "Objavljeno",
+          "draft": "Skica"
+        },
+        "requiredTag": "Obavezno",
+        "requiredFilter": {
+          "required": "Obavezno",
+          "optional": "Neobavezno"
+        },
+        "inherited": "{name} (naslijeđeno)",
+        "everywhere": "Svugdje",
+        "lessonCount": "{count, plural, =0 {Nema lekcija} one {# lekcija} few {# lekcije} other {# lekcija}}",
+        "quizCount": "{count, plural, =0 {nema kviza} one {# kviz} few {# kviza} other {# kvizova}}",
+        "everyone": "svi ogranci",
+        "menu": {
+          "label": "Radnje za tečaj {name}",
+          "open": "Otvori tečaj",
+          "publish": "Objavi",
+          "unpublish": "Povuci objavu",
+          "publishLanguage": "Objavi: {language}",
+          "unpublishLanguage": "Povuci objavu: {language}",
+          "require": "Učini obaveznim za: {scope}",
+          "unrequire": "Nije obavezno za: {scope}",
+          "inheritedFrom": "Obavezno putem: {name}"
+        },
+        "confirm": {
+          "title": "Učiniti tečaj {name} obaveznim?",
+          "body": "Vrijedi za: {scope}. Piloti ga moraju položiti prije nego što voze.",
+          "impact": "{count, plural, one {Zbog toga # pilot više nije spreman za vožnju} few {Zbog toga # pilota više nisu spremna za vožnju} other {Zbog toga # pilota više nije spremno za vožnju}}",
+          "impactHint": "Ponovno mogu voziti čim ga polože ili čim ih izuzmeš na njihovoj stranici člana.",
+          "submit": "Učini obaveznim",
+          "cancel": "Odustani"
+        },
+        "done": {
+          "published": "Tečaj {name} je objavljen.",
+          "unpublished": "Tečaj {name} ponovno je skica.",
+          "required": "Tečaj {name} sada je obavezan za: {scope}.",
+          "notRequired": "Tečaj {name} više nije obavezan za: {scope}."
+        }
+      },
+      "element": {
+        "kinds": {
+          "lesson": "Lekcija",
+          "quiz": "Kviz"
+        },
+        "close": "Zatvori",
+        "trail": "Tečaj i element",
+        "shortcut": "Gotovo",
+        "missing": "Ovaj element više ne postoji.",
+        "deleteQuiz": {
+          "open": "Izbriši kviz",
+          "title": "Izbrisati kviz {name}?",
+          "body": "Kviz, njegova pitanja i svi pokušaji trajno se uklanjaju.",
+          "label": "Za potvrdu upiši {word}",
+          "word": "DELETE",
+          "submit": "Izbriši kviz",
+          "done": "Kviz {name} je izbrisan."
+        }
+      }
+    },
+    "admins": {
+      "invite": "Pozovi superadministratora",
+      "inviteBody": "Pozivnicu šaljemo e-poštom. Osoba postaje superadministrator tek kad je prihvati, uz prijavu pristupnim ključem (passkey). Pozivnica istječe nakon 7 dana.",
+      "fields": {
+        "name": "Ime",
+        "email": "Adresa e-pošte"
+      },
+      "namePlaceholder": "Ime i prezime",
+      "emailPlaceholder": "ime@primjer.hr",
+      "send": "Pošalji pozivnicu",
+      "cancel": "Odustani",
+      "invited": "Pozivnica je poslana na {email}.",
+      "superadmins": "Superadministratori",
+      "superadminsBody": "Vide i mijenjaju sve, u svakoj državi. Za dodjelu i oduzimanje uloge potreban je tvoj pristupni ključ.",
+      "countryAdmins": "Administratori država",
+      "countryAdminsBody": "Svaki od njih brine o jednoj državi. Pozivaš ih i uklanjaš na stranici Države.",
+      "noCountryAdmins": "Još nitko",
+      "noCountries": "Još nema država.",
+      "manage": "Otvori Države",
+      "empty": "Nema superadministratora. To se ne bi smjelo dogoditi.",
+      "columns": {
+        "name": "Ime",
+        "email": "E-pošta",
+        "since": "Od",
+        "invitedBy": "Pozivnicu šalje",
+        "passkey": "Pristupni ključ",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Aktivno",
+        "pending": "Poziv poslan · do {date}"
+      },
+      "passkey": {
+        "yes": "Postavljen",
+        "no": "Nedostaje"
+      },
+      "unknown": "—",
+      "you": "ti",
+      "invitedBadge": "Poziv poslan",
+      "revoke": "Povuci",
+      "revokeLabel": "Povuci pozivnicu za osobu {name}",
+      "revokeTitle": "Povući pozivnicu za osobu {name}?",
+      "revokeBody": "Poveznica u e-poruci prestaje raditi. Pozivnicu možeš poslati ponovno kad god želiš.",
+      "revoked": "Pozivnica je povučena.",
+      "remove": {
+        "open": "Ukloni",
+        "title": "Oduzeti ulogu superadministratora osobi {name}?",
+        "body": "Račun ostaje, ali nestaju sva prava koja je uloga donosila. Pozivnice koje je ta osoba poslala, a još ih nitko nije prihvatio, povlače se.",
+        "label": "Za potvrdu upiši {word}",
+        "word": "REMOVE",
+        "submit": "Ukloni superadministratora",
+        "done": "{name} više nema ulogu superadministratora."
+      },
+      "lastSuperadmin": "Platforma treba barem jednog superadministratora.",
+      "errors": {
+        "generic": "To nije uspjelo. Pokušaj ponovno.",
+        "alreadyAdmin": "Ta osoba već je superadministrator.",
+        "lastSuperadmin": "Platforma treba barem jednog superadministratora, pa ovaj ostaje.",
+        "inviteClosed": "Ta je pozivnica već prihvaćena ili povučena.",
+        "stepUpFailed": "Tvoj pristupni ključ nije potvrđen, pa se ništa nije promijenilo."
+      }
+    }
+  },
+  "calendar": {
+    "agendaEmpty": "Još ništa nije rezervirano. Kad se za tebe zakaže vožnja, pojavit će se ovdje.",
+    "bookedElsewhere": "Rezervirao drugi ogranak",
+    "cancelledOn": "Otkazano",
+    "card": {
+      "findingPilot": "Tražimo pilota",
+      "rideFrom": "Vožnja, polazište: {place}",
+      "rideTo": "Vožnja, odredište: {destination}"
+    },
+    "models": {
+      "event": "Vožnja na događanju",
+      "functional": "Funkcionalna vožnja",
+      "pleasure": "Vožnja iz užitka"
+    },
+    "nextWeek": "Sljedeći tjedan",
+    "noRiders": "Još nema putnika",
+    "noTrishaw": "Još nema rikše",
+    "noTrishaws": "Još nema upisanih rikša.",
+    "pickupCareHome": "Dom za starije",
+    "pickupLabel": "Mjesto preuzimanja: {place}",
+    "pilotNeeded": "Potreban pilot",
+    "previousWeek": "Prethodni tjedan",
+    "riders": "{count, plural, one {# putnik} few {# putnika} other {# putnika}}",
+    "roles": {
+      "pilot": "Pilot"
+    },
+    "staffing": "{assigned}/{required, plural, one {# pilot} few {# pilota} other {# pilota}}",
+    "statuses": {
+      "cancelled": "Otkazano",
+      "completed": "Završeno",
+      "scheduled": "Zakazano"
+    },
+    "thisWeek": "Ovaj tjedan",
+    "today": "Danas",
+    "trishaw": "Rikša",
+    "trishawStatuses": {
+      "active": "Spremna",
+      "maintenance": "Na servisu",
+      "retired": "Povučena"
+    },
+    "upcoming": "Uskoro",
+    "via": "do",
+    "weekEmpty": "Ovaj tjedan nema vožnji.",
+    "weekOf": "Tjedan od {date}"
+  },
+  "chat": {
+    "composer": {
+      "cancelReply": "Odustani od odgovora",
+      "notSent": "Nije poslano",
+      "placeholder": "Napiši poruku",
+      "reply": "Odgovori",
+      "replyingTo": "Odgovor za: {name}",
+      "retry": "Pokušaj ponovno",
+      "send": "Pošalji"
+    },
+    "deletedAccount": "Izbrisani račun",
+    "errors": {
+      "announcementOnly": "Ovdje piše samo osoba koja je pokrenula grupu.",
+      "frozen": "Ovaj je chat završen. Nastavi ga da bi mogao pisati.",
+      "generic": "To nije uspjelo. Pokušaj ponovno.",
+      "notMember": "Ovaj razgovor ne možeš otvoriti.",
+      "rateLimited": "Pričekaj trenutak pa pošalji ponovno.",
+      "tooLong": "To je dulje od 4000 znakova."
+    },
+    "list": {
+      "empty": {
+        "body": "Piši kapetanu koji ti je odobrio vožnje ili pilotu s kojim je bila subotnja vožnja. Svi iz tvog ogranka udaljeni su jedan dodir.",
+        "cta": "Započni chat",
+        "title": "Još nema poruka"
+      },
+      "mutedLabel": "Utišano",
+      "newChat": "Novo",
+      "noResults": "Nijedno ime ni grupa ne odgovaraju tome.",
+      "pane": {
+        "body": "Tvoji su chatovi s lijeve strane. Otvori jedan ili započni novi chat s nekim iz svog ogranka.",
+        "title": "Odaberi razgovor"
+      },
+      "rideBadge": "Vožnja",
+      "search": "Pretraži imena i grupe",
+      "title": "Chat",
+      "unreads": "Nepročitano",
+      "you": "Ti"
+    },
+    "newChat": {
+      "addPeople": "Dodaj osobe",
+      "admin": "Admin",
+      "announcementBody": "Svi ostali čitaju i dobivaju svaku poruku.",
+      "announcementHint": "Iznad 100 osoba pisati možeš samo ti. Svi ostali čitaju.",
+      "announcementLabel": "Pišem samo ja",
+      "change": "Promijeni",
+      "chapter": "Ogranak",
+      "createGroup": "Stvori grupu",
+      "everyone": "Svi",
+      "filterPlaceholder": "Filtriraj po imenu",
+      "generic": "To nije uspjelo. Pokušaj ponovno.",
+      "group": "Grupa",
+      "groupTitle": "Naziv grupe",
+      "groupTitlePlaceholder": "Subotnja ekipa",
+      "noMatches": "Ovdje nema nikoga s tim imenom.",
+      "notAllowed": "Grupe ovdje mogu pokrenuti samo piloti i admini.",
+      "notFound": "Ovdje nema nikoga s tom e-poštom ili brojem.",
+      "notReachable": "Vas dvoje još nemate zajednički ogranak, pa ova vrata ostaju zatvorena.",
+      "passenger": "Putnik",
+      "people": "U ovoj grupi: {count}",
+      "person": "Osoba",
+      "pilot": "Pilot",
+      "quickAdd": "Dodaj sve odjednom",
+      "roleAdmin": "Admini",
+      "rolePassenger": "Putnici",
+      "rolePilot": "Piloti",
+      "rosterEmpty": "U ovom ogranku još nema nikoga drugog.",
+      "rosterFailed": "Popis ogranka nije se učitao. I dalje možeš tražiti po imenu.",
+      "searching": "Tražimo…",
+      "searchLabel": "Ime, e-pošta ili broj telefona",
+      "searchPlaceholder": "Ana",
+      "self": "To si ti.",
+      "startChat": "Započni chat",
+      "title": "Novi chat",
+      "titleMissing": "Daj grupi ime.",
+      "tooFew": "Dodaj barem još jednu osobu.",
+      "tooMany": "Grupa može imati najviše 1000 osoba."
+    },
+    "system": {
+      "announcementOff": "{name} ponovno otvara grupu za sve",
+      "announcementOn": "{name} pretvara ovo u kanal za objave",
+      "continued": "{name} nastavlja razgovor",
+      "departed": "{name} više nije ovdje",
+      "joined": "{name} se pridružuje",
+      "left": "{name} napušta grupu"
+    },
+    "thread": {
+      "announcementLocked": "Ovdje piše samo osoba koja je pokrenula grupu. I dalje dobivaš svaku objavu.",
+      "announcementLockedAdmins": "Ovdje pišu samo administratori ogranka.",
+      "back": "Svi chatovi",
+      "deleted": "Poruka je izbrisana",
+      "edited": "uređeno",
+      "frozen": {
+        "body": "Zatvoren je kad je vožnja završena. Svatko tko je u njemu može ga nastaviti.",
+        "cancelled": "Zatvoren je kad je događanje otkazano. Ponovno ga mogu otvoriti samo administratori ogranka.",
+        "continued": "Chat je ponovno otvoren.",
+        "keepChatting": "Nastavi chat",
+        "title": "Ovaj je chat završen"
+      },
+      "jumpToLatest": "Skoči na najnovije",
+      "loadOlder": "Učitaj starije poruke",
+      "offline": "Izvan mreže",
+      "online": "Na mreži",
+      "reconnecting": "Ponovno povezivanje…",
+      "seen": "Viđeno",
+      "seenBy": "Vidjelo: {count}",
+      "today": "Danas",
+      "typingMany": "{first} i još {count} pišu…",
+      "typingOne": "{name} piše…",
+      "typingTwo": "{first} i {second} pišu…",
+      "yesterday": "Jučer"
+    }
+  },
+  "common": {
+    "address": {
+      "label": "Adresa",
+      "placeholder": "Ulica, zgrada ili mjesto",
+      "noResults": "Ništa nije pronađeno. Pokušaj s ulicom ili mjestom.",
+      "searching": "Pretraživanje"
+    },
+    "back": "Natrag",
+    "continue": "Nastavi",
+    "errors": {
+      "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",
+      "trishawReserved": "Ta je rikša već rezervirana za vožnju koja se preklapa.",
+      "trishawUnavailable": "Ta rikša nije spremna za vožnju.",
+      "trishawNotInChapter": "Ovaj ogranak ne može koristiti tu rikšu."
+    },
+    "field": {
+      "edit": "Uredi",
+      "saved": "Spremljeno.",
+      "undo": "Poništi",
+      "undone": "Vraćeno.",
+      "invalid": "To ne izgleda ispravno.",
+      "saving": "Spremanje",
+      "savedAt": "Spremljeno {when}"
+    },
+    "gallery": {
+      "add": "Dodaj fotografije",
+      "close": "Zatvori",
+      "cover": "Naslovna",
+      "failed": "Datoteku {name} nije bilo moguće prenijeti.",
+      "full": "To je najviše, {max} fotografija.",
+      "hint": "JPEG, PNG ili WebP, svaka do 10 MB. Ispusti datoteke ovdje.",
+      "next": "Sljedeća fotografija",
+      "open": "Otvori fotografiju {index} od {count}",
+      "position": "{index} / {count}",
+      "previous": "Prethodna fotografija",
+      "remove": "Ukloni fotografiju",
+      "upload": "Prenesi fotografije"
+    },
+    "language": "Promijeni jezik",
+    "markdown": {
+      "bold": "Podebljano",
+      "code": "Kôd",
+      "italic": "Kurziv",
+      "link": "Poveznica",
+      "list": "Popis",
+      "quote": "Citat",
+      "strike": "Precrtano"
+    },
+    "next": "Dalje",
+    "signOut": "Odjava",
+    "skip": "Preskoči zasad",
+    "stepProgress": "Korak {current} od {total}",
+    "theme": {
+      "dark": "Tamno",
+      "label": "Promijeni izgled",
+      "light": "Svijetlo",
+      "system": "Sustav"
+    },
+    "route": {
+      "to": "{from} – {to}",
+      "toAndBack": "{from} – {to} i natrag"
+    },
+    "dateTime": "{date}, {time}"
+  },
+  "consent": {
+    "notice": "Nastavkom potvrđuješ da ti je poznat dokument {privacy}. Važne obavijesti o vožnjama šaljemo ti e-poštom (to mijenjaš u Postavkama). Pogledaj i: {imprint}.",
+    "error": "Nismo to uspjeli spremiti. Pokušaj ponovno.",
+    "imprint": "Impresum",
+    "joining": "Pridružuješ se ogranku: {chapter}.",
+    "privacy": "Obavijest o privatnosti",
+    "safety": "Znam da vožnje pružaju obučeni volonteri i pridržavat ću se sigurnosnih smjernica ogranka.",
+    "setUpBy": "Ovaj ti je račun otvorila osoba {name}. Provjeri podatke i daj pristanak za nastavak.",
+    "title": "{count, plural, =0 {Prije nego što počneš} one {# kratka privola} few {# kratke privole} other {# kratkih privola}}",
+    "health": "Neobavezno: piloti i administratori ogranka smiju vidjeti moje zdravstvene podatke važne za vožnje, primjerice invalidska kolica ili oštećenje sluha. Ovo mogu povući u bilo kojem trenutku.",
+    "terms": "Prihvaćam: {terms}.",
+    "termsOfUse": "uvjeti korištenja"
+  },
+  "termsStep": {
+    "first": {
+      "title": "Naši uvjeti korištenja",
+      "description": "Prije nastavka pročitaj i prihvati uvjete koji vrijede za sve koji koriste aplikaciju."
+    },
+    "updated": {
+      "title": "Ažurirali smo uvjete korištenja",
+      "description": "Pročitaj novu verziju i prihvati je kako bi i dalje mogao koristiti aplikaciju."
+    },
+    "read": "Pročitaj: {terms}",
+    "accept": "Prihvaćam: {terms}.",
+    "notice": "Nastavkom potvrđuješ i da ti je poznat dokument {privacy}.",
+    "required": "Označi kućicu za nastavak."
+  },
+  "fleet": {
+    "allocation": {
+      "booked": "Rezervirana za vožnju koja se preklapa",
+      "groundedOnRide": "Nije spremno za vožnju: {names}",
+      "kept": "Više nije spremna — ako možeš, zamijeni je drugom rikšom.",
+      "noMatch": "Nijedna rikša ne odgovara upitu „{query}“.",
+      "nothingSelected": "Nijedna rikša nije odabrana — vožnja kreće bez nje.",
+      "search": "Pretraži po nazivu, modelu ili lokaciji",
+      "selected": "{count, plural, one {# rikša odabrana} few {# rikše odabrane} other {# rikša odabrano}}"
+    },
+    "common": {
+      "damage": {
+        "clear": "Zatvori",
+        "cleared": "Oštećenje je zatvoreno.",
+        "clearedBy": "Zatvaranje – {name}: {note}",
+        "clearNote": "Što se dogodilo?",
+        "clearPlaceholder": "Popravljeno, stavljena nova guma · Neopravdano",
+        "clearSubmit": "Zatvori oštećenje",
+        "clearTitle": "Zatvori ovo oštećenje",
+        "description": "Što nije u redu?",
+        "descriptionPlaceholder": "Prazna stražnja guma, lijeva kočnica škripi …",
+        "ground": "Stavi ovu rikšu izvan uporabe",
+        "groundHint": "Ne može se rezervirati dok administrator ne zatvori oštećenje. Koristi ovo kad vožnja njome ne bi bila sigurna.",
+        "open": "{count, plural, one {# otvoreno oštećenje} few {# otvorena oštećenja} other {# otvorenih oštećenja}}",
+        "photo": "Fotografija",
+        "report": "Prijavi oštećenje",
+        "reportedBy": "Prijava: {name}",
+        "sent": "Hvala — administratori ogranka su obaviješteni.",
+        "submit": "Pošalji prijavu",
+        "submitting": "Slanje…",
+        "unknownPerson": "Netko"
+      },
+      "damaged": "Prijavljeno oštećenje",
+      "errors": {
+        "alreadyCleared": "Ovo je oštećenje već zatvoreno.",
+        "alreadyDecided": "Netko je već odgovorio na ovaj zahtjev.",
+        "alreadyMember": "Tvoj ogranak već koristi ovaj pool.",
+        "defaultLocation": "Zadana lokacija ogranka ne može se ukloniti.",
+        "frameNumberLocked": "Broj okvira ne može se mijenjati nakon što je upisan.",
+        "frameNumberTaken": "Druga rikša već ima ovaj broj okvira.",
+        "invalidFile": "Ta se datoteka ovdje ne može koristiti.",
+        "locationNotEmpty": "Najprije premjesti rikše na neko drugo mjesto.",
+        "poolInUse": "Tvoj ogranak još ima nadolazeće vožnje s rikšama iz ovog poola. Najprije im dodijeli druge rikše ili ih otkaži.",
+        "rateLimited": "Previše pokušaja. Pokušaj ponovno za nekoliko minuta.",
+        "trishawBooked": "Drugi ogranak još ima nadolazeće vožnje s ovom rikšom i na novoj lokaciji ostao bi bez nje. Najprije je ukloni iz tih vožnji.",
+        "trishawGrounded": "Ova rikša ima otvorenu štetu zbog koje je izvan uporabe. Označi štetu kao riješenu da se rikša vrati u uporabu.",
+        "typeInUse": "Neke rikše još koriste ovaj model. Umjesto toga ga arhiviraj.",
+        "typeNameTaken": "Ovdje već postoji model s tim nazivom.",
+        "unknownPool": "Za tvoj ogranak nema dostupnog poola s ovim kodom.",
+        "uploadRejected": "Datoteku nije bilo moguće prenijeti."
+      },
+      "grounded": "Izvan uporabe",
+      "kinds": {
+        "chapter": "Lokacija ogranka",
+        "pool": "Pool"
+      },
+      "location": "Lokacija",
+      "locations": "Lokacije",
+      "manual": {
+        "add": "Prenesi PDF",
+        "failed": "Priručnik nije bilo moguće prenijeti. Koristi PDF manji od 20 MB.",
+        "hint": "Jedan PDF, do 20 MB. Ispusti ga ovdje.",
+        "name": "Korisnički priručnik (PDF)",
+        "open": "Otvori priručnik",
+        "remove": "Ukloni",
+        "uploading": "Prijenos…"
+      },
+      "markdownHint": "Podržava Markdown: **podebljano**, popisi, poveznice.",
+      "pool": "Pool",
+      "scopes": {
+        "chapter": "Ogranak",
+        "country": "Država",
+        "global": "Globalno"
+      },
+      "seats": "{count, plural, one {# sjedalo} few {# sjedala} other {# sjedala}}",
+      "statuses": {
+        "active": "Spremna",
+        "maintenance": "U radionici",
+        "retired": "Povučena"
+      },
+      "trishaw": "Rikša",
+      "trishaws": "Rikše",
+      "type": "Model",
+      "types": "Modeli",
+      "wheelchair": "Invalidska kolica"
+    },
+    "finish": {
+      "accessCode": "Pristupni kod",
+      "accessNotes": "Kako ući",
+      "beforeYouLeave": "Prije nego što odeš",
+      "done": "Gotovo",
+      "entrance": "Ulaz",
+      "entrancePhoto": "Ulaz – {location}",
+      "homeCard": {
+        "body": "Vrati rikšu i javi nam ako se nešto pokvarilo."
+      },
+      "intro": "Hvala na vožnji! Evo kako sve vratiti.",
+      "noLocation": "Za ovu rikšu nije određena lokacija za povrat. Pitaj svoj ogranak kamo je treba vratiti.",
+      "noTrishaws": "Ovoj vožnji nije bila dodijeljena nijedna rikša, pa nemaš što vratiti.",
+      "openInMaps": "Otvori u Kartama",
+      "reportBody": "Administratori ogranka odmah dobivaju tvoju prijavu.",
+      "reported": "Tvoja prijava",
+      "reportTitle": "Prijavi štetu na rikši {name}",
+      "returnInstructions": "Kako je parkirati",
+      "returnTitle": "Kamo se vraća",
+      "ride": "Tvoja vožnja",
+      "thanks": "Hvala na vožnji!",
+      "title": "Završi vožnju"
+    },
+    "locations": {
+      "actions": {
+        "join": "Pridruži se poolu",
+        "newLocation": "Nova lokacija",
+        "newPool": "Novi pool"
+      },
+      "address": {
+        "hint": "Odaberi rezultat da postaviš pribadaču; povuci je za fino podešavanje."
+      },
+      "back": "Lokacije",
+      "cancel": "Odustani",
+      "code": {
+        "copied": "Kopirano",
+        "copy": "Kopiraj",
+        "hint": "Ogranci iz iste države pridružuju se ovim kodom. Svaki zahtjev i dalje odobravaš ti.",
+        "label": "Kod poola",
+        "regenerate": "Novi kod",
+        "regenerated": "Novi kod je {code}. Stari više ne vrijedi."
+      },
+      "create": {
+        "accessCode": "Pristupni kod",
+        "accessCodeHint": "Kod za vrata ili sef za ključeve. Vide ga samo administratori i piloti.",
+        "accessNotes": "Upute za pristup",
+        "accessNotesPlaceholder": "Ključ je u sefu, prekidač za svjetlo je s desne strane …",
+        "chapter": "Ogranak",
+        "country": "Država",
+        "created": "{name} – sve je spremno.",
+        "entrance": "Kako pronaći ulaz",
+        "entrancePhoto": "Fotografija ulaza",
+        "entrancePlaceholder": "Siva vrata lijevo od utovarne rampe",
+        "locationBody": "Mjesto na kojem tvoj ogranak čuva rikše.",
+        "locationTitle": "Nova lokacija",
+        "name": "Naziv",
+        "namePlaceholder": "Garaža iza doma za starije",
+        "nameRequired": "Daj lokaciji naziv.",
+        "poolBody": "Spremište koje dijeli više ogranaka jedne države. Dobit ćeš kod koji možeš podijeliti.",
+        "poolTitle": "Novi pool",
+        "returnInstructions": "Pri vraćanju",
+        "returnInstructionsPlaceholder": "Uključi punjač, zaključaj stražnji kotač, zatvori vrata dvorišta …",
+        "submit": "Dodaj lokaciju",
+        "submitPool": "Pokreni pool"
+      },
+      "decision": {
+        "approve": "Odobri",
+        "approveBody": "Administratori tog ogranka vidjet će upute za pristup i moći će rezervirati rikše iz poola.",
+        "approved": "Ogranak {name} sada smije koristiti pool.",
+        "approveTitle": "Dopustiti ogranku {name} korištenje ovog poola?",
+        "noteLabel": "Poruka za ogranak {name} (neobavezno)",
+        "notePlaceholder": "Dobro došli — ključ je kod domara.",
+        "reject": "Odbij",
+        "rejectBody": "Administratori ogranka dobit će obavijest. Kasnije mogu ponovno poslati zahtjev.",
+        "rejected": "Zahtjev ogranka {name} je odbijen.",
+        "rejectTitle": "Odbiti ogranak {name}?"
+      },
+      "detail": {
+        "access": "Pristup",
+        "accessCode": "Pristupni kod",
+        "accessCodePlaceholder": "Nema koda",
+        "accessNotes": "Upute za pristup",
+        "accessNotesPlaceholder": "Još ništa nije upisano. Kako piloti ulaze?",
+        "archive": {
+          "body": "Nestaje s popisa. Rikše se najprije moraju premjestiti drugamo.",
+          "done": "Lokacija {name} je arhivirana.",
+          "open": "Arhiviraj lokaciju",
+          "submit": "Arhiviraj",
+          "title": "Arhivirati lokaciju {name}?"
+        },
+        "defaultHint": "Zadana lokacija ogranka ne može se ukloniti.",
+        "deletePool": {
+          "body": "Svi ogranci članovi gube pristup i kod prestaje vrijediti. Rikše se najprije moraju premjestiti drugamo.",
+          "done": "Pool {name} je izbrisan.",
+          "label": "Upiši {word} za potvrdu",
+          "open": "Izbriši pool",
+          "submit": "Izbriši pool",
+          "title": "Izbrisati pool {name}?",
+          "word": "DELETE"
+        },
+        "entrance": "Ulaz",
+        "entrancePhoto": "Fotografija ulaza",
+        "entrancePlaceholder": "Opiši kako pronaći vrata",
+        "kind": "Vrsta",
+        "name": "Naziv",
+        "noEntrancePhoto": "Još nema fotografije.",
+        "noTrishaws": "Ovdje se još ne čuva nijedna rikša.",
+        "owner": "Pripada",
+        "place": "Mjesto",
+        "properties": "Svojstva",
+        "readOnly": "Mijenjati je mogu samo administratori koji vode ovu lokaciju.",
+        "returnInstructions": "Pri vraćanju",
+        "returnInstructionsPlaceholder": "Još ništa nije upisano. Što piloti trebaju učiniti nakon vožnje?",
+        "trishaws": "Rikše ovdje"
+      },
+      "empty": {
+        "own": "Još nema lokacija.",
+        "used": "Tvoj ogranak još ne koristi nijedan pool. Imaš kod? Pridruži se."
+      },
+      "field": {
+        "edit": "Uredi",
+        "invalid": "Ovo ne izgleda ispravno.",
+        "saved": "Spremljeno.",
+        "undo": "Poništi",
+        "undone": "Vraćeno."
+      },
+      "forChapter": "za ogranak {chapter}",
+      "isDefault": "Zadano",
+      "join": {
+        "approved": "Tvoj ogranak već koristi ovaj pool.",
+        "body": "Zatraži kod poola od administratora države. Rikše iz poola možeš rezervirati tek kad odobri tvoj zahtjev.",
+        "chapter": "Za ogranak",
+        "code": "Kod poola",
+        "codePlaceholder": "DE-ABCD-23",
+        "sent": "Zahtjev je poslan. Javit ćemo ti kad stigne odgovor.",
+        "submit": "Pošalji zahtjev",
+        "title": "Pridruži se poolu"
+      },
+      "leave": {
+        "body": "Ogranak {chapter} više neće moći rezervirati rikše iz ovog poola. Pomoću koda možeš ponovno zatražiti pristup.",
+        "done": "Ogranak {chapter} napustio je pool {name}.",
+        "open": "Napusti",
+        "submit": "Napusti pool",
+        "title": "Napustiti pool {name}?"
+      },
+      "map": {
+        "label": "Karta lokacije",
+        "unavailable": "Karta trenutačno nije dostupna."
+      },
+      "memberCount": "{count, plural, one {# ogranak} few {# ogranka} other {# ogranaka}}",
+      "members": "Ogranci članovi",
+      "membersMayManage": {
+        "hint": "Administratori ogranaka članova smiju dodavati, uređivati i premještati rikše u ovom poolu.",
+        "label": "Članovi smiju upravljati rikšama"
+      },
+      "noAddress": "Još nema adrese",
+      "noMembers": "Još nijedan ogranak ne koristi ovaj pool.",
+      "noPending": "Nema otvorenih zahtjeva.",
+      "open": "Otvori",
+      "openInGoogleMaps": "Otvori u Google kartama",
+      "pending": "Čeka na tebe",
+      "pendingBody": "Ovi su ogranci zatražili korištenje ovog poola. Ne mogu rezervirati njegove rikše dok ne odgovoriš.",
+      "pools": {
+        "body": "Zajednička spremišta za ogranke tvoje države. Podijeli kod; ti odlučuješ tko ulazi.",
+        "columns": {
+          "address": "Adresa",
+          "code": "Kod",
+          "country": "Država",
+          "members": "Ogranci",
+          "name": "Naziv",
+          "trishaws": "Rikše",
+          "waiting": "Na čekanju"
+        },
+        "empty": "Još nema poolova. Pokreni jedan kad više ogranaka dijeli spremište.",
+        "title": "Poolovi",
+        "waiting": "{count, plural, one {# zahtjev} few {# zahtjeva} other {# zahtjeva}}"
+      },
+      "remove": {
+        "body": "Ogranak više neće moći rezervirati rikše iz ovog poola.",
+        "done": "Ogranak {chapter} uklonjen je iz poola {name}.",
+        "open": "Ukloni",
+        "submit": "Ukloni ogranak",
+        "title": "Ukloniti ogranak {chapter} iz poola {name}?"
+      },
+      "requestStatus": {
+        "approved": "Odobreno",
+        "pending": "Čeka odgovor",
+        "rejected": "Odbijeno"
+      },
+      "sections": {
+        "own": "Tvoje lokacije",
+        "ownBody": "Gdje spavaju rikše tvog ogranka.",
+        "requests": "Zahtjevi",
+        "requestsBody": "Poolovi kojima se tvoj ogranak želi pridružiti.",
+        "used": "Poolovi koje koristiš",
+        "usedBody": "Zajednička spremišta iz kojih tvoj ogranak smije voziti."
+      },
+      "status": {
+        "saved": "Spremljeno {when}",
+        "saving": "Spremanje"
+      },
+      "tabs": {
+        "label": "Prikazi lokacija",
+        "locations": "Lokacije",
+        "pools": "Poolovi"
+      },
+      "title": "Lokacije za čuvanje",
+      "trishawCount": "{count, plural, =0 {Nema rikša} one {# rikša} few {# rikše} other {# rikša}}"
+    },
+    "trishaws": {
+      "clear": {
+        "cancel": "Odustani"
+      },
+      "columns": {
+        "damage": "Šteta",
+        "location": "Lokacija",
+        "model": "Model",
+        "status": "Status",
+        "trishaw": "Rikša",
+        "wheelchair": "Invalidska kolica"
+      },
+      "composer": {
+        "added": "Komentar je dodan.",
+        "label": "Komentar",
+        "placeholder": "Dodaj komentar u povijest — npr. ugrađena nova baterija",
+        "submit": "Komentiraj"
+      },
+      "create": {
+        "body": "Daj joj ime koje će piloti prepoznati i navedi gdje se čuva.",
+        "created": "Rikša {name} sada je dio flote.",
+        "frameNumber": "Broj okvira",
+        "frameNumberHint": "Utisnut je u okvir. Kasnije se ne može promijeniti.",
+        "frameNumberPlaceholder": "npr. TB-2024-00317",
+        "location": "Lokacija",
+        "model": "Model",
+        "name": "Ime",
+        "namePlaceholder": "Frida",
+        "note": "Opis",
+        "notePlaceholder": "Po čemu je baš ova posebna — boja, dodatna oprema, posebnosti",
+        "photo": "Fotografija",
+        "submit": "Dodaj rikšu",
+        "title": "Nova rikša"
+      },
+      "damageFilter": {
+        "damaged": "Prijavljena šteta",
+        "grounded": "Izvan uporabe",
+        "none": "Nema otvorene štete"
+      },
+      "delete": {
+        "body": "S njom nestaju i njezina povijest i prijave štete. Vožnje za koje je bila rezervirana ostaju zabilježene, ali bez nje.",
+        "cancel": "Odustani",
+        "done": "Rikša {name} je izbrisana.",
+        "label": "Upiši {word} za potvrdu",
+        "open": "Izbriši rikšu",
+        "submit": "Izbriši rikšu",
+        "title": "Trajno izbrisati rikšu {name}?",
+        "word": "DELETE"
+      },
+      "detail": {
+        "about": "O rikši",
+        "back": "Sve rikše",
+        "calendar": "Kalendar",
+        "calendarHint": "Vožnje za koje je ova rikša rezervirana, tjedan po tjedan.",
+        "damage": "Štete",
+        "frameNumber": "Broj okvira",
+        "frameNumberPlaceholder": "npr. TB-2024-00317",
+        "history": "Povijest",
+        "historyEmpty": "S ovom se rikšom još ništa nije dogodilo.",
+        "location": "Lokacija",
+        "manual": "Priručnik",
+        "manualLabel": "Priručnik",
+        "model": "Model",
+        "modelDescription": "O modelu",
+        "modelInfo": "O modelu",
+        "name": "Ime",
+        "no": "Ne",
+        "noDamage": "Nema otvorene štete. Koliko znamo, spremna je za vožnju.",
+        "note": "Opis",
+        "notePlaceholder": "Boja, dodatna oprema i posebnosti baš ove rikše",
+        "photo": "Fotografija",
+        "photoHint": "Fotografije baš ove rikše — boja, naljepnice, ogrebotine — da je piloti prepoznaju. Ako nema vlastitih fotografija, prikazuju se fotografije modela.",
+        "photos": "Fotografije",
+        "properties": "Svojstva",
+        "readOnly": "Tvoj ogranak koristi ovu rikšu. O njoj se brinu administratori lokacije na kojoj se čuva.",
+        "seats": "Sjedala",
+        "since": "U floti od {date}",
+        "status": "Status",
+        "wheelchair": "Invalidska kolica",
+        "yes": "Da"
+      },
+      "empty": "Još nema rikša. Dodaj prvu i odmah se može rezervirati za vožnju.",
+      "history": {
+        "cleared": "Riješeno",
+        "created": "{actor}: rikša dodana",
+        "damage": "{actor}: prijavljena šteta",
+        "moved": "{actor}: rikša premještena, {from} → {to}",
+        "noPilot": "Nije dodijeljen pilot",
+        "note": "{actor}: komentar",
+        "open": "Otvoreno",
+        "pilotedBy": "pilot:",
+        "ride": "Vožnja",
+        "rideAt": "Vožnja, polazište: {place}",
+        "someone": "Netko",
+        "statusChanged": "{actor}: status promijenjen, {from} → {to}",
+        "you": "Ti"
+      },
+      "new": "Nova rikša",
+      "noLocations": "Najprije postavi lokaciju — svaka rikša negdje stanuje.",
+      "noModel": "Bez modela",
+      "picker": {
+        "clear": "Očisti",
+        "locationEmpty": "Nijedna lokacija ne odgovara.",
+        "locationPlaceholder": "Odaberi lokaciju…",
+        "modelEmpty": "Nijedan model ne odgovara.",
+        "modelPlaceholder": "Pretraži modele…"
+      },
+      "report": {
+        "body": "Javi ostalim administratorima što nije u redu s rikšom {name}.",
+        "title": "Prijavi štetu"
+      },
+      "tabs": {
+        "label": "Prikazi flote",
+        "models": "Modeli",
+        "timeline": "Tjedni plan",
+        "trishaws": "Rikše"
+      },
+      "wheelchairFilter": {
+        "no": "Nije pristupačno za invalidska kolica",
+        "yes": "Pristupačno za invalidska kolica"
+      }
+    },
+    "types": {
+      "archived": "Arhivirano",
+      "back": "Modeli",
+      "body": "Rikše koje voze tvoji ogranci, opisane jednom i podijeljene koliko god široko želiš — samo s jednim ogrankom, s cijelom državom ili sa svima.",
+      "cancel": "Odustani",
+      "columns": {
+        "name": "Model",
+        "scope": "Katalog",
+        "seats": "Sjedala",
+        "trishaws": "Rikše",
+        "wheelchair": "Invalidska kolica"
+      },
+      "create": {
+        "body": "Opiši ga jednom; svaka rikša te vrste upućuje ovamo.",
+        "created": "Model {name} je u katalogu.",
+        "description": "Opis",
+        "descriptionPlaceholder": "Po čemu je poseban, kako se podešava sjedalo, gdje se nalazi baterija …",
+        "manual": "Priručnik",
+        "name": "Naziv",
+        "namePlaceholder": "Christiania Classic, Van Raam O-Pair …",
+        "nameRequired": "Daj modelu naziv.",
+        "owner": "Katalog",
+        "ownerChapter": "{name} — samo ovaj ogranak",
+        "ownerCountry": "{name} — svi ogranci u državi",
+        "ownerGlobal": "Globalno — svi ogranci, svugdje",
+        "ownerHint": "Tko ga vidi. Model ogranka kasnije se može podići na razinu države.",
+        "photo": "Fotografija",
+        "seats": "Sjedala za putnike",
+        "submit": "Dodaj model",
+        "title": "Novi model",
+        "wheelchair": "Pristupačno za invalidska kolica",
+        "wheelchairHint": "Invalidska kolica mogu se ugurati u rikšu."
+      },
+      "detail": {
+        "archive": "Arhiviraj",
+        "archivedDone": "Model {name} je arhiviran.",
+        "archiveHint": "Arhivirani model ne može se odabrati za nove rikše. One koje ga već koriste zadržavaju ga.",
+        "catalogue": "Katalog",
+        "deleteBlocked": "Neke rikše još koriste ovaj model, pa se može samo arhivirati.",
+        "delete": {
+          "body": "Model zauvijek nestaje iz kataloga, zajedno s fotografijom i priručnikom.",
+          "done": "Model {name} je izbrisan.",
+          "label": "Upiši {word} za potvrdu",
+          "open": "Izbriši model",
+          "submit": "Izbriši model",
+          "title": "Izbrisati model {name}?",
+          "word": "DELETE"
+        },
+        "description": "O ovom modelu",
+        "descriptionPlaceholder": "Još ništa nije napisano. Dodaj opis …",
+        "manual": "Priručnik",
+        "manualHint": "Proizvođačev korisnički priručnik u PDF-u: punjenje, kočnice, tlak u gumama, što učiniti kad se nešto pokvari.",
+        "name": "Naziv",
+        "noManual": "Priručnik još nije učitan.",
+        "photo": "Fotografija",
+        "photoHint": "Prikaži model sa strane i sprijeda te sjedalo za putnike. Prva fotografija je naslovna u popisima.",
+        "photos": "Fotografije",
+        "promote": {
+          "country": "Proširi na: {name}",
+          "done": "{name} sada pripada širem katalogu.",
+          "global": "Učini globalnim",
+          "hint": "Postaje dostupan većem broju ogranaka. To se više ne može suziti."
+        },
+        "properties": "Svojstva",
+        "readOnly": "Ovaj model pripada katalogu {owner}. Mijenjati ga mogu samo njegovi administratori.",
+        "restore": "Vrati",
+        "restoredDone": "{name} je ponovno u katalogu.",
+        "seats": "Sjedala",
+        "usage": "{count, plural, =0 {Ne koristi ga nijedna rikša} one {Koristi ga # rikša} few {Koriste ga # rikše} other {Koristi ga # rikša}}",
+        "wheelchair": "Pristupačno za invalidska kolica"
+      },
+      "empty": "Još nema modela. Opiši prvi, pa će se svaka rikša koju dodaš moći pozvati na njega.",
+      "field": {
+        "edit": "Uredi",
+        "invalid": "Ovo ne izgleda ispravno.",
+        "saved": "Spremljeno.",
+        "undo": "Poništi",
+        "undone": "Vraćeno."
+      },
+      "new": "Novi model",
+      "photoAlt": "Fotografija: {name}",
+      "showArchived": "Prikaži arhivirane",
+      "status": {
+        "saved": "Spremljeno {when}",
+        "saving": "Spremanje"
+      },
+      "title": "Modeli",
+      "trishaws": "Rikše",
+      "wheelchairNo": "Ne",
+      "wheelchairYes": "Da"
+    }
+  },
+  "forbidden": {
+    "description": "Imaš aktivnu prijavu, ali ovu stranicu ne možeš otvoriti.",
+    "returnHome": "Povratak na početnu",
+    "title": "Nema ključa za ova vrata"
+  },
+  "home": {
+    "title": "Pozdrav, svijete"
+  },
+  "join": {
+    "start": {
+      "title": "Sudjeluj u ovom ogranku",
+      "body": "Vozi se, rezerviraj vožnje za nekoga o kome brineš ili okreći pedale. Prijavi se i odaberi kako želiš sudjelovati.",
+      "cta": "Započni"
+    },
+    "app": {
+      "appStore": "Preuzmite na App Storeu",
+      "playStore": "Nabavite na Google Playu",
+      "title": "Vozi se uz aplikaciju"
+    },
+    "eyebrow": "Cycling Without Age",
+    "member": {
+      "cta": "Otvori Cycling Without Age",
+      "title": "Već si dio ovog ogranka"
+    },
+    "passenger": {
+      "body": "Volonter okreće pedale. Ti sjediš sprijeda, brzinom hoda, i ništa ne stoji između tebe i ulice.",
+      "cta": "Vozi se s ovim ogrankom",
+      "title": "Pođi na vožnju"
+    },
+    "pilot": {
+      "body": "Piloti vode susjede van na sat vremena. Zatraži pridruživanje i administrator ogranka javit će ti se, obično za nekoliko dana.",
+      "cta": "Zatraži da budeš pilot ovdje",
+      "pending": "Tvoj zahtjev je kod ogranka.",
+      "title": "Okreći pedale"
+    },
+    "poster": {
+      "madeWith": "Rezervacije omogućuje Coding for Change",
+      "or": "ili idi na",
+      "scan": "Skeniraj i pridruži se",
+      "slogan": "Pravo na vjetar u kosi"
+    },
+    "ride": {
+      "cta": "Rezerviraj vožnju",
+      "body": "Zatraži vožnju za sebe ili za nekoga o kome brineš. Ogranak potvrđuje vrijeme."
+    }
+  },
+  "legal": {
+    "documents": {
+      "imprint": "Impresum",
+      "privacy": "Obavijest o privatnosti",
+      "terms": "Uvjeti korištenja"
+    },
+    "help": "Pomoć i podrška",
+    "draft": "Ovo je nacrt. Konačni tekst još se pregledava.",
+    "edition": "Verzija {version} · Zadnje ažuriranje {date}",
+    "label": "Pravne informacije",
+    "loadFailed": "Nismo uspjeli učitati ovu stranicu. Provjeri vezu i pokušaj ponovno.",
+    "retry": "Pokušaj ponovno"
+  },
+  "location": {
+    "distanceAway": "udaljenost {distance}",
+    "errors": {
+      "alreadyPilot": "Već si pilot u jednom od tih ogranaka.",
+      "generic": "Nismo to uspjeli spremiti. Pokušaj ponovno.",
+      "maxChapters": "Najveći broj ogranaka za koje odjednom možeš poslati zahtjev: {count}.",
+      "unknownChapter": "Taj ogranak više nije dostupan. Odaberi neki drugi."
+    },
+    "home": {
+      "confirm": "Ovo je moja adresa",
+      "duration": "Oko {duration} rikšom",
+      "hint": "Počni tipkati, a zatim odaberi svoju adresu s popisa.",
+      "joinAnyway": "Ipak se pridruži ogranku {chapter}",
+      "label": "Tvoja adresa",
+      "nearest": "Tvoj najbliži ogranak",
+      "noResults": "Nijedna adresa ne odgovara upitu.",
+      "outOfRangeBody": "Ogranak {chapter} udaljen je {distance} — dalje od područja u kojem vozi ({radius}). Svejedno možeš na vožnju: dođi do ogranka ili neka te netko doveze, a pilot preuzima od vrata.",
+      "outOfRangeTitle": "Još ne možemo doći do tebe",
+      "placeholder": "Ulica i kućni broj",
+      "searching": "Tražimo…"
+    },
+    "locating": "Tražimo ogranke u tvojoj blizini…",
+    "mapLabel": "Karta ogranaka Cycling Without Age",
+    "mapUnavailable": "Karta trenutačno nije dostupna. Popis i dalje radi.",
+    "next": "Dalje",
+    "noResults": "Nijedan ogranak ne odgovara upitu.",
+    "moreHint": "{count, plural, one {Još # ogranak} few {Još # ogranka} other {Još # ogranaka}}: pretraži po nazivu ili gradu da ih pronađeš.",
+    "pending": "Samo trenutak…",
+    "permissionDenied": "Bez tvoje lokacije ne možemo poredati po udaljenosti — umjesto toga ovdje su svi ogranci.",
+    "request": "Zatraži pridruživanje",
+    "requestCount": "Zatraži pridruživanje za odabrane ogranke ({count})",
+    "searchLabel": "Pretraži ogranke",
+    "searchPlaceholder": "Ogranak ili grad",
+    "selectPrompt": "Odaberi ogranak za nastavak.",
+    "subtitleAll": "Svi ogranci, abecednim redom.",
+    "subtitleNearby": "Ogranci najbliži tebi.",
+    "tabs": {
+      "careHome": "Dom za starije",
+      "home": "Moja adresa"
+    },
+    "title": "Gdje se želiš voziti?",
+    "titlePassenger": "Gdje da dođemo po tebe?",
+    "titleCaretaker": "S kojim će se ogrankom voziti?"
+  },
+  "member": {
+    "action": {
+      "passenger": "Rezerviraj vožnju",
+      "pilot": "Pronađi otvorene vožnje"
+    },
+    "calendar": {
+      "dayItems": "{count, plural, one {# stavka} few {# stavke} other {# stavki}}",
+      "emptyDay": "Za ovaj dan ništa nije planirano.",
+      "next": "Sljedeći mjesec",
+      "nextUp": "Sljedeće: {date}",
+      "previous": "Prethodni mjesec",
+      "today": "Danas"
+    },
+    "guest": {
+      "greeting": "Dobro došli",
+      "hero": "Izradi račun",
+      "heroHint": "Za rezervaciju vožnje treba ti e-adresa ili broj telefona. To je sve.",
+      "signIn": "Prijava",
+      "subtitle": "Samo razgledavaš",
+      "tagline": "Najprije malo razgledaj — odabrani ogranak čeka te ovdje."
+    },
+    "guestLocked": {
+      "calendar": "Tvoje vožnje i događanja kojima se možeš pridružiti, dan po dan.",
+      "chat": "Razgovaraj sa svojim pilotima i svojim ogrankom.",
+      "cta": "Izradi račun",
+      "rides": "Ovdje će se prikazati tvoje rezervirane vožnje i zahtjevi.",
+      "title": "Dostupno kad izradiš račun"
+    },
+    "home": {
+      "greeting": {
+        "default": "Bok, {name}",
+        "morning": "Dobro jutro, {name}",
+        "afternoon": "Dobar dan, {name}",
+        "evening": "Dobra večer, {name}",
+        "night": "Još ne spavaš, {name}?"
+      },
+      "hero": {
+        "bookBody": "{who, select, one {{name}: pilot dolazi na vrata i okreće pedale. Preostaje samo uživati u vjetru u kosi.} self {Pilot dolazi po tebe na vrata i okreće pedale. Tvoje je samo uživati u vjetru u kosi.} other {Pilot dolazi po sve na vrata i okreće pedale. Preostaje samo vjetar u kosi.}}",
+        "bookTitle": "{who, select, one {Kamo ide {name}?} self {Kamo ćemo se voziti?} other {Kamo ćemo sljedeći put?}}",
+        "eyebrow": "{who, select, one {{name} – vožnja s pilotom {pilot}} self {Tvoja vožnja s pilotom {pilot}} other {Sljedeća vožnja s pilotom {pilot}}}",
+        "eyebrowNoPilot": "{who, select, one {{name} – sljedeća vožnja} self {Tvoja sljedeća vožnja} other {Sljedeća vožnja}}",
+        "more": "{count, plural, one {+ još # vožnja} few {+ još # vožnje} other {+ još # vožnji}}",
+        "when": "{weekday} {date} · {time}"
+      },
+      "passenger": {
+        "chooseChapter": "Odaberi ogranak"
+      },
+      "soon": {
+        "date": "{weekday} {date}",
+        "title": "Uskoro"
+      }
+    },
+    "nav": {
+      "calendar": "Kalendar",
+      "chat": "Chat",
+      "home": "Početna",
+      "rides": "Moje vožnje",
+      "training": "Obuka",
+      "profile": "Profil"
+    },
+    "navLabel": "Odjeljci",
+    "pages": {
+      "rides": {
+        "pilot": {
+          "body": "Tvoja prva vožnja još nije na popisu. Kad tvoj ogranak objavi otvorene vožnje, ovdje će se pojaviti one kojima treba pilot — odaberi jednu i rikša je tvoja cijelo poslijepodne."
+        },
+        "title": "Moje vožnje"
+      }
+    },
+    "perspective": {
+      "chapters": "Ogranci: {count}",
+      "label": "Perspektiva",
+      "noChapter": "Još nema ogranka",
+      "switchLabel": "Promijeni perspektivu"
+    },
+    "rides": {
+      "countdown": {
+        "days": "{count, plural, one {dan} few {dana} other {dana}}",
+        "in": "Za",
+        "today": "Danas",
+        "tomorrow": "Sutra"
+      },
+      "map": {
+        "appleMaps": "Apple Karte",
+        "copied": "Adresa je kopirana",
+        "copyAddress": "Kopiraj adresu",
+        "copyFailed": "Adresu nije moguće kopirati",
+        "googleMaps": "Google Maps",
+        "open": "Otvori lokaciju {place} u kartama",
+        "title": "Otvori u"
+      },
+      "upcoming": {
+        "requested": "Zatraženo · čeka potvrdu"
+      }
+    },
+    "tabBarLabel": "Glavni izbornik",
+    "topBar": {
+      "passenger": {
+        "account": "Tvoj račun",
+        "switchHint": "Dvaput dodirni za promjenu perspektive"
+      },
+      "pilot": {
+        "account": "Tvoj račun",
+        "switchHint": "Dvaput dodirni za promjenu perspektive"
+      }
+    },
+    "user": {
+      "passenger": {
+        "account": "Račun",
+        "menuLabel": "Tvoj račun"
+      },
+      "pilot": {
+        "account": "Račun",
+        "menuLabel": "Tvoj račun"
+      }
+    }
+  },
+  "notFound": {
+    "description": "Stranica koju tražiš ne postoji.",
+    "returnHome": "Povratak na početnu",
+    "title": "Stranica nije pronađena"
+  },
+  "notifications": {
+    "bell": "Obavijesti",
+    "bellWithCount": "Obavijesti, novih: {count}",
+    "categories": {
+      "application": "Prijava za pilota",
+      "fleet": "Rikše",
+      "invitation": "Pozivnica",
+      "membership": "Članstvo",
+      "ride": "Vožnja",
+      "welcome": "Dobrodošlica",
+      "request": "Zahtjev za vožnju"
+    },
+    "empty": {
+      "body": "Čim se nešto dogodi — ogranak odgovori, vožnja se rezervira — stiže upravo ovamo.",
+      "title": "Zasad je sve mirno"
+    },
+    "title": "Obavijesti",
+    "unread": "Nepročitano"
+  },
+  "offline": {
+    "description": "Ova stranica još nije spremljena na ovom uređaju. Čim se veza vrati, nastavljamo tamo gdje smo stali.",
+    "goBack": "Natrag",
+    "retry": "Pokušaj ponovno",
+    "title": "Trenutačno nema veze"
+  },
+  "passenger": {
+    "browsing": "Razgledavaš ogranak {chapter}",
+    "noChapter": "Ogranak još nije odabran",
+    "rides": {
+      "detail": {
+        "call": "Nazovi: {name}",
+        "cancelled": "Ova je vožnja otkazana",
+        "cancelledHint": "Žao nam je što ovaj put neće uspjeti. Tvoj ogranak rado će ti pomoći isplanirati sljedeću.",
+        "completed": "Ova je vožnja održana. Nadamo se da ti je vjetar u kosi godio.",
+        "contact": "Imaš pitanja o ovoj vožnji? Ogranak {chapter} rado će pomoći.",
+        "message": "Pošalji poruku svima na ovoj vožnji",
+        "openInMaps": "Otvori u kartama",
+        "pilot": "{count, plural, =1 {Tvoj pilot} one {Tvoji piloti} few {Tvoji piloti} other {Tvoji piloti}}",
+        "pilotPendingHint": "Tvoj ogranak traži pravog pilota za ovu vožnju.",
+        "placeTbd": "Tvoj ogranak javit će ti gdje vožnja počinje.",
+        "riders": "Tko se vozi",
+        "subject": "Naša vožnja {date}",
+        "state": {
+          "cancelled": "Otkazano",
+          "completed": "Održano"
+        },
+        "yourPilot": "Tvoj pilot: {name}",
+        "yourPilots": "Tvoji piloti",
+        "findingPilot": "Tražimo tvog pilota",
+        "chat": "Chat",
+        "callShort": "Nazovi",
+        "day": "Tvoj dan",
+        "pickupAt": "Dolazimo po tebe u {time}",
+        "arriveAt": "Dolazak: {destination}",
+        "mapOf": "Karta: {place}",
+        "trishaw": "Voziš se u rikši {name}",
+        "trishawHint": "Jedna od rikši ogranka {chapter}",
+        "changeTime": "Promijeni vrijeme",
+        "cancelRide": {
+          "label": "Otkaži vožnju",
+          "title": "Otkazati ovu vožnju?",
+          "body": "Tvoj ogranak odmah dobiva obavijest i može ponuditi rikšu nekom drugom.",
+          "confirm": "Otkaži vožnju",
+          "cancel": "Zadrži vožnju",
+          "done": "Vožnja je otkazana. Tvoj ogranak zna."
+        },
+        "help": "Trebaš pomoć?",
+        "returnAt": "Povratak u {time}",
+        "wayThereAt": "Odlazak u {time}"
+      },
+      "events": {
+        "bar": {
+          "spotsLeft": "{count, plural, =0 {Popunjeno} one {Preostalo # mjesto} few {Preostala # mjesta} other {Preostalo # mjesta}}",
+          "open": "Ima slobodnih mjesta",
+          "book": "Rezerviraj mjesto",
+          "going": "Ideš",
+          "add": "Dodaj nekoga",
+          "pickTitle": "Tko ide s tobom?",
+          "cancel": {
+            "label": "Otkaži",
+            "aria": "Otkaži svoju rezervaciju",
+            "title": "Otkazati rezervaciju?",
+            "body": "Tvoja se mjesta vraćaju ogranku kako bi mogao doći netko drugi.",
+            "confirm": "Otkaži rezervaciju",
+            "cancel": "Zadrži moje mjesto",
+            "done": "Rezervacija je otkazana. Ogranak zna."
+          }
+        },
+        "book": {
+          "done": "{count, plural, =1 {Mjesto je rezervirano} one {Rezervirano # mjesto} few {Rezervirana # mjesta} other {Rezervirano # mjesta}}. Veselimo se vožnji s tobom!",
+          "hint": "Odaberi koga želiš povesti. Ogranak se brine za ostalo.",
+          "pick": "Odaberi tko dolazi",
+          "submit": "{count, plural, one {Rezerviraj # mjesto} few {Rezerviraj # mjesta} other {Rezerviraj # mjesta}}",
+          "title": "Rezerviraj mjesto",
+          "tooMany": "{count, plural, =1 {Preostalo je samo # mjesto, odaberi jednu osobu} one {Preostalo je samo # mjesto, odaberi najviše #} few {Preostala su samo # mjesta, odaberi najviše #} other {Preostalo je samo # mjesta, odaberi najviše #}}"
+        },
+        "errors": {
+          "rateLimited": "To je bilo puno odjednom. Pričekaj trenutak i pokušaj ponovno.",
+          "rideClosed": "Ovo događanje više ne prima rezervacije.",
+          "rideFull": "Ovo se događanje u međuvremenu popunilo. Žao nam je.",
+          "riderBooked": "Ovaj putnik već ima rezerviranu vožnju u to vrijeme.",
+          "riderNotInChapter": "Ovaj se putnik vozi s drugim ogrankom.",
+          "unknownPassenger": "Za tog putnika ti ne rezerviraš.",
+          "unknownRide": "Ovo događanje više nije dostupno."
+        },
+        "going": "{count, plural, =0 {Još nema rezervacija – prvo mjesto čeka tebe} one {Dolazi # putnik} few {Dolaze # putnika} other {Dolazi # putnika}}",
+        "groupChat": "Grupni chat",
+        "groupChatLabel": "Pošalji poruku svima koji dolaze na ovo događanje",
+        "guestBook": "Prijavi se i rezerviraj mjesto",
+        "open": "Ima slobodnih mjesta",
+        "seatsLeft": "{count, plural, =0 {Popunjeno} one {Preostalo # mjesto} few {Preostala # mjesta} other {Preostalo # mjesta}}",
+        "whoComing": "Tko dolazi"
+      },
+      "reasons": {
+        "equipment": "Rikši treba malo njege prije nego što ponovno krene.",
+        "facility": "Dom za starije nažalost nije mogao organizirati ovaj dan.",
+        "noRiders": "Prijavilo se premalo putnika pa je vožnja otkazana.",
+        "other": "Nešto je iskrsnulo pa se vožnja ne može održati.",
+        "rider": "Vožnja je otkazana na zahtjev putnika.",
+        "volunteers": "Nismo uspjeli pronaći pilota za ovu vožnju i žao nam je zbog toga.",
+        "weather": "Vrijeme nam ovaj put ne ide na ruku, a radije bismo da ostaneš na toplom i suhom."
+      },
+      "seat": {
+        "cancel": {
+          "aria": "Otkaži mjesto za: {name}",
+          "body": "Ogranak može ponuditi mjesto nekom drugom.",
+          "cancel": "Zadrži mjesto",
+          "confirm": "Oslobodi mjesto",
+          "done": "Mjesto je oslobođeno. Ogranak zna.",
+          "label": "Otkaži mjesto",
+          "title": "Osloboditi mjesto koje ima {name}?"
+        },
+        "errors": {
+          "pleasureLimit": "Ova je vožnja ponovno popunjena. Tvoj ogranak rado će pomoći.",
+          "rateLimited": "To je bilo puno odjednom. Pričekaj trenutak i pokušaj ponovno.",
+          "rideClosed": "Mjesto se više ne može mijenjati: vožnja je počela ili je otkazana.",
+          "rideFull": "Ova je vožnja ponovno popunjena. Tvoj ogranak rado će pomoći.",
+          "riderNotInChapter": "Ovaj se putnik vozi s drugim ogrankom.",
+          "unknownPassenger": "Za tog putnika ti ne rezerviraš.",
+          "unknownRide": "Ova vožnja više nije dostupna."
+        },
+        "states": {
+          "booked": "Rezervirano",
+          "cancelled": "Mjesto oslobođeno",
+          "checkedIn": "Dolazak potvrđen",
+          "completed": "Vožnja obavljena",
+          "noShow": "Izostanak s vožnje"
+        }
+      },
+      "write": "Napiši e-poruku",
+      "list": {
+        "requested": "Zatraženo",
+        "declined": "Nije moguće",
+        "showPast": "{count, plural, one {Prikaži # prošlu vožnju} few {Prikaži # prošle vožnje} other {Prikaži # prošlih vožnji}}",
+        "hidePast": "Sakrij prošle vožnje",
+        "emptyTitle": "Još nema vožnji",
+        "emptyBody": "Kamo ćemo se voziti? Zatraži vožnju od svog ogranka, traje samo minutu."
+      }
+    },
+    "riderNeeds": {
+      "title": "Potrebe tijekom vožnje",
+      "wheelchair": {
+        "label": "Treba bicikl za invalidska kolica",
+        "hint": "Ogranak planira rikšu koja može primiti invalidska kolica."
+      },
+      "note": {
+        "label": "Napomena za pilote",
+        "hint": "Sve što pomaže tijekom vožnje.",
+        "placeholder": "Slabije čuje, voli rutu uz luku …"
+      }
+    },
+    "request": {
+      "title": "Rezerviraj vožnju",
+      "back": "Natrag",
+      "next": "Nastavi",
+      "send": "Pošalji zahtjev",
+      "sending": "Slanje…",
+      "sent": "Zahtjev je poslan ogranku {chapter}",
+      "join": {
+        "title": "Najprije se pridruži ogranku {chapter}",
+        "body": "Zahtjevi za vožnju idu ograncima kojima pripadaš. Pridruži se kao putnik i odmah nakon toga možeš zatražiti svoju prvu vožnju."
+      },
+      "notMember": {
+        "title": "Trenutačno ne možeš rezervirati",
+        "body": "{count, plural, =1 {{names} vozi se s ogrankom čiji više nisi član, pa za tu osobu trenutačno ne možeš tražiti vožnje. Zamoli ogranak da tu osobu preda nekom drugom ili se ponovno pridruži.} one {{names} voze se s ogrankom čiji više nisi član, pa za njih trenutačno ne možeš tražiti vožnje. Zamoli ogranak da ih preda nekom drugom ili se ponovno pridruži.} few {{names} voze se s ogrankom čiji više nisi član, pa za njih trenutačno ne možeš tražiti vožnje. Zamoli ogranak da ih preda nekom drugom ili se ponovno pridruži.} other {{names} voze se s ogrankom čiji više nisi član, pa za njih trenutačno ne možeš tražiti vožnje. Zamoli ogranak da ih preda nekom drugom ili se ponovno pridruži.}}",
+        "cta": "Natrag na početnu"
+      },
+      "empty": {
+        "title": "Za koga želiš rezervirati?",
+        "body": "Dodaj osobu koja se vozi — sebe ili nekoga o kome brineš — pa se vrati i zatraži vožnju.",
+        "cta": "Dodaj putnika"
+      },
+      "steps": {
+        "who": {
+          "title": "Tko se vozi?",
+          "body": "{count, plural, =1 {Na jednu rikšu stane jedan putnik.} one {Na jednu rikšu stane do # putnika.} few {Na jednu rikšu stane do # putnika.} other {Na jednu rikšu stane do # putnika.}}"
+        },
+        "where": {
+          "title": "Kamo idemo?",
+          "body": "Vožnja na svježem zraku ili odlazak na neko određeno mjesto."
+        },
+        "when": {
+          "title": "Kada ti odgovara?",
+          "body": "Odaberi dan i okvirno vrijeme. {chapter} potvrđuje točno vrijeme."
+        },
+        "note": {
+          "title": "Još nešto?",
+          "body": "Hodalica koja ide s vama, zvono koje zapinje — sve što ogranku {chapter} pomaže u planiranju."
+        },
+        "review": {
+          "title": "Spremno za slanje?",
+          "body": "Provjeri podatke. Ništa nije rezervirano dok {chapter} ne potvrdi.",
+          "bodyAuto": "Provjeri podatke. Ako je rikša tada slobodna, vožnja se odmah rezervira."
+        }
+      },
+      "who": {
+        "stranded": "Trenutačno ne možeš tražiti vožnje za sljedeće putnike: {names}. Više nisi član njihova ogranka."
+      },
+      "models": {
+        "pleasure": "Vožnja iz užitka",
+        "functional": "Stići nekamo"
+      },
+      "where": {
+        "kind": "Kakva vožnja?",
+        "pleasureBody": "Krug u ritmu šetnje s vjetrom u kosi, natrag do mjesta polaska.",
+        "functionalBody": "Do liječnika, kafića ili prijatelja — i natrag kući ako želiš.",
+        "from": "Polazak iz",
+        "pickup": "Preuzimanje na adresi",
+        "to": "Odredište",
+        "home": "Kod kuće",
+        "careHome": "Polazak: {name}",
+        "change": "Promijeni",
+        "elsewhere": "Negdje drugdje",
+        "elsewhereBody": "Potraži adresu",
+        "searchLabel": "Adresa",
+        "searchHint": "Ulica, mjesto ili zgrada",
+        "searchFailed": "Ta adresa nije pronađena. Pokušaj s drugom.",
+        "previous": "Prijašnja odredišta",
+        "roundTrip": "I natrag",
+        "roundTripHint": "Ogranak nakon posjeta sve vraća kući.",
+        "routeMap": "Ruta na karti: {from} – {to}",
+        "routeSummary": "{distance} · oko {duration} rikšom",
+        "mapUnavailable": "Karta trenutačno nije dostupna."
+      },
+      "when": {
+        "parts": {
+          "morning": "Prijepodne",
+          "afternoon": "Poslijepodne",
+          "evening": "Večer"
+        },
+        "windows": "Vremena za {date}",
+        "confirm": "Ovo su okvirna vremena, a ne dogovoreni termini — ogranak potvrđuje točno vrijeme.",
+        "pickDay": "Odaberi dan da vidiš dostupna vremena.",
+        "dayLabel": "Dan",
+        "closedDate": "{chapter} ne vozi na dan {date} — odaberi neki drugi dan.",
+        "closedWeekday": "{chapter} ne vozi {weekday, select, 1 {ponedjeljkom} 2 {utorkom} 3 {srijedom} 4 {četvrtkom} 5 {petkom} 6 {subotom} other {nedjeljom}} — odaberi neki drugi dan.",
+        "noTimesLeft": "Za {date} više nema slobodnih vremena — odaberi neki drugi dan.",
+        "outsideRange": "Zahtjevi se primaju od {first} do {last} — odaberi dan unutar tog razdoblja.",
+        "none": "Trenutačno nijedan dan nije otvoren za zahtjeve. Obrati se izravno ogranku."
+      },
+      "note": {
+        "label": "Napomena za ogranak (neobavezno)",
+        "placeholder": "S nama ide hodalica, zvono zapinje, …"
+      },
+      "review": {
+        "riders": "Putnici",
+        "ride": "Vožnja",
+        "when": "Kada",
+        "note": "Napomena",
+        "noNote": "Nema napomene",
+        "change": "Promijeni",
+        "waiting": "Još ništa nije rezervirano. {chapter} pregledava tvoj zahtjev i potvrđuje točno vrijeme — u svakom slučaju dobit ćeš poruku.",
+        "waitingAuto": "Ako je rikša u to vrijeme slobodna, {chapter} odmah rezervira vožnju i dobivaš potvrdu. Ako nije, {chapter} pregledava tvoj zahtjev i javlja ti se."
+      },
+      "page": {
+        "title": "Zahtjev za vožnju",
+        "asked": "Poslano {date}",
+        "statuses": {
+          "pending": "Čeka se odgovor ogranka {chapter}",
+          "scheduled": "Rezervirano",
+          "declined": "Ovaj put ne",
+          "withdrawn": "Povučeno",
+          "lapsed": "Nema odgovora na vrijeme",
+          "closed": "Zatvoreno"
+        },
+        "bodies": {
+          "pending": "{chapter} ima tvoj zahtjev i potvrđuje točno vrijeme. Odgovor stiže porukom.",
+          "scheduled": "Vožnja je rezervirana u ogranku {chapter}. Naći ćeš je među svojim vožnjama.",
+          "scheduledGone": "Za ovaj je zahtjev u ogranku {chapter} bila rezervirana vožnja, ali je u međuvremenu otkazana. Pitaj ogranak za neki drugi dan.",
+          "declined": "{chapter} nažalost ne može organizirati ovu vožnju. Slobodno zatraži neki drugi dan.",
+          "withdrawn": "Ovaj je zahtjev povučen s tvoje strane.",
+          "lapsed": "{chapter} nije stigao odgovoriti na tvoj zahtjev prije traženog vremena. Slobodno pitaj ponovno.",
+          "closed": "Ovaj je zahtjev zatvoren jer putnik za kojeg je bio namijenjen više nije na tvom popisu. Slobodno pitaj ponovno."
+        },
+        "decisionNote": "Poruka ogranka {chapter}",
+        "riders": "Putnici",
+        "ride": "Vožnja",
+        "when": "Traženo vrijeme",
+        "note": "Tvoja napomena",
+        "seeRide": "Pogledaj vožnju",
+        "change": "Promijeni zahtjev",
+        "askAgain": "Zatraži drugu vožnju",
+        "pickupBetween": "Preuzimanje između {from} i {to}",
+        "wayBack": "Povratak",
+        "wayBackHint": "{chapter} određuje vrijeme pri potvrdi tvoje vožnje.",
+        "cancel": {
+          "label": "Povuci zahtjev",
+          "title": "Povući ovaj zahtjev?",
+          "body": "Ogranak ga prestaje planirati. Uvijek možeš pitati ponovno.",
+          "confirm": "Povuci zahtjev",
+          "cancel": "Zadrži ga",
+          "done": "Zahtjev je povučen"
+        }
+      },
+      "errors": {
+        "beyondHorizon": "Ogranak ne prima zahtjeve toliko unaprijed. Odaberi raniji dan.",
+        "closedDate": "Ogranak tog dana ne radi. Odaberi neki drugi.",
+        "leadTime": "To je prerano da bi ogranak stigao planirati. Odaberi kasnije vrijeme.",
+        "outsideHours": "Ogranak tada ne vozi. Odaberi jedno od prikazanih vremena.",
+        "notChapterMember": "Više nisi član ovog ogranka.",
+        "riderNotInChapter": "Ovi se putnici voze s različitim ograncima. Pošalji zahtjev za svakoga posebno.",
+        "tooManyRiders": "To je više putnika nego što stane na jednu rikšu.",
+        "unknownChapter": "Taj ogranak nije dostupan.",
+        "unknownPassenger": "Jedan od putnika više nije na tvom popisu. Ponovno učitaj stranicu i pokušaj opet.",
+        "unknownRequest": "Ovaj zahtjev više ne postoji.",
+        "requestNotPending": "Ogranak je već odlučio o ovom zahtjevu.",
+        "rateLimited": "To je puno zahtjeva zaredom. Pričekaj malo i pokušaj ponovno.",
+        "alreadyRequested": "Za ovog putnika u to vrijeme već postoji zahtjev koji čeka odgovor. Pričekaj odgovor ogranka ili najprije povuci taj zahtjev.",
+        "riderBooked": "Ovaj putnik u to vrijeme već ima rezerviranu vožnju.",
+        "tooManyRequests": "Već imaš nekoliko zahtjeva koji čekaju odgovor. Kad ogranak odgovori na njih, možeš pitati ponovno."
+      },
+      "booked": "Rezervirano u ogranku {chapter}",
+      "noDays": {
+        "title": "Nema dana otvorenih za zahtjeve",
+        "body": "{chapter} trenutačno ne prima zahtjeve za vožnju za sljedeće tjedne. Piši im i naći će rješenje.",
+        "subject": "Vožnja s Cycling Without Age"
+      },
+      "reschedule": {
+        "eyebrow": "Mijenjaš svoju vožnju od {date}",
+        "done": "Tvoje novo vrijeme poslano je ogranku {chapter}. Stara je vožnja otkazana.",
+        "doneKept": "Tvoje novo vrijeme poslano je ogranku {chapter}. Staru vožnju otkaži na njezinoj stranici.",
+        "errors": {
+          "rideClosed": "Ova se vožnja više ne može promijeniti.",
+          "unknownRide": "Ova vožnja više nije dostupna."
+        }
+      },
+      "change": {
+        "eyebrow": "Mijenjaš svoj zahtjev za {date}",
+        "done": "Tvoj izmijenjeni zahtjev poslan je ogranku {chapter}. Stari je povučen.",
+        "doneKept": "Tvoj izmijenjeni zahtjev poslan je ogranku {chapter}, ali stari je još otvoren. Povuci ga na njegovoj stranici.",
+        "errors": {
+          "requestNotPending": "Ovaj se zahtjev više ne može promijeniti."
+        }
+      }
+    }
+  },
+  "passkey": {
+    "admin": {
+      "body": "Tvoj uređaj postaje tvoj ključ za pregled — otisak prsta, lice, PIN. Postavi pristupni ključ da ga otvoriš.",
+      "failed": "To nije uspjelo — pokušaj ponovno. Pristupni ključ možeš postaviti i u pregledniku.",
+      "title": "Administratori se prijavljuju pristupnim ključem (passkey)"
+    },
+    "body": "Tvoj te uređaj pamti — nema lozinke koju treba čuvati.",
+    "create": "Izradi pristupni ključ",
+    "failed": "To nije uspjelo. Pristupni ključ možeš dodati kasnije u odjeljku Račun.",
+    "nameLabel": "Naziv pristupnog ključa (neobavezno)",
+    "namePlaceholder": "Poslovno prijenosno računalo",
+    "skip": "Ne sada",
+    "title": "Izradi svoj pristupni ključ (passkey)"
+  },
+  "pilot": {
+    "home": {
+      "celebration": {
+        "body": "{chapter} ti želi dobrodošlicu. Pogledaj videozapise obuke, a zatim se nađi s kapetanom za svoju prvu vožnju.",
+        "bodyInPerson": "{chapter} ti želi dobrodošlicu. Nađi se s kapetanom za svoju prvu vožnju.",
+        "dismiss": "U redu",
+        "title": "S nama si."
+      },
+      "today": {
+        "upcoming": "Danas · {time}",
+        "now": "Vožnja u tijeku · do {time}",
+        "ended": "Završeno {when}",
+        "riders": "{count, plural, =0 {Još nema rezerviranih putnika} one {# putnik} few {# putnika} other {# putnika}}",
+        "navigate": "Navigacija",
+        "finish": "Završi vožnju",
+        "details": "Otvori vožnju"
+      },
+      "next": {
+        "eyebrow": "Tvoja sljedeća vožnja"
+      },
+      "open": {
+        "title": "Vožnje kojima treba pilot",
+        "seeAll": "Prikaži sve",
+        "empty": "Trenutačno nijednoj vožnji ne treba pilot. Javit ćemo ti čim se neka pojavi."
+      }
+    },
+    "rides": {
+      "detail": {
+        "about": "O ovoj vožnji",
+        "call": "Nazovi: {name}",
+        "cantMake": {
+          "body": "Odjavi se dok još ima vremena, kako bi tvoj ogranak mogao naći nekoga drugog.",
+          "subject": "Ne mogu na vožnju {date}",
+          "title": "Ne možeš doći?",
+          "write": "Piši ogranku {chapter}"
+        },
+        "cancelled": "Ova je vožnja otkazana.",
+        "cancelledBody": "Ostaje na tvom popisu kako bi se znalo da se neće održati.",
+        "chat": "Chat vožnje",
+        "chatHint": "Svi na ovoj vožnji i tvoj ogranak.",
+        "completed": "Ova je vožnja održana. Hvala ti što si je vozio.",
+        "crew": "S tobom na vožnji",
+        "day": "Tvoja vožnja",
+        "noPlace": "Mjesto još nije određeno.",
+        "noRiders": "Još nitko nije rezerviran.",
+        "note": "Napomena za pilote",
+        "noTrishaws": "Još nije dodijeljena nijedna rikša.",
+        "pickup": {
+          "hint": "Gdje rikša čeka i kako ući.",
+          "title": "Preuzimanje rikše"
+        },
+        "riders": "Putnici",
+        "solo": "Ovaj put voziš bez drugih pilota.",
+        "trishaws": "Rikše",
+        "via": "putem: {name}",
+        "withdraw": {
+          "body": "Tvoj će ogranak dobiti obavijest i moći će potražiti nekoga drugog.",
+          "bodyBoth": "Odjavljuješ se s obje dionice povratne vožnje, koliko još ima vremena. Tvoj će ogranak dobiti obavijest i moći će potražiti nekoga drugog.",
+          "cancel": "Ostajem",
+          "confirm": "Odjavi me",
+          "done": "Odjava je zabilježena. Tvoj ogranak zna.",
+          "label": "Odjavi se s ove vožnje",
+          "title": "Odjaviti se s ove vožnje?"
+        },
+        "withdrawClosed": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se odjava rješava telefonom: nazovi ogranak {chapter}."
+      },
+      "errors": {
+        "notAssigned": "Više nisi na ovoj vožnji.",
+        "notPilot": "Prijaviti se mogu samo piloti ovog ogranka.",
+        "pilotBooked": "U to vrijeme već imaš drugu vožnju.",
+        "pilotNotReady": "Najprije završi obuku, a zatim se možeš prijaviti.",
+        "rateLimited": "To je bilo puno odjednom. Pričekaj trenutak i pokušaj ponovno.",
+        "rideClosed": "Ova vožnja više nije otvorena.",
+        "rideFullyStaffed": "Netko je bio brži: ova vožnja sada ima sve pilote.",
+        "selfSignUpOff": "Tvoj ogranak sam raspoređuje pilote. Javi im se.",
+        "tooLateToWithdraw": "Preblizu je vožnji da bi se ovdje moglo odjaviti. Nazovi svoj ogranak.",
+        "unknownRide": "Ova vožnja više ne postoji."
+      },
+      "open": {
+        "hint": "Ovim vožnjama još treba pilot. Uzmi one koje ti odgovaraju.",
+        "needsMore": "{count, plural, one {Treba još # pilot} few {Trebaju još # pilota} other {Treba još # pilota}}",
+        "riders": "{count, plural, =0 {Još nema rezerviranih putnika} one {# putnik} few {# putnika} other {# putnika}}",
+        "title": "Otvorene vožnje – {chapter}",
+        "titleAny": "Otvorene vožnje",
+        "goneTitle": "Ovdje više ne treba pilot",
+        "goneBody": "Možda ju je preuzeo netko drugi ili je vožnja pomaknuta ili otkazana. Ostale otvorene vožnje tvog ogranka nalaze se u odjeljku Moje vožnje.",
+        "goneCta": "Pogledaj otvorene vožnje",
+        "staffed": "Ovo događanje već ima sve pilote koji su mu potrebni. Svejedno možeš pogledati što je planirano."
+      },
+      "signUp": {
+        "alsoWayBack": "Dio povratne vožnje: voziš i povratak, {time}, ako mu još treba pilot.",
+        "alsoWayThere": "Dio povratne vožnje: voziš i odlazak, {time}, ako mu još treba pilot.",
+        "cta": "Prijavi se za ovu vožnju",
+        "done": "Na vožnji si. Hvala ti!",
+        "intro": "{chapter} traži pilota. Nakon prijave vidjet ćeš s kim se voziš, kako do njih doći i chat sa svima na vožnji.",
+        "to": "odredište: {destination}",
+        "late": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se nakon prijave možeš odjaviti samo telefonom u ogranku {chapter}.",
+        "notReady": "Još nemaš završenu obuku potrebnu za vožnju s ogrankom {chapter}. Kad je završiš, možeš se prijaviti ovdje.",
+        "notReadyCta": "Nastavi obuku"
+      },
+      "upcomingEmpty": "Trenutačno nema ničeg na rasporedu. Kad te ogranak stavi na vožnju, pojavit će se ovdje.",
+      "list": {
+        "showPast": "{count, plural, one {Prikaži # prošlu vožnju} few {Prikaži # prošle vožnje} other {Prikaži # prošlih vožnji}}",
+        "hidePast": "Sakrij prošle vožnje",
+        "emptyTitle": "Još nema vožnji"
+      }
+    },
+    "status": {
+      "appliedOn": "Poslano {date}",
+      "applyElsewhere": "Pronađi drugi ogranak",
+      "note": "Njihova poruka",
+      "pendingHint": "Ogranci obično odgovore u roku od nekoliko dana. Ne trebaš ništa poduzimati.",
+      "pendingTitle": "Tvoja je prijava kod ogranka {chapter}",
+      "rejectedBody": "Događa se — rikše, kapetani i termini obuke moraju se svi poklopiti. Neki drugi ogranak u blizini možda ima mjesta.",
+      "rejectedTitle": "{chapter} ovaj put kaže ne",
+      "reviewers": "Čitaju",
+      "reviewersNone": "Ogranak još nije imenovao administratora. Podsjetit ćemo ih.",
+      "steps": {
+        "1": "Prijava poslana",
+        "2": "Na pregledu",
+        "3": "Dobrodošlica"
+      }
+    },
+    "training": {
+      "title": "Obuka",
+      "intro": "Nekoliko kratkih videozapisa, a zatim kviz. Pauziraj kad god želiš, pamtimo gdje si stao na svakom uređaju.",
+      "ring": {
+        "label": "Završeno {percent} % tvoje obuke",
+        "done": "Gotovo"
+      },
+      "sections": {
+        "courses": "Tečajevi",
+        "required": "Obavezno",
+        "inPerson": "Uživo",
+        "optional": "Neobavezno"
+      },
+      "readiness": {
+        "title": "Završi obuku da možeš voziti",
+        "steps": "Završeno koraka: {done} od {total}",
+        "readyTitle": "Možeš krenuti voziti",
+        "readyBody": "Svi su tečajevi završeni i tvoj je ogranak potvrdio tvoju obuku uživo. Vidimo se na cesti.",
+        "applicant": "Tvoja je prijava još na pregledu, a s obukom već možeš započeti.",
+        "next": "Sljedeće: {title}",
+        "nextInPerson": "Sljedeće: tvoja obuka uživo",
+        "chapterReady": "Spremno za vožnju",
+        "chapterNotReady": "Još nije spremno"
+      },
+      "inPerson": {
+        "title": "Obuka uživo",
+        "confirmed": "Potvrdio tvoj ogranak · {date}",
+        "waiting": "Čeka se potvrda tvog ogranka",
+        "hint": "Tvoj ti ogranak pokazuje rikšu i vozi se s tobom. Nakon tvog dolaska potvrđuju to ovdje."
+      },
+      "emptyTitle": "Ovdje još nema tečaja",
+      "empty": "Tvoj ogranak još nije objavio nijedan tečaj. Čim to učini, pojavit će se upravo ovdje.",
+      "card": {
+        "lessons": "{count, plural, one {# lekcija} few {# lekcije} other {# lekcija}}",
+        "progress": "Koraci: {done} od {total}",
+        "passed": "Položeno",
+        "notStarted": "Nije započeto",
+        "quizReady": "Kviz je otključan",
+        "exempt": "Oslobođeno",
+        "exemptHint": "Tebi nije potrebno"
+      },
+      "course": {
+        "start": "Započni tečaj",
+        "resume": "Nastavi",
+        "takeQuiz": "Riješi kviz",
+        "watchAgain": "Pogledaj ponovno",
+        "outline": "Lekcije",
+        "quiz": "Završni kviz",
+        "quizHint": "{count, plural, one {# pitanje} few {# pitanja} other {# pitanja}} · svaki odgovor mora biti točan",
+        "quizLocked": "Otključava se kad je sve prije njega završeno",
+        "passedOn": "Položeno {date}",
+        "done": "Gotovo",
+        "upNext": "Sljedeće",
+        "reading": "Čitanje",
+        "lessonNumber": "Lekcija {index}",
+        "lockedHint": "Najprije položi kviz prije nje"
+      },
+      "lesson": {
+        "of": "Korak {index} od {total}",
+        "next": "Sljedeća lekcija",
+        "toQuiz": "Idi na kviz",
+        "keepWatching": "Gledaj dalje za nastavak",
+        "markRead": "Ovo je pročitano",
+        "outline": "Lekcije",
+        "resume": "Nastavi od {time}",
+        "startOver": "Kreni ispočetka",
+        "completed": "Lekcija završena",
+        "attachment": "Materijal (PDF)",
+        "attachmentHint": "Otvara se u novoj kartici",
+        "previous": "Prethodna lekcija",
+        "nextHint": "Pritisni N za sljedeću lekciju",
+        "lockedTitle": "Najprije položi kviz",
+        "lockedBody": "Ovaj se dio otvara nakon što položiš kviz koji mu prethodi.",
+        "finish": "Završi tečaj"
+      },
+      "quiz": {
+        "title": "Završni kviz",
+        "introTitle": "Spremno za kviz?",
+        "introBody": "{count, plural, one {# pitanje} few {# pitanja} other {# pitanja}}. Svi odgovori moraju biti točni, a pokušati možeš koliko god puta želiš.",
+        "start": "Započni kviz",
+        "lockedTitle": "Najprije završi lekcije",
+        "lockedBody": "Kviz se otvara kad završiš sve prije njega.",
+        "toLesson": "Idi na sljedeću lekciju",
+        "questionOf": "Pitanje {index} od {total}",
+        "pickOne": "Odaberi jedan odgovor",
+        "pickAll": "Odaberi sve točne odgovore",
+        "keys": "Savjet: pritisni 1–{max} za odabir",
+        "next": "Dalje",
+        "back": "Natrag",
+        "review": "Pregledaj odgovore",
+        "reviewTitle": "Provjeri svoje odgovore",
+        "reviewBody": "Dodirni pitanje da ga promijeniš.",
+        "unanswered": "Još bez odgovora",
+        "submit": "Pošalji odgovore",
+        "checking": "Provjeravamo tvoje odgovore…",
+        "score": "{correct} od {total}",
+        "passTitle": "Kviz položen!",
+        "passBody": "Svi su odgovori točni. Sljedeće: obuka uživo s tvojim ogrankom.",
+        "passNext": "Natrag na obuku",
+        "failTitle": "Još malo",
+        "failBody": "Točno {correct} od {total}. Pogledaj ovo još jednom:",
+        "yourAnswer": "Tvoj odgovor",
+        "rightAnswer": "Točan odgovor",
+        "noAnswer": "Bez odgovora",
+        "tryAgain": "Pokušaj ponovno",
+        "alreadyPassed": "Ovaj kviz položen je {date}. Možeš ga ponoviti kad god želiš.",
+        "error": "Nismo uspjeli provjeriti tvoje odgovore. Provjeri vezu i pokušaj ponovno.",
+        "preview": "Pregled",
+        "previewBody": "Ovako kviz vide piloti. Ništa što ovdje odgovoriš ne sprema se.",
+        "progress": "Napredak u kvizu",
+        "exit": "Napusti kviz",
+        "outOf": "od {total}",
+        "checkpointBody": "Svi su odgovori točni. Idemo na sljedeći dio.",
+        "continue": "Nastavi"
+      }
+    }
+  },
+  "profile": {
+    "birthDate": "Datum rođenja",
+    "body": "Tvoj ogranak ovo treba za planiranje vožnje. Zasad ništa više.",
+    "errors": {
+      "birthDate": "Taj datum rođenja ne izgleda ispravno. Provjeri godinu.",
+      "generic": "Nismo to uspjeli spremiti. Pokušaj ponovno.",
+      "incomplete": "Ispuni sva polja za nastavak."
+    },
+    "firstName": "Ime",
+    "gender": "Spol",
+    "genders": {
+      "female": "Žensko",
+      "male": "Muško",
+      "other": "Drugo"
+    },
+    "lastName": "Prezime",
+    "title": "Nešto malo o tebi",
+    "titlePilot": "Nešto malo o tebi"
+  },
+  "riders": {
+    "title": "Tko će se voziti?",
+    "body": "Dodaj sve osobe za koje ćeš rezervirati vožnje. Njihove profile možeš ispuniti kasnije.",
+    "you": "O tebi",
+    "rider": "Osoba {number}",
+    "remove": "Ukloni",
+    "add": "Dodaj još jednu osobu",
+    "pickup": {
+      "label": "Gdje da ih pokupimo?",
+      "careHome": "Dom za starije",
+      "home": "Vlastita adresa",
+      "change": "Promijeni"
+    },
+    "address": {
+      "label": "Adresa",
+      "placeholder": "Ulica i kućni broj",
+      "hint": "Počni pisati pa odaberi adresu s popisa.",
+      "searching": "Tražimo…",
+      "noResults": "Nema adrese koja odgovara."
+    },
+    "submit": "{count, plural, one {Nastavi s # osobom} few {Nastavi s # osobe} other {Nastavi s # osoba}}",
+    "added": "Osoba {name} je dodana.",
+    "errors": {
+      "birthDate": "Taj datum rođenja ne izgleda ispravno. Provjeri godinu.",
+      "generic": "Nismo to uspjeli spremiti. Pokušaj ponovno.",
+      "incomplete": "Ispuni sva polja za nastavak.",
+      "passengerChapterMismatch": "Sve osobe za koje rezerviraš voze se s istim ogrankom.",
+      "tooManyRiders": "Možeš se brinuti za najviše 10 osoba.",
+      "notChapterMember": "Najprije se pridruži ogranku kao putnik."
+    },
+    "relationship": {
+      "label": "Tvoj odnos s osobom",
+      "options": {
+        "carer": "Skrbnik",
+        "child": "Sin ili kći",
+        "friend": "Prijatelj",
+        "other": "Drugo",
+        "partner": "Partner",
+        "relative": "Drugi rođak"
+      }
+    },
+    "drawerBody": "Vozi se s istim ogrankom kao i ti. Profil možeš ispuniti poslije.",
+    "save": "Dodaj osobu",
+    "edit": "Uredi",
+    "done": "Gotovo",
+    "addFirst": "Dodaj osobu koja će se voziti",
+    "bornOn": "Datum rođenja: {date}"
+  },
+  "rides": {
+    "cancel": {
+      "body": "Ostaje u kalendaru, precrtana, a njezine su rikše opet slobodne za druge vožnje.",
+      "done": "Vožnja je otkazana.",
+      "doneBoth": "Obje su dionice otkazane.",
+      "keep": "Zadrži vožnju",
+      "note": "Bilješka",
+      "notePlaceholder": "Što se dogodilo – npr. najavljena jaka kiša",
+      "reason": "Zašto se otkazuje?",
+      "returnLeg": "Otkaži i povratak",
+      "returnLegHint": "Povratak počinje {when}.",
+      "submit": "Otkaži vožnju",
+      "title": "Otkazati ovu vožnju?",
+      "unchanged": "Ova je vožnja već otkazana. Ništa se nije promijenilo."
+    },
+    "delete": {
+      "blockedWayBack": "Povratak {when} još se održava. Najprije ga otkaži da izbrišeš ovu vožnju.",
+      "blockedWayThere": "Odlazak {when} još se održava. Najprije ga otkaži da izbrišeš ovu vožnju.",
+      "body": "Nestaje iz kalendara i iz svih izvješća. Putnici, piloti i rikše ostaju.",
+      "cancel": "Odustani",
+      "done": "Vožnja {name} je izbrisana.",
+      "label": "Upiši {word} za potvrdu",
+      "submit": "Izbriši vožnju",
+      "title": "Trajno izbrisati vožnju {name}?",
+      "wayBack": "povratak {when}, također otkazan",
+      "wayThere": "odlazak {when}, također otkazan",
+      "word": "DELETE"
+    },
+    "detail": {
+      "addPilot": "Dodijeli pilota",
+      "addPilotEmpty": "Nema drugih pilota u ovom ogranku.",
+      "addRider": "Rezerviraj mjesto putniku",
+      "addRiderEmpty": "Nema više putnika ovog ogranka za rezervaciju.",
+      "addRiderFirst": "Dodaj putnika",
+      "addRiderHere": "Dodaj putnika ovdje",
+      "addTrishaw": "Dodaj rikšu",
+      "addTrishawEmpty": "Nema slobodne rikše u to vrijeme",
+      "added": "{name} ide na vožnju.",
+      "announce": {
+        "hint": "Putnici ogranka vide je na početnom zaslonu i sami rezerviraju mjesto dok se ne popuni.",
+        "label": "Prikaži putnicima ogranka",
+        "title": "Putnici mogu rezervirati"
+      },
+      "back": "Sve vožnje",
+      "cancelledBy": "Otkazivanje: {name}",
+      "capacityPlaceholder": "Bez ograničenja",
+      "changePlace": "Promijeni mjesto",
+      "description": "Opis",
+      "descriptionPlaceholder": "Opiši vožnju – rutu, stajališta, kome je namijenjena.",
+      "destination": "Odredište",
+      "dragRider": "Povuci za premještanje: {name}",
+      "duration": "Trajanje",
+      "emptyPilots": "Još nema pilota na ovoj vožnji.",
+      "emptyRiders": "Zasad nema putnika",
+      "eta": "~{duration} rikšom · {distance}",
+      "history": "Povijest",
+      "historyEmpty": "S ovom se vožnjom još ništa nije dogodilo.",
+      "makeEvent": {
+        "heading": "Pretvori u vožnju na događanju",
+        "hint": "Vožnja na događanju treba naslov i broj mjesta za putnike.",
+        "title": "Naslov",
+        "capacity": "Mjesta za putnike",
+        "confirm": "Pretvori u vožnju na događanju",
+        "saving": "Spremanje…",
+        "cancel": "Odustani"
+      },
+      "makeFunctional": {
+        "heading": "Pretvori u funkcionalnu vožnju",
+        "hint": "Funkcionalna vožnja nekamo vodi. Odaberi kamo.",
+        "cancel": "Odustani"
+      },
+      "model": "Vrsta vožnje",
+      "modelLocked": "Jedna dionica povratne vožnje, pa ostaje funkcionalna vožnja.",
+      "movedWithReturn": "Vožnja je premještena, povratak također.",
+      "noLongerPilot": "Više nije pilot",
+      "noPlace": "Još nema mjesta",
+      "noRiders": "Još nitko nema rezervaciju.",
+      "noTrishaws": "Još nema rikše.",
+      "notReady": "Nije spremno",
+      "noteForPilots": "Napomena za pilote",
+      "noteForPilotsHint": "Piloti ovo čitaju prije polaska.",
+      "notePlaceholder": "Sve što piloti trebaju znati – npr. pozvoniti na bočna vrata",
+      "onePilot": "Vožnja iz užitka ima jednog pilota.",
+      "oneTrishaw": "Vožnja iz užitka koristi jednu rikšu.",
+      "photos": "Fotografije",
+      "pickup": "Mjesto preuzimanja",
+      "pilotsCount": "{required, plural, one {{assigned} od # pilota} few {{assigned} od # pilota} other {{assigned} od # pilota}}",
+      "pilotsNeeded": "Potrebni piloti",
+      "place": {
+        "hint": "Odaberi rezultat da premjestiš vožnju onamo."
+      },
+      "placesTaken": "Zauzeto {count} od {max} mjesta",
+      "properties": "Svojstva",
+      "readOnlyCancelled": "Otkazane vožnje zadržavaju svoj termin u kalendaru. Komentari se još mogu dodavati samo u povijest.",
+      "reason": "Razlog",
+      "remove": "Ukloni s vožnje: {name}",
+      "removed": "{name} više nije na vožnji.",
+      "riderAdded": "{name} ima rezervaciju.",
+      "riders": "Putnici",
+      "ridersCount": "{count, plural, =0 {Još nema rezervacija} one {# putnik, ovim redoslijedom} few {# putnika, ovim redoslijedom} other {# putnika, ovim redoslijedom}}",
+      "setPlace": "Odredi mjesto",
+      "start": "Početak",
+      "status": "Status",
+      "title": "{model} · {date}",
+      "trishawCount": "{count, plural, one {# rikša} few {# rikše} other {# rikša}}",
+      "trishaws": "Rikše",
+      "unchanged": "Već učinjeno, ništa se nije promijenilo.",
+      "unstaffed": "Bez pilota",
+      "wayBack": "Povratak",
+      "wayThere": "Odlazak",
+      "where": "Gdje",
+      "zoneHint": "Vremena u zoni {zone}"
+    },
+    "errors": {
+      "capacityBelowRoster": "Već je rezervirano više putnika od toga. Najprije ukloni neke.",
+      "capacityRequired": "Odredi koliko putnika može poći.",
+      "destinationRequired": "Odaberi kamo vožnja ide.",
+      "eventsOnly": "Putnicima se može prikazati samo vožnja na događanju.",
+      "invalidFile": "Ta se fotografija ovdje ne može upotrijebiti. Prenesi je ponovno.",
+      "legsOverlap": "Odlazak bi se preklopio s povratkom. Najprije premjesti drugu dionicu.",
+      "notPilot": "Na vožnju se može dodijeliti samo pilot ovog ogranka.",
+      "otherLegScheduled": "Druga polovica ove povratne vožnje još se održava. Najprije je otkaži ili zadrži ovu vožnju.",
+      "partOfRoundTrip": "Ova je vožnja jedna dionica povratne vožnje, pa ostaje funkcionalna vožnja.",
+      "photosEventOnly": "Fotografije imaju samo vožnje na događanju.",
+      "pilotBooked": "Ovaj je pilot u to vrijeme već na drugoj vožnji.",
+      "pilotsFull": "Ova vožnja ima sve pilote koje treba.",
+      "pleasureLimit": "Vožnja iz užitka prima najviše 2 putnika, 1 rikšu i 1 pilota.",
+      "rateLimited": "Previše zahtjeva. Pričekaj trenutak i pokušaj ponovno.",
+      "rideClosed": "Ova se vožnja više ne održava, pa se ne može mijenjati.",
+      "rideFull": "Ova je vožnja popunjena.",
+      "rideNotCancelled": "Otkaži vožnju prije nego što je izbrišeš.",
+      "riderBooked": "Ovaj je putnik u to vrijeme već na drugoj vožnji.",
+      "riderNotInChapter": "Ovaj putnik pripada drugom ogranku.",
+      "rosterChanged": "Netko je u međuvremenu promijenio putnike. Učitaj ponovno i pokušaj opet.",
+      "titleRequired": "Daj vožnji na događanju naslov.",
+      "tooManyPilots": "Na vožnji je već više pilota od toga. Najprije ukloni neke.",
+      "unknownChapter": "Taj ogranak nije dostupan.",
+      "unknownPassenger": "Taj putnik više ne postoji.",
+      "unknownRide": "Ova vožnja više ne postoji.",
+      "unknownTrishaw": "Ta rikša više ne postoji.",
+      "uploadRejected": "Datoteka nije prihvaćena. Upotrijebi JPEG, PNG ili WebP do 10 MB.",
+      "pilotNotReady": "Ovaj pilot još nije završio obuku."
+    },
+    "history": {
+      "bookingClosed": "{who, select, you {Ti} other {{actor}}}: rezervacije za putnike zatvorene",
+      "bookingOpened": "{who, select, you {Ti} other {{actor}}}: rezervacije za putnike otvorene",
+      "cancelled": "{who, select, you {Ti} other {{actor}}}: vožnja otkazana",
+      "checkInUndone": "{who, select, you {Ti} other {{actor}}}: poništena prijava dolaska – {name}",
+      "checkedIn": "{who, select, you {Ti} other {{actor}}}: prijava dolaska – {name}",
+      "completed": "{who, select, you {Ti} other {{actor}}}: vožnja završena",
+      "completedTally": "{riders, plural, one {# putnik} few {# putnika} other {# putnika}} na vožnji, {noShows, plural, =0 {bez nedolazaka} one {# nedolazak} few {# nedolaska} other {# nedolazaka}}",
+      "composer": {
+        "added": "Komentar je dodan.",
+        "label": "Komentar",
+        "placeholder": "Dodaj komentar u povijest – npr. putnik je zatražio deku",
+        "submit": "Komentiraj"
+      },
+      "debriefed": "{who, select, you {Ti} other {{actor}}}: napisan osvrt",
+      "edited": "{who, select, you {Ti} other {{actor}}}: izmjena – {fields}",
+      "fields": {
+        "announced": "mogu li putnici rezervirati",
+        "capacity": "kapacitet",
+        "destination": "odredište",
+        "location": "mjesto preuzimanja",
+        "model": "vrsta vožnje",
+        "note": "napomena za pilote",
+        "photos": "fotografije",
+        "requiredPilots": "broj potrebnih pilota",
+        "title": "naslov"
+      },
+      "formerMember": "bivši član",
+      "formerRider": "bivši putnik",
+      "note": "{who, select, you {Ti} other {{actor}}}: komentar",
+      "pilotAssigned": "{who, select, you {Ti} other {{actor}}}: pilot dodijeljen – {name}",
+      "pilotNoShow": "{who, select, you {Ti} other {{actor}}}: pilot nije došao – {name}",
+      "pilotShowed": "{who, select, you {Ti} other {{actor}}}: pilot je vozio – {name}",
+      "pilotSignedUp": "{name}: prijava za pilota",
+      "pilotSteppedBack": "{name}: povlačenje s mjesta pilota",
+      "pilotUnassigned": "{who, select, you {Ti} other {{actor}}}: pilot uklonjen – {name}",
+      "reopened": "{who, select, you {Ti} other {{actor}}}: vožnja ponovno otvorena",
+      "rescheduled": "{who, select, you {Ti} other {{actor}}}: vožnja premještena",
+      "rescheduledWithLeg": "{who, select, you {Ti} other {{actor}}}: vožnja premještena zajedno s odlaskom",
+      "riderBooked": "{who, select, you {Ti} other {{actor}}}: rezervacija – {name}",
+      "riderRemoved": "{who, select, you {Ti} other {{actor}}}: uklonjeno s vožnje – {name}",
+      "rosterReordered": "{who, select, you {Ti} other {{actor}}}: promijenjen redoslijed putnika",
+      "scheduled": "{who, select, you {Ti} other {{actor}}}: vožnja zakazana",
+      "scheduledReturn": "{who, select, you {Ti} other {{actor}}}: vožnja zakazana kao povratak",
+      "seatCancelled": "{who, select, you {Ti} other {{actor}}}: otkazano mjesto – {name}",
+      "seatConfirmed": "{who, select, you {Ti} other {{actor}}}: potvrđeno mjesto – {name}",
+      "trishawsAdded": "Dodano: {names}",
+      "trishawsChanged": "{who, select, you {Ti} other {{actor}}}: promijenjene rikše",
+      "trishawsRemoved": "Uklonjeno: {names}",
+      "walkUpAdded": "{who, select, you {Ti} other {{actor}}}: dodano na licu mjesta – {name}",
+      "walkUpRemoved": "{who, select, you {Ti} other {{actor}}}: uklonjena osoba dodana na licu mjesta"
+    },
+    "reasons": {
+      "equipment": "Problem s rikšom",
+      "facility": "Dom za starije ili ustanova",
+      "noRiders": "Nema putnika",
+      "other": "Nešto drugo",
+      "rider": "Putnik je otkazao",
+      "volunteers": "Nema dostupnog pilota",
+      "weather": "Vremenske prilike"
+    },
+    "schedule": {
+      "addNote": "Napomena za pilote",
+      "addTrishaws": "Dodaj rikše",
+      "announce": "Putnici mogu rezervirati",
+      "announceHint": "Prikaži je putnicima ogranka da sami rezerviraju mjesto.",
+      "capacity": "Kapacitet",
+      "capacityPlaceholder": "Broj mjesta",
+      "chapter": "Ogranak",
+      "chapterLocation": "Lokacija ogranka",
+      "chapterPick": "Ogranak: {chapter}",
+      "clearPlace": "Ukloni: {place}",
+      "description": "Opis",
+      "descriptionPlaceholder": "Što je u planu, gdje se nalazite, što ponijeti…",
+      "destination": "Kamo ide",
+      "destinationPlaceholder": "Liječnik, trgovina, adresa ili mjesto",
+      "eventTitle": "Naslov događanja",
+      "fewerPilots": "Jedan pilot manje",
+      "mapLabel": "Karta vožnje",
+      "mapUnavailable": "Karta trenutačno nije dostupna.",
+      "model": "Vrsta vožnje",
+      "modelHints": {
+        "event": "Izlet za grupu, često s više rikša odjednom.",
+        "functional": "Od A do B: liječnik, frizer, posjet.",
+        "pleasure": "Vožnja iz čistog užitka — vjetar u kosi i natrag na početak."
+      },
+      "morePilots": "Jedan pilot više",
+      "newRide": "Nova vožnja",
+      "note": "Napomena za pilote",
+      "notePlaceholder": "Sve što trebaju znati: ulaz, potrebe putnika, što ponijeti.",
+      "origin": "Odakle kreće",
+      "originPlaceholder": "Dom za starije, adresa ili mjesto",
+      "pilotsNeeded": "Potrebni piloti",
+      "placeHint": "Odaberi rezultat da odrediš mjesto.",
+      "retry": "Pokušaj ponovno",
+      "returnAt": "Povratak počinje u {time}.",
+      "roundTrip": "Povratna vožnja",
+      "roundTripHint": "Povratak postaje zasebna vožnja, jednako duga kao odlazak.",
+      "routeEta": "Oko {duration} rikšom · {distance}",
+      "routeFailed": "Između ovih mjesta nije pronađena ruta.",
+      "routeLoading": "Računamo rutu…",
+      "scheduled": "Vožnja je zakazana.",
+      "scheduledRoundTrip": "Vožnja je zakazana, povratak također.",
+      "shortcut": "⌘↵",
+      "stay": "Vrijeme na odredištu",
+      "submit": "Zakaži vožnju",
+      "submitting": "Zakazivanje…",
+      "title": "Zakaži vožnju",
+      "trishaws": "Rikše",
+      "trishawsFailed": "Nismo uspjeli provjeriti koje su rikše slobodne. Tvoj odabir je sačuvan.",
+      "trishawsHint": "Mogu se odabrati samo rikše slobodne tijekom cijele vožnje.",
+      "trishawsLoading": "Provjeravamo koje su rikše slobodne…",
+      "trishawsNone": "Ovaj ogranak još nema rikša. Svejedno zakaži vožnju i dodaj rikšu kasnije.",
+      "trishawsPleasure": "Vožnja iz užitka koristi jednu rikšu."
+    },
+    "week": {
+      "cancelledHint": "Otkazano — izbriši je da oslobodiš termin",
+      "open": "Otvori vožnju",
+      "toolbar": "Alatna traka vožnji",
+      "view": "Prikaz",
+      "views": {
+        "calendar": "Kalendar",
+        "list": "Popis"
+      },
+      "previousDay": "Prethodni dan",
+      "nextDay": "Sljedeći dan",
+      "resize": "Povuci da promijeniš kada vožnja završava",
+      "moved": "Vožnja je premještena",
+      "movedBack": "Vožnja je vraćena"
+    },
+    "when": {
+      "label": "Kada",
+      "date": "Datum",
+      "start": "Početak",
+      "end": "Kraj",
+      "search": "Upiši vrijeme"
+    },
+    "people": {
+      "busy": "U to je vrijeme već na vožnji",
+      "count": "{count} / {max}",
+      "full": "Ova vožnja ne prima više od toga ({max}).",
+      "search": "Traži po imenu",
+      "empty": "Nitko nije pronađen.",
+      "passengers": {
+        "label": "Putnici",
+        "placeholder": "Dodaj putnike"
+      },
+      "pilots": {
+        "label": "Piloti",
+        "placeholder": "Dodaj pilote"
+      }
+    },
+    "list": {
+      "label": "Vožnje po danima",
+      "now": "Sada",
+      "today": "Danas",
+      "tomorrow": "Sutra",
+      "yesterday": "Jučer",
+      "count": "{count, plural, one {# vožnja} few {# vožnje} other {# vožnji}}",
+      "empty": "Još ništa nije rezervirano. Zakaži vožnju i pojavit će se ovdje, dan po dan.",
+      "loadingMore": "Učitavanje daljnjih vožnji",
+      "failed": "Sljedeće vožnje nisu se učitale.",
+      "retry": "Pokušaj ponovno",
+      "end": "To je sve što je dosad rezervirano.",
+      "ridersOf": "Zauzeto mjesta: {count} od {capacity}"
+    },
+    "execution": {
+      "addWalkUp": "Dodaj nekoga na licu mjesta",
+      "attendance": {
+        "booked": "Rezervirano",
+        "cancelled": "Mjesto otkazano",
+        "checkedIn": "Dolazak potvrđen",
+        "completed": "Vožnja obavljena",
+        "noShow": "Nedolazak"
+      },
+      "checkIn": "Potvrda dolaska",
+      "checkInHint": "Dodirni svakog putnika kad stigne. Tko nema potvrđen dolazak kad se vožnja završi, računa se kao nedolazak.",
+      "checkInLabel": "Potvrdi dolazak: {name}",
+      "checkedIn": "{name}: dolazak potvrđen",
+      "checkedInCount": "Potvrđeno dolazaka: {count} od {total}",
+      "complete": {
+        "body": "Time se zatvara popis putnika i vožnja se broji: {tally}. Putnici bez potvrđenog dolaska računaju se kao nedolazak, a chat vožnje se zaključuje.",
+        "cancel": "Ne još",
+        "confirm": "Završi vožnju",
+        "done": "Vožnja je završena. Hvala!",
+        "label": "Završi vožnju",
+        "title": "Završiti vožnju?"
+      },
+      "completedBy": "Završeno – {name}",
+      "debrief": {
+        "autosaves": "Sprema se samo dok pišeš.",
+        "by": "Osvrt – {name}",
+        "distance": "Prijeđena udaljenost",
+        "distanceHint": "U kilometrima, kako je izmjereno putem.",
+        "hint": "Nekoliko redaka za ogranak. Možeš se vratiti i izmijeniti ih.",
+        "invalidNumber": "Upiši broj, na primjer 12,5.",
+        "kilometres": "{km} km",
+        "none": "Još nema osvrta.",
+        "note": "Kako je prošlo?",
+        "notePlaceholder": "Nešto što bi ogranak trebao znati?",
+        "savedStatus": "Spremljeno",
+        "saving": "Spremanje…",
+        "someone": "bivši pilot",
+        "title": "Osvrt",
+        "titleMany": "Osvrti",
+        "unit": "km",
+        "unset": "Nije navedeno"
+      },
+      "errors": {
+        "checkInClosed": "Potvrda dolaska otvorena je od dva sata prije vožnje do jedan dan nakon nje.",
+        "notAssigned": "Taj pilot nije na ovoj vožnji.",
+        "pleasureLimit": "Ova je vožnja popunjena.",
+        "rateLimited": "To je bilo puno odjednom. Pričekaj trenutak i pokušaj ponovno.",
+        "rideClosed": "Ova je vožnja zatvorena.",
+        "rideFull": "Ova je vožnja popunjena.",
+        "rideNotCompleted": "Ova vožnja nije završena.",
+        "rideNotStarted": "Vožnja još nije počela.",
+        "unknownPassenger": "Taj putnik više nije na ovoj vožnji.",
+        "unknownRide": "Ova vožnja više nije dostupna."
+      },
+      "noRiders": "Na popisu putnika još nema nikoga. Dodaj one koji se pojave na licu mjesta.",
+      "onTheDay": "Na dan vožnje",
+      "onTheDayHint": "Tko je došao, tko je vozio i zatvaranje popisa putnika.",
+      "pilotAttendance": {
+        "completed": "Vožnja odrađena",
+        "noShow": "Nedolazak",
+        "signedUp": "Prijava na vožnju"
+      },
+      "pilotNoShow": "Izostanak",
+      "pilotNoShowLabel": "{name}: izostanak",
+      "pilotNoShowMarked": "{name}: zabilježen nedolazak",
+      "pilotNoShowCleared": "{name}: vožnja ipak odrađena",
+      "pilots": "Piloti",
+      "removeWalkUp": "Ukloni osobu {name}",
+      "reopen": {
+        "body": "Popis putnika ponovno se otvara pa možeš ispraviti tko se vozio. Vožnja se ne broji dok se ponovno ne završi.",
+        "cancel": "Ostavi završenom",
+        "confirm": "Ponovno otvori",
+        "done": "Vožnja je ponovno otvorena",
+        "label": "Ponovno otvori vožnju",
+        "title": "Ponovno otvoriti ovu vožnju?"
+      },
+      "riders": "Putnici",
+      "tally": "{riders, plural, one {# putnik s potvrđenim dolaskom} few {# putnika s potvrđenim dolaskom} other {# putnika s potvrđenim dolaskom}}, {trishaws, plural, =0 {nijedna rikša} one {# rikša} few {# rikše} other {# rikša}}, {duration}",
+      "undo": "Poništi",
+      "undone": "Potvrda dolaska poništena",
+      "walkUp": {
+        "added": "{name} ide na vožnju",
+        "body": "Upiši nekoga tko se pojavio bez rezervacije. Dolazak se odmah potvrđuje.",
+        "badge": "Na licu mjesta",
+        "firstName": "Ime",
+        "lastName": "Prezime",
+        "removed": "{name} više nije na vožnji",
+        "submit": "Dodaj i potvrdi dolazak",
+        "submitting": "Dodavanje…",
+        "title": "Netko na licu mjesta",
+        "removeTitle": "Ukloniti osobu {name} s vožnje?",
+        "removeBody": "Samo za nekoga tko je dodan greškom. Tko se vozio, ostaje na popisu putnika.",
+        "removeConfirm": "Ukloni",
+        "keep": "Zadrži"
+      },
+      "completedNotice": "Ova je vožnja završena i ulazi u statistiku.",
+      "finishHint": "Potvrdi dolazak svima koji su se vozili, a zatim završi vožnju. Putnici bez potvrđenog dolaska računaju se kao nedolazak.",
+      "danger": "Opasna zona",
+      "givenUp": "Mjesto otkazano",
+      "nobodyRode": "Na popisu putnika nije bilo nikoga.",
+      "completedByFormer": "Završio bivši član"
+    }
+  },
+  "signIn": {
+    "code": {
+      "change": "Upotrijebi drugu e-adresu ili broj",
+      "errors": {
+        "generic": "Nešto je pošlo po krivu. Pokušaj ponovno.",
+        "invalid": "Taj kod nije ispravan. Provjeri ga i pokušaj ponovno.",
+        "rateLimited": "Previše pokušaja. Pokušaj ponovno za minutu."
+      },
+      "label": "Šesteroznamenkasti kod",
+      "resend": "Pošalji novi kod",
+      "resendWait": "Novi kod možeš zatražiti za koji trenutak.",
+      "resent": "Novi kod je poslan.",
+      "sentToEmail": "Poslali smo šesteroznamenkasti kod e-poštom na {identifier}.",
+      "sentToPhone": "Poslali smo šesteroznamenkasti kod SMS-om na {identifier}.",
+      "title": "Upiši svoj kod"
+    },
+    "country": {
+      "noResults": "Nijedna država ne odgovara tome.",
+      "searchLabel": "Potraži državu",
+      "searchPlaceholder": "Naziv države",
+      "selected": "{country}, {dialCode}",
+      "title": "Iz koje je države tvoj telefonski broj?"
+    },
+    "identifier": {
+      "apple": "Nastavi s Appleom",
+      "appleFailed": "Prijava putem Applea nije uspjela. Pokušaj ponovno ili upotrijebi svoju e-adresu.",
+      "changeCountry": "Promijeni pozivni broj države",
+      "errors": {
+        "empty": "Upiši e-adresu ili telefonski broj.",
+        "generic": "Nešto je pošlo po krivu. Pokušaj ponovno.",
+        "invalidEmail": "Ta e-adresa ne izgleda ispravno. Provjeri ima li tipfelera.",
+        "invalidPhone": "Taj broj ne izgleda potpun za državu {country}. Provjeri znamenke.",
+        "rateLimited": "Previše pokušaja. Pokušaj ponovno za minutu."
+      },
+      "google": "Nastavi s Googleom",
+      "label": "E-adresa ili telefonski broj",
+      "passkey": "Upotrijebi pristupni ključ (passkey)",
+      "placeholder": "ti@primjer.hr",
+      "separator": "ili",
+      "title": "Koja je tvoja e-adresa ili telefonski broj?"
+    },
+    "role": {
+      "passenger": {
+        "body": "Sjediš sprijeda i uživaš u vjetru u kosi.",
+        "title": "Želim biti putnik"
+      },
+      "pilot": {
+        "body": "Ti okrećeš pedale i vodiš putnike na vožnju.",
+        "title": "Želim biti pilot"
+      },
+      "title": "Kako želiš sudjelovati?",
+      "caretaker": {
+        "title": "Rezerviram za nekog drugog",
+        "body": "Vozi se netko do koga ti je stalo — ti planiraš vožnje za tu osobu."
+      }
+    }
+  },
+  "welcome": {
+    "carouselLabel": "Što je Cycling Without Age",
+    "explore": "Razgledaj bez prijave",
+    "progressLabel": "Korak {current} od {total}",
+    "signIn": "Prijavi se",
+    "slides": {
+      "1": {
+        "body": "Počelo je u Kopenhagenu 2012., s jednom rikšom i jednom dobrom idejom.",
+        "headline": "Svatko ima pravo na vjetar u kosi."
+      },
+      "2": {
+        "body": "Ogranci diljem Europe, Sjeverne Amerike, Australije i Japana — vrlo vjerojatno i jedan blizu tebe.",
+        "headline": "Pronađi svoj ogranak."
+      }
+    },
+    "subtitle": "Prijavi se da rezerviraš vožnju ili počneš okretati pedale. Ili prvo malo razgledaj.",
+    "title": "Pođi s nama na vožnju.",
+    "unmute": "Uključi zvuk",
+    "mute": "Isključi zvuk"
+  },
+  "personProfile": {
+    "title": "Profil",
+    "yourProfile": "Tvoj profil",
+    "viewProfile": "Pogledaj profil",
+    "back": "Natrag",
+    "age": "{age, plural, one {# godina} few {# godine} other {# godina}}",
+    "showAge": "Prikaži dob",
+    "showAgeHint": "Prikazuje se samo dob, nikad datum rođenja.",
+    "visibility": "Ovaj profil vide piloti i administratori ogranka. Drugi putnici nikad.",
+    "onBehalf": "Ovo ispunjavaš u ime osobe {name}. Napiši onako kako bi to zvučalo iz usta osobe {name}.",
+    "nothingYet": "{name} još nema ništa podijeljeno.",
+    "bio": {
+      "label": "O meni",
+      "placeholder": "Nekoliko riječi o tebi: što voliš, gdje ti je prošlo djetinjstvo, što ti izmami osmijeh"
+    },
+    "interests": {
+      "label": "Voli",
+      "hint": "Odaberi najviše osam.",
+      "custom": "Dodaj nešto svoje",
+      "customPlaceholder": "npr. jazz",
+      "add": "Dodaj",
+      "remove": "Ukloni: {interest}",
+      "options": {
+        "nature": "Priroda",
+        "gardening": "Vrtlarenje",
+        "birds": "Ptice",
+        "animals": "Životinje",
+        "music": "Glazba",
+        "singing": "Pjevanje",
+        "dancing": "Ples",
+        "reading": "Čitanje",
+        "history": "Povijest",
+        "art": "Umjetnost",
+        "crafts": "Ručni rad",
+        "photography": "Fotografija",
+        "cooking": "Kuhanje",
+        "baking": "Pečenje kolača",
+        "travel": "Putovanja",
+        "sports": "Sport",
+        "football": "Nogomet",
+        "cycling": "Biciklizam",
+        "theatre": "Kazalište",
+        "films": "Filmovi",
+        "games": "Igre i zagonetke",
+        "family": "Obitelj",
+        "faith": "Vjera",
+        "technology": "Tehnologija"
+      }
+    },
+    "prompts": {
+      "label": "Teme za razgovor",
+      "hint": "Nešto o čemu se može pitati tijekom vožnje.",
+      "add": "Dodaj temu za razgovor",
+      "remove": "Ukloni",
+      "answerPlaceholder": "Odgovor",
+      "save": "Spremi",
+      "cancel": "Odustani",
+      "options": {
+        "grewUp": "Gdje mi je prošlo djetinjstvo",
+        "favouritePlace": "Moje omiljeno mjesto u gradu",
+        "askMeAbout": "Pitaj me o…",
+        "firstJob": "Moj prvi posao",
+        "favouriteSong": "Pjesma koju volim",
+        "dreamRide": "Kamo bih rado na vožnju"
+      }
+    },
+    "accessibility": {
+      "label": "Dobro je znati za vožnju",
+      "hint": "Pomaže pilotu da se brine o putniku.",
+      "none": "Ništa posebno nije potrebno",
+      "groups": {
+        "mobility": "Kretanje",
+        "senses": "Vid i sluh",
+        "comfort": "Udobnost",
+        "communication": "Govor i pamćenje"
+      },
+      "tags": {
+        "wheelchair": "Invalidska kolica",
+        "walkingAid": "Pomagalo za hodanje",
+        "helpBoarding": "Pomoć pri ulasku i izlasku",
+        "hearing": "Slabije čuje",
+        "vision": "Slabije vidi",
+        "getsCold": "Lako se smrzava",
+        "bumpSensitive": "Osjetljivost na neravnine",
+        "shortRides": "Radije kraće vožnje",
+        "speech": "Govori polako",
+        "memory": "Zaboravlja",
+        "companion": "Voli imati pratnju"
+      },
+      "consentTitle": "Za podatke o zdravlju prvo treba privola",
+      "consentBody": "Ovi podaci govore nešto o zdravlju. Vide ih samo piloti i administratori ogranka, i to samo radi pomoći na vožnjama. Povlačenjem privole podaci se brišu.",
+      "consentAgree": "Slažem se",
+      "attest": "{name} (ili zakonski zastupnik) daje privolu za dijeljenje ovih podataka.",
+      "withdraw": "Povuci privolu",
+      "withdrawn": "Privola je povučena. Podaci su izbrisani."
+    },
+    "photo": {
+      "add": "Dodaj fotografiju",
+      "change": "Promijeni fotografiju",
+      "remove": "Ukloni fotografiju",
+      "removed": "Fotografija je uklonjena.",
+      "saved": "Fotografija je spremljena.",
+      "uploading": "Prijenos…",
+      "riderAgrees": "{name} pristaje da se ova fotografija prikazuje pilotima ogranka.",
+      "confirm": "Upotrijebi ovu fotografiju",
+      "cancel": "Odustani",
+      "zoom": "Zumiranje",
+      "agreeTitle": "Prije nego što dodaš fotografiju osobe {name}",
+      "agreeAction": "{name} pristaje, odaberi fotografiju"
+    },
+    "managed": {
+      "title": "Osobe o kojima se brineš",
+      "open": "Otvori profil",
+      "details": "Podaci osobe",
+      "pickup": "Preuzimanje",
+      "remove": {
+        "open": "Ukloni osobu {name}",
+        "title": "Ukloniti osobu {name}?",
+        "body": "S osobom nestaju i njezin profil i nadolazeće rezervacije. Već odvožene vožnje ostaju u evidenciji, ali bez nje.",
+        "label": "Upiši {word} za potvrdu",
+        "word": "REMOVE",
+        "submit": "Ukloni",
+        "done": "Osoba {name} je uklonjena.",
+        "errors": {
+          "generic": "To nije uspjelo. Pokušaj ponovno."
+        }
+      },
+      "body": "Svi za koje rezerviraš vožnje. Otvori osobu da ispuniš njezin profil ili promijeniš njezine podatke.",
+      "count": "{count, plural, one {# osoba} few {# osobe} other {# osoba}}"
+    },
+    "errors": {
+      "generic": "To nije uspjelo. Pokušaj ponovno.",
+      "invalid": "To ne izgleda ispravno.",
+      "rateLimited": "Malo uspori i pokušaj ponovno za minutu.",
+      "consentRequired": "Prvo daj privolu za dijeljenje podataka o zdravlju.",
+      "uploadRejected": "Ta fotografija nije uspjela. Pokušaj s JPG, PNG ili WebP datotekom manjom od 10 MB."
+    }
+  },
+  "setupChecklist": {
+    "title": "Prvi koraci",
+    "progress": "Dovršeno: {done} od {total}",
+    "dismiss": "Sakrij",
+    "dismissed": "Skriveno. Tvoj profil uvijek je udaljen samo jedan dodir.",
+    "confirmed": "Ogranak je potvrdio",
+    "waiting": "Čeka se potvrda tvog ogranka",
+    "enable": "Uključi",
+    "denied": "Tvoj telefon blokira obavijesti. Dopusti ih u Postavkama pa pokušaj ponovno.",
+    "steps": {
+      "photo": "Dodaj profilnu fotografiju",
+      "bio": "Napiši nekoliko riječi o sebi",
+      "interests": "Odaberi što voliš",
+      "prompt": "Dodaj temu za razgovor",
+      "accessibility": "Zabilježi što pomaže na vožnji",
+      "managedRiders": "{count, plural, =1 {Ispuni profil osobe {name}} one {Ispuni profile za # putnika} few {Ispuni profile za # putnika} other {Ispuni profile za # putnika}}",
+      "passkey": "Postavi pristupni ključ (passkey)",
+      "push": "Uključi obavijesti",
+      "training": "Završi svoje tečajeve obuke",
+      "inPersonTraining": "Dođi na obuku uživo",
+      "firstRide": "Odvezi prvu vožnju s kapetanom"
+    },
+    "aboutYou": "O tebi, da piloti znaju tko rezervira.",
+    "hints": {
+      "training": "Kratki videozapisi i kviz, izravno u aplikaciji.",
+      "inPersonTraining": "Tvoj ogranak potvrđuje je nakon tvog dolaska.",
+      "firstRide": "Prvi put s tobom vozi kapetan.",
+      "push": "Javit ćemo ti kad se vožnja potvrdi ili promijeni."
+    },
+    "row": {
+      "next": "Sljedeće: {step}",
+      "watch": "Pogledaj „{title}“",
+      "resume": "Nastavi „{title}“",
+      "heroTitle": "Pripremi se za vožnju",
+      "continue": "Nastavi",
+      "sections": {
+        "training": "Obuka",
+        "setup": "Tvoje postavke"
+      },
+      "status": {
+        "notStarted": "Nije započeto",
+        "inProgress": "Dovršeno {ratio, number, percent}",
+        "passed": "Položeno",
+        "exempt": "Izuzeto"
+      }
+    }
+  },
+  "care": {
+    "title": "Želiš li se brinuti o osobi {rider}?",
+    "body": "{requester} iz ogranka {chapter} želi da rezerviraš vožnje za osobu {rider}. Ništa se ne mijenja dok ne odgovoriš.",
+    "accept": "Da, brinut ću se o osobi {rider}",
+    "decline": "Ne, hvala",
+    "acceptedTitle": "{rider} je sada u tvojoj skrbi",
+    "acceptedBody": "Sada možeš rezervirati vožnje za osobu {rider} i ispuniti njezin profil.",
+    "declinedTitle": "Tvoj je odgovor ne",
+    "declinedBody": "Osoba {rider} nije dodana. Ogranak to zna pa može pronaći nekoga drugog.",
+    "open": "Otvori osobe o kojima se brineš",
+    "errors": {
+      "passengerChapterMismatch": "Već se brineš o osobama u drugom ogranku pa se {rider} ovdje ne može dodati.",
+      "tooManyRiders": "Možeš se brinuti o najviše 10 osoba.",
+      "generic": "To nije uspjelo. Pokušaj ponovno."
+    }
+  },
+  "training": {
+    "player": {
+      "label": "Videoplayer",
+      "play": "Reproduciraj",
+      "pause": "Pauziraj",
+      "replay": "Reproduciraj ponovno",
+      "mute": "Isključi zvuk",
+      "unmute": "Uključi zvuk",
+      "fullscreenEnter": "Cijeli zaslon",
+      "fullscreenExit": "Izađi iz cijelog zaslona",
+      "pipEnter": "Slika u slici",
+      "pipExit": "Izađi iz slike u slici",
+      "seekForward": "Naprijed {seconds} s",
+      "seekBackward": "Natrag {seconds} s",
+      "seek": "Premotaj",
+      "settings": "Postavke",
+      "speed": "Brzina",
+      "quality": "Kvaliteta",
+      "auto": "Automatski",
+      "errorTitle": "Ovaj se videozapis trenutno ne može reproducirati",
+      "errorNetwork": "Videozapis se nije mogao učitati. Provjeri vezu i pokušaj ponovno.",
+      "errorSource": "Ovaj videozapis trenutno nije dostupan.",
+      "errorUnexpected": "Nešto je pošlo po krivu tijekom reprodukcije videozapisa.",
+      "close": "Zatvori",
+      "watchFirst": "Prvo pogledaj do ovdje",
+      "loading": "Učitavanje videozapisa"
+    }
+  },
+  "adminInvite": {
+    "superadmin": {
+      "title": "Pomozi voditi Cycling Without Age",
+      "body": "{inviter} te poziva da postaneš superadministrator: svaka država, svaki ogranak, svaka postavka."
+    },
+    "countryAdmin": {
+      "title": "Brini se o državi {country}",
+      "body": "{inviter} te poziva da postaneš administrator države {country}. Svaki tamošnji ogranak možeš podržati."
+    },
+    "accept": "Prihvati pozivnicu",
+    "accepted": {
+      "title": "Tu si",
+      "body": "Tvoja nova uloga je aktivna. Pregled te čeka.",
+      "open": "Otvori pregled"
+    },
+    "expired": {
+      "title": "Ova je pozivnica istekla",
+      "body": "Pozivnice vrijede 7 dana. Novu ti može poslati {inviter}."
+    },
+    "revoked": {
+      "title": "Ova je pozivnica povučena",
+      "body": "Ovdje nemaš što učiniti. Ako te to iznenađuje, odgovor zna {inviter}."
+    },
+    "passkeyTitle": "Prvo pristupni ključ (passkey)",
+    "passkeyBody": "Administratori se prijavljuju pristupnim ključem (passkey): otiskom prsta, licem ili PIN-om na ovom uređaju. Izradi ga, a zatim prihvati pozivnicu.",
+    "errors": {
+      "generic": "Nije uspjelo. Pokušaj ponovno.",
+      "notFound": "Ova pozivnica nije namijenjena računu kojim je obavljena prijava.",
+      "passkeyRequired": "Prvo izradi pristupni ključ (passkey), a zatim prihvati.",
+      "inviteClosed": "Ova je pozivnica već prihvaćena ili povučena.",
+      "inviteExpired": "Ova je pozivnica istekla. Zatraži novu."
+    }
+  }
+}

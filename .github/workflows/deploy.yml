@@ -9,6 +9,7 @@ name: Deploy
 # Secrets (this repo keeps no vault, infra-v2 sets all of them with its `github` role):
 #   - repo secret SENTRY_AUTH_TOKEN: source map upload and the Sentry release. The build and
 #     the deploy work without it, only the Sentry steps are skipped.
+#   - repo variable TOLGEE_PROJECT_ID: the translate sandbox build (not a secret)
 #   - org secrets REGISTRY_*, DEPLOY_APP_ID, DEPLOY_APP_PRIVATE_KEY (this repo is in
 #     `github_secret_repos` of infra-v2)
 # Runtime secrets are in infra-v2's vault and never reach this workflow.
@@ -174,6 +175,111 @@ jobs:
           done
           [ -n "$RUN_ID" ] || { echo "::error::deploy run in infra-v2 not found"; exit 1; }
           echo "Deploy run in infra-v2 (private): https://github.com/$INFRA_REPO/actions/runs/$RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
+
+          while :; do
+            STATE=$(gh run view "$RUN_ID" --repo "$INFRA_REPO" --json status,conclusion --jq '.status + " " + .conclusion')
+            [ "${STATE%% *}" = completed ] && break
+            sleep 15
+          done
+          echo "Result: ${STATE#* }" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "${STATE#* }" = success ]
+
+  # The translate sandbox (docs-internal/TRANSLATION.md → Translator mode): the same commit built
+  # in translator mode under its own image name and address, deployed as its own app in
+  # infra-v2 (role `cycling_without_age_translate`). Web container only, seeded demo data, mail
+  # to a Mailpit inbox. Neither job is needed by production, and a failure here does not fail
+  # the run.
+  build-translate:
+    name: Build and push the translate image
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    env:
+      TRANSLATE_URL: https://translate.cwa.codingforchange.com
+      # Not secret (it is in the browser bundle of this build): the numeric id of the Tolgee
+      # project, a repository variable that infra-v2 sets (`github_repo_variables`).
+      TOLGEE_PROJECT_ID: ${{ vars.TOLGEE_PROJECT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check for the Tolgee project id
+        run: |
+          if [ -z "$TOLGEE_PROJECT_ID" ]; then
+            echo "::error::The repository variable TOLGEE_PROJECT_ID is missing (infra-v2, github_repo_variables)"; exit 1
+          fi
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Expose the Actions cache to Buildx
+        uses: crazy-max/ghaction-github-runtime@04d248b84655b509d8c44dc1d6f990c879747487 # v4.0.0
+
+      - name: Log in to the registry
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ secrets.REGISTRY_USERNAME }}
+          password: ${{ secrets.REGISTRY_PASSWORD }}
+
+      # NEXT_PUBLIC_SENTRY_ENVIRONMENT=staging is what switches translator mode on (the code
+      # compiles it away for "production"). No Sentry DSN and no token: the sandbox reports
+      # nothing. Its own image name, so the registry prune of production's pushes never
+      # removes the image it runs.
+      - name: Build and push the image
+        run: |
+          docker buildx build \
+            --cache-from type=gha,scope=cwa-main \
+            --cache-from type=gha,scope=cwa-translate \
+            --cache-to type=gha,scope=cwa-translate,mode=max \
+            --build-arg NEXT_PUBLIC_APP_URL="$TRANSLATE_URL" \
+            --build-arg NEXT_PUBLIC_MAPBOX_TOKEN="$NEXT_PUBLIC_MAPBOX_TOKEN" \
+            --build-arg NEXT_PUBLIC_MEDIA_URL="$NEXT_PUBLIC_MEDIA_URL" \
+            --build-arg NEXT_PUBLIC_SENTRY_ENVIRONMENT=staging \
+            --build-arg NEXT_PUBLIC_TRANSLATOR_MODE=1 \
+            --build-arg NEXT_PUBLIC_TOLGEE_PROJECT_ID="$TOLGEE_PROJECT_ID" \
+            --provenance=false \
+            -t "$REGISTRY/cwa-translate:${{ github.sha }}" \
+            --push \
+            .
+
+  deploy-translate:
+    name: Deploy the translate sandbox
+    needs: build-translate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    steps:
+      - name: Get a token for infra-v2
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.DEPLOY_APP_ID }}
+          private-key: ${{ secrets.DEPLOY_APP_PRIVATE_KEY }}
+          owner: coding-for-change
+          repositories: infra-v2
+          permission-actions: write
+
+      - name: Start the deploy in infra-v2 and wait for it
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP: cycling_without_age_translate
+          IMAGE_TAG: ${{ github.sha }}
+          CALLER: ${{ github.repository }}#${{ github.run_id }}-${{ github.run_attempt }}-translate
+          INFRA_REPO: coding-for-change/infra-v2
+        run: |
+          gh workflow run deploy-dispatch.yml --repo "$INFRA_REPO" --ref main \
+            -f app="$APP" -f image_tag="$IMAGE_TAG" -f caller="$CALLER"
+
+          RUN_ID=""
+          for _ in $(seq 1 30); do
+            RUN_ID=$(gh run list --repo "$INFRA_REPO" --workflow deploy-dispatch.yml \
+                --event workflow_dispatch --limit 30 --json databaseId,displayTitle \
+              | jq -r --arg c "($CALLER)" '[.[] | select(.displayTitle | endswith($c))][0].databaseId // empty')
+            [ -n "$RUN_ID" ] && break
+            sleep 5
+          done
+          [ -n "$RUN_ID" ] || { echo "::error::deploy run in infra-v2 not found"; exit 1; }
+          echo "Translate deploy run in infra-v2 (private): https://github.com/$INFRA_REPO/actions/runs/$RUN_ID" | tee -a "$GITHUB_STEP_SUMMARY"
 
           while :; do
             STATE=$(gh run view "$RUN_ID" --repo "$INFRA_REPO" --json status,conclusion --jq '.status + " " + .conclusion')

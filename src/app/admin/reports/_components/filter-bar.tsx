@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import type { DateRange } from "react-day-picker";
-import { da, de, enGB, enUS } from "react-day-picker/locale";
 import {
   CalendarRange,
   Check,
@@ -11,6 +10,10 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import {
+  dayPickerLocale as pickerLocale,
+  type DayPickerLocale as PickerLocale,
+} from "@/components/ui/day-picker-locale";
 import {
   Drawer,
   DrawerContent,
@@ -68,15 +71,6 @@ type Preset = ReportRangePreset | "custom";
 
 const isPreset = (value: string | null): value is ReportRangePreset =>
   REPORT_RANGE_PRESETS.includes(value as ReportRangePreset);
-
-const pickerLocale = (language: string, notation: Locale) =>
-  language === "de"
-    ? de
-    : language === "da"
-      ? da
-      : notation === "en-US"
-        ? enUS
-        : enGB;
 
 const asDate = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -322,8 +316,6 @@ function PresetSwitch({
     />
   );
 }
-
-type PickerLocale = ReturnType<typeof pickerLocale>;
 
 function CustomRange({
   active,

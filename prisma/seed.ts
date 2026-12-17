@@ -9,12 +9,12 @@ import { fleet } from "@/features/fleet";
 import { rideRequests } from "@/features/ride-requests";
 import { rideInput, rides } from "@/features/rides";
 import { defaultLocationFor } from "@/use-cases/manage-chapter";
+import { seedRefusal } from "./seed-guard";
 import { seedTraining } from "./seed-training";
 import type { ChapterRole } from "@/lib/access";
 
-if (process.env.NODE_ENV === "production") {
-  throw new Error("Refusing to seed: NODE_ENV=production");
-}
+const refusal = seedRefusal(process.env);
+if (refusal) throw new Error(refusal);
 
 function address(name: string) {
   return `${name}@cwa.local`;

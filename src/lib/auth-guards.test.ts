@@ -20,6 +20,7 @@ import {
   requireSuperAdmin,
   requireSuperAdminStepUp,
 } from "@/lib/auth-guards";
+import { isTranslatorMode } from "@/lib/i18n/translator-mode";
 import { NEXT_COOKIE } from "@/lib/redirects";
 import type { Access, FileReadRule } from "@/lib/access";
 
@@ -54,6 +55,9 @@ jest.mock("@/lib/auth", () => ({
 jest.mock("@/features/profile", () => ({
   profile: { countPasskeys: jest.fn(), sessionPasskeyVerifiedAt: jest.fn() },
 }));
+jest.mock("@/lib/i18n/translator-mode", () => ({
+  isTranslatorMode: jest.fn(() => false),
+}));
 jest.mock("@/features/admins", () => ({
   admins: { isSuperadmin: jest.fn() },
 }));
@@ -66,6 +70,7 @@ jest.mock("@/features/chapters", () => ({
 }));
 
 const getSessionMock = auth.api.getSession as unknown as jest.Mock;
+const translatorMode = isTranslatorMode as jest.Mock;
 const countPasskeys = profile.countPasskeys as jest.Mock;
 const getChapterCountryId = chapters.getChapterCountryId as jest.Mock;
 const listCountryScopes = chapters.listCountryScopes as jest.Mock;
@@ -496,6 +501,26 @@ describe("the admin passkey gate", () => {
     await expect(requireChapterRole(BERLIN, "pilot")).resolves.toBeTruthy();
     expect(countPasskeys).not.toHaveBeenCalled();
   });
+
+  describe("in the translation sandbox", () => {
+    beforeEach(() => translatorMode.mockReturnValue(true));
+    afterEach(() => translatorMode.mockReturnValue(false));
+
+    it("lets an admin without a passkey through", async () => {
+      signedInAs({ role: "superadmin" }, 0);
+
+      await expect(requireSuperAdmin()).resolves.toBeTruthy();
+      await expect(requireCountryAdmin(DE)).resolves.toBeTruthy();
+      await expect(requireAdminScope()).resolves.toBeTruthy();
+    });
+
+    it("still denies someone who is not an admin", async () => {
+      signedInAs({ memberships: [{ chapterId: BERLIN, roles: ["pilot"] }] }, 0);
+
+      await denied(requireSuperAdmin);
+      await denied(() => requireChapterAdmin(BERLIN));
+    });
+  });
 });
 
 describe("canReadFile", () => {
@@ -590,6 +615,18 @@ describe("a superadmin changing who is superadmin", () => {
     await expect(requireSuperAdminStepUp()).resolves.toMatchObject({
       fresh: false,
     });
+  });
+
+  it("counts as fresh in the translation sandbox, where nobody has a passkey", async () => {
+    translatorMode.mockReturnValue(true);
+    verifiedAt.mockResolvedValue(null);
+    try {
+      await expect(requireSuperAdminStepUp()).resolves.toMatchObject({
+        fresh: true,
+      });
+    } finally {
+      translatorMode.mockReturnValue(false);
+    }
   });
 
   it("is denied once the role is gone from the database, whatever the cookie says", async () => {

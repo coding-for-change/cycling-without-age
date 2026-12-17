@@ -1,0 +1,17 @@
+{
+  "body": "Den här sidan stannade mitt i turen. Försök igen — och om det fortsätter, berätta för oss vad du höll på med.",
+  "drawer": {
+    "cancel": "Avbryt",
+    "description": "En mening eller två räcker gott. Det går direkt till dem som kan laga det.",
+    "done": "Tack. Det hjälper mer än du tror.",
+    "failed": "Det gick inte att skicka. Försök igen om en stund.",
+    "placeholder": "Jag tryckte på Spara i min profil och skärmen blev tom.",
+    "submit": "Skicka",
+    "title": "Berätta vad som hände",
+    "tooShort": "Några ord till, tack — minst tio tecken."
+  },
+  "errorId": "Fel-ID: {id}",
+  "report": "Berätta vad som hände",
+  "retry": "Försök igen",
+  "title": "Kedjan hoppade av"
+}

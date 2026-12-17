@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { da, de, enGB, enUS } from "react-day-picker/locale";
 import { CalendarDays, ChevronDown, Clock } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
+import { dayPickerLocale } from "@/components/ui/day-picker-locale";
 import {
   Command,
   CommandGroup,
@@ -47,15 +47,6 @@ const asLocalDate = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   return new Date(y, m - 1, d);
 };
-
-const pickerLocale = (language: string, notation: Locale) =>
-  language === "de"
-    ? de
-    : language === "da"
-      ? da
-      : notation === "en-US"
-        ? enUS
-        : enGB;
 
 export function WhenField({
   value,
@@ -240,7 +231,7 @@ function DateChip({
             onChange(toIsoDateLocal(date));
             setOpen(false);
           }}
-          locale={pickerLocale(language, locale)}
+          locale={dayPickerLocale(language, locale)}
           weekStartsOn={1}
         />
       </PopoverContent>

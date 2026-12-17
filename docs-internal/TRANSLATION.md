@@ -12,8 +12,8 @@ Git holds the source of truth, and people edit in Tolgee Cloud. Architecture is 
 
 Legal texts (privacy notice, terms of use, imprint) are not in Tolgee. They are Markdown files
 in `src/messages/legal/{document}.{locale}.md`, versioned in `LEGAL_EDITIONS`
-(`src/features/legal/facade.ts`). Replace all three locales of a document together and bump its
-edition. See `ARCHITECTURE.md` → Legal texts.
+(`src/features/legal/facade.ts`). Replace every locale of a document together and bump its
+edition. Swedish, Dutch and Croatian hold the English text until a reviewed translation exists. See `ARCHITECTURE.md` → Legal texts.
 
 ## Message format
 
@@ -28,8 +28,9 @@ different placeholders than English, lacks a plural category, or doesn't parse.
 
 ## Tone
 
-- German: Sie-form for passenger-facing copy, du-form for pilots and volunteers. The calendar feed
-  avoids both. Danish: informal. See `BRAND.md`.
+- Informal in every language, for passengers, pilots and admins alike: German du, Danish du,
+  Swedish du, Dutch je, Croatian ti. See `BRAND.md`.
+- Croatian plurals need `one`, `few` and `other`.
 - These notes also go into the Tolgee project description, so translators see them.
 
 ## Adding or changing text as a developer
@@ -65,34 +66,66 @@ the branch has committed, so commit new keys before pulling.
 
 ## Translator mode (in-context editing)
 
-For someone who edits texts directly on the site:
+For someone who edits texts directly on the site. It runs on the **translate sandbox**,
+<https://translate.cwa.codingforchange.com>: the current `main` built in translator mode, with
+its own database of demo data. Every push to `main` rebuilds and redeploys it (`deploy.yml`, jobs
+`build-translate` and `deploy-translate`; server side in infra-v2, role
+`cycling_without_age_translate`). The build reads the repository variable `TOLGEE_PROJECT_ID`,
+which infra-v2 sets (`group_vars/github/cycling-without-age.yml`, `playbook.yml --tags github`).
 
-1. Translator mode needs a non-production deployment. The **Deploy Feature Branch** workflow
-   that offered it was removed with the move to infra-v2, so there is no one-click way to start
-   one at the moment. Such a build gets
-   `NEXT_PUBLIC_TRANSLATOR_MODE=1`, and the server needs `TOLGEE_READ_KEY` / `TOLGEE_PROJECT_ID`
-   in its runtime environment. `TOLGEE_READ_KEY` is a separate project API key with only
-   `translations.view`. infra-v2 passes neither to production, and should not.
-2. The translator installs the **Tolgee Tools** extension (Chrome or Firefox), opens the feature
-   URL, and enters their own personal API key in the extension.
-3. They hold **Alt** (⌥ on a Mac), move the mouse over a text and click it. The first Alt press
+What the translator needs:
+
+1. The sandbox password. The browser asks for it once (user `translate`; the password is
+   `cycling_without_age_translate_basic_auth_password` in infra-v2's vault).
+2. An invitation to the Tolgee project with the **Translate** role, and the **Tolgee Tools**
+   extension (Chrome or Firefox). On the sandbox they enter their own API key in the extension.
+3. A demo account. Sign in with one of the emails in `DEV-ACCOUNTS.md` (`superadmin@cwa.local`,
+   `pilot@cwa.local`, `passenger@cwa.local`, …) and read the six-digit code in the sandbox inbox,
+   <https://translate.cwa.codingforchange.com/mailpit/>. Codes sent by SMS arrive in the same
+   inbox, addressed to `<number>@sms.cwa.local`.
+
+Editing:
+
+1. Hold **Alt** (⌥ on a Mac), move the mouse over a text and click it. The first Alt press
    on a page loads the editor, which takes about a second. Loading waits for that press because
    Tolgee rewrites the page's text, and doing that before React has finished hydrating breaks the
    page. The Tolgee editor opens with all
-   languages side by side, and their edit is saved to Tolgee right away.
-4. Reloading the page shows the edit, because in this mode the server reads Tolgee live.
+   languages side by side, and the edit is saved to Tolgee right away.
+2. Reloading the page shows the edit, because in this mode the server reads Tolgee live.
    Components cached with `"use cache: private"` can take up to five minutes to update.
-5. The nightly sync PR picks up their edits. To get them sooner, run the **Tolgee Sync** workflow
+3. The nightly sync PR picks up the edits. To get them sooner, run the **Tolgee Sync** workflow
    by hand.
 
+### What the sandbox is and is not
+
+It exists to show every screen with its text, and nothing more:
+
+- **Web container only.** No queue worker runs, so nothing that happens after an event exists:
+  the notification inbox and the activity log stay empty, no reminders, no video processing.
+- **Nothing leaves it.** It has no Resend, SMS, push, S3, OAuth or Sentry credentials. Mail and
+  SMS go to the Mailpit inbox (`MAILPIT_URL`, honoured in a production build only in translator
+  mode). Uploads fail with the normal error, address search finds nothing (no server-side Mapbox
+  token), and the Google and Apple buttons are hidden.
+- **Admins need no passkey.** The admin passkey gate and the superadmin step-up are skipped in
+  translator mode (`ensureAdminPasskey`, `hasFreshPasskey` in `src/lib/auth-guards.ts`), so each
+  demo admin opens `/admin` with the email code alone. The passkey screens are still there to
+  translate.
+- **The data resets itself.** The container runs the dev seed (`seed.js`, bundled only into the
+  translate image) on every start with `SEED_SANDBOX=1`. The seed keeps what exists and rebuilds
+  the rides around today.
+
 Known limits in translator mode:
+
 - Emails can't be edited in context; edit them in the Tolgee web editor.
 - Confirmations that compare typed input with a message (the typed `DELETE`) don't accept input,
   because the message carries the invisible marker.
 - Pages are heavier, because every text carries its key.
 
-Production is never in translator mode: `deploy.yml` doesn't set the flag, production builds
+Production is never in translator mode: its build doesn't set the flag, production builds
 compile the code path away, and the server refuses it when `SENTRY_ENVIRONMENT=production`.
+Everything above that loosens a rule (Mailpit, no passkey, the seed) sits behind that same check.
+The server needs `TOLGEE_READ_KEY` / `TOLGEE_PROJECT_ID` from infra-v2's vault; the key is a
+separate project API key with only `translations.view`.
 
 ## Adding a language
 

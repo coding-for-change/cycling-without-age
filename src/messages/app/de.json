@@ -661,7 +661,7 @@
         "title": "Hilfe holen"
       },
       "locations": {
-        "body": "Wo Ihre Rikschas stehen, wie man hineinkommt, und die Pools, die Ihre Ortsgruppe teilt.",
+        "body": "Wo deine Rikschas stehen, wie man hineinkommt, und die Pools, die deine Ortsgruppe teilt.",
         "title": "Standorte"
       },
       "members": {
@@ -2002,7 +2002,7 @@
     "address": {
       "label": "Adresse",
       "placeholder": "Straße, Gebäude oder Ort",
-      "noResults": "Nichts gefunden. Versuchen Sie es mit Straße oder Ort.",
+      "noResults": "Nichts gefunden. Versuch es mit Straße oder Ort.",
       "searching": "Suche läuft"
     },
     "back": "Zurück",
@@ -2063,13 +2063,13 @@
     "dateTime": "{date}, {time}"
   },
   "consent": {
-    "notice": "Wenn Sie fortfahren, bestätigen Sie, dass Sie unsere {privacy} gelesen haben. Wichtiges zu Ihren Fahrten senden wir per E‑Mail (änderbar in den Einstellungen). Siehe auch {imprint}.",
-    "error": "Das konnten wir nicht speichern. Versuchen Sie es erneut.",
+    "notice": "Wenn du fortfährst, bestätigst du, dass du unsere {privacy} gelesen hast. Wichtiges zu deinen Fahrten senden wir per E‑Mail (änderbar in den Einstellungen). Siehe auch {imprint}.",
+    "error": "Das konnten wir nicht speichern. Versuch es erneut.",
     "imprint": "Impressum",
-    "joining": "Sie treten {chapter} bei.",
+    "joining": "Du trittst {chapter} bei.",
     "privacy": "Datenschutz",
     "safety": "Ich weiß, dass die Ausfahrten von geschulten Freiwilligen gefahren werden, und halte mich an die Sicherheitsregeln der Ortsgruppe.",
-    "setUpBy": "{name} hat dieses Konto für Sie eingerichtet. Prüfen Sie die Angaben und stimmen Sie zu, um fortzufahren.",
+    "setUpBy": "{name} hat dieses Konto für dich eingerichtet. Prüfe die Angaben und stimme zu, um fortzufahren.",
     "title": "{count, plural, =0 {Bevor es losgeht} one {1 kurze Zusage} other {# kurze Zusagen}}",
     "health": "Freiwillig: Pilot:innen und Admins der Ortsgruppe dürfen meine Gesundheitsangaben für Fahrten sehen, etwa Rollstuhl oder Hörprobleme. Jederzeit widerrufbar.",
     "terms": "Ich akzeptiere die {terms}.",
@@ -2078,22 +2078,22 @@
   "termsStep": {
     "first": {
       "title": "Unsere Nutzungsbedingungen",
-      "description": "Bevor es weitergeht, lesen und akzeptieren Sie bitte die Bedingungen, die für alle in der App gelten."
+      "description": "Bevor es weitergeht, lies und akzeptiere bitte die Bedingungen, die für alle in der App gelten."
     },
     "updated": {
       "title": "Wir haben unsere Nutzungsbedingungen aktualisiert",
-      "description": "Bitte lesen Sie die neue Fassung und akzeptieren Sie sie, um die App weiter zu nutzen."
+      "description": "Bitte lies die neue Fassung und akzeptiere sie, um die App weiter zu nutzen."
     },
     "read": "{terms} lesen",
     "accept": "Ich akzeptiere die {terms}.",
-    "notice": "Wenn Sie fortfahren, bestätigen Sie außerdem, dass Sie unsere {privacy} gelesen haben.",
-    "required": "Setzen Sie das Häkchen, um fortzufahren."
+    "notice": "Wenn du fortfährst, bestätigst du außerdem, dass du unsere {privacy} gelesen hast.",
+    "required": "Setze das Häkchen, um fortzufahren."
   },
   "fleet": {
     "allocation": {
       "booked": "Für eine überlappende Fahrt gebucht",
       "groundedOnRide": "{names} nicht fahrbereit",
-      "kept": "Nicht mehr fahrbereit — tauschen Sie sie nach Möglichkeit gegen eine andere Rikscha.",
+      "kept": "Nicht mehr fahrbereit — tausche sie nach Möglichkeit gegen eine andere Rikscha.",
       "noMatch": "Keine Rikscha passt zu „{query}“.",
       "nothingSelected": "Keine Rikscha ausgewählt — die Fahrt startet ohne.",
       "search": "Nach Name, Modell oder Standort suchen",
@@ -2125,19 +2125,19 @@
       "errors": {
         "alreadyCleared": "Dieser Schaden wurde bereits freigegeben.",
         "alreadyDecided": "Jemand hat diese Anfrage bereits beantwortet.",
-        "alreadyMember": "Ihre Ortsgruppe nutzt diesen Pool bereits.",
+        "alreadyMember": "Deine Ortsgruppe nutzt diesen Pool bereits.",
         "defaultLocation": "Der Standard-Standort einer Ortsgruppe kann nicht entfernt werden.",
         "frameNumberLocked": "Die Rahmennummer lässt sich nach dem Setzen nicht mehr ändern.",
         "frameNumberTaken": "Eine andere Rikscha hat bereits diese Rahmennummer.",
         "invalidFile": "Diese Datei kann hier nicht verwendet werden.",
-        "locationNotEmpty": "Bringen Sie die Rikschas zuerst an einen anderen Ort.",
-        "poolInUse": "Ihre Ortsgruppe hat noch kommende Fahrten mit Rikschas aus diesem Pool. Teilen Sie sie zuerst neu zu oder sagen Sie sie ab.",
+        "locationNotEmpty": "Bring die Rikschas zuerst an einen anderen Ort.",
+        "poolInUse": "Deine Ortsgruppe hat noch kommende Fahrten mit Rikschas aus diesem Pool. Teile sie zuerst neu zu oder sage sie ab.",
         "rateLimited": "Zu viele Versuche. Bitte in ein paar Minuten erneut.",
         "trishawBooked": "Eine andere Ortsgruppe hat noch anstehende Ausfahrten mit dieser Rikscha und käme am neuen Standort nicht mehr an sie heran. Nimm sie zuerst aus diesen Ausfahrten.",
-        "trishawGrounded": "Diese Rikscha hat einen offenen sperrenden Schaden. Geben Sie den Schaden frei, um sie wieder einzusetzen.",
-        "typeInUse": "Dieses Modell wird noch von Rikschas genutzt. Archivieren Sie es stattdessen.",
+        "trishawGrounded": "Diese Rikscha hat einen offenen sperrenden Schaden. Gib den Schaden frei, um sie wieder einzusetzen.",
+        "typeInUse": "Dieses Modell wird noch von Rikschas genutzt. Archiviere es stattdessen.",
         "typeNameTaken": "Ein Modell mit diesem Namen gibt es hier schon.",
-        "unknownPool": "Für Ihre Ortsgruppe gibt es keinen Pool mit diesem Code.",
+        "unknownPool": "Für deine Ortsgruppe gibt es keinen Pool mit diesem Code.",
         "uploadRejected": "Die Datei konnte nicht hochgeladen werden."
       },
       "grounded": "Gesperrt",
@@ -2149,7 +2149,7 @@
       "locations": "Standorte",
       "manual": {
         "add": "PDF hochladen",
-        "failed": "Die Anleitung konnte nicht hochgeladen werden. Verwenden Sie ein PDF unter 20 MB.",
+        "failed": "Die Anleitung konnte nicht hochgeladen werden. Verwende ein PDF unter 20 MB.",
         "hint": "Ein PDF, bis 20 MB. Hierher ziehen.",
         "name": "Bedienungsanleitung (PDF)",
         "open": "Anleitung öffnen",
@@ -2205,14 +2205,14 @@
         "newPool": "Neuer Pool"
       },
       "address": {
-        "hint": "Wählen Sie einen Treffer, um die Nadel zu setzen; ziehen Sie sie zum Feinjustieren."
+        "hint": "Wähle einen Treffer, um die Nadel zu setzen; ziehe sie zum Feinjustieren."
       },
       "back": "Standorte",
       "cancel": "Abbrechen",
       "code": {
         "copied": "Kopiert",
         "copy": "Kopieren",
-        "hint": "Ortsgruppen im selben Land treten mit diesem Code bei. Jede Anfrage bestätigen Sie selbst.",
+        "hint": "Ortsgruppen im selben Land treten mit diesem Code bei. Jede Anfrage bestätigst du selbst.",
         "label": "Pool-Code",
         "regenerate": "Neuer Code",
         "regenerated": "Der neue Code lautet {code}. Der alte gilt nicht mehr."
@@ -2228,12 +2228,12 @@
         "entrance": "So findet man den Eingang",
         "entrancePhoto": "Foto vom Eingang",
         "entrancePlaceholder": "Graue Tür links neben der Laderampe",
-        "locationBody": "Ein Ort, an dem Ihre Ortsgruppe Rikschas abstellt.",
+        "locationBody": "Ein Ort, an dem deine Ortsgruppe Rikschas abstellt.",
         "locationTitle": "Neuer Standort",
         "name": "Name",
         "namePlaceholder": "Garage hinter dem Pflegeheim",
-        "nameRequired": "Geben Sie dem Standort einen Namen.",
-        "poolBody": "Ein Depot, das sich mehrere Ortsgruppen eines Landes teilen. Sie erhalten einen Code zum Weitergeben.",
+        "nameRequired": "Gib dem Standort einen Namen.",
+        "poolBody": "Ein Depot, das sich mehrere Ortsgruppen eines Landes teilen. Du erhältst einen Code zum Weitergeben.",
         "poolTitle": "Neuer Pool",
         "returnInstructions": "Beim Zurückbringen",
         "returnInstructionsPlaceholder": "Ladegerät einstecken, Hinterrad abschließen, Tor schließen …",
@@ -2269,7 +2269,7 @@
         "deletePool": {
           "body": "Alle Mitglieds-Ortsgruppen verlieren den Zugang, der Code wird ungültig. Rikschas müssen vorher woandershin.",
           "done": "{name} ist gelöscht.",
-          "label": "Geben Sie zur Bestätigung {word} ein",
+          "label": "Gib zur Bestätigung {word} ein",
           "open": "Pool löschen",
           "submit": "Pool löschen",
           "title": "{name} löschen?",
@@ -2277,7 +2277,7 @@
         },
         "entrance": "Eingang",
         "entrancePhoto": "Foto vom Eingang",
-        "entrancePlaceholder": "Beschreiben Sie, wie man die Tür findet",
+        "entrancePlaceholder": "Beschreibe, wie man die Tür findet",
         "kind": "Art",
         "name": "Name",
         "noEntrancePhoto": "Noch kein Foto.",
@@ -2292,7 +2292,7 @@
       },
       "empty": {
         "own": "Noch keine Standorte.",
-        "used": "Ihre Ortsgruppe nutzt noch keinen Pool. Haben Sie einen Code? Treten Sie bei."
+        "used": "Deine Ortsgruppe nutzt noch keinen Pool. Hast du einen Code? Tritt bei."
       },
       "field": {
         "edit": "Bearbeiten",
@@ -2304,17 +2304,17 @@
       "forChapter": "für {chapter}",
       "isDefault": "Standard",
       "join": {
-        "approved": "Ihre Ortsgruppe nutzt diesen Pool bereits.",
-        "body": "Den Code des Pools erhalten Sie von der Landes-Admin. Erst nach deren Zustimmung können Sie seine Rikschas buchen.",
+        "approved": "Deine Ortsgruppe nutzt diesen Pool bereits.",
+        "body": "Den Code des Pools erhältst du von der Landes-Admin. Erst nach deren Zustimmung kannst du seine Rikschas buchen.",
         "chapter": "Für die Ortsgruppe",
         "code": "Pool-Code",
         "codePlaceholder": "DE-ABCD-23",
-        "sent": "Anfrage gesendet. Sie hören von uns, sobald sie beantwortet ist.",
+        "sent": "Anfrage gesendet. Du hörst von uns, sobald sie beantwortet ist.",
         "submit": "Anfrage senden",
         "title": "Pool beitreten"
       },
       "leave": {
-        "body": "{chapter} kann dann keine Rikschas mehr aus diesem Pool buchen. Mit dem Code können Sie erneut anfragen.",
+        "body": "{chapter} kann dann keine Rikschas mehr aus diesem Pool buchen. Mit dem Code kannst du erneut anfragen.",
         "done": "{chapter} hat {name} verlassen.",
         "open": "Verlassen",
         "submit": "Pool verlassen",
@@ -2335,10 +2335,10 @@
       "noPending": "Keine offenen Anfragen.",
       "open": "Öffnen",
       "openInGoogleMaps": "In Google Maps öffnen",
-      "pending": "Warten auf Sie",
-      "pendingBody": "Diese Ortsgruppen möchten den Pool nutzen. Bis Sie antworten, können sie keine Rikschas daraus buchen.",
+      "pending": "Warten auf dich",
+      "pendingBody": "Diese Ortsgruppen möchten den Pool nutzen. Bis du antwortest, können sie keine Rikschas daraus buchen.",
       "pools": {
-        "body": "Gemeinsame Depots für die Ortsgruppen Ihres Landes. Geben Sie den Code weiter – wer hinein darf, entscheiden Sie.",
+        "body": "Gemeinsame Depots für die Ortsgruppen deines Landes. Gib den Code weiter – wer hinein darf, entscheidest du.",
         "columns": {
           "address": "Adresse",
           "code": "Code",
@@ -2348,7 +2348,7 @@
           "trishaws": "Rikschas",
           "waiting": "Wartet"
         },
-        "empty": "Noch keine Pools. Legen Sie einen an, wenn sich mehrere Ortsgruppen ein Depot teilen.",
+        "empty": "Noch keine Pools. Lege einen an, wenn sich mehrere Ortsgruppen ein Depot teilen.",
         "title": "Pools",
         "waiting": "{count, plural, one {1 Anfrage} other {# Anfragen}}"
       },
@@ -2365,12 +2365,12 @@
         "rejected": "Abgelehnt"
       },
       "sections": {
-        "own": "Ihre Standorte",
-        "ownBody": "Wo die Rikschas Ihrer Ortsgruppe stehen.",
+        "own": "Deine Standorte",
+        "ownBody": "Wo die Rikschas deiner Ortsgruppe stehen.",
         "requests": "Anfragen",
-        "requestsBody": "Pools, denen Ihre Ortsgruppe beitreten möchte.",
+        "requestsBody": "Pools, denen deine Ortsgruppe beitreten möchte.",
         "used": "Genutzte Pools",
-        "usedBody": "Gemeinsame Depots, aus denen Ihre Ortsgruppe fahren darf."
+        "usedBody": "Gemeinsame Depots, aus denen deine Ortsgruppe fahren darf."
       },
       "status": {
         "saved": "Gespeichert {when}",
@@ -2403,7 +2403,7 @@
         "submit": "Kommentieren"
       },
       "create": {
-        "body": "Geben Sie ihr einen Namen, den die Piloten wiedererkennen, und sagen Sie, wo sie steht.",
+        "body": "Gib ihr einen Namen, den die Piloten wiedererkennen, und sag, wo sie steht.",
         "created": "{name} gehört jetzt zur Flotte.",
         "frameNumber": "Rahmennummer",
         "frameNumberHint": "Steht auf dem Rahmen. Sie lässt sich später nicht ändern.",
@@ -2427,7 +2427,7 @@
         "body": "Verlauf und Schadensmeldungen gehen mit. Fahrten, für die sie gebucht war, bleiben ohne sie erhalten.",
         "cancel": "Abbrechen",
         "done": "{name} wurde gelöscht.",
-        "label": "Tippen Sie {word} zur Bestätigung",
+        "label": "Tippe {word} zur Bestätigung",
         "open": "Rikscha löschen",
         "submit": "Rikscha löschen",
         "title": "{name} endgültig löschen?",
@@ -2458,14 +2458,14 @@
         "photoHint": "Fotos genau dieser Rikscha – Farbe, Aufkleber, Kratzer –, damit Pilot:innen sie wiedererkennen. Ohne eigene Fotos werden die des Modells gezeigt.",
         "photos": "Fotos",
         "properties": "Eigenschaften",
-        "readOnly": "Ihre Ortsgruppe nutzt diese Rikscha. Um sie kümmern sich die Admins an ihrem Standort.",
+        "readOnly": "Deine Ortsgruppe nutzt diese Rikscha. Um sie kümmern sich die Admins an ihrem Standort.",
         "seats": "Sitzplätze",
         "since": "In der Flotte seit {date}",
         "status": "Status",
         "wheelchair": "Rollstuhl",
         "yes": "Ja"
       },
-      "empty": "Noch keine Rikschas. Legen Sie die erste an – dann kann sie für Fahrten gebucht werden.",
+      "empty": "Noch keine Rikschas. Lege die erste an – dann kann sie für Fahrten gebucht werden.",
       "history": {
         "cleared": "Freigegeben",
         "created": "{actor} hat diese Rikscha angelegt",
@@ -2479,10 +2479,10 @@
         "rideAt": "Fahrt ab {place}",
         "someone": "Jemand",
         "statusChanged": "{actor} hat den Status von {from} auf {to} geändert",
-        "you": "Sie"
+        "you": "Du"
       },
       "new": "Neue Rikscha",
-      "noLocations": "Legen Sie zuerst einen Standort an – jede Rikscha steht irgendwo.",
+      "noLocations": "Lege zuerst einen Standort an – jede Rikscha steht irgendwo.",
       "noModel": "Kein Modell",
       "picker": {
         "clear": "Leeren",
@@ -2492,7 +2492,7 @@
         "modelPlaceholder": "Modelle suchen …"
       },
       "report": {
-        "body": "Sagen Sie den anderen Admins, was an {name} kaputt ist.",
+        "body": "Sag den anderen Admins, was an {name} kaputt ist.",
         "title": "Schaden melden"
       },
       "tabs": {
@@ -2509,7 +2509,7 @@
     "types": {
       "archived": "Archiviert",
       "back": "Modelle",
-      "body": "Die Rikschas, mit denen Ihre Ortsgruppen fahren – einmal beschrieben und so weit geteilt, wie Sie möchten: für eine Ortsgruppe, das ganze Land oder alle.",
+      "body": "Die Rikschas, mit denen deine Ortsgruppen fahren – einmal beschrieben und so weit geteilt, wie du möchtest: für eine Ortsgruppe, das ganze Land oder alle.",
       "cancel": "Abbrechen",
       "columns": {
         "name": "Modell",
@@ -2526,7 +2526,7 @@
         "manual": "Anleitung",
         "name": "Name",
         "namePlaceholder": "Christiania Classic, Van Raam O-Pair …",
-        "nameRequired": "Geben Sie dem Modell einen Namen.",
+        "nameRequired": "Gib dem Modell einen Namen.",
         "owner": "Katalog",
         "ownerChapter": "{name} – nur diese Ortsgruppe",
         "ownerCountry": "{name} – jede Ortsgruppe im Land",
@@ -2548,7 +2548,7 @@
         "delete": {
           "body": "Das Modell samt Foto und Anleitung verschwindet endgültig aus dem Katalog.",
           "done": "{name} ist gelöscht.",
-          "label": "Geben Sie zur Bestätigung {word} ein",
+          "label": "Gib zur Bestätigung {word} ein",
           "open": "Modell löschen",
           "submit": "Modell löschen",
           "title": "{name} löschen?",
@@ -2561,7 +2561,7 @@
         "name": "Name",
         "noManual": "Noch keine Anleitung hochgeladen.",
         "photo": "Foto",
-        "photoHint": "Zeigen Sie das Modell von der Seite, von vorn und den Sitz für die Fahrgäste. Das erste Foto ist das Titelbild in Listen.",
+        "photoHint": "Zeige das Modell von der Seite, von vorn und den Sitz für die Fahrgäste. Das erste Foto ist das Titelbild in Listen.",
         "photos": "Fotos",
         "promote": {
           "country": "In {name} übernehmen",
@@ -2577,7 +2577,7 @@
         "usage": "{count, plural, =0 {Keine Rikscha nutzt es} one {1 Rikscha nutzt es} other {# Rikschas nutzen es}}",
         "wheelchair": "Rollstuhlgerecht"
       },
-      "empty": "Noch keine Modelle. Beschreiben Sie das erste – jede Rikscha, die Sie anlegen, kann darauf verweisen.",
+      "empty": "Noch keine Modelle. Beschreibe das erste – jede Rikscha, die du anlegst, kann darauf verweisen.",
       "field": {
         "edit": "Bearbeiten",
         "invalid": "Das sieht nicht richtig aus.",
@@ -2609,39 +2609,39 @@
   "join": {
     "start": {
       "title": "Bei dieser Ortsgruppe mitmachen",
-      "body": "Mitfahren, Fahrten für einen Menschen buchen, um den Sie sich kümmern, oder selbst in die Pedale treten. Melden Sie sich an und wählen Sie, wie Sie mitmachen möchten.",
+      "body": "Mitfahren, Fahrten für einen Menschen buchen, um den du dich kümmerst, oder selbst in die Pedale treten. Melde dich an und wähle, wie du mitmachen möchtest.",
       "cta": "Los geht’s"
     },
     "app": {
       "appStore": "Laden im App Store",
       "playStore": "Jetzt bei Google Play",
-      "title": "Fahren Sie mit der App"
+      "title": "Fahr mit der App"
     },
     "eyebrow": "Cycling Without Age",
     "member": {
       "cta": "Cycling Without Age öffnen",
-      "title": "Sie gehören schon zu dieser Ortsgruppe"
+      "title": "Du gehörst schon zu dieser Ortsgruppe"
     },
     "passenger": {
-      "body": "Eine Freiwillige tritt in die Pedale. Sie sitzen vorne, im Schritttempo, zwischen Ihnen und der Straße nur der Fahrtwind.",
+      "body": "Eine Freiwillige tritt in die Pedale. Du sitzt vorne, im Schritttempo, zwischen dir und der Straße nur der Fahrtwind.",
       "cta": "Mit dieser Ortsgruppe fahren",
-      "title": "Kommen Sie mit auf eine Ausfahrt"
+      "title": "Komm mit auf eine Ausfahrt"
     },
     "pilot": {
-      "body": "Piloten nehmen Nachbarn für eine Stunde mit. Fragen Sie an, und ein Admin der Ortsgruppe meldet sich — meist innerhalb weniger Tage.",
+      "body": "Piloten nehmen Nachbarn für eine Stunde mit. Frag an, und ein Admin der Ortsgruppe meldet sich — meist innerhalb weniger Tage.",
       "cta": "Hier als Pilot anfragen",
-      "pending": "Ihre Anfrage liegt bei der Ortsgruppe.",
+      "pending": "Deine Anfrage liegt bei der Ortsgruppe.",
       "title": "In die Pedale treten"
     },
     "poster": {
       "madeWith": "Buchung von Coding for Change",
-      "or": "oder öffnen Sie",
+      "or": "oder öffne",
       "scan": "Scannen und mitmachen",
       "slogan": "Recht auf Wind im Haar"
     },
     "ride": {
       "cta": "Ausfahrt buchen",
-      "body": "Fragen Sie eine Fahrt an – für sich selbst oder für jemanden, um den Sie sich kümmern. Die Ortsgruppe bestätigt die Uhrzeit."
+      "body": "Frag eine Fahrt an – für dich selbst oder für jemanden, um den du dich kümmerst. Die Ortsgruppe bestätigt die Uhrzeit."
     }
   },
   "legal": {
@@ -2661,44 +2661,44 @@
     "distanceAway": "{distance} entfernt",
     "errors": {
       "alreadyPilot": "Du bist bereits Pilot in einer dieser Ortsgruppen.",
-      "generic": "Wir konnten das nicht speichern. Versuchen Sie es erneut.",
+      "generic": "Wir konnten das nicht speichern. Versuch es erneut.",
       "maxChapters": "Du kannst höchstens {count} Ortsgruppen auf einmal anfragen.",
-      "unknownChapter": "Diese Ortsgruppe gibt es nicht mehr. Wählen Sie eine andere."
+      "unknownChapter": "Diese Ortsgruppe gibt es nicht mehr. Wähle eine andere."
     },
     "home": {
       "confirm": "Das ist meine Adresse",
       "duration": "Etwa {duration} mit der Rikscha entfernt",
-      "hint": "Tippen Sie los und wählen Sie dann Ihre Adresse aus der Liste.",
+      "hint": "Tippe los und wähle dann deine Adresse aus der Liste.",
       "joinAnyway": "Trotzdem {chapter} beitreten",
-      "label": "Ihre Adresse",
-      "nearest": "Ihre nächste Ortsgruppe",
+      "label": "Deine Adresse",
+      "nearest": "Deine nächste Ortsgruppe",
       "noResults": "Keine Adresse passt dazu.",
-      "outOfRangeBody": "{chapter} liegt {distance} entfernt — weiter, als die Ortsgruppe fährt ({radius}). Mitfahren können Sie trotzdem: Kommen Sie selbst zur Ortsgruppe oder lassen Sie sich hinbringen, ab der Tür übernimmt ein Pilot.",
-      "outOfRangeTitle": "Wir erreichen Sie noch nicht",
+      "outOfRangeBody": "{chapter} liegt {distance} entfernt — weiter, als die Ortsgruppe fährt ({radius}). Mitfahren kannst du trotzdem: Komm selbst zur Ortsgruppe oder lass dich hinbringen, ab der Tür übernimmt ein Pilot.",
+      "outOfRangeTitle": "Wir erreichen dich noch nicht",
       "placeholder": "Straße und Hausnummer",
       "searching": "Wird gesucht …"
     },
-    "locating": "Ortsgruppen in Ihrer Nähe werden gesucht …",
+    "locating": "Ortsgruppen in deiner Nähe werden gesucht …",
     "mapLabel": "Karte der Cycling-Without-Age-Ortsgruppen",
     "mapUnavailable": "Die Karte ist gerade nicht verfügbar. Die Liste funktioniert weiterhin.",
     "next": "Weiter",
     "noResults": "Keine Ortsgruppe passt dazu.",
     "moreHint": "{count, plural, one {# weitere Ortsgruppe} other {# weitere Ortsgruppen}}: über die Suche nach Name oder Ort zu finden.",
     "pending": "Einen Moment …",
-    "permissionDenied": "Ohne Ihren Standort können wir nicht nach Entfernung sortieren — hier sind stattdessen alle Ortsgruppen.",
+    "permissionDenied": "Ohne deinen Standort können wir nicht nach Entfernung sortieren — hier sind stattdessen alle Ortsgruppen.",
     "request": "Beitritt anfragen",
     "requestCount": "Beitritt zu {count} Ortsgruppen anfragen",
     "searchLabel": "Nach einer Ortsgruppe suchen",
     "searchPlaceholder": "Ortsgruppe oder Stadt",
-    "selectPrompt": "Wählen Sie eine Ortsgruppe, um fortzufahren.",
+    "selectPrompt": "Wähle eine Ortsgruppe, um fortzufahren.",
     "subtitleAll": "Alle Ortsgruppen in alphabetischer Reihenfolge.",
-    "subtitleNearby": "Die Ortsgruppen in Ihrer Nähe.",
+    "subtitleNearby": "Die Ortsgruppen in deiner Nähe.",
     "tabs": {
       "careHome": "Pflegeheim",
       "home": "Eigene Adresse"
     },
-    "title": "Wo möchten Sie fahren?",
-    "titlePassenger": "Wo sollen wir Sie abholen?",
+    "title": "Wo möchtest du fahren?",
+    "titlePassenger": "Wo sollen wir dich abholen?",
     "titleCaretaker": "Mit welcher Ortsgruppe soll gefahren werden?"
   },
   "member": {
@@ -2717,17 +2717,17 @@
     "guest": {
       "greeting": "Willkommen",
       "hero": "Konto anlegen",
-      "heroHint": "Für eine Ausfahrt brauchen Sie eine E-Mail-Adresse oder eine Telefonnummer. Mehr nicht.",
+      "heroHint": "Für eine Ausfahrt brauchst du eine E-Mail-Adresse oder eine Telefonnummer. Mehr nicht.",
       "signIn": "Anmelden",
-      "subtitle": "Sie sehen sich um",
-      "tagline": "Sehen Sie sich erst einmal um — die gewählte Ortsgruppe steht gleich hier."
+      "subtitle": "Du siehst dich um",
+      "tagline": "Sieh dich erst einmal um — die gewählte Ortsgruppe steht gleich hier."
     },
     "guestLocked": {
-      "calendar": "Ihre Fahrten und die Veranstaltungen, bei denen Sie mitfahren können, Tag für Tag.",
-      "chat": "Schreiben Sie mit Ihren Pilot:innen und Ihrer Ortsgruppe.",
+      "calendar": "Deine Fahrten und die Veranstaltungen, bei denen du mitfahren kannst, Tag für Tag.",
+      "chat": "Schreib mit deinen Pilot:innen und deiner Ortsgruppe.",
       "cta": "Konto erstellen",
-      "rides": "Hier erscheinen Ihre gebuchten Fahrten und Anfragen.",
-      "title": "Verfügbar, sobald Sie ein Konto haben"
+      "rides": "Hier erscheinen deine gebuchten Fahrten und Anfragen.",
+      "title": "Verfügbar, sobald du ein Konto hast"
     },
     "home": {
       "greeting": {
@@ -2738,10 +2738,10 @@
         "night": "Noch wach, {name}?"
       },
       "hero": {
-        "bookBody": "{who, select, one {Ein Pilot holt {name} an der Haustür ab und tritt in die Pedale. {name} muss nur noch den Wind in den Haaren genießen.} self {Ein Pilot holt Sie an der Haustür ab und tritt in die Pedale. Sie müssen nur noch den Wind in den Haaren genießen.} other {Ein Pilot holt alle an der Haustür ab und tritt in die Pedale. Bleibt nur noch der Wind in den Haaren.}}",
+        "bookBody": "{who, select, one {Ein Pilot holt {name} an der Haustür ab und tritt in die Pedale. {name} muss nur noch den Wind in den Haaren genießen.} self {Ein Pilot holt dich an der Haustür ab und tritt in die Pedale. Du musst nur noch den Wind in den Haaren genießen.} other {Ein Pilot holt alle an der Haustür ab und tritt in die Pedale. Bleibt nur noch der Wind in den Haaren.}}",
         "bookTitle": "{who, select, one {Wohin geht es mit {name}?} self {Wohin darf es gehen?} other {Wohin geht die nächste Ausfahrt?}}",
-        "eyebrow": "{who, select, one {Ausfahrt von {name} mit {pilot}} self {Ihre Ausfahrt mit {pilot}} other {Nächste Ausfahrt mit {pilot}}}",
-        "eyebrowNoPilot": "{who, select, one {Nächste Ausfahrt von {name}} self {Ihre nächste Ausfahrt} other {Nächste Ausfahrt}}",
+        "eyebrow": "{who, select, one {Ausfahrt von {name} mit {pilot}} self {Deine Ausfahrt mit {pilot}} other {Nächste Ausfahrt mit {pilot}}}",
+        "eyebrowNoPilot": "{who, select, one {Nächste Ausfahrt von {name}} self {Deine nächste Ausfahrt} other {Nächste Ausfahrt}}",
         "more": "{count, plural, one {+# weitere Ausfahrt} other {+# weitere Ausfahrten}}",
         "when": "{weekday}, {date} · {time}"
       },
@@ -2799,7 +2799,7 @@
     "tabBarLabel": "Hauptbereiche",
     "topBar": {
       "passenger": {
-        "account": "Ihr Konto",
+        "account": "Dein Konto",
         "switchHint": "Doppeltippen, um die Perspektive zu wechseln"
       },
       "pilot": {
@@ -2810,7 +2810,7 @@
     "user": {
       "passenger": {
         "account": "Konto",
-        "menuLabel": "Ihr Konto"
+        "menuLabel": "Dein Konto"
       },
       "pilot": {
         "account": "Konto",
@@ -2849,47 +2849,47 @@
     "title": "Gerade keine Verbindung"
   },
   "passenger": {
-    "browsing": "Sie sehen {chapter}",
-    "noChapter": "Sie haben noch keine Ortsgruppe gewählt",
+    "browsing": "Du siehst {chapter}",
+    "noChapter": "Du hast noch keine Ortsgruppe gewählt",
     "rides": {
       "detail": {
         "call": "{name} anrufen",
         "cancelled": "Diese Ausfahrt ist abgesagt",
-        "cancelledHint": "Es tut uns leid, dass es diesmal nicht klappt. Ihre Ortsgruppe plant gern die nächste mit Ihnen.",
-        "completed": "Diese Ausfahrt hat stattgefunden. Wir hoffen, Sie hatten den Wind in den Haaren.",
-        "contact": "Fragen zu dieser Ausfahrt? {chapter} hilft Ihnen gern weiter.",
+        "cancelledHint": "Es tut uns leid, dass es diesmal nicht klappt. Deine Ortsgruppe plant gern die nächste mit dir.",
+        "completed": "Diese Ausfahrt hat stattgefunden. Wir hoffen, du hattest den Wind in den Haaren.",
+        "contact": "Fragen zu dieser Ausfahrt? {chapter} hilft dir gern weiter.",
         "message": "Allen bei dieser Fahrt schreiben",
         "openInMaps": "In Karten öffnen",
-        "pilot": "{count, plural, one {Wer Sie fährt} other {Wer Sie fährt}}",
-        "pilotPendingHint": "Ihre Ortsgruppe sucht den passenden Piloten für diese Ausfahrt.",
-        "placeTbd": "Ihre Ortsgruppe sagt Ihnen noch, wo die Ausfahrt beginnt.",
+        "pilot": "{count, plural, one {Wer dich fährt} other {Wer dich fährt}}",
+        "pilotPendingHint": "Deine Ortsgruppe sucht den passenden Piloten für diese Ausfahrt.",
+        "placeTbd": "Deine Ortsgruppe sagt dir noch, wo die Ausfahrt beginnt.",
         "riders": "Wer mitfährt",
         "subject": "Unsere Ausfahrt am {date}",
         "state": {
           "cancelled": "Abgesagt",
           "completed": "Stattgefunden"
         },
-        "yourPilot": "Mit Ihnen fährt {name}",
-        "yourPilots": "Wer Sie fährt",
-        "findingPilot": "Wir suchen Ihren Piloten",
+        "yourPilot": "Mit dir fährt {name}",
+        "yourPilots": "Wer dich fährt",
+        "findingPilot": "Wir suchen deinen Piloten",
         "chat": "Chat",
         "callShort": "Anrufen",
-        "day": "Ihr Tag",
+        "day": "Dein Tag",
         "pickupAt": "Abholung um {time}",
         "arriveAt": "Ankunft: {destination}",
         "mapOf": "Karte von {place}",
-        "trishaw": "Sie fahren in {name}",
+        "trishaw": "Du fährst in {name}",
         "trishawHint": "Eine Rikscha von {chapter}",
         "changeTime": "Zeit ändern",
         "cancelRide": {
           "label": "Ausfahrt absagen",
           "title": "Diese Ausfahrt absagen?",
-          "body": "Ihre Ortsgruppe erfährt es sofort und kann die Rikscha jemand anderem anbieten.",
+          "body": "Deine Ortsgruppe erfährt es sofort und kann die Rikscha jemand anderem anbieten.",
           "confirm": "Ausfahrt absagen",
           "cancel": "Ausfahrt behalten",
-          "done": "Ausfahrt abgesagt. Ihre Ortsgruppe weiß Bescheid."
+          "done": "Ausfahrt abgesagt. Deine Ortsgruppe weiß Bescheid."
         },
-        "help": "Brauchen Sie Hilfe?",
+        "help": "Brauchst du Hilfe?",
         "returnAt": "Rückfahrt um {time}",
         "wayThereAt": "Hinfahrt um {time}"
       },
@@ -2898,34 +2898,34 @@
           "spotsLeft": "{count, plural, =0 {Ausgebucht} one {Noch # Platz frei} other {Noch # Plätze frei}}",
           "open": "Plätze frei",
           "book": "Platz buchen",
-          "going": "Sie sind dabei",
+          "going": "Du bist dabei",
           "add": "Jemanden hinzufügen",
           "pickTitle": "Wer kommt mit?",
           "cancel": {
             "label": "Absagen",
-            "aria": "Ihre Buchung absagen",
-            "title": "Ihre Buchung absagen?",
-            "body": "Ihre Plätze gehen an die Ortsgruppe zurück, damit jemand anderes mitkommen kann.",
+            "aria": "Deine Buchung absagen",
+            "title": "Deine Buchung absagen?",
+            "body": "Deine Plätze gehen an die Ortsgruppe zurück, damit jemand anderes mitkommen kann.",
             "confirm": "Buchung absagen",
             "cancel": "Platz behalten",
             "done": "Buchung abgesagt. Die Ortsgruppe weiß Bescheid."
           }
         },
         "book": {
-          "done": "{count, plural, one {Platz gebucht} other {# Plätze gebucht}}. Wir freuen uns auf Sie!",
-          "hint": "Wählen Sie, wer mitkommen möchte. Um den Rest kümmert sich die Ortsgruppe.",
-          "pick": "Wählen Sie, wer mitkommt",
+          "done": "{count, plural, one {Platz gebucht} other {# Plätze gebucht}}. Wir freuen uns auf dich!",
+          "hint": "Wähle, wer mitkommen möchte. Um den Rest kümmert sich die Ortsgruppe.",
+          "pick": "Wähle, wer mitkommt",
           "submit": "{count, plural, one {# Platz buchen} other {# Plätze buchen}}",
           "title": "Platz buchen",
           "tooMany": "{count, plural, one {Nur noch # Platz frei, bitte eine Person wählen} other {Nur noch # Plätze frei, bitte höchstens # wählen}}"
         },
         "errors": {
-          "rateLimited": "Das war viel auf einmal. Bitte warten Sie kurz und versuchen Sie es erneut.",
+          "rateLimited": "Das war viel auf einmal. Bitte warte kurz und versuche es erneut.",
           "rideClosed": "Für diese Ausfahrt sind keine Buchungen mehr möglich.",
           "rideFull": "Die Ausfahrt ist inzwischen ausgebucht. Das tut uns leid.",
           "riderBooked": "Dieser Fahrgast ist zu dieser Zeit schon für eine Fahrt gebucht.",
           "riderNotInChapter": "Dieser Fahrgast fährt bei einer anderen Ortsgruppe.",
-          "unknownPassenger": "Für diesen Fahrgast buchen Sie nicht.",
+          "unknownPassenger": "Für diesen Fahrgast buchst du nicht.",
           "unknownRide": "Diese Ausfahrt ist nicht mehr verfügbar."
         },
         "going": "{count, plural, =0 {Noch hat niemand gebucht} one {# Person kommt} other {# Personen kommen}}",
@@ -2943,7 +2943,7 @@
         "other": "Es ist etwas dazwischengekommen, deshalb findet die Ausfahrt nicht statt.",
         "rider": "Die Ausfahrt wurde auf Wunsch des Fahrgasts abgesagt.",
         "volunteers": "Für diese Ausfahrt hat sich leider kein Pilot gefunden. Das tut uns leid.",
-        "weather": "Das Wetter spielt diesmal nicht mit, und wir möchten, dass Sie warm und trocken bleiben."
+        "weather": "Das Wetter spielt diesmal nicht mit, und wir möchten, dass du warm und trocken bleibst."
       },
       "seat": {
         "cancel": {
@@ -2956,12 +2956,12 @@
           "title": "Den Platz von {name} freigeben?"
         },
         "errors": {
-          "pleasureLimit": "Diese Ausfahrt ist inzwischen wieder voll. Ihre Ortsgruppe hilft Ihnen gern.",
-          "rateLimited": "Das war viel auf einmal. Bitte warten Sie kurz und versuchen Sie es noch einmal.",
+          "pleasureLimit": "Diese Ausfahrt ist inzwischen wieder voll. Deine Ortsgruppe hilft dir gern.",
+          "rateLimited": "Das war viel auf einmal. Bitte warte kurz und versuche es noch einmal.",
           "rideClosed": "Der Platz lässt sich nicht mehr ändern: Die Ausfahrt hat begonnen oder wurde abgesagt.",
-          "rideFull": "Diese Ausfahrt ist inzwischen wieder voll. Ihre Ortsgruppe hilft Ihnen gern.",
+          "rideFull": "Diese Ausfahrt ist inzwischen wieder voll. Deine Ortsgruppe hilft dir gern.",
           "riderNotInChapter": "Dieser Fahrgast fährt bei einer anderen Ortsgruppe.",
-          "unknownPassenger": "Für diesen Fahrgast können Sie nicht buchen.",
+          "unknownPassenger": "Für diesen Fahrgast kannst du nicht buchen.",
           "unknownRide": "Diese Ausfahrt ist nicht mehr verfügbar."
         },
         "states": {
@@ -2979,7 +2979,7 @@
         "showPast": "{count, plural, one {# vergangene Ausfahrt zeigen} other {# vergangene Ausfahrten zeigen}}",
         "hidePast": "Vergangene Ausfahrten ausblenden",
         "emptyTitle": "Noch keine Ausfahrten",
-        "emptyBody": "Wohin soll es gehen? Fragen Sie bei Ihrer Ortsgruppe eine Ausfahrt an, das dauert nur eine Minute."
+        "emptyBody": "Wohin soll es gehen? Frag bei deiner Ortsgruppe eine Ausfahrt an, das dauert nur eine Minute."
       }
     },
     "riderNeeds": {
@@ -3002,17 +3002,17 @@
       "sending": "Wird gesendet …",
       "sent": "Anfrage an {chapter} gesendet",
       "join": {
-        "title": "Treten Sie zuerst {chapter} bei",
-        "body": "Fahrtanfragen gehen an die Ortsgruppen, zu denen Sie gehören. Treten Sie als Fahrgast bei, dann können Sie direkt danach Ihre erste Fahrt anfragen."
+        "title": "Tritt zuerst {chapter} bei",
+        "body": "Fahrtanfragen gehen an die Ortsgruppen, zu denen du gehörst. Tritt als Fahrgast bei, dann kannst du direkt danach deine erste Fahrt anfragen."
       },
       "notMember": {
         "title": "Buchen ist gerade nicht möglich",
-        "body": "{names} {count, plural, one {fährt} other {fahren}} mit einer Ortsgruppe, in der Sie nicht mehr Mitglied sind. Deshalb können Sie gerade keine Fahrten anfragen. Bitten Sie die Ortsgruppe um eine Übergabe an jemand anderen, oder treten Sie wieder bei.",
+        "body": "{names} {count, plural, one {fährt} other {fahren}} mit einer Ortsgruppe, in der du nicht mehr Mitglied bist. Deshalb kannst du gerade keine Fahrten anfragen. Bitte die Ortsgruppe um eine Übergabe an jemand anderen, oder tritt wieder bei.",
         "cta": "Zur Startseite"
       },
       "empty": {
-        "title": "Für wen möchten Sie buchen?",
-        "body": "Fügen Sie die Person hinzu, die mitfährt – sich selbst oder jemanden, um den Sie sich kümmern – und fragen Sie dann eine Fahrt an.",
+        "title": "Für wen möchtest du buchen?",
+        "body": "Füge die Person hinzu, die mitfährt – dich selbst oder jemanden, um den du dich kümmerst – und frage dann eine Fahrt an.",
         "cta": "Fahrgast hinzufügen"
       },
       "steps": {
@@ -3025,8 +3025,8 @@
           "body": "Eine Ausfahrt an der frischen Luft oder eine Fahrt zu einem bestimmten Ziel."
         },
         "when": {
-          "title": "Wann passt es Ihnen?",
-          "body": "Wählen Sie einen Tag und ein Zeitfenster. {chapter} bestätigt die genaue Uhrzeit."
+          "title": "Wann passt es dir?",
+          "body": "Wähle einen Tag und ein Zeitfenster. {chapter} bestätigt die genaue Uhrzeit."
         },
         "note": {
           "title": "Sonst noch etwas?",
@@ -3034,12 +3034,12 @@
         },
         "review": {
           "title": "Bereit zum Senden?",
-          "body": "Prüfen Sie die Angaben. Gebucht ist erst, wenn {chapter} bestätigt.",
-          "bodyAuto": "Prüfen Sie die Angaben. Ist zu der Zeit eine Rikscha frei, wird die Fahrt sofort gebucht."
+          "body": "Prüfe die Angaben. Gebucht ist erst, wenn {chapter} bestätigt.",
+          "bodyAuto": "Prüfe die Angaben. Ist zu der Zeit eine Rikscha frei, wird die Fahrt sofort gebucht."
         }
       },
       "who": {
-        "stranded": "Für {names} können Sie gerade keine Fahrten anfragen, weil Sie nicht mehr Mitglied der zugehörigen Ortsgruppe sind."
+        "stranded": "Für {names} kannst du gerade keine Fahrten anfragen, weil du nicht mehr Mitglied der zugehörigen Ortsgruppe bist."
       },
       "models": {
         "pleasure": "Eine Ausfahrt",
@@ -3059,7 +3059,7 @@
         "elsewhereBody": "Nach einer Adresse suchen",
         "searchLabel": "Adresse",
         "searchHint": "Straße, Ort oder Gebäude",
-        "searchFailed": "Diese Adresse wurde nicht gefunden. Versuchen Sie eine andere.",
+        "searchFailed": "Diese Adresse wurde nicht gefunden. Versuche eine andere.",
         "previous": "Schon einmal dort gewesen",
         "roundTrip": "Und wieder zurück",
         "roundTripHint": "Die Ortsgruppe bringt alle nach dem Besuch wieder nach Hause.",
@@ -3075,13 +3075,13 @@
         },
         "windows": "Zeiten am {date}",
         "confirm": "Das sind Zeitfenster, keine Termine – die Ortsgruppe bestätigt die genaue Uhrzeit.",
-        "pickDay": "Wählen Sie einen Tag, um die Zeiten zu sehen.",
+        "pickDay": "Wähle einen Tag, um die Zeiten zu sehen.",
         "dayLabel": "Tag",
-        "closedDate": "{chapter} fährt am {date} nicht – bitte wählen Sie einen anderen Tag.",
-        "closedWeekday": "{chapter} fährt {weekday, select, 1 {montags} 2 {dienstags} 3 {mittwochs} 4 {donnerstags} 5 {freitags} 6 {samstags} other {sonntags}} nicht – bitte wählen Sie einen anderen Tag.",
-        "noTimesLeft": "Am {date} sind keine Zeiten mehr frei – bitte wählen Sie einen anderen Tag.",
-        "outsideRange": "Anfragen sind vom {first} bis zum {last} möglich – bitte wählen Sie einen Tag dazwischen.",
-        "none": "Gerade sind keine Tage für Anfragen offen. Fragen Sie direkt bei der Ortsgruppe nach."
+        "closedDate": "{chapter} fährt am {date} nicht – bitte wähle einen anderen Tag.",
+        "closedWeekday": "{chapter} fährt {weekday, select, 1 {montags} 2 {dienstags} 3 {mittwochs} 4 {donnerstags} 5 {freitags} 6 {samstags} other {sonntags}} nicht – bitte wähle einen anderen Tag.",
+        "noTimesLeft": "Am {date} sind keine Zeiten mehr frei – bitte wähle einen anderen Tag.",
+        "outsideRange": "Anfragen sind vom {first} bis zum {last} möglich – bitte wähle einen Tag dazwischen.",
+        "none": "Gerade sind keine Tage für Anfragen offen. Frag direkt bei der Ortsgruppe nach."
       },
       "note": {
         "label": "Nachricht an die Ortsgruppe (optional)",
@@ -3094,8 +3094,8 @@
         "note": "Nachricht",
         "noNote": "Keine Nachricht",
         "change": "Ändern",
-        "waiting": "Noch ist nichts gebucht. {chapter} sieht sich Ihre Anfrage an und bestätigt die genaue Uhrzeit – Sie bekommen in jedem Fall Bescheid.",
-        "waitingAuto": "Ist zu der Zeit eine Rikscha frei, bucht {chapter} die Fahrt sofort und Sie bekommen die Bestätigung. Sonst sieht sich {chapter} Ihre Anfrage an und meldet sich bei Ihnen."
+        "waiting": "Noch ist nichts gebucht. {chapter} sieht sich deine Anfrage an und bestätigt die genaue Uhrzeit – du bekommst in jedem Fall Bescheid.",
+        "waitingAuto": "Ist zu der Zeit eine Rikscha frei, bucht {chapter} die Fahrt sofort und du bekommst die Bestätigung. Sonst sieht sich {chapter} deine Anfrage an und meldet sich bei dir."
       },
       "page": {
         "title": "Fahrtanfrage",
@@ -3109,70 +3109,70 @@
           "closed": "Geschlossen"
         },
         "bodies": {
-          "pending": "{chapter} hat Ihre Anfrage und bestätigt die genaue Uhrzeit. Sie bekommen eine Nachricht.",
-          "scheduled": "{chapter} hat die Fahrt gebucht. Sie finden sie bei Ihren Fahrten.",
-          "scheduledGone": "{chapter} hatte für diese Anfrage eine Fahrt gebucht, die inzwischen abgesagt wurde. Fragen Sie bei der Ortsgruppe nach einem anderen Tag.",
-          "declined": "{chapter} kann diese Fahrt leider nicht möglich machen. Fragen Sie gern einen anderen Tag an.",
-          "withdrawn": "Sie haben diese Anfrage zurückgezogen.",
-          "lapsed": "{chapter} ist vor dem gewünschten Termin nicht mehr dazu gekommen, Ihre Anfrage zu beantworten. Fragen Sie gern noch einmal an.",
-          "closed": "Diese Anfrage wurde geschlossen, weil ein Fahrgast, für den sie gedacht war, nicht mehr auf Ihrer Liste steht. Fragen Sie gern neu an."
+          "pending": "{chapter} hat deine Anfrage und bestätigt die genaue Uhrzeit. Du bekommst eine Nachricht.",
+          "scheduled": "{chapter} hat die Fahrt gebucht. Du findest sie bei deinen Fahrten.",
+          "scheduledGone": "{chapter} hatte für diese Anfrage eine Fahrt gebucht, die inzwischen abgesagt wurde. Frag bei der Ortsgruppe nach einem anderen Tag.",
+          "declined": "{chapter} kann diese Fahrt leider nicht möglich machen. Frag gern einen anderen Tag an.",
+          "withdrawn": "Du hast diese Anfrage zurückgezogen.",
+          "lapsed": "{chapter} ist vor dem gewünschten Termin nicht mehr dazu gekommen, deine Anfrage zu beantworten. Frag gern noch einmal an.",
+          "closed": "Diese Anfrage wurde geschlossen, weil ein Fahrgast, für den sie gedacht war, nicht mehr auf deiner Liste steht. Frag gern neu an."
         },
         "decisionNote": "Eine Nachricht von {chapter}",
         "riders": "Fahrgäste",
         "ride": "Fahrt",
         "when": "Angefragt für",
-        "note": "Ihre Nachricht",
+        "note": "Deine Nachricht",
         "seeRide": "Fahrt ansehen",
         "change": "Anfrage ändern",
         "askAgain": "Andere Fahrt anfragen",
         "pickupBetween": "Abholung zwischen {from} und {to}",
         "wayBack": "Rückweg",
-        "wayBackHint": "{chapter} legt die Uhrzeit fest, wenn Ihre Fahrt bestätigt wird.",
+        "wayBackHint": "{chapter} legt die Uhrzeit fest, wenn deine Fahrt bestätigt wird.",
         "cancel": {
           "label": "Anfrage zurückziehen",
           "title": "Anfrage zurückziehen?",
-          "body": "Die Ortsgruppe plant sie dann nicht weiter. Sie können jederzeit neu anfragen.",
+          "body": "Die Ortsgruppe plant sie dann nicht weiter. Du kannst jederzeit neu anfragen.",
           "confirm": "Zurückziehen",
           "cancel": "Behalten",
           "done": "Anfrage zurückgezogen"
         }
       },
       "errors": {
-        "beyondHorizon": "So weit im Voraus nimmt die Ortsgruppe keine Anfragen an. Wählen Sie einen früheren Tag.",
-        "closedDate": "An diesem Tag ist die Ortsgruppe geschlossen. Wählen Sie einen anderen.",
-        "leadTime": "Das ist zu kurzfristig für die Planung. Wählen Sie einen späteren Zeitpunkt.",
-        "outsideHours": "Zu dieser Zeit fährt die Ortsgruppe nicht. Wählen Sie eine der angezeigten Zeiten.",
-        "notChapterMember": "Sie sind nicht mehr Mitglied dieser Ortsgruppe.",
-        "riderNotInChapter": "Diese Fahrgäste fahren mit verschiedenen Ortsgruppen. Fragen Sie für jeden einzeln an.",
+        "beyondHorizon": "So weit im Voraus nimmt die Ortsgruppe keine Anfragen an. Wähle einen früheren Tag.",
+        "closedDate": "An diesem Tag ist die Ortsgruppe geschlossen. Wähle einen anderen.",
+        "leadTime": "Das ist zu kurzfristig für die Planung. Wähle einen späteren Zeitpunkt.",
+        "outsideHours": "Zu dieser Zeit fährt die Ortsgruppe nicht. Wähle eine der angezeigten Zeiten.",
+        "notChapterMember": "Du bist nicht mehr Mitglied dieser Ortsgruppe.",
+        "riderNotInChapter": "Diese Fahrgäste fahren mit verschiedenen Ortsgruppen. Frag für jeden einzeln an.",
         "tooManyRiders": "Das sind mehr Fahrgäste, als auf eine Rikscha passen.",
         "unknownChapter": "Diese Ortsgruppe ist nicht verfügbar.",
-        "unknownPassenger": "Ein Fahrgast steht nicht mehr auf Ihrer Liste. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+        "unknownPassenger": "Ein Fahrgast steht nicht mehr auf deiner Liste. Lade die Seite neu und versuche es noch einmal.",
         "unknownRequest": "Diese Anfrage gibt es nicht mehr.",
         "requestNotPending": "Die Ortsgruppe hat über diese Anfrage bereits entschieden.",
-        "rateLimited": "Das waren viele Anfragen hintereinander. Bitte warten Sie kurz und versuchen Sie es erneut.",
-        "alreadyRequested": "Für diesen Fahrgast wartet zu dieser Zeit schon eine Anfrage. Warten Sie die Antwort der Ortsgruppe ab oder ziehen Sie die Anfrage zuerst zurück.",
+        "rateLimited": "Das waren viele Anfragen hintereinander. Bitte warte kurz und versuche es erneut.",
+        "alreadyRequested": "Für diesen Fahrgast wartet zu dieser Zeit schon eine Anfrage. Warte die Antwort der Ortsgruppe ab oder zieh die Anfrage zuerst zurück.",
         "riderBooked": "Dieser Fahrgast ist zu dieser Zeit schon für eine Fahrt gebucht.",
-        "tooManyRequests": "Sie haben schon mehrere offene Anfragen. Sobald die Ortsgruppe geantwortet hat, können Sie neu anfragen."
+        "tooManyRequests": "Du hast schon mehrere offene Anfragen. Sobald die Ortsgruppe geantwortet hat, kannst du neu anfragen."
       },
       "booked": "Bei {chapter} gebucht",
       "noDays": {
         "title": "Gerade keine Tage frei für Anfragen",
-        "body": "{chapter} nimmt für die nächsten Wochen gerade keine Fahrtanfragen an. Schreiben Sie der Ortsgruppe, sie findet einen Weg.",
+        "body": "{chapter} nimmt für die nächsten Wochen gerade keine Fahrtanfragen an. Schreib der Ortsgruppe, sie findet einen Weg.",
         "subject": "Eine Fahrt mit Cycling Without Age"
       },
       "reschedule": {
-        "eyebrow": "Ihre Ausfahrt am {date} ändern",
-        "done": "Ihre neue Zeit liegt bei {chapter}. Die alte Ausfahrt ist abgesagt.",
-        "doneKept": "Ihre neue Zeit liegt bei {chapter}. Bitte sagen Sie die alte Ausfahrt auf ihrer Seite ab.",
+        "eyebrow": "Deine Ausfahrt am {date} ändern",
+        "done": "Deine neue Zeit liegt bei {chapter}. Die alte Ausfahrt ist abgesagt.",
+        "doneKept": "Deine neue Zeit liegt bei {chapter}. Bitte sag die alte Ausfahrt auf ihrer Seite ab.",
         "errors": {
           "rideClosed": "Diese Ausfahrt lässt sich nicht mehr ändern.",
           "unknownRide": "Diese Ausfahrt ist nicht mehr verfügbar."
         }
       },
       "change": {
-        "eyebrow": "Ihre Anfrage für {date} ändern",
-        "done": "Ihre geänderte Anfrage liegt bei {chapter}. Die alte ist zurückgezogen.",
-        "doneKept": "Ihre geänderte Anfrage liegt bei {chapter}, die alte ist aber noch offen. Bitte ziehen Sie sie auf ihrer Seite zurück.",
+        "eyebrow": "Deine Anfrage für {date} ändern",
+        "done": "Deine geänderte Anfrage liegt bei {chapter}. Die alte ist zurückgezogen.",
+        "doneKept": "Deine geänderte Anfrage liegt bei {chapter}, die alte ist aber noch offen. Bitte zieh sie auf ihrer Seite zurück.",
         "errors": {
           "requestNotPending": "Diese Anfrage lässt sich nicht mehr ändern."
         }
@@ -3185,9 +3185,9 @@
       "failed": "Das hat nicht geklappt — versuch es noch einmal. Deinen Passkey kannst du auch im Browser anlegen.",
       "title": "Admins melden sich mit einem Passkey an"
     },
-    "body": "Ihr Gerät erkennt Sie wieder — kein Passwort zum Merken.",
+    "body": "Dein Gerät erkennt dich wieder — kein Passwort zum Merken.",
     "create": "Passkey einrichten",
-    "failed": "Das hat nicht geklappt. Sie können einen Passkey später im Konto anlegen.",
+    "failed": "Das hat nicht geklappt. Du kannst einen Passkey später im Konto anlegen.",
     "nameLabel": "Passkey benennen (optional)",
     "namePlaceholder": "Arbeitslaptop",
     "skip": "Jetzt nicht",
@@ -3435,11 +3435,11 @@
   },
   "profile": {
     "birthDate": "Geburtstag",
-    "body": "Ihre Ortsgruppe braucht das, um eine Ausfahrt zu planen. Mehr vorerst nicht.",
+    "body": "Deine Ortsgruppe braucht das, um eine Ausfahrt zu planen. Mehr vorerst nicht.",
     "errors": {
-      "birthDate": "Der Geburtstag sieht nicht richtig aus. Prüfen Sie das Jahr.",
-      "generic": "Das konnten wir nicht speichern. Versuchen Sie es erneut.",
-      "incomplete": "Füllen Sie alle Felder aus, um fortzufahren."
+      "birthDate": "Der Geburtstag sieht nicht richtig aus. Prüfe das Jahr.",
+      "generic": "Das konnten wir nicht speichern. Versuch es erneut.",
+      "incomplete": "Fülle alle Felder aus, um fortzufahren."
     },
     "firstName": "Vorname",
     "gender": "Geschlecht",
@@ -3449,13 +3449,13 @@
       "other": "Divers"
     },
     "lastName": "Nachname",
-    "title": "Ein wenig über Sie",
+    "title": "Ein wenig über dich",
     "titlePilot": "Ein wenig über dich"
   },
   "riders": {
     "title": "Wer fährt mit?",
-    "body": "Fügen Sie alle hinzu, für die Sie Fahrten buchen. Die Profile können Sie später ausfüllen.",
-    "you": "Über Sie",
+    "body": "Füge alle hinzu, für die du Fahrten buchst. Die Profile kannst du später ausfüllen.",
+    "you": "Über dich",
     "rider": "Person {number}",
     "remove": "Entfernen",
     "add": "Weitere Person hinzufügen",
@@ -3468,22 +3468,22 @@
     "address": {
       "label": "Adresse",
       "placeholder": "Straße und Hausnummer",
-      "hint": "Tippen Sie los und wählen Sie die Adresse aus der Liste.",
+      "hint": "Tippe los und wähle die Adresse aus der Liste.",
       "searching": "Suche…",
       "noResults": "Keine passende Adresse."
     },
     "submit": "{count, plural, one {Weiter mit 1 Person} other {Weiter mit # Personen}}",
     "added": "{name} wurde hinzugefügt.",
     "errors": {
-      "birthDate": "Das Geburtsdatum sieht nicht richtig aus. Prüfen Sie das Jahr.",
-      "generic": "Das konnten wir nicht speichern. Versuchen Sie es noch einmal.",
-      "incomplete": "Füllen Sie alle Felder aus, um fortzufahren.",
-      "passengerChapterMismatch": "Alle, für die Sie buchen, fahren mit derselben Ortsgruppe.",
-      "tooManyRiders": "Sie können bis zu 10 Personen betreuen.",
-      "notChapterMember": "Treten Sie zuerst einer Ortsgruppe als Fahrgast bei."
+      "birthDate": "Das Geburtsdatum sieht nicht richtig aus. Prüfe das Jahr.",
+      "generic": "Das konnten wir nicht speichern. Versuch es noch einmal.",
+      "incomplete": "Fülle alle Felder aus, um fortzufahren.",
+      "passengerChapterMismatch": "Alle, für die du buchst, fahren mit derselben Ortsgruppe.",
+      "tooManyRiders": "Du kannst bis zu 10 Personen betreuen.",
+      "notChapterMember": "Tritt zuerst einer Ortsgruppe als Fahrgast bei."
     },
     "relationship": {
-      "label": "Ihre Beziehung zu der Person",
+      "label": "Deine Beziehung zu der Person",
       "options": {
         "carer": "Pflegeperson",
         "child": "Sohn oder Tochter",
@@ -3493,7 +3493,7 @@
         "relative": "Andere Angehörige"
       }
     },
-    "drawerBody": "Die Person fährt mit derselben Ortsgruppe wie Sie. Das Profil können Sie danach ausfüllen.",
+    "drawerBody": "Die Person fährt mit derselben Ortsgruppe wie du. Das Profil kannst du danach ausfüllen.",
     "save": "Person hinzufügen",
     "edit": "Bearbeiten",
     "done": "Fertig",
@@ -3916,56 +3916,56 @@
     "code": {
       "change": "Andere E-Mail-Adresse oder Nummer verwenden",
       "errors": {
-        "generic": "Da ist etwas schiefgelaufen. Versuchen Sie es erneut.",
-        "invalid": "Dieser Code stimmt nicht. Prüfen Sie ihn und versuchen Sie es erneut.",
-        "rateLimited": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut."
+        "generic": "Da ist etwas schiefgelaufen. Versuch es erneut.",
+        "invalid": "Dieser Code stimmt nicht. Prüfe ihn und versuche es erneut.",
+        "rateLimited": "Zu viele Versuche. Versuch es in einer Minute erneut."
       },
       "label": "6-stelliger Code",
       "resend": "Neuen Code senden",
-      "resendWait": "Gleich können Sie einen neuen Code anfordern.",
+      "resendWait": "Gleich kannst du einen neuen Code anfordern.",
       "resent": "Neuer Code gesendet.",
       "sentToEmail": "Wir haben einen 6-stelligen Code an {identifier} geschickt.",
       "sentToPhone": "Wir haben eine SMS mit einem 6-stelligen Code an {identifier} geschickt.",
-      "title": "Geben Sie Ihren Code ein"
+      "title": "Gib deinen Code ein"
     },
     "country": {
       "noResults": "Kein Land passt dazu.",
       "searchLabel": "Nach einem Land suchen",
       "searchPlaceholder": "Ländername",
       "selected": "{country}, {dialCode}",
-      "title": "Woher stammt Ihre Telefonnummer?"
+      "title": "Woher stammt deine Telefonnummer?"
     },
     "identifier": {
       "apple": "Mit Apple fortfahren",
-      "appleFailed": "Die Anmeldung mit Apple hat nicht geklappt. Versuchen Sie es erneut oder nutzen Sie Ihre E-Mail-Adresse.",
+      "appleFailed": "Die Anmeldung mit Apple hat nicht geklappt. Versuch es erneut oder nutze deine E-Mail-Adresse.",
       "changeCountry": "Ländervorwahl ändern",
       "errors": {
-        "empty": "Geben Sie eine E-Mail-Adresse oder eine Telefonnummer ein.",
-        "generic": "Da ist etwas schiefgelaufen. Versuchen Sie es erneut.",
-        "invalidEmail": "Diese E-Mail-Adresse sieht nicht richtig aus. Prüfen Sie sie auf Tippfehler.",
-        "invalidPhone": "Diese Nummer wirkt für {country} unvollständig. Prüfen Sie die Ziffern.",
-        "rateLimited": "Zu viele Versuche. Versuchen Sie es in einer Minute erneut."
+        "empty": "Gib eine E-Mail-Adresse oder eine Telefonnummer ein.",
+        "generic": "Da ist etwas schiefgelaufen. Versuch es erneut.",
+        "invalidEmail": "Diese E-Mail-Adresse sieht nicht richtig aus. Prüfe sie auf Tippfehler.",
+        "invalidPhone": "Diese Nummer wirkt für {country} unvollständig. Prüfe die Ziffern.",
+        "rateLimited": "Zu viele Versuche. Versuch es in einer Minute erneut."
       },
       "google": "Weiter mit Google",
       "label": "E-Mail-Adresse oder Telefonnummer",
       "passkey": "Passkey verwenden",
       "placeholder": "sie@beispiel.de",
       "separator": "oder",
-      "title": "Wie lautet Ihre E-Mail-Adresse oder Telefonnummer?"
+      "title": "Wie lautet deine E-Mail-Adresse oder Telefonnummer?"
     },
     "role": {
       "passenger": {
-        "body": "Sie sitzen vorne und genießen den Wind in den Haaren.",
+        "body": "Du sitzt vorne und genießt den Wind in den Haaren.",
         "title": "Ich möchte Passagier werden"
       },
       "pilot": {
         "body": "Du trittst in die Pedale und nimmst Passagiere mit auf eine Fahrt.",
         "title": "Ich möchte Pilot werden"
       },
-      "title": "Wie möchten Sie mitmachen?",
+      "title": "Wie möchtest du mitmachen?",
       "caretaker": {
         "title": "Ich buche für jemand anderen",
-        "body": "Jemand, um den Sie sich kümmern, fährt mit — Sie planen die Fahrten."
+        "body": "Jemand, um den du dich kümmerst, fährt mit — du planst die Fahrten."
       }
     }
   },
@@ -3980,25 +3980,25 @@
         "headline": "Jeder hat ein Recht auf Wind in den Haaren."
       },
       "2": {
-        "body": "Ortsgruppen in Europa, Nordamerika, Australien und Japan — mit großer Wahrscheinlichkeit auch bei Ihnen.",
-        "headline": "Finden Sie Ihre Ortsgruppe."
+        "body": "Ortsgruppen in Europa, Nordamerika, Australien und Japan — mit großer Wahrscheinlichkeit auch bei dir.",
+        "headline": "Finde deine Ortsgruppe."
       }
     },
-    "subtitle": "Melden Sie sich an, um eine Fahrt zu buchen oder selbst in die Pedale zu treten. Oder sehen Sie sich erst einmal um.",
-    "title": "Kommen Sie mit.",
+    "subtitle": "Melde dich an, um eine Fahrt zu buchen oder selbst in die Pedale zu treten. Oder sieh dich erst einmal um.",
+    "title": "Komm mit.",
     "unmute": "Ton einschalten",
     "mute": "Ton ausschalten"
   },
   "personProfile": {
     "title": "Profil",
-    "yourProfile": "Ihr Profil",
+    "yourProfile": "Dein Profil",
     "viewProfile": "Profil ansehen",
     "back": "Zurück",
     "age": "{age, plural, one {# Jahr} other {# Jahre}}",
     "showAge": "Alter zeigen",
     "showAgeHint": "Zu sehen ist nur das Alter, nie der Geburtstag.",
     "visibility": "Dieses Profil sehen die Pilot:innen und Admins der Ortsgruppe. Andere Fahrgäste nie.",
-    "onBehalf": "Sie füllen das für {name} aus. Schreiben Sie es so, wie {name} es sagen würde.",
+    "onBehalf": "Du füllst das für {name} aus. Schreib es so, wie {name} es sagen würde.",
     "nothingYet": "{name} hat noch nichts geteilt.",
     "bio": {
       "label": "Über mich",
@@ -4096,11 +4096,11 @@
       "confirm": "Dieses Foto verwenden",
       "cancel": "Abbrechen",
       "zoom": "Zoom",
-      "agreeTitle": "Bevor Sie ein Foto von {name} hinzufügen",
+      "agreeTitle": "Bevor du ein Foto von {name} hinzufügst",
       "agreeAction": "{name} ist einverstanden, Foto wählen"
     },
     "managed": {
-      "title": "Personen, die Sie betreuen",
+      "title": "Personen, die du betreust",
       "open": "Profil öffnen",
       "details": "Angaben",
       "pickup": "Abholung",
@@ -4108,15 +4108,15 @@
         "open": "{name} entfernen",
         "title": "{name} entfernen?",
         "body": "Profil und anstehende Buchungen gehen mit. Bereits gefahrene Ausfahrten bleiben im Protokoll, aber ohne diese Person.",
-        "label": "Geben Sie {word} zur Bestätigung ein",
+        "label": "Gib {word} zur Bestätigung ein",
         "word": "REMOVE",
         "submit": "Entfernen",
         "done": "{name} wurde entfernt.",
         "errors": {
-          "generic": "Das hat nicht geklappt. Bitte versuchen Sie es noch einmal."
+          "generic": "Das hat nicht geklappt. Bitte versuche es noch einmal."
         }
       },
-      "body": "Alle, für die Sie Fahrten buchen. Öffnen Sie eine Person, um ihr Profil auszufüllen oder ihre Angaben zu ändern.",
+      "body": "Alle, für die du Fahrten buchst. Öffne eine Person, um ihr Profil auszufüllen oder ihre Angaben zu ändern.",
       "count": "{count, plural, one {# Person} other {# Personen}}"
     },
     "errors": {
@@ -4149,7 +4149,7 @@
       "inPersonTraining": "Nimm an der Präsenzschulung teil",
       "firstRide": "Erste Fahrt mit einem Captain"
     },
-    "aboutYou": "Über Sie, damit Piloten wissen, wer bucht.",
+    "aboutYou": "Über dich, damit Piloten wissen, wer bucht.",
     "hints": {
       "training": "Kurze Videos und ein Quiz, direkt in der App.",
       "inPersonTraining": "Deine Ortsgruppe bestätigt sie, sobald du dabei warst.",
@@ -4176,18 +4176,18 @@
   },
   "care": {
     "title": "Sich um {rider} kümmern?",
-    "body": "{requester} von {chapter} möchte, dass Sie Fahrten für {rider} buchen. Bis Sie antworten, ändert sich nichts.",
+    "body": "{requester} von {chapter} möchte, dass du Fahrten für {rider} buchst. Bis du antwortest, ändert sich nichts.",
     "accept": "Ja, ich kümmere mich um {rider}",
     "decline": "Nein, danke",
-    "acceptedTitle": "Sie kümmern sich um {rider}",
-    "acceptedBody": "Sie können jetzt Fahrten für {rider} buchen und das Profil ausfüllen.",
-    "declinedTitle": "Sie haben abgelehnt",
+    "acceptedTitle": "Du kümmerst dich um {rider}",
+    "acceptedBody": "Du kannst jetzt Fahrten für {rider} buchen und das Profil ausfüllen.",
+    "declinedTitle": "Du hast abgelehnt",
     "declinedBody": "{rider} wurde nicht hinzugefügt. Die Ortsgruppe weiß Bescheid und kann jemand anderen fragen.",
-    "open": "Personen öffnen, die Sie betreuen",
+    "open": "Personen öffnen, die du betreust",
     "errors": {
-      "passengerChapterMismatch": "Sie betreuen schon Personen in einer anderen Ortsgruppe, deshalb kann {rider} hier nicht hinzugefügt werden.",
-      "tooManyRiders": "Sie können bis zu 10 Personen betreuen.",
-      "generic": "Das hat nicht geklappt. Versuchen Sie es noch einmal."
+      "passengerChapterMismatch": "Du betreust schon Personen in einer anderen Ortsgruppe, deshalb kann {rider} hier nicht hinzugefügt werden.",
+      "tooManyRiders": "Du kannst bis zu 10 Personen betreuen.",
+      "generic": "Das hat nicht geklappt. Versuch es noch einmal."
     }
   },
   "training": {
