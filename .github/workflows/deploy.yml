@@ -193,6 +193,8 @@ jobs:
     name: Build and push the translate image
     runs-on: ubuntu-latest
     continue-on-error: true
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
     env:
       TRANSLATE_URL: https://translate.cwa.codingforchange.com
       # Not secret (it is in the browser bundle of this build): the numeric id of the Tolgee
@@ -226,6 +228,7 @@ jobs:
       # nothing. Its own image name, so the registry prune of production's pushes never
       # removes the image it runs.
       - name: Build and push the image
+        id: push
         run: |
           docker buildx build \
             --cache-from type=gha,scope=cwa-main \
@@ -241,10 +244,14 @@ jobs:
             -t "$REGISTRY/cwa-translate:${{ github.sha }}" \
             --push \
             .
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
 
   deploy-translate:
     name: Deploy the translate sandbox
     needs: build-translate
+    # build-translate may fail without failing the run (continue-on-error), which also lets
+    # this job start: only deploy an image that was pushed
+    if: needs.build-translate.outputs.pushed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     continue-on-error: true
