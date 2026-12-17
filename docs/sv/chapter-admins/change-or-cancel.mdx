@@ -1,0 +1,49 @@
+---
+title: "Ändra eller ställ in en tur"
+description: "Redigera en tur, ställ in den med en orsak eller radera den för att frigöra tiden."
+audience: ["chapter-admin", "country-admin", "superadmin"]
+public: true
+mode: "wide"
+---
+
+Planer ändras. Du redigerar en tur på dess sida, ställer in den när den inte kan bli av och raderar en inställd tur om du behöver tiden.
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl border border-gray-200 dark:border-gray-800" src="/videos/admin-cancel-ride.mp4" />
+
+## Ändra en tur
+
+Klicka på turen i kalendern. På dess sida klickar du på ett fält och ändrar det: datum, start, längd, plats, rickshaws, passagerare, piloter eller **Meddelande till piloterna**. Varje ändring sparas direkt, och meddelandet som dyker upp har **Ångra**. Se [Jobba snabbare i adminvyn](/sv/chapter-admins/working-faster).
+
+## Ställ in en tur
+
+1. Öppna turen och klicka på **Ställ in turen** längst till höger i sidhuvudet.
+2. Välj en orsak under **Varför ställs den in?**: **Väder**, **Passageraren ställde in**, **Vårdboende eller verksamhet**, **Ingen pilot tillgänglig**, **Problem med rickshawn**, **Inga passagerare** eller **Något annat**.
+3. Lägg till en **Anteckning**, till exempel ”Åskväder väntas”.
+4. På en tur och retur kryssar du i **Ställ även in vägen tillbaka** om den också ställs in.
+5. Klicka på **Ställ in turen**.
+
+Turen står kvar i kalendern, överstruken. Dess rickshaws är lediga för andra turer igen. Orsakerna visas under **Inställda utfärder** i [Rapporter](/sv/chapter-admins/reports).
+
+<Note>
+Alla på turen får besked: passagerare, piloter och de andra admins. En inställd tur går alltid ut via mejl också.
+</Note>
+
+## Radera en inställd tur
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl border border-gray-200 dark:border-gray-800" src="/videos/admin-delete-ride.mp4" />
+
+1. Öppna den inställda turen och klicka på **Radera turen** i sidhuvudet.
+2. Läs den röda rutan. Den listar vad som försvinner med turen, till exempel ”1 passagerarbokning”.
+3. Skriv ordet som visas, till exempel `DELETE-17-10-2026`.
+4. Klicka på **Radera turen**.
+
+Turen är borta från kalendern och från alla rapporter. Passagerare, piloter och rickshaws finns kvar.
+
+<Warning>
+En raderad tur går inte att få tillbaka. På en tur och retur ställer du först in den andra sträckan. Det går inte att radera så länge den fortfarande blir av.
+</Warning>
+
+## Bra att veta
+
+- Bara en inställd tur kan raderas.
+- En inställd tur går inte att ändra längre. Bara dess **Historik** tar fortfarande emot kommentarer.

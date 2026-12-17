@@ -1,0 +1,50 @@
+---
+title: "Jobba snabbare i adminvyn"
+description: "Kommandofältet, kortkommandon, redigering direkt på sidan och paneler."
+audience: ["chapter-admin", "country-admin", "superadmin"]
+public: true
+mode: "wide"
+---
+
+Det mesta adminarbetet kräver bara några få tangenter. Här ser du hur du hittar vad som helst, redigerar direkt på sidan och ångrar ett misstag.
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl border border-gray-200 dark:border-gray-800" src="/videos/admin-command-bar.mp4" />
+
+## Hitta vad som helst med ⌘K
+
+1. Tryck på **⌘K** på en Mac, eller **Ctrl+K** i Windows. Längst ner i sidofältet står en påminnelse: **⌘ K för allt**.
+2. Skriv det du letar efter, till exempel ”rickshaw”.
+3. Välj en rad med musen, eller med ↑, ↓ och Enter.
+
+Listan har **Skapa** (till exempel **Planera en tur**, **Lägg till en rickshaw**, **Gå med i en rickshawpool**), **Gå till** för varje sida, **Perspektiv** och **Konto**. Vardagsord fungerar också: ”cykel”, ”skada”, ”garage” eller ”åtkomstkod” hittar rätt sida. Esc eller ⌘K en gång till stänger listan.
+
+**⌘B** (Ctrl+B) visar eller döljer sidofältet.
+
+## Redigera direkt på sidan
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl border border-gray-200 dark:border-gray-800" src="/videos/admin-inline-edit-undo.mp4" />
+
+På en detaljsida, till exempel för en tur, en rickshaw eller en plats, ändrar du ett fält precis där det står.
+
+1. Klicka på fältet eller på dess penna.
+2. Skriv ändringen.
+3. Tryck på Enter, eller klicka någon annanstans. I en längre textruta trycker du på **⌘↵** (Ctrl+Enter).
+
+Ändringen sparas direkt. Sidhuvudet visar **Sparar** och sedan **Sparat**. Ett meddelande säger **Sparat.** och har knappen **Ångra**. Klicka på **Ångra**, så ser du **Återställt.** Tryck på Esc medan du skriver för att kasta ändringen.
+
+## Paneler
+
+Nya saker öppnas i en panel till höger, och på mobilen nerifrån.
+
+- **⌘↵** (Ctrl+Enter) skickar formuläret, till exempel **Planera turen ⌘↵**.
+- Varje panel har sin egen länk, till exempel `/admin/rides?new=1`. Spara den som bokmärke, eller skicka den till en annan admin.
+- Esc eller att stänga panelen kastar det du har skrivit. Inget sparas som utkast.
+
+<Warning>
+När du raderar något för gott får du skriva ett ord, till exempel `DELETE-17-10-2026` för en tur eller `DELETE-FOHN` för rickshawn Föhn. Stora eller små bokstäver spelar ingen roll. Den röda rutan ovanför listar vad som försvinner samtidigt.
+</Warning>
+
+## Bra att veta
+
+- Avsnitten till höger på en detaljsida fälls ihop med pilen bredvid rubriken.
+- Historiken på en detaljsida visar varje ändring, även en ångrad.
