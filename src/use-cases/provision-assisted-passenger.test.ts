@@ -15,6 +15,7 @@ jest.mock("@/features/membership", () => ({
 jest.mock("@/features/passengers", () => ({
   passengers: {
     addPassenger: jest.fn(),
+    addChapterResident: jest.fn(),
     requestCare: jest.fn(),
     announceCareInvite: jest.fn(),
   },
@@ -28,6 +29,7 @@ const findByContact = accounts.findUserIdByContact as jest.Mock;
 const provision = accounts.provisionUserStrict as jest.Mock;
 const join = membership.joinAsPassenger as jest.Mock;
 const addPassenger = passengers.addPassenger as jest.Mock;
+const addResident = passengers.addChapterResident as jest.Mock;
 const requestCare = passengers.requestCare as jest.Mock;
 const announce = passengers.announceCareInvite as jest.Mock;
 const setResidence = profile.setResidence as jest.Mock;
@@ -165,5 +167,61 @@ describe("provisionAssistedPassenger", () => {
       }),
     ).rejects.toMatchObject({ code: "alreadyHasAccount" });
     expect(findByContact).not.toHaveBeenCalled();
+  });
+
+  it("lets the admin look after a resident with no contact and no helper, without an account", async () => {
+    await expect(
+      provisionAssistedPassenger({
+        adminUserId: "admin-1",
+        input: {
+          chapterId: CHAPTER,
+          ...rider,
+          pickup: { residence: "careHome" },
+          needs: { needsWheelchairBike: true },
+        },
+      }),
+    ).resolves.toEqual({ userId: "admin-1", outcome: "created" });
+
+    expect(addResident).toHaveBeenCalledWith(
+      {
+        chapterId: CHAPTER,
+        managedByUserId: "admin-1",
+        ...rider,
+        pickup: { residence: "careHome" },
+      },
+      { needsWheelchairBike: true },
+    );
+    expect(provision).not.toHaveBeenCalled();
+    expect(findByContact).not.toHaveBeenCalled();
+    expect(join).not.toHaveBeenCalled();
+    expect(addPassenger).not.toHaveBeenCalled();
+    expect(setResidence).not.toHaveBeenCalled();
+    expect(record).not.toHaveBeenCalled();
+    expect(announce).not.toHaveBeenCalled();
+  });
+
+  it("gives a resident with their own contact an account of their own", async () => {
+    await expect(
+      provisionAssistedPassenger({
+        adminUserId: "admin-1",
+        input: { chapterId: CHAPTER, ...rider, contact: "+4915112345678" },
+      }),
+    ).resolves.toEqual({ userId: "user-new", outcome: "created" });
+
+    expect(provision).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: "Inge Holm",
+        contact: "+4915112345678",
+        createdByUserId: "admin-1",
+      }),
+    );
+    expect(addPassenger).toHaveBeenCalledWith(
+      expect.objectContaining({
+        managedByUserId: "user-new",
+        userId: "user-new",
+      }),
+      undefined,
+    );
+    expect(addResident).not.toHaveBeenCalled();
   });
 });

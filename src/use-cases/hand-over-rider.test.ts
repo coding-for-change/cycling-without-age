@@ -65,10 +65,28 @@ describe("handOverRider", () => {
       "erna",
       "user-daughter",
       ADMIN,
-      { invited: false },
+      { invited: false, chapterAdmin: false },
     );
     expect(profile.markManagesOthers).toHaveBeenCalledWith("user-daughter");
     expect(moved).toMatchObject({ toUserId: "user-daughter", invited: false });
+  });
+
+  it("tells the facade when the new manager is an admin of the rider's chapter", async () => {
+    (membership.getMemberRoles as jest.Mock).mockResolvedValue([
+      "admin",
+      "pilot",
+    ]);
+    await handOverRider({
+      passengerId: "erna",
+      target: { kind: "member", userId: "user-admin-2" },
+      actorUserId: ADMIN,
+    });
+    expect(passengers.handOverRider).toHaveBeenCalledWith(
+      "erna",
+      "user-admin-2",
+      ADMIN,
+      { invited: false, chapterAdmin: true },
+    );
   });
 
   it("takes the rider's open requests along to the new manager", async () => {
@@ -141,7 +159,7 @@ describe("handOverRider", () => {
       "erna",
       "user-new",
       ADMIN,
-      { invited: true },
+      { invited: true, chapterAdmin: false },
     );
     expect(passengers.announceCareInvite).toHaveBeenCalledWith({
       chapterId: MUNICH,
@@ -184,7 +202,7 @@ describe("handOverRider", () => {
       "erna",
       "user-daughter",
       ADMIN,
-      { invited: false },
+      { invited: false, chapterAdmin: false },
     );
     expect(accounts.provisionUserStrict).not.toHaveBeenCalled();
     expect(membership.joinAsPassenger).not.toHaveBeenCalled();
