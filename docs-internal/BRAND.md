@@ -149,7 +149,8 @@ Abstractions ("happy", "many", "beautiful") are the don't-column in every exampl
 The five guiding principles behind the copy (p. 4): Generosity, Slowness, Storytelling,
 Relationships, Without Age.
 
-German copy: Sie-form for passengers, du-form for volunteers. Danish: informal.
+Every language addresses everyone informally: German du, Danish du, Swedish du, Dutch je,
+Croatian ti. Passengers, pilots and admins alike.
 
 - Name: **Cycling Without Age** (chapter naming: "Cycling Without Age +[city/country]", p. 12).
 - Slogan: **"The right to wind in your hair"** / de "Recht auf Wind im Haar" /

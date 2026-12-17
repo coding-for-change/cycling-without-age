@@ -228,6 +228,7 @@ one Tolgee namespace per folder — `app` (UI), `email` (mail, push, inbox, cale
 truth; Tolgee Cloud is where people edit, synced with `npm run i18n:push` / `i18n:pull`.
 Production never calls Tolgee.
 
+- **Languages**: `en`, `da`, `de`, `sv`, `nl`, `hr` (`locales` in `src/lib/i18n/locales.ts`).
 - **Locale**: `getLocale()` in `src/lib/i18n` — `NEXT_LOCALE` cookie, then Accept-Language.
   No locale in the URL. `User.locale` drives email, push and the calendar feed only.
 - **Loading**: `loadMessages(locale)` in `src/lib/i18n/messages.ts` is the one loader.

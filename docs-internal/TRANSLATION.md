@@ -12,8 +12,8 @@ Git holds the source of truth, and people edit in Tolgee Cloud. Architecture is 
 
 Legal texts (privacy notice, terms of use, imprint) are not in Tolgee. They are Markdown files
 in `src/messages/legal/{document}.{locale}.md`, versioned in `LEGAL_EDITIONS`
-(`src/features/legal/facade.ts`). Replace all three locales of a document together and bump its
-edition. See `ARCHITECTURE.md` → Legal texts.
+(`src/features/legal/facade.ts`). Replace every locale of a document together and bump its
+edition. Swedish, Dutch and Croatian hold the English text until a reviewed translation exists. See `ARCHITECTURE.md` → Legal texts.
 
 ## Message format
 
@@ -28,8 +28,9 @@ different placeholders than English, lacks a plural category, or doesn't parse.
 
 ## Tone
 
-- German: Sie-form for passenger-facing copy, du-form for pilots and volunteers. The calendar feed
-  avoids both. Danish: informal. See `BRAND.md`.
+- Informal in every language, for passengers, pilots and admins alike: German du, Danish du,
+  Swedish du, Dutch je, Croatian ti. See `BRAND.md`.
+- Croatian plurals need `one`, `few` and `other`.
 - These notes also go into the Tolgee project description, so translators see them.
 
 ## Adding or changing text as a developer
@@ -95,6 +96,24 @@ Editing:
 3. The nightly sync PR picks up the edits. To get them sooner, run the **Tolgee Sync** workflow
    by hand.
 
+### What the sandbox is and is not
+
+It exists to show every screen with its text, and nothing more:
+
+- **Web container only.** No queue worker runs, so nothing that happens after an event exists:
+  the notification inbox and the activity log stay empty, no reminders, no video processing.
+- **Nothing leaves it.** It has no Resend, SMS, push, S3, OAuth or Sentry credentials. Mail and
+  SMS go to the Mailpit inbox (`MAILPIT_URL`, honoured in a production build only in translator
+  mode). Uploads fail with the normal error, address search finds nothing (no server-side Mapbox
+  token), and the Google and Apple buttons are hidden.
+- **Admins need no passkey.** The admin passkey gate and the superadmin step-up are skipped in
+  translator mode (`ensureAdminPasskey`, `hasFreshPasskey` in `src/lib/auth-guards.ts`), so each
+  demo admin opens `/admin` with the email code alone. The passkey screens are still there to
+  translate.
+- **The data resets itself.** The container runs the dev seed (`seed.js`, bundled only into the
+  translate image) on every start with `SEED_SANDBOX=1`. The seed keeps what exists and rebuilds
+  the rides around today.
+
 Known limits in translator mode:
 ### What the sandbox is and is not
 
@@ -121,6 +140,9 @@ It exists to show every screen with its text, and nothing more:
 
 Production is never in translator mode: its build doesn't set the flag, production builds
 compile the code path away, and the server refuses it when `SENTRY_ENVIRONMENT=production`.
+Everything above that loosens a rule (Mailpit, no passkey, the seed) sits behind that same check.
+The server needs `TOLGEE_READ_KEY` / `TOLGEE_PROJECT_ID` from infra-v2's vault; the key is a
+separate project API key with only `translations.view`.
 
 Everything above that loosens a rule (Mailpit, no passkey, the seed) sits behind that same check.
 The server needs `TOLGEE_READ_KEY` / `TOLGEE_PROJECT_ID` from infra-v2's vault; the key is a

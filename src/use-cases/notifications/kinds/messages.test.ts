@@ -10,6 +10,9 @@ import { rides } from "@/features/rides";
 import da from "@/messages/app/da.json";
 import de from "@/messages/app/de.json";
 import en from "@/messages/app/en.json";
+import hr from "@/messages/app/hr.json";
+import nl from "@/messages/app/nl.json";
+import sv from "@/messages/app/sv.json";
 import { locales, type Locale } from "@/lib/i18n/locales";
 import type { DomainEvent, EventType } from "@/lib/events/catalog";
 import { kinds } from "@/use-cases/notifications/kinds";
@@ -95,7 +98,7 @@ const passengerNames = passengers.passengerNames as jest.Mock;
 const getRideScope = rides.getRideScope as jest.Mock;
 const listTrishawPlaces = fleet.listTrishawPlaces as jest.Mock;
 
-const DICTIONARIES = { en, da, de } as Record<Locale, typeof en>;
+const DICTIONARIES: Record<Locale, typeof en> = { en, da, de, sv, nl, hr };
 
 const CHAPTER = "chapter-muenchen";
 const COUNTRY = "country-de";

@@ -57,10 +57,9 @@ the two in full, with page references. Don't cite the book for a rule it doesn't
 6. **Whitespace is a feature** ("We love space. Less is definitely more."): one clear
    hero action per screen, calm sections, never justify text.
 7. **Tone**: light-hearted, fun, engaging, authentic. Storytelling copy, concrete detail
-   over abstraction. Copy ships in three languages (see "Strings and the character"
-   below): German uses Sie-form for passenger-facing copy and du-form for
-   pilot/volunteer/admin-facing copy, Danish is informal — so write strings that can be
-   extracted, and never bake user-visible text into a conditional or a template deep in
+   over abstraction. Copy ships in six languages (see "Strings and the character"
+   below), all of them informal (German du, Dutch je, Croatian ti) — so write strings that
+   can be extracted, and never bake user-visible text into a conditional or a template deep in
    the markup.
 8. **Logo**: horizontal lockup, clear space, never restyled. The slogan "The right to
    wind in your hair" is never set larger than the accompanying CWA headline.
@@ -196,12 +195,11 @@ the two in full, with page references. Don't cite the book for a rule it doesn't
 
 - **i18n exists**: messages live in `src/messages/app/{locale}.json` (ICU), loaded by
   `getDictionary()` from `src/lib/i18n`, which is server-only by construction (it reads
-  `next/headers`). `en.json` is the source of truth for the *shape*; `da.json`/`de.json` are
+  `next/headers`). `en.json` is the source of truth for the *shape*; the other locale files are
   typed against it and `src/lib/i18n/messages.test.ts` checks keys, arguments and plural
   categories. **Pass strings down as props** — Client Components get finished strings or raw
-  message slices, never keys. German uses Sie-form for
-  passenger-facing copy and du-form for pilot-facing copy, so the same English sentence
-  sometimes needs two German ones. Interpolate with `formatMessage(template, values, locale)`
+  message slices, never keys. Every language is informal (German du, Dutch je, Croatian ti),
+  for passengers as much as for pilots. Interpolate with `formatMessage(template, values, locale)`
   from `@/lib/i18n/format`; counts are ICU plurals (`{count, plural, one {…} other {# …}}`),
   never `count === 1`. Lists are objects keyed `"1"…"n"`, iterated with `Object.values`.
   New keys are added to all locale files by hand and pushed with `npm run i18n:push`.
