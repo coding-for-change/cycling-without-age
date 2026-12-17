@@ -115,23 +115,6 @@ It exists to show every screen with its text, and nothing more:
   the rides around today.
 
 Known limits in translator mode:
-### What the sandbox is and is not
-
-It exists to show every screen with its text, and nothing more:
-
-- **Web container only.** No queue worker runs, so nothing that happens after an event exists:
-  the notification inbox and the activity log stay empty, no reminders, no video processing.
-- **Nothing leaves it.** It has no Resend, SMS, push, S3, OAuth or Sentry credentials. Mail and
-  SMS go to the Mailpit inbox (`MAILPIT_URL`, honoured in a production build only in translator
-  mode). Uploads fail with the normal error, address search finds nothing (no server-side Mapbox
-  token), and the Google and Apple buttons are hidden.
-- **Admins need no passkey.** The admin passkey gate and the superadmin step-up are skipped in
-  translator mode (`ensureAdminPasskey`, `hasFreshPasskey` in `src/lib/auth-guards.ts`), so each
-  demo admin opens `/admin` with the email code alone. The passkey screens are still there to
-  translate.
-- **The data resets itself.** The container runs the dev seed (`seed.js`, bundled only into the
-  translate image) on every start with `SEED_SANDBOX=1`. The seed keeps what exists and rebuilds
-  the rides around today.
 
 - Emails can't be edited in context; edit them in the Tolgee web editor.
 - Confirmations that compare typed input with a message (the typed `DELETE`) don't accept input,
@@ -144,9 +127,6 @@ Everything above that loosens a rule (Mailpit, no passkey, the seed) sits behind
 The server needs `TOLGEE_READ_KEY` / `TOLGEE_PROJECT_ID` from infra-v2's vault; the key is a
 separate project API key with only `translations.view`.
 
-Everything above that loosens a rule (Mailpit, no passkey, the seed) sits behind that same check.
-The server needs `TOLGEE_READ_KEY` / `TOLGEE_PROJECT_ID` from infra-v2's vault; the key is a
-separate project API key with only `translations.view`.
 ## Adding a language
 
 1. Add the tag to `locales` and `LOCALE_LABELS` in `src/lib/i18n/locales.ts` (its own name for
