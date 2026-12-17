@@ -1,14 +1,18 @@
 import { Resend } from "resend";
 import { render } from "@react-email/components";
 import type { ReactElement } from "react";
+import { isTranslatorMode } from "@/lib/i18n/translator-mode";
 import { devConsole } from "@/lib/observability/logger";
 
 const apiKey = process.env.RESEND_API_KEY;
 const resend = apiKey ? new Resend(apiKey) : null;
 
+const sandboxMailpitUrl = () =>
+  isTranslatorMode() ? (process.env.MAILPIT_URL ?? null) : null;
+
 const mailpitUrl =
   process.env.NODE_ENV === "production"
-    ? null
+    ? sandboxMailpitUrl()
     : (process.env.MAILPIT_URL ?? "http://localhost:8026");
 
 export type MailAttachment = {

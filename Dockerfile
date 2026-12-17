@@ -62,13 +62,16 @@ RUN --mount=type=secret,id=sentry_token \
 # The queue worker ships in the same image as a second command.
 RUN npm run build:worker
 
-RUN node scripts/docker-runtime-deps.mjs .next/standalone worker.js worker-instrument.js \
+# Only the translate sandbox image carries the seed; production has none to run.
+RUN if [ "$NEXT_PUBLIC_TRANSLATOR_MODE" = "1" ]; then npm run build:seed; else rm -f seed.js; fi
+
+RUN node scripts/docker-runtime-deps.mjs .next/standalone worker.js worker-instrument.js $(ls seed.js 2>/dev/null) \
   && mkdir -p /out/app/src/generated \
   && mv .next/standalone/node_modules /out/node_modules \
   && mv .next/standalone/server.js .next/standalone/package.json .next/standalone/.next /out/app/ \
   && mkdir -p /out/app/.next/cache \
   && mv .next/static /out/app/.next/static \
-  && mv public prisma worker.js worker-instrument.js /out/app/ \
+  && mv public prisma worker.js worker-instrument.js $(ls seed.js 2>/dev/null) /out/app/ \
   && mkdir -p /out/app/src/messages \
   && mv src/messages/legal /out/app/src/messages/legal \
   && mv src/generated/prisma /out/app/src/generated/prisma \

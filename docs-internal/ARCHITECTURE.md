@@ -245,7 +245,11 @@ Production never calls Tolgee.
   layout starts Tolgee's observer so Alt+click opens the in-context editor. The translator's
   own key comes from the Tolgee Tools browser extension, never from the bundle. Production
   builds compile the path away (`translatorModeBuilt` is false) and the server refuses it
-  when `SENTRY_ENVIRONMENT=production`.
+  when `SENTRY_ENVIRONMENT=production`. The mode runs on the translate sandbox, a web-only
+  deployment with seeded demo data, and `isTranslatorMode()` is also the one switch for what
+  the sandbox loosens: `sendMail` and `sendSms` deliver to its Mailpit inbox, and the admin
+  passkey gate and step-up in `lib/auth-guards` let demo admins through. See
+  `TRANSLATION.md` → Translator mode.
 
 ### Legal texts are versioned documents, not Tolgee messages
 
