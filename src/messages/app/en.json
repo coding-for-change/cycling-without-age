@@ -523,6 +523,8 @@
       "remove": "Remove from chapter",
       "removeBody": "Access to the chapter goes. The rides already ridden stay on the record.",
       "removed": "{name} has left the chapter.",
+      "removeRides": "{count, plural, one {This upcoming ride will then need another pilot:} other {These # upcoming rides will then need another pilot:}}",
+      "removeRidesMore": "{count, plural, one {+# more ride} other {+# more rides}}",
       "removeTitle": "Remove {name} from the chapter?",
       "title": "Everyone in the chapter",
       "training": {
@@ -3280,6 +3282,8 @@
         "goneTitle": "No pilot needed here anymore",
         "goneBody": "Someone else may have taken it, or the ride was moved or cancelled. Your chapter's other open rides are on My rides.",
         "goneCta": "See open rides",
+        "removedTitle": "You're no longer on this ride",
+        "removedBody": "You're no longer a pilot at this chapter, so the ride is looking for someone else. Get in touch with the chapter if that comes as a surprise.",
         "staffed": "This event already has all the pilots it needs. You can still have a look at what's planned."
       },
       "signUp": {
@@ -3674,6 +3678,7 @@
       "formerRider": "a former rider",
       "note": "{who, select, you {You} other {{actor}}} commented",
       "pilotAssigned": "{who, select, you {You} other {{actor}}} put {name} on as pilot",
+      "pilotLeftChapter": "{who, select, you {You} other {{actor}}} removed {name} from the chapter, so they no longer pilot this ride",
       "pilotNoShow": "{who, select, you {You} other {{actor}}} marked {name} as a no-show",
       "pilotShowed": "{who, select, you {You} other {{actor}}} marked {name} as having piloted",
       "pilotSignedUp": "{name} signed up to pilot",

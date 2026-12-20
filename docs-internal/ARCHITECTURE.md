@@ -1364,8 +1364,8 @@ starts a new ride with) and `staffingCheckLeadHours` (one of 12, 24, 48, 72 or 1
   dispatches every outbox event, so one run checks at most 50 rides and the next carries on, and
   a ride whose check fails is logged and passed over. Moving a ride clears the stamp. A
   pilot stepping back clears the stamp of the legs they left, and a pilot demoted or removed
-  in the chapter clears it on every upcoming ride they were on (`use-cases/leave-ride-crews.ts`,
-  the `member.roleChanged` listener), so a seat that empties after the check is checked again. A
+  in the chapter clears it on every upcoming ride they were on and notes the removal in that
+  ride's history (`use-cases/leave-ride-crews.ts`, the `member.roleChanged` listener), so a seat that empties after the check is checked again. A
   ride scheduled already inside its window is stamped as it is scheduled (the admin sees what it
   is short of), and `20261013110000_ride_staffing_checked_backfill` stamps the rides already
   inside their window when this ships, so the first sweep does not flag them all at once.

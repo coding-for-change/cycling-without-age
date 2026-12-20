@@ -523,6 +523,8 @@
       "remove": "Uit de afdeling verwijderen",
       "removeBody": "De toegang tot de afdeling vervalt. De ritten die al gereden zijn, blijven bewaard.",
       "removed": "{name} heeft de afdeling verlaten.",
+      "removeRides": "{count, plural, one {Deze geplande rit heeft dan een andere piloot nodig:} other {Deze # geplande ritten hebben dan een andere piloot nodig:}}",
+      "removeRidesMore": "{count, plural, one {+# rit meer} other {+# ritten meer}}",
       "removeTitle": "{name} uit de afdeling verwijderen?",
       "title": "Iedereen in de afdeling",
       "training": {
@@ -3280,6 +3282,8 @@
         "goneTitle": "Hier is geen piloot meer nodig",
         "goneBody": "Misschien heeft iemand anders de rit genomen, of is hij verplaatst of geannuleerd. De andere open ritten van je afdeling staan onder Mijn ritten.",
         "goneCta": "Open ritten bekijken",
+        "removedTitle": "Je doet niet meer mee aan deze rit",
+        "removedBody": "Je bent geen piloot meer bij deze afdeling, dus voor de rit wordt iemand anders gezocht. Neem contact op met de afdeling als dat je verrast.",
         "staffed": "Dit evenement heeft al alle piloten die het nodig heeft. Je kunt nog wel bekijken wat er gepland is."
       },
       "signUp": {
@@ -3674,6 +3678,7 @@
       "formerRider": "een voormalige passagier",
       "note": "{who, select, you {Je hebt} other {{actor} heeft}} gereageerd",
       "pilotAssigned": "{who, select, you {Je hebt} other {{actor} heeft}} {name} als piloot ingezet",
+      "pilotLeftChapter": "{who, select, you {Je hebt} other {{actor} heeft}} {name} uit de afdeling verwijderd, en daarmee als piloot van deze rit",
       "pilotNoShow": "{who, select, you {Je hebt} other {{actor} heeft}} {name} als niet gekomen gemarkeerd",
       "pilotShowed": "{who, select, you {Je hebt} other {{actor} heeft}} gemarkeerd dat {name} heeft gereden",
       "pilotSignedUp": "{name} heeft zich aangemeld als piloot",

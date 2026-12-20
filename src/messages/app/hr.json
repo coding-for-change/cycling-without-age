@@ -523,6 +523,8 @@
       "remove": "Ukloni iz ogranka",
       "removeBody": "Pristup ogranku se ukida. Već odvožene vožnje ostaju u evidenciji.",
       "removed": "{name} više nije u ogranku.",
+      "removeRides": "{count, plural, one {Ova nadolazeća vožnja tada treba drugog pilota:} few {Ove # nadolazeće vožnje tada trebaju drugog pilota:} other {Ovih # nadolazećih vožnji tada treba drugog pilota:}}",
+      "removeRidesMore": "{count, plural, one {+ još # vožnja} few {+ još # vožnje} other {+ još # vožnji}}",
       "removeTitle": "Ukloniti osobu {name} iz ogranka?",
       "title": "Svi u ogranku",
       "training": {
@@ -3280,6 +3282,8 @@
         "goneTitle": "Ovdje više ne treba pilot",
         "goneBody": "Možda ju je preuzeo netko drugi ili je vožnja pomaknuta ili otkazana. Ostale otvorene vožnje tvog ogranka nalaze se u odjeljku Moje vožnje.",
         "goneCta": "Pogledaj otvorene vožnje",
+        "removedTitle": "Više nisi na ovoj vožnji",
+        "removedBody": "Više nisi pilot u ovom ogranku, pa se za vožnju traži netko drugi. Javi se ogranku ako te to iznenadilo.",
         "staffed": "Ovo događanje već ima sve pilote koji su mu potrebni. Svejedno možeš pogledati što je planirano."
       },
       "signUp": {
@@ -3674,6 +3678,7 @@
       "formerRider": "bivši putnik",
       "note": "{who, select, you {Ti} other {{actor}}}: komentar",
       "pilotAssigned": "{who, select, you {Ti} other {{actor}}}: pilot dodijeljen – {name}",
+      "pilotLeftChapter": "{who, select, you {Ti} other {{actor}}}: {name} više nije u ogranku ni pilot ove vožnje",
       "pilotNoShow": "{who, select, you {Ti} other {{actor}}}: pilot nije došao – {name}",
       "pilotShowed": "{who, select, you {Ti} other {{actor}}}: pilot je vozio – {name}",
       "pilotSignedUp": "{name}: prijava za pilota",
