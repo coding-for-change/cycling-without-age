@@ -9,6 +9,7 @@ import {
   locales,
   type Locale,
 } from "./locales";
+import { notationLocale } from "@/lib/format";
 import { loadBundledMessages, loadMessages, type Dictionary } from "./messages";
 
 export { defaultLocale, hasLocale, LOCALE_COOKIE, locales };
@@ -31,6 +32,11 @@ export const getLocale = cache(async (): Promise<Locale> => {
   } catch {
     return defaultLocale;
   }
+});
+
+export const getNotationLocale = cache(async () => {
+  const [language, head] = await Promise.all([getLocale(), headers()]);
+  return notationLocale(language, head.get("accept-language"));
 });
 
 export const getDictionary = cache(async (): Promise<Dictionary> =>

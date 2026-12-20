@@ -1,7 +1,5 @@
 import { Suspense } from "react";
-import { headers } from "next/headers";
-import { getDictionary, getLocale } from "@/lib/i18n";
-import { resolveLocale } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { defaultCountryFor } from "@/lib/identity";
 import { CountryStep } from "../_components/country-step";
 import { StepSkeleton } from "../../_components/step";
@@ -20,12 +18,11 @@ export default function CountryPage() {
 /* Two locales, deliberately: `words` picks the dictionary, `notation` carries a
    region and so decides both the opening country and how names collate. */
 async function Country() {
-  const [dict, words, head] = await Promise.all([
+  const [dict, words, notation] = await Promise.all([
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
-  const notation = resolveLocale(head.get("accept-language"));
 
   return (
     <CountryStep

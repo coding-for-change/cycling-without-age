@@ -382,7 +382,7 @@
       "riders": "{count, plural, one {1 booking af en passager} other {# bookinger af passagerer}}",
       "rides": "{count, plural, one {1 tur, også tidligere} other {# ture, også tidligere}}",
       "roles": "{count, plural, one {1 medlemskab af en afdeling} other {# medlemskaber af afdelinger}}",
-      "trishaws": "{count, plural, one {1 rickshaw} other {# rickshawer}}",
+      "trishaws": "{count, plural, one {1 cykel} other {# cykler}}",
       "lessons": "{count, plural, one {1 lektion} other {# lektioner}}",
       "questions": "{count, plural, one {1 quizspørgsmål} other {# quizspørgsmål}}",
       "enrollments": "{count, plural, one {fremskridtet for 1 pilot} other {fremskridtet for # piloter}}",
@@ -568,7 +568,7 @@
     },
     "nav": {
       "admins": "Admins",
-      "bikes": "Rickshawer",
+      "bikes": "Cykler",
       "chapters": "Afdelinger",
       "chat": "Chat",
       "countries": "Lande",
@@ -646,7 +646,7 @@
       },
       "bikes": {
         "body": "Hver rickshaw, din afdeling passer på, hvem der sidst havde den ude, og hvornår den skal til service igen.",
-        "title": "Rickshawer"
+        "title": "Cykler"
       },
       "chapters": {
         "body": "De afdelinger, du passer på, og dem du kan starte. En afdeling er et sted, et plejehjem og de frivillige omkring det.",
@@ -661,7 +661,7 @@
         "title": "Få hjælp"
       },
       "locations": {
-        "body": "Hvor jeres rickshawer står, hvordan man kommer ind, og de puljer jeres afdeling deler.",
+        "body": "Hvor jeres cykler står, hvordan man kommer ind, og de puljer jeres afdeling deler.",
         "title": "Lokationer"
       },
       "members": {
@@ -915,9 +915,9 @@
         "previous": "Forrige periode",
         "total": "I alt",
         "models": {
-          "event": "Arrangement",
-          "pleasure": "Fornøjelse",
-          "functional": "Praktisk"
+          "event": "Fællestur",
+          "pleasure": "Fornøjelsestur",
+          "functional": "Ærindetur"
         },
         "weekOf": "Uge fra {date}",
         "zoom": "Klik på en søjle for at zoome ind",
@@ -1016,13 +1016,13 @@
         "share": "{share} af turene",
         "hours": "{value} t på vejen",
         "names": {
-          "event": "Arrangement",
-          "pleasure": "Fornøjelse",
-          "functional": "Praktisk"
+          "event": "Fællestur",
+          "pleasure": "Fornøjelsestur",
+          "functional": "Ærindetur"
         },
         "empty": {
           "title": "Ingen ture endnu",
-          "body": "Når ture i perioden er kørt, kan du se, hvordan de fordeler sig på arrangementer, fornøjelsesture og praktiske ture."
+          "body": "Når ture i perioden er kørt, kan du se, hvordan de fordeler sig på fællesture, fornøjelsesture og ærindeture."
         }
       },
       "people": {
@@ -1858,7 +1858,7 @@
     "nextWeek": "Næste uge",
     "noRiders": "Ingen passagerer endnu",
     "noTrishaw": "Ingen rickshaw endnu",
-    "noTrishaws": "Ingen rickshaws oprettet endnu.",
+    "noTrishaws": "Ingen cykler oprettet endnu.",
     "pickupCareHome": "Plejehjem",
     "pickupLabel": "Afhentning: {place}",
     "pilotNeeded": "Pilot mangler",
@@ -2060,7 +2060,8 @@
       "to": "Fra {from} til {to}",
       "toAndBack": "Fra {from} til {to} og hjem igen"
     },
-    "dateTime": "{date} kl. {time}"
+    "dateTime": "{date} kl. {time}",
+    "toggleSidebar": "Vis eller skjul sidepanelet"
   },
   "consent": {
     "notice": "Når du fortsætter, bekræfter du, at du har læst vores {privacy}. Vigtige nyheder om dine ture sender vi på e‑mail (kan ændres under Indstillinger). Se også {imprint}.",
@@ -2097,7 +2098,7 @@
       "noMatch": "Ingen rickshaw passer til “{query}”.",
       "nothingSelected": "Ingen rickshaw valgt — turen kører uden.",
       "search": "Søg efter navn, model eller sted",
-      "selected": "{count, plural, one {1 rickshaw valgt} other {# rickshawer valgt}}"
+      "selected": "{count, plural, one {1 cykel valgt} other {# cykler valgt}}"
     },
     "common": {
       "damage": {
@@ -2130,12 +2131,12 @@
         "frameNumberLocked": "Stelnummeret kan ikke ændres, når det er sat.",
         "frameNumberTaken": "En anden rickshaw har allerede dette stelnummer.",
         "invalidFile": "Den fil kan ikke bruges her.",
-        "locationNotEmpty": "Flyt rickshawerne et andet sted hen først.",
-        "poolInUse": "Jeres afdeling har stadig kommende ture med rickshawer fra denne pulje. Omfordel eller aflys dem først.",
+        "locationNotEmpty": "Flyt cyklerne et andet sted hen først.",
+        "poolInUse": "Jeres afdeling har stadig kommende ture med cykler fra denne pulje. Omfordel eller aflys dem først.",
         "rateLimited": "For mange forsøg. Prøv igen om et par minutter.",
         "trishawBooked": "En anden afdeling har stadig kommende ture med denne rickshaw og kan ikke nå den på den nye lokation. Fjern den fra de ture først.",
         "trishawGrounded": "Denne rickshaw har en åben skade, der har taget den ud af brug. Afslut skaden for at tage den i brug igen.",
-        "typeInUse": "Rickshawer bruger stadig denne model. Arkivér den i stedet.",
+        "typeInUse": "Cykler bruger stadig denne model. Arkivér den i stedet.",
         "typeNameTaken": "Der findes allerede en model med det navn her.",
         "unknownPool": "Der er ingen pulje med denne kode for jeres afdeling.",
         "uploadRejected": "Filen kunne ikke uploades."
@@ -2170,7 +2171,7 @@
         "retired": "Taget ud af drift"
       },
       "trishaw": "Rickshaw",
-      "trishaws": "Rickshawer",
+      "trishaws": "Cykler",
       "type": "Model",
       "types": "Modeller",
       "wheelchair": "Kørestol"
@@ -2228,7 +2229,7 @@
         "entrance": "Sådan finder man indgangen",
         "entrancePhoto": "Foto af indgangen",
         "entrancePlaceholder": "Grå dør til venstre for læsserampen",
-        "locationBody": "Et sted, hvor jeres afdeling har rickshawer stående.",
+        "locationBody": "Et sted, hvor jeres afdeling har cykler stående.",
         "locationTitle": "Ny lokation",
         "name": "Navn",
         "namePlaceholder": "Garagen bag plejehjemmet",
@@ -2242,7 +2243,7 @@
       },
       "decision": {
         "approve": "Godkend",
-        "approveBody": "Deres admins kan se adgangsnoterne og booke puljens rickshawer.",
+        "approveBody": "Deres admins kan se adgangsnoterne og booke puljens cykler.",
         "approved": "{name} må nu bruge puljen.",
         "approveTitle": "Lad {name} bruge denne pulje?",
         "noteLabel": "En note til {name} (valgfri)",
@@ -2259,7 +2260,7 @@
         "accessNotes": "Adgangsnoter",
         "accessNotesPlaceholder": "Intet skrevet endnu. Hvordan kommer piloter ind?",
         "archive": {
-          "body": "Den forsvinder fra listerne. Rickshawerne skal flyttes først.",
+          "body": "Den forsvinder fra listerne. Cyklerne skal flyttes først.",
           "done": "{name} er arkiveret.",
           "open": "Arkivér lokation",
           "submit": "Arkivér",
@@ -2267,7 +2268,7 @@
         },
         "defaultHint": "En afdelings standardlokation kan ikke fjernes.",
         "deletePool": {
-          "body": "Alle medlemsafdelinger mister adgangen, og koden holder op med at virke. Rickshawerne skal flyttes først.",
+          "body": "Alle medlemsafdelinger mister adgangen, og koden holder op med at virke. Cyklerne skal flyttes først.",
           "done": "{name} er slettet.",
           "label": "Skriv {word} for at bekræfte",
           "open": "Slet pulje",
@@ -2281,14 +2282,14 @@
         "kind": "Type",
         "name": "Navn",
         "noEntrancePhoto": "Intet foto endnu.",
-        "noTrishaws": "Der står ingen rickshawer her endnu.",
+        "noTrishaws": "Der står ingen cykler her endnu.",
         "owner": "Hører til",
         "place": "Sted",
         "properties": "Egenskaber",
         "readOnly": "Kun de admins, der driver denne lokation, kan ændre den.",
         "returnInstructions": "Når den bringes tilbage",
         "returnInstructionsPlaceholder": "Intet skrevet endnu. Hvad skal piloter gøre efter turen?",
-        "trishaws": "Rickshawer her"
+        "trishaws": "Cykler her"
       },
       "empty": {
         "own": "Ingen lokationer endnu.",
@@ -2305,7 +2306,7 @@
       "isDefault": "Standard",
       "join": {
         "approved": "Jeres afdeling bruger allerede denne pulje.",
-        "body": "Bed landets admin om puljens kode. De godkender anmodningen, før I kan booke dens rickshawer.",
+        "body": "Bed landets admin om puljens kode. De godkender anmodningen, før I kan booke dens cykler.",
         "chapter": "For afdelingen",
         "code": "Puljekode",
         "codePlaceholder": "DK-ABCD-23",
@@ -2314,7 +2315,7 @@
         "title": "Tilmeld en pulje"
       },
       "leave": {
-        "body": "{chapter} kan ikke længere booke rickshawer fra denne pulje. Med koden kan I spørge igen.",
+        "body": "{chapter} kan ikke længere booke cykler fra denne pulje. Med koden kan I spørge igen.",
         "done": "{chapter} har forladt {name}.",
         "open": "Forlad",
         "submit": "Forlad pulje",
@@ -2327,8 +2328,8 @@
       "memberCount": "{count, plural, one {1 afdeling} other {# afdelinger}}",
       "members": "Medlemsafdelinger",
       "membersMayManage": {
-        "hint": "Admins i medlemsafdelingerne må tilføje, redigere og flytte rickshawerne i denne pulje.",
-        "label": "Medlemmer må administrere rickshawer"
+        "hint": "Admins i medlemsafdelingerne må tilføje, redigere og flytte cyklerne i denne pulje.",
+        "label": "Medlemmer må administrere cykler"
       },
       "noAddress": "Ingen adresse endnu",
       "noMembers": "Ingen afdeling bruger denne pulje endnu.",
@@ -2336,7 +2337,7 @@
       "open": "Åbn",
       "openInGoogleMaps": "Åbn i Google Maps",
       "pending": "Venter på dig",
-      "pendingBody": "Disse afdelinger har bedt om at bruge puljen. De kan ikke booke dens rickshawer, før du svarer.",
+      "pendingBody": "Disse afdelinger har bedt om at bruge puljen. De kan ikke booke dens cykler, før du svarer.",
       "pools": {
         "body": "Fælles depoter for afdelingerne i dit land. Del koden ud – du bestemmer, hvem der kommer ind.",
         "columns": {
@@ -2345,7 +2346,7 @@
           "country": "Land",
           "members": "Afdelinger",
           "name": "Navn",
-          "trishaws": "Rickshawer",
+          "trishaws": "Cykler",
           "waiting": "Venter"
         },
         "empty": "Ingen puljer endnu. Start en, når flere afdelinger deler et depot.",
@@ -2353,7 +2354,7 @@
         "waiting": "{count, plural, one {1 anmodning} other {# anmodninger}}"
       },
       "remove": {
-        "body": "Afdelingen kan ikke længere booke rickshawer fra denne pulje.",
+        "body": "Afdelingen kan ikke længere booke cykler fra denne pulje.",
         "done": "{chapter} er fjernet fra {name}.",
         "open": "Fjern",
         "submit": "Fjern afdeling",
@@ -2366,7 +2367,7 @@
       },
       "sections": {
         "own": "Jeres lokationer",
-        "ownBody": "Hvor afdelingens rickshawer står.",
+        "ownBody": "Hvor afdelingens cykler står.",
         "requests": "Anmodninger",
         "requestsBody": "Puljer, jeres afdeling har bedt om at komme med i.",
         "used": "Puljer I bruger",
@@ -2382,7 +2383,7 @@
         "pools": "Puljer"
       },
       "title": "Opbevaringssteder",
-      "trishawCount": "{count, plural, =0 {Ingen rickshawer} one {1 rickshaw} other {# rickshawer}}"
+      "trishawCount": "{count, plural, =0 {Ingen cykler} one {1 cykel} other {# cykler}}"
     },
     "trishaws": {
       "clear": {
@@ -2435,7 +2436,7 @@
       },
       "detail": {
         "about": "Om",
-        "back": "Alle rickshawer",
+        "back": "Alle cykler",
         "calendar": "Kalender",
         "calendarHint": "Ture, som denne rickshaw er booket til, uge for uge.",
         "damage": "Skader",
@@ -2465,7 +2466,7 @@
         "wheelchair": "Kørestol",
         "yes": "Ja"
       },
-      "empty": "Ingen rickshawer endnu. Tilføj den første, så kan den bookes til ture.",
+      "empty": "Ingen cykler endnu. Tilføj den første, så kan den bookes til ture.",
       "history": {
         "cleared": "Afsluttet",
         "created": "{actor} tilføjede denne rickshaw",
@@ -2499,7 +2500,7 @@
         "label": "Visninger af flåden",
         "models": "Modeller",
         "timeline": "Ugeplan",
-        "trishaws": "Rickshawer"
+        "trishaws": "Cykler"
       },
       "wheelchairFilter": {
         "no": "Ikke kørestolsvenlig",
@@ -2509,13 +2510,13 @@
     "types": {
       "archived": "Arkiveret",
       "back": "Modeller",
-      "body": "De rickshawer, jeres afdelinger kører på – beskrevet én gang og delt så bredt, du vil: med én afdeling, hele landet eller alle.",
+      "body": "De cykler, jeres afdelinger kører på – beskrevet én gang og delt så bredt, du vil: med én afdeling, hele landet eller alle.",
       "cancel": "Annullér",
       "columns": {
         "name": "Model",
         "scope": "Katalog",
         "seats": "Pladser",
-        "trishaws": "Rickshawer",
+        "trishaws": "Cykler",
         "wheelchair": "Kørestol"
       },
       "create": {
@@ -2542,9 +2543,9 @@
       "detail": {
         "archive": "Arkivér",
         "archivedDone": "{name} er arkiveret.",
-        "archiveHint": "En arkiveret model kan ikke vælges til nye rickshawer. Dem, der bruger den, beholder den.",
+        "archiveHint": "En arkiveret model kan ikke vælges til nye cykler. Dem, der bruger den, beholder den.",
         "catalogue": "Katalog",
-        "deleteBlocked": "Rickshawer bruger stadig denne model, så den kan kun arkiveres.",
+        "deleteBlocked": "Cykler bruger stadig denne model, så den kan kun arkiveres.",
         "delete": {
           "body": "Modellen forsvinder for altid fra kataloget sammen med foto og vejledning.",
           "done": "{name} er slettet.",
@@ -2574,7 +2575,7 @@
         "restore": "Gendan",
         "restoredDone": "{name} er tilbage i kataloget.",
         "seats": "Pladser",
-        "usage": "{count, plural, =0 {Ingen rickshawer bruger den} one {1 rickshaw bruger den} other {# rickshawer bruger den}}",
+        "usage": "{count, plural, =0 {Ingen cykler bruger den} one {1 cykel bruger den} other {# cykler bruger den}}",
         "wheelchair": "Plads til kørestol"
       },
       "empty": "Ingen modeller endnu. Beskriv den første, så kan hver rickshaw, du tilføjer, pege på den.",
@@ -2593,7 +2594,7 @@
         "saving": "Gemmer"
       },
       "title": "Modeller",
-      "trishaws": "Rickshawer",
+      "trishaws": "Cykler",
       "wheelchairNo": "Nej",
       "wheelchairYes": "Ja"
     }
@@ -2828,7 +2829,7 @@
     "bellWithCount": "Notifikationer, {count} nye",
     "categories": {
       "application": "Ansøgning",
-      "fleet": "Rickshawer",
+      "fleet": "Cykler",
       "invitation": "Invitation",
       "membership": "Medlemskab",
       "ride": "Tur",
@@ -2879,7 +2880,7 @@
         "arriveAt": "Ankomst: {destination}",
         "mapOf": "Kort over {place}",
         "trishaw": "Du kører i {name}",
-        "trishawHint": "En af {chapter}s rickshaws",
+        "trishawHint": "En af {chapter}s cykler",
         "changeTime": "Skift tidspunkt",
         "cancelRide": {
           "label": "Aflys turen",
@@ -3246,7 +3247,7 @@
         },
         "riders": "Passagerer",
         "solo": "Det er bare dig denne gang.",
-        "trishaws": "Rickshawer",
+        "trishaws": "Cykler",
         "via": "via {name}",
         "withdraw": {
           "body": "Din afdeling får besked og kan finde en anden.",
@@ -3306,7 +3307,7 @@
       "note": "Deres besked",
       "pendingHint": "Afdelinger svarer typisk inden for et par dage. Du skal ikke gøre noget.",
       "pendingTitle": "Din ansøgning ligger hos {chapter}",
-      "rejectedBody": "Det sker — rickshawer, kaptajner og træningsdatoer skal passe sammen. En anden afdeling i nærheden har måske plads.",
+      "rejectedBody": "Det sker — cykler, kaptajner og træningsdatoer skal passe sammen. En anden afdeling i nærheden har måske plads.",
       "rejectedTitle": "{chapter} siger nej denne gang",
       "reviewers": "Læses af",
       "reviewersNone": "Afdelingen har endnu ikke udpeget en admin. Vi giver dem et prik.",
@@ -3502,7 +3503,7 @@
   },
   "rides": {
     "cancel": {
-      "body": "Den bliver stående i kalenderen, overstreget, og dens rickshawer er fri til andre ture igen.",
+      "body": "Den bliver stående i kalenderen, overstreget, og dens cykler er fri til andre ture igen.",
       "done": "Turen er aflyst.",
       "doneBoth": "Begge ture er aflyst.",
       "keep": "Behold tur",
@@ -3518,7 +3519,7 @@
     "delete": {
       "blockedWayBack": "Hjemturen {when} bliver stadig til noget. Aflys den først for at slette denne tur.",
       "blockedWayThere": "Udturen {when} bliver stadig til noget. Aflys den først for at slette denne tur.",
-      "body": "Den forsvinder fra kalenderen og fra alle rapporter. Passagerer, piloter og rickshawer bliver.",
+      "body": "Den forsvinder fra kalenderen og fra alle rapporter. Passagerer, piloter og cykler bliver.",
       "cancel": "Annuller",
       "done": "Turen den {name} er slettet.",
       "label": "Skriv {word} for at bekræfte",
@@ -3604,8 +3605,8 @@
       "start": "Start",
       "status": "Status",
       "title": "{model} · {date}",
-      "trishawCount": "{count, plural, one {# rickshaw} other {# rickshawer}}",
-      "trishaws": "Rickshawer",
+      "trishawCount": "{count, plural, one {# cykel} other {# cykler}}",
+      "trishaws": "Cykler",
       "unchanged": "Allerede gjort, intet ændret.",
       "unstaffed": "Mangler piloter",
       "wayBack": "Hjemtur",
@@ -3690,10 +3691,11 @@
       "seatCancelled": "{who, select, you {Du} other {{actor}}} meldte {name} fra",
       "seatConfirmed": "{who, select, you {Du} other {{actor}}} bekræftede pladsen til {name}",
       "trishawsAdded": "Tilføjet: {names}",
-      "trishawsChanged": "{who, select, you {Du} other {{actor}}} ændrede rickshawerne",
+      "trishawsChanged": "{who, select, you {Du} other {{actor}}} ændrede cyklerne",
       "trishawsRemoved": "Fjernet: {names}",
       "walkUpAdded": "{who, select, you {Du} other {{actor}}} tilføjede {name}, der dukkede op",
-      "walkUpRemoved": "{who, select, you {Du} other {{actor}}} fjernede en, der var tilføjet på stedet"
+      "walkUpRemoved": "{who, select, you {Du} other {{actor}}} fjernede en, der var tilføjet på stedet",
+      "unnamedMember": "et medlem uden navn"
     },
     "reasons": {
       "equipment": "Problem med rickshawen",
@@ -3706,7 +3708,7 @@
     },
     "schedule": {
       "addNote": "Note til piloterne",
-      "addTrishaws": "Tilføj rickshawer",
+      "addTrishaws": "Tilføj cykler",
       "announce": "Passagerer kan booke",
       "announceHint": "Vis det for afdelingens passagerer, så de selv kan booke en plads.",
       "capacity": "Pladser",
@@ -3725,7 +3727,7 @@
       "mapUnavailable": "Kortet er ikke tilgængeligt lige nu.",
       "model": "Turtype",
       "modelHints": {
-        "event": "En udflugt for en gruppe, ofte med flere rickshawer.",
+        "event": "En udflugt for en gruppe, ofte med flere cykler.",
         "functional": "Fra A til B: lægen, frisøren, et besøg.",
         "pleasure": "En tur for glædens skyld — vind i håret og tilbage, hvor den startede."
       },
@@ -3751,11 +3753,11 @@
       "submit": "Planlæg tur",
       "submitting": "Planlægger …",
       "title": "Planlæg en tur",
-      "trishaws": "Rickshawer",
-      "trishawsFailed": "Kunne ikke tjekke, hvilke rickshawer der er ledige. Dine valg er gemt.",
-      "trishawsHint": "Du kan kun vælge rickshawer, der er ledige hele turen.",
-      "trishawsLoading": "Tjekker, hvilke rickshawer der er ledige …",
-      "trishawsNone": "Afdelingen har ingen rickshawer endnu. Planlæg turen alligevel, og tilføj en senere.",
+      "trishaws": "Cykler",
+      "trishawsFailed": "Kunne ikke tjekke, hvilke cykler der er ledige. Dine valg er gemt.",
+      "trishawsHint": "Du kan kun vælge cykler, der er ledige hele turen.",
+      "trishawsLoading": "Tjekker, hvilke cykler der er ledige …",
+      "trishawsNone": "Afdelingen har ingen cykler endnu. Planlæg turen alligevel, og tilføj en senere.",
       "trishawsPleasure": "En fornøjelsestur bruger én rickshaw."
     },
     "week": {
@@ -3886,7 +3888,7 @@
         "title": "Genåbn denne tur?"
       },
       "riders": "Passagerer",
-      "tally": "{riders, plural, one {# passager tjekket ind} other {# passagerer tjekket ind}}, {trishaws, plural, =0 {ingen rickshaw} one {# rickshaw} other {# rickshaws}}, {duration}",
+      "tally": "{riders, plural, one {# passager tjekket ind} other {# passagerer tjekket ind}}, {trishaws, plural, =0 {ingen cykel} one {# cykel} other {# cykler}}, {duration}",
       "undo": "Fortryd",
       "undone": "Indtjekning fortrudt",
       "walkUp": {

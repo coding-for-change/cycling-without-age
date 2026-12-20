@@ -2060,7 +2060,8 @@
       "to": "{from} – {to}",
       "toAndBack": "{from} – {to} i natrag"
     },
-    "dateTime": "{date}, {time}"
+    "dateTime": "{date}, {time}",
+    "toggleSidebar": "Prikaži ili sakrij bočnu traku"
   },
   "consent": {
     "notice": "Nastavkom potvrđuješ da ti je poznat dokument {privacy}. Važne obavijesti o vožnjama šaljemo ti e-poštom (to mijenjaš u Postavkama). Pogledaj i: {imprint}.",
@@ -3693,7 +3694,8 @@
       "trishawsChanged": "{who, select, you {Ti} other {{actor}}}: promijenjene rikše",
       "trishawsRemoved": "Uklonjeno: {names}",
       "walkUpAdded": "{who, select, you {Ti} other {{actor}}}: dodano na licu mjesta – {name}",
-      "walkUpRemoved": "{who, select, you {Ti} other {{actor}}}: uklonjena osoba dodana na licu mjesta"
+      "walkUpRemoved": "{who, select, you {Ti} other {{actor}}}: uklonjena osoba dodana na licu mjesta",
+      "unnamedMember": "član bez imena"
     },
     "reasons": {
       "equipment": "Problem s rikšom",

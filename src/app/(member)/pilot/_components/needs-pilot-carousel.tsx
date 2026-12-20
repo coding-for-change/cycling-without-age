@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { ChevronRight, UsersRound } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
@@ -9,10 +8,9 @@ import { calendarDate } from "@/lib/calendar";
 import {
   formatShortDateWithWeekday,
   formatTime,
-  resolveLocale,
   wordsLocale,
 } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { listOpenRides } from "@/use-cases/open-rides";
 import { MEMBER_LIFE } from "../../_components/instant";
@@ -32,14 +30,13 @@ export async function NeedsPilotCarousel() {
   const session = await requirePerspective("pilot");
   const chapterIds = pilotChapterIds(session.access);
   if (chapterIds.length === 0) return null;
-  const [dict, language, head, open] = await Promise.all([
+  const [dict, language, locale, open] = await Promise.all([
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
     listOpenRides(session.user.id, chapterIds),
   ]);
 
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const strings = dict.pilot.home.open;
   const openStrings = dict.pilot.rides.open;

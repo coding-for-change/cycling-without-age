@@ -1,24 +1,22 @@
 import "server-only";
 import { rides } from "@/features/rides";
 import { addDays, firstDayOfWeek, startOfWeek } from "@/lib/calendar";
-import { resolveLocale } from "@/lib/format";
+import { getNotationLocale } from "@/lib/i18n";
 import { calendarTimeZone } from "./calendar-scope";
 import { readWeekAnchor } from "./week-param";
 
 export async function readCalendarWeek({
   week,
   zones,
-  head,
   chapterIds,
 }: {
   week: string | string[] | undefined;
   zones: Parameters<typeof calendarTimeZone>[0];
-  head: { get(name: string): string | null };
   chapterIds: string[];
 }) {
-  const locale = resolveLocale(head.get("accept-language"));
+  const locale = await getNotationLocale();
   const weekStartsOn = firstDayOfWeek(locale);
-  const { timeZone, label } = calendarTimeZone(zones);
+  const { timeZone, label } = calendarTimeZone(zones, locale);
   const now = new Date();
   const anchor = readWeekAnchor(week, timeZone, weekStartsOn, now);
   const weekStart = startOfWeek(anchor, timeZone, weekStartsOn);

@@ -2060,7 +2060,8 @@
       "to": "{from} naar {to}",
       "toAndBack": "{from} naar {to} en terug"
     },
-    "dateTime": "{date}, {time}"
+    "dateTime": "{date}, {time}",
+    "toggleSidebar": "Zijbalk tonen of verbergen"
   },
   "consent": {
     "notice": "Door verder te gaan bevestig je dat je onze {privacy} hebt gelezen. We mailen je belangrijke updates over je ritten (dit wijzig je in Instellingen). Zie ook {imprint}.",
@@ -3693,7 +3694,8 @@
       "trishawsChanged": "{who, select, you {Je hebt} other {{actor} heeft}} de riksja's gewijzigd",
       "trishawsRemoved": "Verwijderd: {names}",
       "walkUpAdded": "{who, select, you {Je hebt} other {{actor} heeft}} {name} ter plekke toegevoegd",
-      "walkUpRemoved": "{who, select, you {Je hebt} other {{actor} heeft}} iemand die ter plekke was toegevoegd weer verwijderd"
+      "walkUpRemoved": "{who, select, you {Je hebt} other {{actor} heeft}} iemand die ter plekke was toegevoegd weer verwijderd",
+      "unnamedMember": "een lid zonder naam"
     },
     "reasons": {
       "equipment": "Probleem met de riksja",

@@ -1,0 +1,22 @@
+{
+  "map": {
+    "attribution": "Show or hide the map credits",
+    "logo": "Mapbox homepage",
+    "resetBearing": "Turn the map north",
+    "scrollCmd": "Use ⌘ + scroll to zoom the map",
+    "scrollCtrl": "Use ctrl + scroll to zoom the map",
+    "title": "Map",
+    "twoFingers": "Use two fingers to move the map",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out"
+  },
+  "sortable": {
+    "cancelled": "Cancelled. Back at position {position} of {total}.",
+    "dropped": "Dropped at position {position} of {total}.",
+    "droppedOutside": "Dropped. Nothing changed.",
+    "grabbed": "Picked up. Position {position} of {total}. Use the arrow keys to move, space to drop.",
+    "instructions": "To pick up an item, press space or enter. While dragging, use the arrow keys to move it. Press space or enter again to drop it in its new place, or press escape to cancel.",
+    "moved": "Moved to position {position} of {total}.",
+    "outside": "No longer over a place to drop. Press escape to cancel."
+  }
+}

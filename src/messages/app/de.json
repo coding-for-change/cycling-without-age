@@ -2060,7 +2060,8 @@
       "to": "Von {from} zu {to}",
       "toAndBack": "Von {from} zu {to} und zurück"
     },
-    "dateTime": "{date}, {time}"
+    "dateTime": "{date}, {time}",
+    "toggleSidebar": "Seitenleiste ein- oder ausblenden"
   },
   "consent": {
     "notice": "Wenn du fortfährst, bestätigst du, dass du unsere {privacy} gelesen hast. Wichtiges zu deinen Fahrten senden wir per E‑Mail (änderbar in den Einstellungen). Siehe auch {imprint}.",
@@ -3693,7 +3694,8 @@
       "trishawsChanged": "{who, select, you {Du hast} other {{actor} hat}} die Rikschas geändert",
       "trishawsRemoved": "Entfernt: {names}",
       "walkUpAdded": "{who, select, you {Du hast} other {{actor} hat}} {name} vor Ort hinzugefügt",
-      "walkUpRemoved": "{who, select, you {Du hast} other {{actor} hat}} jemanden, der vor Ort hinzugefügt wurde, wieder entfernt"
+      "walkUpRemoved": "{who, select, you {Du hast} other {{actor} hat}} jemanden, der vor Ort hinzugefügt wurde, wieder entfernt",
+      "unnamedMember": "ein Mitglied ohne Namen"
     },
     "reasons": {
       "equipment": "Problem mit der Rikscha",

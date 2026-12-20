@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { chapters } from "@/features/chapters";
 import { fleet } from "@/features/fleet";
@@ -81,7 +80,7 @@ export async function TrishawBody({
   ];
   const nearby = [...new Set([...chapterIds, ...reaching])];
 
-  const [items, damages, type, types, locations, dict, language, head, zones] =
+  const [items, damages, type, types, locations, dict, language, zones] =
     await Promise.all([
       trishawHistory(trishawId),
       fleet.listDamages(trishawId),
@@ -99,14 +98,12 @@ export async function TrishawBody({
         : Promise.resolve([]),
       getDictionary(),
       getLocale(),
-      headers(),
       chapters.getChapterTimeZones(reaching),
     ]);
 
   const calendar = await readCalendarWeek({
     week: query.week,
     zones,
-    head,
     chapterIds: reaching,
   });
   const { locale, now, anchor, weekStartsOn } = calendar;

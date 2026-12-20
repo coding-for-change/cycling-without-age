@@ -1,10 +1,8 @@
 import { Suspense, type ReactNode } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { Skeleton } from "@/components/ui/skeleton";
 import { activityKpis } from "@/use-cases/activity-report";
-import { getDictionary, getLocale } from "@/lib/i18n";
-import { resolveLocale } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { hrefWith } from "@/lib/search-params";
 import { AdminPageHeader, AdminPageShell } from "./_components/admin-page";
 import {
@@ -211,13 +209,12 @@ async function OverviewKpis({ searchParams }: PageProps) {
     searchParams,
     "overview",
   );
-  const [kpis, dict, language, head] = await Promise.all([
+  const [kpis, dict, language, notation] = await Promise.all([
     activityKpis(chapterIds.toSorted()),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
-  const notation = resolveLocale(head.get("accept-language"));
   const strings = dict.admin.reports;
   const tiles = kpiTiles(kpis, dict, notation);
   const hrefs = Object.fromEntries(

@@ -1,0 +1,22 @@
+{
+  "map": {
+    "attribution": "Prikaži ili sakrij izvore karte",
+    "logo": "Početna stranica Mapboxa",
+    "resetBearing": "Okreni kartu prema sjeveru",
+    "scrollCmd": "Za zumiranje karte koristi ⌘ + pomicanje",
+    "scrollCtrl": "Za zumiranje karte koristi ctrl + pomicanje",
+    "title": "Karta",
+    "twoFingers": "Kartu pomiči s dva prsta",
+    "zoomIn": "Povećaj",
+    "zoomOut": "Smanji"
+  },
+  "sortable": {
+    "cancelled": "Otkazano. Natrag na mjestu {position} od {total}.",
+    "dropped": "Ispušteno na mjesto {position} od {total}.",
+    "droppedOutside": "Ispušteno. Ništa nije promijenjeno.",
+    "grabbed": "Podignuto. Mjesto {position} od {total}. Pomiči tipkama sa strelicama, ispusti razmaknicom.",
+    "instructions": "Pritisni razmaknicu ili enter da podigneš stavku. Dok povlačiš, pomiči je tipkama sa strelicama. Ponovno pritisni razmaknicu ili enter da je ispustiš na novo mjesto ili escape za odustajanje.",
+    "moved": "Premješteno na mjesto {position} od {total}.",
+    "outside": "Više nije iznad mjesta za ispuštanje. Pritisni escape za odustajanje."
+  }
+}

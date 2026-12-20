@@ -1,14 +1,18 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { TrishawIllustration } from "@/components/illustrations";
 import { FileImage } from "@/features/fleet/components/file-image";
 import { rides, type AnnouncedEventRow } from "@/features/rides";
 import { EventPhotoTransition } from "@/features/rides/components/event-photo-transition";
 import { perspectiveViewerSession } from "@/lib/auth-guards";
-import { resolveLocale, wordsLocale, type Locale } from "@/lib/format";
+import { wordsLocale, type Locale } from "@/lib/format";
 import { readGuestChapterId } from "@/lib/guest-chapter";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import {
+  getDictionary,
+  getLocale,
+  type Dictionary,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { PERSPECTIVE_HOME } from "@/lib/redirects";
 import { cn } from "@/lib/utils";
@@ -36,16 +40,15 @@ export async function HappeningSoon({
   "use cache: private";
   cacheLife(MEMBER_LIFE);
 
-  const [session, dict, language, head] = await Promise.all([
+  const [session, dict, language, notation] = await Promise.all([
     perspectiveViewerSession(perspective),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   const events = await eventsFor(session, perspective);
   if (!events.length) return null;
 
-  const notation = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
 
   return (

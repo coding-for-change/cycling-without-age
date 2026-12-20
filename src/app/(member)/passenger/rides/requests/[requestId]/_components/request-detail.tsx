@@ -1,5 +1,4 @@
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarClock, CalendarPlus } from "lucide-react";
@@ -20,11 +19,15 @@ import {
   formatDate,
   formatDateMedium,
   formatTime,
-  resolveLocale,
   wordsLocale,
   type Locale,
 } from "@/lib/format";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import {
+  getDictionary,
+  getLocale,
+  type Dictionary,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { MEMBER_LIFE } from "../../../../../_components/instant";
 import { ChapterMail } from "../../../../../_components/chapter-mail";
@@ -53,11 +56,11 @@ async function OwnRequest({ id }: { id: string }) {
   cacheLife(MEMBER_LIFE);
 
   const session = await requireAuth();
-  const [request, dict, language, head] = await Promise.all([
+  const [request, dict, language, notation] = await Promise.all([
     rideRequests.getRequest(id),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   if (!request || request.requesterUserId !== session.user.id) notFound();
 
@@ -83,7 +86,6 @@ async function OwnRequest({ id }: { id: string }) {
   const page = strings.page;
   const detail = dict.passenger.rides.detail;
   const words = wordsLocale(language);
-  const notation = resolveLocale(head.get("accept-language"));
   const chapter = request.chapter.name;
   const zone = request.chapter.timeZone;
 

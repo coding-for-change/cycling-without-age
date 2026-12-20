@@ -1,5 +1,4 @@
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
@@ -8,8 +7,13 @@ import { passengers } from "@/features/passengers";
 import { rides, type PassengerRideDetailRow } from "@/features/rides";
 import { perspectiveViewerSession } from "@/lib/auth-guards";
 import { signInHref } from "@/lib/redirects";
-import { resolveLocale, wordsLocale } from "@/lib/format";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import { wordsLocale } from "@/lib/format";
+import {
+  getDictionary,
+  getLocale,
+  type Dictionary,
+  getNotationLocale,
+} from "@/lib/i18n";
 import type { Locale as UiLocale } from "@/lib/i18n/locales";
 import { fullName } from "@/lib/utils";
 import { MEMBER_LIFE } from "../../../../_components/instant";
@@ -36,29 +40,28 @@ async function PassengerRide({ rideId }: { rideId: string }) {
 
   const session = await perspectiveViewerSession("passenger");
   if (!session) {
-    const [event, dict, head] = await Promise.all([
+    const [event, dict, notation] = await Promise.all([
       rides.getPublicEvent(rideId),
       getDictionary(),
-      headers(),
+      getNotationLocale(),
     ]);
     if (!event) redirect(signInHref(`/passenger/rides/${rideId}`));
     return (
       <GuestEvent
         event={event}
         dict={dict}
-        locale={resolveLocale(head.get("accept-language"))}
+        locale={notation}
       />
     );
   }
-  const [mine, dict, language, head] = await Promise.all([
+  const [mine, dict, language, locale] = await Promise.all([
     passengers.listRidersOfAccount(session.user.id),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   const riderIds = mine.map((passenger) => passenger.id);
   const ride = await rides.getRideForPassengers(rideId, riderIds);
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   if (!ride) {
     const event = await rides.getAnnouncedEvent(rideId, [

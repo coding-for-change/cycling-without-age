@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { Inbox } from "lucide-react";
 import { EmptyState } from "@/components/empty-state";
 import { rideRequests, RIDE_REQUEST_STATUSES } from "@/features/ride-requests";
@@ -11,13 +10,8 @@ import {
   routeWay,
 } from "@/features/ride-requests/components/request-words";
 import { calendarDate } from "@/lib/calendar";
-import {
-  formatDate,
-  formatList,
-  resolveLocale,
-  wordsLocale,
-} from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { formatDate, formatList, wordsLocale } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { first, hrefWith } from "@/lib/search-params";
 import { AdminPageHeader, AdminPageShell } from "../../_components/admin-page";
 import { readActiveScope, type AdminSearchParams } from "../../active-scope";
@@ -72,13 +66,13 @@ async function RequestsHeader() {
 }
 
 async function RequestList({ searchParams }: PageProps) {
-  const [{ chapters, chapterIds }, params, dict, language, head] =
+  const [{ chapters, chapterIds }, params, dict, language, notation] =
     await Promise.all([
       readActiveScope(searchParams, "rides"),
       searchParams,
       getDictionary(),
       getLocale(),
-      headers(),
+      getNotationLocale(),
     ]);
   const filter = filterOf(first(params.status));
   const list = await rideRequests.listRequests(
@@ -87,7 +81,6 @@ async function RequestList({ searchParams }: PageProps) {
   );
 
   const strings = dict.admin.rideRequests;
-  const notation = resolveLocale(head.get("accept-language"));
   const filterHref = (value: Filter) =>
     hrefWith("/admin/rides/requests", params, {
       status: value === "pending" ? null : value,

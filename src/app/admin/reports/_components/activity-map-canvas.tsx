@@ -4,7 +4,7 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import mapboxgl from "mapbox-gl";
 import { useEffect, useEffectEvent, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { mapTheme } from "@/lib/mapbox-canvas";
+import { mapLanguage, mapTheme } from "@/lib/mapbox-canvas";
 import type { Locale } from "@/lib/format";
 import {
   chapterKey,
@@ -152,6 +152,7 @@ export default function ActivityMapCanvas({
       logoPosition: "bottom-left",
       attributionControl: false,
       cooperativeGestures: true,
+      ...mapLanguage(),
     });
     instance.addControl(new mapboxgl.AttributionControl({ compact: true }));
     instance.addControl(

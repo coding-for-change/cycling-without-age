@@ -2060,7 +2060,8 @@
       "to": "{from} to {to}",
       "toAndBack": "{from} to {to} and back"
     },
-    "dateTime": "{date}, {time}"
+    "dateTime": "{date}, {time}",
+    "toggleSidebar": "Toggle the sidebar"
   },
   "consent": {
     "notice": "By continuing, you confirm that you've read our {privacy}. We'll email you important ride updates (change this in Settings). See also the {imprint}.",
@@ -3693,7 +3694,8 @@
       "trishawsChanged": "{who, select, you {You} other {{actor}}} changed the trishaws",
       "trishawsRemoved": "Removed {names}",
       "walkUpAdded": "{who, select, you {You} other {{actor}}} added {name} at the door",
-      "walkUpRemoved": "{who, select, you {You} other {{actor}}} took someone added at the door off again"
+      "walkUpRemoved": "{who, select, you {You} other {{actor}}} took someone added at the door off again",
+      "unnamedMember": "a member without a name"
     },
     "reasons": {
       "equipment": "Trishaw problem",

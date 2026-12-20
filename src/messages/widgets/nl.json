@@ -1,0 +1,22 @@
+{
+  "map": {
+    "attribution": "Kaartbronnen tonen of verbergen",
+    "logo": "Website van Mapbox",
+    "resetBearing": "Draai de kaart naar het noorden",
+    "scrollCmd": "Gebruik ⌘ + scrollen om op de kaart te zoomen",
+    "scrollCtrl": "Gebruik ctrl + scrollen om op de kaart te zoomen",
+    "title": "Kaart",
+    "twoFingers": "Gebruik twee vingers om de kaart te verplaatsen",
+    "zoomIn": "Inzoomen",
+    "zoomOut": "Uitzoomen"
+  },
+  "sortable": {
+    "cancelled": "Geannuleerd. Terug op positie {position} van {total}.",
+    "dropped": "Losgelaten op positie {position} van {total}.",
+    "droppedOutside": "Losgelaten. Er is niets gewijzigd.",
+    "grabbed": "Opgepakt. Positie {position} van {total}. Verplaats met de pijltjestoetsen, laat los met de spatiebalk.",
+    "instructions": "Druk op de spatiebalk of enter om een item op te pakken. Verplaats het tijdens het slepen met de pijltjestoetsen. Druk opnieuw op de spatiebalk of enter om het op de nieuwe plek los te laten, of druk op escape om te annuleren.",
+    "moved": "Verplaatst naar positie {position} van {total}.",
+    "outside": "Niet meer boven een plek om los te laten. Druk op escape om te annuleren."
+  }
+}

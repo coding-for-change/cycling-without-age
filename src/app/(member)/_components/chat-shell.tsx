@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { chapters } from "@/features/chapters";
 import { ChatEmptyPane } from "@/features/chat/components/chat-empty-pane";
@@ -12,8 +11,7 @@ import {
   requirePerspective,
 } from "@/lib/auth-guards";
 import { GuestLocked } from "./guest-locked";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { mayRunChatGroups } from "@/lib/access";
 import { PERSPECTIVE_HOME } from "@/lib/redirects";
 import { getInbox } from "@/use-cases/chat/chat-inbox";
@@ -31,11 +29,11 @@ export async function MemberChatShell({
   if (!session) return <GuestLocked page="chat" />;
   const userId = session.user.id;
 
-  const [inbox, dict, language, head, memberships] = await Promise.all([
+  const [inbox, dict, language, notation, memberships] = await Promise.all([
     getInbox(session),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
     membership.listMembershipsOfUser(userId),
   ]);
 
@@ -58,7 +56,7 @@ export async function MemberChatShell({
       chapters={rooms.map(({ id, name }) => ({ id, name }))}
       strings={dict.chat}
       language={language}
-      notation={resolveLocale(head.get("accept-language"))}
+      notation={notation}
       renderedAt={new Date().toISOString()}
     >
       {children}
@@ -89,11 +87,11 @@ export async function MemberChatThread({
     requirePerspective(perspective),
   ]);
 
-  const [view, dict, language, head] = await Promise.all([
+  const [view, dict, language, notation] = await Promise.all([
     getConversationView(conversationId, session),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
 
   if (!view) notFound();
@@ -105,7 +103,7 @@ export async function MemberChatThread({
       strings={dict.chat}
       markdown={markdownToolLabels(dict)}
       language={language}
-      notation={resolveLocale(head.get("accept-language"))}
+      notation={notation}
     />
   );
 }

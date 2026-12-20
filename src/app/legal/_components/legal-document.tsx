@@ -1,15 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { headers } from "next/headers";
 import { legal } from "@/features/legal";
 import {
   LegalDocumentView,
   LegalDocumentViewSkeleton,
 } from "@/components/legal-document-view";
 import { Skeleton } from "@/components/ui/skeleton";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import {
   editionLine,
   LEGAL_DOCUMENTS,
@@ -33,10 +31,10 @@ export function LegalDocumentPage({ document }: { document: LegalDocument }) {
 }
 
 async function LegalDocumentBody({ document }: { document: LegalDocument }) {
-  const [dict, locale, head] = await Promise.all([
+  const [dict, locale, notation] = await Promise.all([
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   const page = await legal.getLegalText(document, locale);
   const strings = dict.legal;
@@ -47,12 +45,7 @@ async function LegalDocumentBody({ document }: { document: LegalDocument }) {
         {strings.documents[document]}
       </h1>
       <LegalDocumentView
-        edition={editionLine(
-          strings.edition,
-          page,
-          resolveLocale(head.get("accept-language")),
-          locale,
-        )}
+        edition={editionLine(strings.edition, page, notation, locale)}
         draftNotice={page.draft ? strings.draft : null}
         text={page.text}
       />

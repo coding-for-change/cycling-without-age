@@ -2060,7 +2060,8 @@
       "to": "{from} till {to}",
       "toAndBack": "{from} till {to} och tillbaka"
     },
-    "dateTime": "{date} kl. {time}"
+    "dateTime": "{date} kl. {time}",
+    "toggleSidebar": "Visa eller dölj sidofältet"
   },
   "consent": {
     "notice": "Genom att fortsätta bekräftar du att du har läst vår {privacy}. Vi mejlar dig viktiga uppdateringar om dina turer (ändra det under Inställningar). Se även {imprint}.",
@@ -3693,7 +3694,8 @@
       "trishawsChanged": "{who, select, you {Du} other {{actor}}} bytte rickshaws",
       "trishawsRemoved": "Borttagna: {names}",
       "walkUpAdded": "{who, select, you {Du} other {{actor}}} lade till {name} på plats",
-      "walkUpRemoved": "{who, select, you {Du} other {{actor}}} tog bort någon som lagts till på plats"
+      "walkUpRemoved": "{who, select, you {Du} other {{actor}}} tog bort någon som lagts till på plats",
+      "unnamedMember": "en medlem utan namn"
     },
     "reasons": {
       "equipment": "Problem med rickshawn",

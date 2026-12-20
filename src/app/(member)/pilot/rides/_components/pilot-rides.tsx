@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { BenchIllustration } from "@/components/illustrations";
 import { rides } from "@/features/rides";
 import { PastRides } from "@/features/rides/components/past-rides";
 import { RideAgenda } from "@/features/rides/components/ride-agenda";
 import { requirePerspective } from "@/lib/auth-guards";
-import { resolveLocale, wordsLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { wordsLocale } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { listOpenRides } from "@/use-cases/open-rides";
 import { MEMBER_LIFE } from "../../../_components/instant";
@@ -22,17 +21,16 @@ export async function PilotRides() {
   cacheLife(MEMBER_LIFE);
 
   const session = await requirePerspective("pilot");
-  const [dict, language, head, { upcoming, past }, open] = await Promise.all([
+  const [dict, language, locale, { upcoming, past }, open] = await Promise.all([
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
     rides.listPilotRides(session.user.id),
     listOpenRides(session.user.id, pilotChapterIds(session.access)),
   ]);
 
   const page = dict.member.pages.rides;
   const strings = dict.pilot.rides;
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
 
   if (upcoming.length === 0 && past.length === 0 && open.length === 0) {

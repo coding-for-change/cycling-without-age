@@ -18,6 +18,12 @@ import errorsEn from "@/messages/errors/en.json";
 import errorsHr from "@/messages/errors/hr.json";
 import errorsNl from "@/messages/errors/nl.json";
 import errorsSv from "@/messages/errors/sv.json";
+import widgetsDa from "@/messages/widgets/da.json";
+import widgetsDe from "@/messages/widgets/de.json";
+import widgetsEn from "@/messages/widgets/en.json";
+import widgetsHr from "@/messages/widgets/hr.json";
+import widgetsNl from "@/messages/widgets/nl.json";
+import widgetsSv from "@/messages/widgets/sv.json";
 import { locales, type Locale } from "./locales";
 import { messageArguments, walkMessage } from "./message-arguments";
 
@@ -45,6 +51,14 @@ const NAMESPACES: Record<string, Record<Locale, unknown>> = {
     sv: errorsSv,
     nl: errorsNl,
     hr: errorsHr,
+  },
+  widgets: {
+    en: widgetsEn,
+    da: widgetsDa,
+    de: widgetsDe,
+    sv: widgetsSv,
+    nl: widgetsNl,
+    hr: widgetsHr,
   },
 };
 
