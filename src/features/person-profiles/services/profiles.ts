@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { PilotStep, Prisma } from "@/generated/prisma";
+import type { PilotStep, Prisma } from "@/generated/prisma/client";
 import type { SubjectRef } from "../schemas";
 
 const profileSelect = {

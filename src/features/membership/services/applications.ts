@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { ApplicationStatus, Prisma } from "@/generated/prisma";
+import type { ApplicationStatus, Prisma } from "@/generated/prisma/client";
 
 export const upsertPilotApplication = (
   userId: string,

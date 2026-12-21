@@ -159,3 +159,11 @@ client-only: call them from client components; the wrappers are SSR-safe
   writes the keyboard height to `--keyboard-inset`, and a full-screen surface with a bottom
   composer pads itself with it and calls `lockWebViewScroll()` while mounted, so the header stays
   put (chat thread). The form accessory bar is hidden.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

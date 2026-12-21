@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { DomainError, isUniqueViolation, mapping } from "@/lib/domain-error";
 import { transaction } from "@/lib/events";
 import type { AdminAuthority } from "@/lib/access";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 import {
   drawQuestions,
   gradeAttempt,

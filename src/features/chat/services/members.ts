@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { ConversationMemberRole, Prisma } from "@/generated/prisma";
+import type { ConversationMemberRole, Prisma } from "@/generated/prisma/client";
 
 const withConversation = {
   conversation: {
