@@ -54,6 +54,7 @@ export const requestSelect = {
           managedByUserId: true,
           userId: true,
           needsWheelchairBike: true,
+          note: true,
         },
       },
     },

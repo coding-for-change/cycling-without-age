@@ -3039,7 +3039,8 @@
         }
       },
       "who": {
-        "stranded": "Du kan ikke ønske ture for {names} lige nu: du er ikke længere medlem af deres afdeling."
+        "stranded": "Du kan ikke ønske ture for {names} lige nu: du er ikke længere medlem af deres afdeling.",
+        "wheelchairAlone": "{name} har brug for en kørestolscykel, og der er kun plads til én person. Send en separat anmodning om en tur, hvis flere passagerer skal med."
       },
       "models": {
         "pleasure": "En tur ud",
@@ -3498,7 +3499,14 @@
     "edit": "Rediger",
     "done": "Færdig",
     "addFirst": "Tilføj en person, der skal med",
-    "bornOn": "Født {date}"
+    "bornOn": "Født {date}",
+    "needs": {
+      "title": "Behov på turen",
+      "wheelchair": "Kørestolscykel",
+      "note": "Note til piloterne",
+      "none": "Ingen behov angivet.",
+      "trishawWarning": "{count, plural, one {{names} har brug for en kørestolscykel.} other {{names} har brug for en kørestolscykel.}} Ingen af turens rickshawer kan tage en kørestol."
+    }
   },
   "rides": {
     "cancel": {

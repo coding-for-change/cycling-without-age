@@ -416,6 +416,7 @@ export async function NewRideRequest({
       firstName: rider.firstName,
       name: `${rider.firstName} ${rider.lastName}`.trim(),
       atCareHome: rider.home?.residence === "careHome",
+      wheelchair: rider.needsWheelchairBike,
       home:
         rider.home?.residence === "home" && rider.home.address
           ? {

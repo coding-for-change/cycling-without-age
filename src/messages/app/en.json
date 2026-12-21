@@ -3039,7 +3039,8 @@
         }
       },
       "who": {
-        "stranded": "You can't ask for rides for {names} right now: you're no longer a member of their chapter."
+        "stranded": "You can't ask for rides for {names} right now: you're no longer a member of their chapter.",
+        "wheelchairAlone": "{name} needs a wheelchair bike, and only one person fits on it. Send a separate ride request to bring more riders along."
       },
       "models": {
         "pleasure": "A ride out",
@@ -3498,7 +3499,14 @@
     "edit": "Edit",
     "done": "Done",
     "addFirst": "Add a person who will ride",
-    "bornOn": "Born {date}"
+    "bornOn": "Born {date}",
+    "needs": {
+      "title": "Riding needs",
+      "wheelchair": "Wheelchair bike",
+      "note": "Note for pilots",
+      "none": "No riding needs given.",
+      "trishawWarning": "{count, plural, one {{names} needs a wheelchair bike.} other {{names} need a wheelchair bike.}} None of the trishaws on this ride takes a wheelchair."
+    }
   },
   "rides": {
     "cancel": {

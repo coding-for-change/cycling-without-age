@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { Trash2 } from "lucide-react";
 import type { ActionResult } from "@/components/action-feedback";
 import {
@@ -72,6 +72,7 @@ export function RiderDetails({
   language,
   notation,
   backHref,
+  children,
 }: {
   rider: RiderDetailsData;
   strings: RiderDetailsStrings;
@@ -80,6 +81,7 @@ export function RiderDetails({
   language: Locale;
   notation: Notation;
   backHref: string;
+  children?: ReactNode;
 }) {
   const today = useMemo(() => toIsoDateLocal(new Date()), []);
   const save = (patch: ManagedRiderPatchInput) =>
@@ -157,6 +159,8 @@ export function RiderDetails({
           </div>
         </FieldRow>
       </SettingsGroup>
+
+      {children}
 
       <SettingsGroup>
         <SettingsItem>

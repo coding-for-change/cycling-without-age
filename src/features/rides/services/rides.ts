@@ -188,6 +188,8 @@ const pilotDetailSelect = {
           userId: true,
           firstName: true,
           lastName: true,
+          needsWheelchairBike: true,
+          note: true,
           ...pickupColumns,
           user: { select: { phoneNumber: true, ...pickupColumns } },
           managedBy: { select: { name: true, phoneNumber: true } },
@@ -929,6 +931,21 @@ const detailSelect = {
   demandCheckedAt: true,
   cancellationReasonCode: true,
   cancellationNote: true,
+  trishaws: {
+    orderBy: { trishaw: { name: "asc" } },
+    select: {
+      trishaw: {
+        select: {
+          id: true,
+          name: true,
+          status: true,
+          type: {
+            select: { id: true, name: true, wheelchairAccessible: true },
+          },
+        },
+      },
+    },
+  },
   cancelledBy: { select: { id: true, name: true } },
   completedAt: true,
   completedBy: { select: { id: true, name: true } },
@@ -967,6 +984,8 @@ const detailSelect = {
           chapterId: true,
           managedByUserId: true,
           userId: true,
+          needsWheelchairBike: true,
+          note: true,
           ...pickupColumns,
           user: { select: { email: true, ...pickupColumns } },
         },

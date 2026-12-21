@@ -3039,7 +3039,8 @@
         }
       },
       "who": {
-        "stranded": "Trenutačno ne možeš tražiti vožnje za sljedeće putnike: {names}. Više nisi član njihova ogranka."
+        "stranded": "Trenutačno ne možeš tražiti vožnje za sljedeće putnike: {names}. Više nisi član njihova ogranka.",
+        "wheelchairAlone": "{name} treba bicikl za invalidska kolica, a na njega stane samo jedna osoba. Pošalji zaseban zahtjev za vožnju ako želiš povesti još putnika."
       },
       "models": {
         "pleasure": "Vožnja iz užitka",
@@ -3498,7 +3499,14 @@
     "edit": "Uredi",
     "done": "Gotovo",
     "addFirst": "Dodaj osobu koja će se voziti",
-    "bornOn": "Datum rođenja: {date}"
+    "bornOn": "Datum rođenja: {date}",
+    "needs": {
+      "title": "Potrebe tijekom vožnje",
+      "wheelchair": "Bicikl za invalidska kolica",
+      "note": "Napomena za pilote",
+      "none": "Nema navedenih potreba.",
+      "trishawWarning": "{count, plural, one {{names} treba bicikl za invalidska kolica.} few {{names} trebaju bicikl za invalidska kolica.} other {{names} trebaju bicikl za invalidska kolica.}} Nijedna rikša ove vožnje ne može primiti invalidska kolica."
+    }
   },
   "rides": {
     "cancel": {

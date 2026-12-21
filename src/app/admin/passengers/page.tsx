@@ -139,6 +139,7 @@ const loadPassengers = cache(
         phone,
         caretaker,
         pickup: pickupLabel(passenger, dict.riders.pickup.careHome),
+        needsWheelchairBike: passenger.needsWheelchairBike,
         avatar: avatarSvg(
           passenger.user
             ? avatarSeed(passenger.user.email)
@@ -232,7 +233,10 @@ async function PassengerList({ searchParams }: PageProps) {
       rows={rows}
       showChapter={showChapter}
       scopeQuery={scopeQuery}
-      labels={dict.admin.passengers.columns}
+      labels={{
+        ...dict.admin.passengers.columns,
+        wheelchair: dict.riders.needs.wheelchair,
+      }}
       phoneColumn={dict.admin.members.columns.phone}
       table={dict.admin.table}
       locale={locale}

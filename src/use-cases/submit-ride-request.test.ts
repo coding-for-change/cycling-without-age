@@ -282,6 +282,30 @@ describe("submitRideRequest", () => {
     ).toBe("tooManyRiders");
   });
 
+  it("lets a rider who needs a wheelchair bike only ride alone", async () => {
+    (passengers.listRidersOfAccount as jest.Mock).mockResolvedValue([
+      {
+        id: "mother",
+        firstName: "Erna",
+        lastName: "Huber",
+        chapterId: MUNICH,
+        needsWheelchairBike: true,
+      },
+      { id: "father", firstName: "Karl", lastName: "Huber", chapterId: MUNICH },
+    ]);
+    expect(
+      await codeOf(
+        submitRideRequest(
+          request({ passengerIds: ["mother", "father"] }),
+          CARER,
+          NOW,
+        ),
+      ),
+    ).toBe("tooManyRiders");
+    await submitRideRequest(request({ passengerIds: ["mother"] }), CARER, NOW);
+    expect(submit).toHaveBeenCalledTimes(1);
+  });
+
   it("caps riders at the seats of the largest trishaw and the model", () => {
     expect(maxRidersFor(1)).toBe(1);
     expect(maxRidersFor(2)).toBe(2);

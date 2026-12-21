@@ -3039,7 +3039,8 @@
         }
       },
       "who": {
-        "stranded": "Für {names} kannst du gerade keine Fahrten anfragen, weil du nicht mehr Mitglied der zugehörigen Ortsgruppe bist."
+        "stranded": "Für {names} kannst du gerade keine Fahrten anfragen, weil du nicht mehr Mitglied der zugehörigen Ortsgruppe bist.",
+        "wheelchairAlone": "{name} braucht ein Rollstuhlrad, und darauf passt nur eine Person. Stell eine eigene Fahrtanfrage, wenn weitere Fahrgäste mitkommen sollen."
       },
       "models": {
         "pleasure": "Eine Ausfahrt",
@@ -3498,7 +3499,14 @@
     "edit": "Bearbeiten",
     "done": "Fertig",
     "addFirst": "Person hinzufügen, die mitfährt",
-    "bornOn": "Geboren am {date}"
+    "bornOn": "Geboren am {date}",
+    "needs": {
+      "title": "Beim Fahren wichtig",
+      "wheelchair": "Rollstuhlrad",
+      "note": "Hinweis für Pilot:innen",
+      "none": "Keine Angaben zum Fahren.",
+      "trishawWarning": "{count, plural, one {{names} braucht ein Rollstuhlrad.} other {{names} brauchen ein Rollstuhlrad.}} Keine Rikscha dieser Fahrt nimmt einen Rollstuhl mit."
+    }
   },
   "rides": {
     "cancel": {

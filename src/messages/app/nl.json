@@ -3039,7 +3039,8 @@
         }
       },
       "who": {
-        "stranded": "Je kunt nu geen ritten aanvragen voor {names}: je bent geen lid meer van hun afdeling."
+        "stranded": "Je kunt nu geen ritten aanvragen voor {names}: je bent geen lid meer van hun afdeling.",
+        "wheelchairAlone": "{name} heeft een rolstoelfiets nodig, en daar past maar één persoon op. Stuur een aparte ritaanvraag als er meer passagiers mee willen."
       },
       "models": {
         "pleasure": "Een ritje naar buiten",
@@ -3498,7 +3499,14 @@
     "edit": "Bewerken",
     "done": "Klaar",
     "addFirst": "Voeg iemand toe die meerijdt",
-    "bornOn": "Geboren op {date}"
+    "bornOn": "Geboren op {date}",
+    "needs": {
+      "title": "Behoeften tijdens de rit",
+      "wheelchair": "Rolstoelfiets",
+      "note": "Notitie voor piloten",
+      "none": "Geen behoeften opgegeven.",
+      "trishawWarning": "{count, plural, one {{names} heeft een rolstoelfiets nodig.} other {{names} hebben een rolstoelfiets nodig.}} Op geen van de riksja's van deze rit kan een rolstoel."
+    }
   },
   "rides": {
     "cancel": {
