@@ -81,3 +81,16 @@ export const findChapterCountryIds = (ids: string[]) =>
     where: { id: { in: ids } },
     select: { id: true, countryId: true },
   });
+
+export const findBannerFile = (id: string) =>
+  prisma.storedFile.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      key: true,
+      kind: true,
+      mime: true,
+      uploadedByUserId: true,
+      chapterBanner: { select: { id: true } },
+    },
+  });

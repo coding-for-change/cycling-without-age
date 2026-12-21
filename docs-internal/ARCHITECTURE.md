@@ -231,6 +231,8 @@ Production never calls Tolgee.
 - **Languages**: `en`, `da`, `de`, `sv`, `nl`, `hr` (`locales` in `src/lib/i18n/locales.ts`).
 - **Locale**: `getLocale()` in `src/lib/i18n` — `NEXT_LOCALE` cookie, then Accept-Language.
   No locale in the URL. `User.locale` drives email, push and the calendar feed only.
+  The printed poster (`/join/[slug]/poster`) is the exception: it speaks the language of the
+  chapter's country (`localeOfCountry`), whoever prints it.
 - **Loading**: `loadMessages(locale)` in `src/lib/i18n/messages.ts` is the one loader.
   `getDictionary()` returns the typed raw messages for server components, which pass
   finished strings or raw slices to Client Components as props. It is wrapped in React
@@ -344,7 +346,7 @@ off, `user.onboarded` carries the welcome note into its payload,
 admin edits the row on the chapter's own page (`/admin/chapters/[chapterId]`, "My chapter" in
 the sidebar; `/admin/settings` only forwards there) through `app/admin/chapters/[chapterId]/actions`,
 behind `requireChapterAdmin(chapterId)` — the guard that makes these a chapter's own switches.
-The chapter's identity (name, logo, location, time zone) and its deletion stay behind
+The chapter's identity (name, picture, location, time zone) and its deletion stay behind
 `requireCountryAdminOfChapter` in `app/admin/chapters/actions`, so a chapter admin sees those
 read-only on the same page.
 
@@ -1039,10 +1041,13 @@ that legible afterwards on `/admin/members/[userId]`.
 
 ### The join page and the immutable slug
 
-`/join/<slug>` is the public face of a chapter: name, care-home name or city, description and
-logo, and nothing else — no address, no coordinates, no member counts. It is one route with
-three states (member, signed-in non-member, anonymous) plus a Book-a-ride CTA, and
-`/join/<slug>/poster` is the same data on A4 with a QR code.
+`/join/<slug>` is the public face of a chapter: name, care-home name or city, the public
+description and the picture, and nothing else — no address, no coordinates, no member counts.
+It is one route with three states (member, signed-in non-member, anonymous) plus a Book-a-ride
+CTA, and `/join/<slug>/poster` is name, place and a QR code on A4, without the description.
+The picture is an upload (`StoredFile` of kind `chapterBanner`, `Organization.bannerFileId`),
+cropped to 3:1 on the join page. `/api/files/[id]` serves it to anyone while a chapter shows it
+(`chapters.publicBanner`); only a country admin of the chapter can upload or change it.
 
 Anonymous visitors do not get a Server Action; they get a plain link to
 `/join/<slug>/start?role=passenger|pilot`, a Route Handler that writes the join-preset cookie

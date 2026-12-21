@@ -192,7 +192,6 @@
         },
         "dragHint": "Drag the pin to fine-tune. The address follows.",
         "intro": "A name and an address are all it takes. Everything else can follow later.",
-        "logoPreview": "How it will look",
         "needCountryAdmin": "Ask a superadmin to add {country} first.",
         "optional": "Optional",
         "overlap": "Overlaps with {name}, {distance} away.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} is on the map.",
       "detail": {
-        "about": "About",
+        "about": "Public description",
         "back": "Back to chapters",
         "country": "Country",
         "createdLabel": "Started",
@@ -235,8 +234,7 @@
         "people": "People",
         "placeholders": {
           "careHome": "Add the care home",
-          "description": "Tell people what the chapter is about",
-          "logo": "Paste a logo web address"
+          "description": "Tell people what the chapter is about. Anyone can read this."
         },
         "properties": "Properties",
         "radius": "How far it rides",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Address",
+        "banner": "Picture",
+        "bannerHint": "Shown at the top of the public join page. A wide landscape picture works best, about 3:1 (for example 1800 × 600 px). Anything taller is cropped top and bottom.",
         "careHomeName": "Care home",
         "city": "City",
         "country": "Country",
-        "description": "Description",
+        "description": "Public description",
+        "descriptionHint": "Shown on the public join page that anyone with the link or QR code can open. Don't put door codes, key-box codes or other internal details here.",
         "latitude": "Latitude",
         "location": "Location",
-        "logo": "Logo web address",
         "longitude": "Longitude",
         "name": "Chapter name",
         "serviceRadiusKm": "How far it rides (km)",
@@ -405,11 +405,11 @@
       "countryDeleted": "{actor} deleted the country {name}",
       "emailSent": "An email went out — {template}",
       "fields": {
+        "bannerFileId": "the picture",
         "careHomeName": "the care home",
         "city": "the town",
         "description": "the description",
         "location": "the location",
-        "logo": "the logo",
         "name": "the name",
         "serviceRadiusKm": "how far it rides"
       },

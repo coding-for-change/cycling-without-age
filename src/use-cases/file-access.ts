@@ -1,3 +1,4 @@
+import { chapters } from "@/features/chapters";
 import { fleet } from "@/features/fleet";
 import { personProfiles } from "@/features/person-profiles";
 import { rides } from "@/features/rides";
@@ -18,6 +19,7 @@ export async function readableFile(
 
   const kind = await fileKindOf(fileId);
   if (!kind) return null;
+  if (kind === "chapterBanner") return chapters.publicBanner(fileId);
   if (kind === "trainingAttachment")
     return readableTrainingAttachment(viewer, fileId);
   const found =
@@ -29,7 +31,7 @@ export async function readableFile(
 }
 
 export async function publicFile(fileId: string): Promise<ReadableFile | null> {
-  return (await fileKindOf(fileId)) === "ridePhoto"
-    ? rides.publicEventPhoto(fileId)
-    : null;
+  const kind = await fileKindOf(fileId);
+  if (kind === "chapterBanner") return chapters.publicBanner(fileId);
+  return kind === "ridePhoto" ? rides.publicEventPhoto(fileId) : null;
 }

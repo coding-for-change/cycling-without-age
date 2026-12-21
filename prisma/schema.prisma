@@ -174,15 +174,20 @@ model Passkey {
 }
 
 model Organization {
-  id          String       @id @default(cuid())
-  name        String       @db.Text
+  id          String   @id @default(cuid())
+  name        String   @db.Text
   slug        String
-  logo        String?      @db.Text
-  description String?      @db.Text
-  createdAt   DateTime     @default(now())
-  metadata    String?      @db.Text
-  members     Member[]
-  invitations Invitation[]
+  /// Unused. better-auth's organization plugin refuses to start without the column.
+  logo        String?  @db.Text
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  metadata    String?  @db.Text
+
+  /// The picture on the public join page. Anyone may read it.
+  bannerFileId String?      @unique
+  banner       StoredFile?  @relation("chapterBanner", fields: [bannerFileId], references: [id], onDelete: SetNull)
+  members      Member[]
+  invitations  Invitation[]
 
   countryId            String
   country              Country                  @relation(fields: [countryId], references: [id])
@@ -880,6 +885,7 @@ enum StoredFileKind {
   ridePhoto
   profilePhoto
   trainingAttachment
+  chapterBanner
 }
 
 /// An object in the private bucket. Served only through `/api/files/[id]`,
@@ -904,6 +910,7 @@ model StoredFile {
   ridePhotos          RidePhoto[]
   profilePhoto        PersonProfile?     @relation("profilePhoto")
   trainingAttachments TrainingLesson[]   @relation("trainingAttachment")
+  chapterBanner       Organization?      @relation("chapterBanner")
 
   @@map("stored_file")
 }

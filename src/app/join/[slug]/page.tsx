@@ -6,7 +6,8 @@ import { notFound } from "next/navigation";
 import { Apple, Play } from "lucide-react";
 import { chapters } from "@/features/chapters";
 import { membership } from "@/features/membership";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/app-url";
+import { APP_STORE_URL, APP_URL, PLAY_STORE_URL } from "@/lib/app-url";
+import { fileUrl } from "@/lib/storage/file-url";
 import { getSession, homeOf } from "@/lib/auth-guards";
 import { getDictionary } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
@@ -32,7 +33,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title,
       description,
       type: "website",
-      ...(chapter.logo ? { images: [chapter.logo] } : {}),
+      ...(chapter.bannerFileId
+        ? { images: [`${APP_URL}${fileUrl(chapter.bannerFileId)}`] }
+        : {}),
     },
   };
 }
@@ -51,7 +54,7 @@ export default function JoinPage({ params }: Params) {
 function JoinSkeleton() {
   return (
     <div className="flex flex-col gap-6">
-      <Skeleton className="h-40 w-full rounded-(--r-tile)" />
+      <Skeleton className="aspect-[3/1] w-full rounded-(--r-tile)" />
       <Skeleton className="h-9 w-64" />
       <Skeleton className="h-5 w-48" />
       <Skeleton className="h-32 w-full rounded-(--r-card)" />
@@ -86,25 +89,24 @@ async function Join({ params }: Params) {
 
   return (
     <>
-      <div className="relative h-40 w-full overflow-hidden rounded-(--r-tile) bg-mint-tint">
-        {chapter.logo ? (
-          <Image
-            src={chapter.logo}
+      {chapter.bannerFileId ? (
+        <div className="mb-8 aspect-[3/1] w-full overflow-hidden rounded-(--r-tile) bg-mint-tint">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={fileUrl(chapter.bannerFileId)}
             alt=""
-            fill
-            unoptimized
-            sizes="(max-width: 42rem) 100vw, 42rem"
-            className="object-contain p-6"
+            decoding="async"
+            className="size-full object-cover"
           />
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       <Image
         src="/logo.png"
         alt="Cycling Without Age"
         width={800}
         height={286}
-        className="mt-8 h-auto w-[140px]"
+        className="h-auto w-[140px]"
       />
 
       <p className="mt-6 text-xs font-semibold tracking-wide text-ink-soft uppercase">

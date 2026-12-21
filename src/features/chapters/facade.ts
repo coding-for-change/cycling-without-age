@@ -57,6 +57,7 @@ import {
 } from "./services/settings";
 import {
   deleteChapterById,
+  findBannerFile,
   findChapterById,
   findChaptersByIds,
   findChapterBySlug,
@@ -210,8 +211,8 @@ const locationText = (row: {
 export function diffChapter(
   before: Chapter,
   input: ChapterUpdateInput,
-): { field: string; from: string; to: string }[] {
-  const changes: { field: string; from: string; to: string }[] = [];
+): { field: string; from?: string; to?: string }[] {
+  const changes: { field: string; from?: string; to?: string }[] = [];
   const moved = LOCATION.some(
     (key) => input[key] !== undefined && input[key] !== before[key],
   );
@@ -229,6 +230,10 @@ export function diffChapter(
   for (const [field, next] of Object.entries(input)) {
     if (next === undefined) continue;
     if ((LOCATION as readonly string[]).includes(field)) continue;
+    if (field === "bannerFileId") {
+      if (next !== before.bannerFileId) changes.push({ field });
+      continue;
+    }
     const previous = before[field as keyof Chapter];
     if (shown(previous) === shown(next)) continue;
     changes.push({ field, from: shown(previous), to: shown(next) });
@@ -316,8 +321,39 @@ export function withDerivedTimeZone(
   return timeZone ? { ...input, timeZone } : input;
 }
 
-export function updateChapter(id: string, input: ChapterUpdateInput) {
-  return updateChapterById(id, chapterUpdateInput.parse(input));
+/** A new picture has to be the actor's own upload, and nobody else's picture. */
+async function assertOwnBanner(
+  chapterId: string,
+  fileId: string,
+  actorUserId: string,
+) {
+  const file = await findBannerFile(fileId);
+  if (file?.chapterBanner?.id === chapterId) return;
+  if (
+    !file ||
+    file.kind !== "chapterBanner" ||
+    file.chapterBanner ||
+    file.uploadedByUserId !== actorUserId
+  )
+    throw new DomainError("invalidFile");
+}
+
+export async function updateChapter(
+  id: string,
+  input: ChapterUpdateInput,
+  actorUserId: string,
+) {
+  const data = chapterUpdateInput.parse(input);
+  if (data.bannerFileId)
+    await assertOwnBanner(id, data.bannerFileId, actorUserId);
+  return updateChapterById(id, data);
+}
+
+export async function publicBanner(fileId: string) {
+  const file = await findBannerFile(fileId);
+  return file?.kind === "chapterBanner" && file.chapterBanner
+    ? { id: file.id, key: file.key, mime: file.mime }
+    : null;
 }
 
 export const getSettings = async (

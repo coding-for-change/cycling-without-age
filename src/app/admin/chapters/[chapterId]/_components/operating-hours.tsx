@@ -17,6 +17,7 @@ import { formatDate, type Locale as Notation } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
+import { SUBHEADING } from "../../../_components/detail-page";
 import {
   addClosureAction,
   removeClosureAction,
@@ -91,20 +92,20 @@ export function OperatingHours({
   return (
     <div className="grid gap-3">
       <div className="grid gap-1">
-        <h3 className="text-2sm font-medium">{strings.title}</h3>
+        <h3 className={SUBHEADING}>{strings.title}</h3>
         <p className="max-w-prose text-2sm text-ink-soft">{strings.body}</p>
       </div>
       {shown.length === 0 ? (
         <p className="text-2sm text-ink-soft">{strings.unset}</p>
       ) : null}
 
-      <ul className="grid divide-y divide-line">
+      <ul className="grid">
         {weekdays.map(({ weekday, name }) => {
           const day = shown.filter((window) => window.weekday === weekday);
           return (
             <li
               key={weekday}
-              className="grid gap-2 py-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center"
+              className="grid gap-2 py-2 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-center"
             >
               <span className="text-sm font-medium">{name}</span>
               <div className="flex flex-wrap items-center gap-1.25">
@@ -334,9 +335,9 @@ function Closures({
     });
 
   return (
-    <div className="grid gap-3 pt-4">
+    <div className="grid gap-3">
       <div className="grid gap-1">
-        <h3 className="text-2sm font-medium">{strings.title}</h3>
+        <h3 className={SUBHEADING}>{strings.title}</h3>
         <p className="max-w-prose text-2sm text-ink-soft">{strings.body}</p>
       </div>
 
