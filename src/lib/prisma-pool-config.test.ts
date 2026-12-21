@@ -58,4 +58,17 @@ describe("poolConfigFromDatabaseUrl", () => {
     expect(config.connectionLimit).toBeUndefined();
     expect(config.connectTimeout).toBe(5000);
   });
+
+  it("refuses a TLS parameter it cannot honour instead of dropping it", () => {
+    expect(() =>
+      poolConfigFromDatabaseUrl("mysql://app:secret@db/cwa?sslcert=ca.pem"),
+    ).toThrow("sslcert");
+  });
+
+  it("refuses an unknown sslaccept value without echoing the URL", () => {
+    const connect = () =>
+      poolConfigFromDatabaseUrl("mysql://app:secret@db/cwa?sslaccept=strikt");
+    expect(connect).toThrow("sslaccept");
+    expect(connect).not.toThrow("secret");
+  });
 });

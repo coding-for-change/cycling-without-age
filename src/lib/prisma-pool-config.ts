@@ -27,12 +27,24 @@ const positiveInteger = (value: string | null) => {
     : undefined;
 };
 
-const tls = (sslaccept: string | null): PoolConfig["ssl"] => {
+const UNSUPPORTED_TLS_PARAMETERS = ["sslcert", "sslidentity", "sslpassword"];
+
+const tls = (params: URLSearchParams): PoolConfig["ssl"] => {
+  const unsupported = UNSUPPORTED_TLS_PARAMETERS.filter((name) =>
+    params.has(name),
+  );
+  if (unsupported.length > 0) {
+    throw new Error(
+      `DATABASE_URL sets ${unsupported.join(", ")}, which the database driver does not read`,
+    );
+  }
+  const sslaccept = params.get("sslaccept");
+  if (sslaccept === null) return undefined;
   if (sslaccept === "strict") return true;
   if (sslaccept === "accept_invalid_certs") {
     return { rejectUnauthorized: false };
   }
-  return undefined;
+  throw new Error("DATABASE_URL sets sslaccept to a value that is not known");
 };
 
 export function poolConfigFromDatabaseUrl(databaseUrl: string): PoolConfig {
@@ -44,7 +56,7 @@ export function poolConfigFromDatabaseUrl(databaseUrl: string): PoolConfig {
     user: decodeURIComponent(url.username),
     password: decodeURIComponent(url.password),
     database: decodeURIComponent(url.pathname.replace(/^\//, "")),
-    ssl: tls(params.get("sslaccept")),
+    ssl: tls(params),
     connectionLimit: positiveInteger(params.get("connection_limit")),
     connectTimeout:
       seconds(params.get("connect_timeout")) ??
