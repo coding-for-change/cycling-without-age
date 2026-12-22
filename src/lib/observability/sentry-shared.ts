@@ -25,7 +25,11 @@ const UNTRACED = [
   /^\/_next\//,
 ];
 
-const REPLAY_FORBIDDEN = [/\/chat(?:\/|$)/, /^\/admin\/passengers(?:\/|$)/];
+const REPLAY_FORBIDDEN = [
+  /\/chat(?:\/|$)/,
+  /^\/admin\/passengers(?:\/|$)/,
+  /^\/embed(?:\/|$)/,
+];
 
 const SENSITIVE_HEADERS = new Set([
   "authorization",

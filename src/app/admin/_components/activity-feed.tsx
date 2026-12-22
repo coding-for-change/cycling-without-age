@@ -1,4 +1,5 @@
 import {
+  AppWindow,
   ArrowRightLeft,
   CircleCheck,
   CircleX,
@@ -23,6 +24,7 @@ import type { ActivityType } from "@/lib/activity";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
 import type { Locale } from "@/lib/format";
 import { formatMessage } from "@/lib/i18n/format";
+import { hasLocale, LOCALE_LABELS } from "@/lib/i18n/locales";
 import {
   payloadStrings,
   TimelineBubble,
@@ -47,6 +49,16 @@ export type HistoryLabels = Record<ActivityType, string> & {
   nothing: string;
   templates: Record<string, string>;
   fields: Record<string, string>;
+  embedValues: Record<string, string>;
+};
+
+const embedValue = (field: string, value: string, labels: HistoryLabels) => {
+  const words = labels.embedValues;
+  if (field === "locale")
+    return hasLocale(value) ? LOCALE_LABELS[value].name : words.browser;
+  if (field === "showPastPhotos")
+    return value === "true" ? words.on : words.off;
+  return field === "layout" ? (words[value] ?? value) : value;
 };
 
 const ICON: Record<ActivityType, LucideIcon> = {
@@ -73,6 +85,9 @@ const ICON: Record<ActivityType, LucideIcon> = {
   riderHandedOver: ArrowRightLeft,
   superadminGranted: ShieldCheck,
   superadminRemoved: ShieldMinus,
+  embedCreated: AppWindow,
+  embedUpdated: Pencil,
+  embedDeleted: Trash2,
 };
 
 export function ActivityFeed({
@@ -97,7 +112,15 @@ export function ActivityFeed({
   return (
     <TimelineList empty={empty}>
       {events.map((event) => {
-        const payload = payloadStrings(event.payload);
+        const stored = payloadStrings(event.payload);
+        const payload =
+          event.type === "embedUpdated"
+            ? {
+                ...stored,
+                from: embedValue(stored.field, stored.from, labels),
+                to: embedValue(stored.field, stored.to, labels),
+              }
+            : stored;
         const self = Boolean(
           event.actorUserId && event.actorUserId === viewerId,
         );

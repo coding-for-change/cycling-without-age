@@ -31,6 +31,10 @@ import { ChapterMail } from "../../../../../_components/chapter-mail";
 import { ChapterPhones } from "../../../../../_components/chapter-phones";
 import { MemberTitle } from "../../../../../_components/member-title";
 import { DetailSection } from "../../../../../_components/ride-detail/detail-section";
+import {
+  DetailLead,
+  DetailLayout,
+} from "../../../../../_components/ride-detail/detail-layout";
 import { PersonalHeader } from "../../../../../_components/ride-detail/personal-header";
 import { TimelineStop } from "../../../../../_components/ride-detail/timeline-stop";
 import { WithdrawRequest } from "./withdraw-request";
@@ -128,216 +132,226 @@ async function OwnRequest({ id }: { id: string }) {
   return (
     <>
       <MemberTitle title={headline} />
-      <PersonalHeader
-        badge={
-          <StatusBadge
+      <DetailLayout
+        media={
+          map && start ? (
+            <OpenInMapsSheet
+              place={pickupPlace}
+              strings={dict.member.rides.map}
+              words={words}
+            >
+              <StaticMap
+                lat={request.pickupLatitude}
+                lng={request.pickupLongitude}
+                label={formatMessage(detail.mapOf, { place: start }, words)}
+              />
+            </OpenInMapsSheet>
+          ) : null
+        }
+      >
+        <DetailLead>
+          <PersonalHeader
+            badge={
+              <StatusBadge
+                state={state}
+                rideGone={rideGone}
+                page={page}
+                waiting={dict.member.rides.upcoming.requested}
+                chapter={chapter}
+                words={words}
+              />
+            }
+            title={headline}
+            startsAt={request.requestedStartsAt}
+            endsAt={request.requestedEndsAt}
+            timeZone={zone}
+            locale={notation}
+          >
+            <p className="text-2sm text-ink-soft">
+              {formatMessage(
+                page.asked,
+                {
+                  date: formatDate(
+                    calendarDate(request.createdAt, zone),
+                    notation,
+                  ),
+                },
+                words,
+              )}
+            </p>
+          </PersonalHeader>
+
+          <RequestState
             state={state}
             rideGone={rideGone}
+            rideId={booked ? request.rideId : null}
+            decisionNote={
+              request.status === "declined" ? request.decisionNote : null
+            }
             page={page}
-            waiting={dict.member.rides.upcoming.requested}
             chapter={chapter}
             words={words}
           />
-        }
-        title={headline}
-        startsAt={request.requestedStartsAt}
-        endsAt={request.requestedEndsAt}
-        timeZone={zone}
-        locale={notation}
-      >
-        <p className="text-2sm text-ink-soft">
-          {formatMessage(
-            page.asked,
-            {
-              date: formatDate(calendarDate(request.createdAt, zone), notation),
-            },
-            words,
-          )}
-        </p>
-      </PersonalHeader>
-
-      <RequestState
-        state={state}
-        rideGone={rideGone}
-        rideId={booked ? request.rideId : null}
-        decisionNote={
-          request.status === "declined" ? request.decisionNote : null
-        }
-        page={page}
-        chapter={chapter}
-        words={words}
-      />
-
-      {map && start ? (
-        <OpenInMapsSheet
-          place={pickupPlace}
-          strings={dict.member.rides.map}
-          words={words}
-        >
-          <StaticMap
-            lat={request.pickupLatitude}
-            lng={request.pickupLongitude}
-            label={formatMessage(detail.mapOf, { place: start }, words)}
-          />
-        </OpenInMapsSheet>
-      ) : null}
-
-      <section className="flex flex-col gap-4">
-        <h2 className="text-base">{detail.day}</h2>
-        <ol className="flex flex-col">
-          <TimelineStop
-            kind="pickup"
-            title={formatMessage(
-              page.pickupBetween,
-              {
-                from: formatTime(request.requestedStartsAt, notation, zone),
-                to: formatTime(request.requestedEndsAt, notation, zone),
-              },
-              words,
-            )}
-          >
-            {start ? (
-              <>
-                <span>{start}</span>
-                {startAddress ? (
-                  <span className="text-2sm text-ink-soft">{startAddress}</span>
-                ) : null}
-                {map ? null : (
-                  <OpenInMapsSheet
-                    place={pickupPlace}
-                    strings={dict.member.rides.map}
-                    words={words}
-                    className="w-fit"
-                  >
-                    <span className="text-2sm underline underline-offset-4">
-                      {detail.openInMaps}
+        </DetailLead>
+        <section className="flex flex-col gap-4">
+          <h2 className="text-base">{detail.day}</h2>
+          <ol className="flex flex-col">
+            <TimelineStop
+              kind="pickup"
+              title={formatMessage(
+                page.pickupBetween,
+                {
+                  from: formatTime(request.requestedStartsAt, notation, zone),
+                  to: formatTime(request.requestedEndsAt, notation, zone),
+                },
+                words,
+              )}
+            >
+              {start ? (
+                <>
+                  <span>{start}</span>
+                  {startAddress ? (
+                    <span className="text-2sm text-ink-soft">
+                      {startAddress}
                     </span>
-                  </OpenInMapsSheet>
-                )}
-              </>
-            ) : (
-              <span className="text-ink-soft">{detail.placeTbd}</span>
-            )}
-          </TimelineStop>
-          {destination ? (
-            <TimelineStop
-              kind="arrive"
-              title={formatMessage(detail.arriveAt, { destination }, words)}
-            >
-              {request.destinationName?.trim() &&
-              request.destinationAddress?.trim() ? (
-                <span className="text-2sm text-ink-soft">
-                  {request.destinationAddress}
-                </span>
-              ) : null}
+                  ) : null}
+                  {map ? null : (
+                    <OpenInMapsSheet
+                      place={pickupPlace}
+                      strings={dict.member.rides.map}
+                      words={words}
+                      className="w-fit"
+                    >
+                      <span className="text-2sm underline underline-offset-4">
+                        {detail.openInMaps}
+                      </span>
+                    </OpenInMapsSheet>
+                  )}
+                </>
+              ) : (
+                <span className="text-ink-soft">{detail.placeTbd}</span>
+              )}
             </TimelineStop>
-          ) : null}
-          {functional && request.roundTrip ? (
-            <TimelineStop
-              kind="return"
-              title={page.wayBack}
-            >
-              {state === "pending" ? (
-                <span className="text-2sm text-ink-soft">
-                  {formatMessage(page.wayBackHint, { chapter }, words)}
-                </span>
-              ) : null}
-            </TimelineStop>
-          ) : null}
-        </ol>
-      </section>
-
-      {riders.length > 1 || forSomeoneElse ? (
-        <DetailSection title={page.riders}>
-          <ul className="flex flex-col gap-1.25">
-            {riders.map((name, index) => (
-              <li
-                key={`${index}-${name}`}
-                className="text-sm"
+            {destination ? (
+              <TimelineStop
+                kind="arrive"
+                title={formatMessage(detail.arriveAt, { destination }, words)}
               >
-                {name}
-              </li>
-            ))}
-          </ul>
-        </DetailSection>
-      ) : null}
+                {request.destinationName?.trim() &&
+                request.destinationAddress?.trim() ? (
+                  <span className="text-2sm text-ink-soft">
+                    {request.destinationAddress}
+                  </span>
+                ) : null}
+              </TimelineStop>
+            ) : null}
+            {functional && request.roundTrip ? (
+              <TimelineStop
+                kind="return"
+                title={page.wayBack}
+              >
+                {state === "pending" ? (
+                  <span className="text-2sm text-ink-soft">
+                    {formatMessage(page.wayBackHint, { chapter }, words)}
+                  </span>
+                ) : null}
+              </TimelineStop>
+            ) : null}
+          </ol>
+        </section>
 
-      {request.note ? (
-        <DetailSection title={page.note}>
-          <p className="text-sm break-words whitespace-pre-wrap">
-            {request.note}
-          </p>
-        </DetailSection>
-      ) : null}
-
-      {state === "pending" ? (
-        <div className="flex flex-wrap gap-3">
-          <Button
-            asChild
-            variant="outline"
-            className="min-h-12 flex-1 rounded-full border-line sm:flex-none sm:px-6"
-          >
-            <Link
-              href={`/passenger/rides/new?fromRequest=${request.id}`}
-              transitionTypes={["push"]}
-            >
-              <CalendarClock aria-hidden />
-              {page.change}
-            </Link>
-          </Button>
-          <WithdrawRequest
-            requestId={request.id}
-            labels={page.cancel}
-            errors={{ ...dict.common.errors, ...strings.errors }}
-          />
-        </div>
-      ) : !booked ? (
-        <div className="flex flex-wrap gap-3">
-          <Button
-            asChild
-            variant="outline"
-            className="min-h-12 flex-1 rounded-full border-line sm:flex-none sm:px-6"
-          >
-            <Link
-              href="/passenger/rides/new"
-              transitionTypes={["push"]}
-            >
-              <CalendarPlus aria-hidden />
-              {page.askAgain}
-            </Link>
-          </Button>
-        </div>
-      ) : null}
-
-      <section className="flex flex-col gap-3 border-t border-line pt-5">
-        <h2 className="text-base">{detail.help}</h2>
-        <p className="text-sm text-ink-soft">
-          {formatMessage(detail.contact, { chapter }, words)}
-        </p>
-        <ChapterPhones
-          phones={adminPhones.filter(
-            (phone) => phone.userId !== session.user.id,
-          )}
-          call={detail.call}
-          words={words}
-        />
-        {chapterEmail ? (
-          <ChapterMail
-            email={chapterEmail}
-            subject={formatMessage(
-              detail.subject,
-              {
-                date: formatDateMedium(
-                  calendarDate(request.requestedStartsAt, zone),
-                  notation,
-                ),
-              },
-              words,
-            )}
-            label={dict.passenger.rides.write}
-          />
+        {riders.length > 1 || forSomeoneElse ? (
+          <DetailSection title={page.riders}>
+            <ul className="flex flex-col gap-1.25">
+              {riders.map((name, index) => (
+                <li
+                  key={`${index}-${name}`}
+                  className="text-sm"
+                >
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </DetailSection>
         ) : null}
-      </section>
+
+        {request.note ? (
+          <DetailSection title={page.note}>
+            <p className="text-sm break-words whitespace-pre-wrap">
+              {request.note}
+            </p>
+          </DetailSection>
+        ) : null}
+
+        {state === "pending" ? (
+          <div className="flex flex-wrap gap-3">
+            <Button
+              asChild
+              variant="outline"
+              className="min-h-12 flex-1 rounded-full border-line sm:flex-none sm:px-6"
+            >
+              <Link
+                href={`/passenger/rides/new?fromRequest=${request.id}`}
+                transitionTypes={["push"]}
+              >
+                <CalendarClock aria-hidden />
+                {page.change}
+              </Link>
+            </Button>
+            <WithdrawRequest
+              requestId={request.id}
+              labels={page.cancel}
+              errors={{ ...dict.common.errors, ...strings.errors }}
+            />
+          </div>
+        ) : !booked ? (
+          <div className="flex flex-wrap gap-3">
+            <Button
+              asChild
+              variant="outline"
+              className="min-h-12 flex-1 rounded-full border-line sm:flex-none sm:px-6"
+            >
+              <Link
+                href="/passenger/rides/new"
+                transitionTypes={["push"]}
+              >
+                <CalendarPlus aria-hidden />
+                {page.askAgain}
+              </Link>
+            </Button>
+          </div>
+        ) : null}
+
+        <section className="flex flex-col gap-3 border-t border-line pt-5">
+          <h2 className="text-base">{detail.help}</h2>
+          <p className="text-sm text-ink-soft">
+            {formatMessage(detail.contact, { chapter }, words)}
+          </p>
+          <ChapterPhones
+            phones={adminPhones.filter(
+              (phone) => phone.userId !== session.user.id,
+            )}
+            call={detail.call}
+            words={words}
+          />
+          {chapterEmail ? (
+            <ChapterMail
+              email={chapterEmail}
+              subject={formatMessage(
+                detail.subject,
+                {
+                  date: formatDateMedium(
+                    calendarDate(request.requestedStartsAt, zone),
+                    notation,
+                  ),
+                },
+                words,
+              )}
+              label={dict.passenger.rides.write}
+            />
+          ) : null}
+        </section>
+      </DetailLayout>
     </>
   );
 }

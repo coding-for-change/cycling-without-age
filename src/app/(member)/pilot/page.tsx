@@ -30,7 +30,7 @@ import { RejectedCard } from "./_components/rejected-card";
 
 export default function PilotHomePage() {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <Suspense fallback={<GreetingFallback />}>
         <Greeting perspective="pilot" />
       </Suspense>

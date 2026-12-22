@@ -2568,10 +2568,18 @@ describe("publicEventPhoto", () => {
           announced: true,
           status: "scheduled",
           startsAt: new Date("2026-10-23T09:00:00Z"),
+          endsAt: new Date("2026-10-23T10:00:00Z"),
           ...ride,
         },
       },
     ],
+  });
+
+  it("serves the photo of an announced event that is under way", async () => {
+    db.storedFile.findUnique.mockResolvedValue(
+      file({ startsAt: new Date("2026-10-22T11:30:00Z") }),
+    );
+    expect((await rides.publicEventPhoto("f-1", NOW))?.id).toBe("f-1");
   });
 
   it("serves the photo of an announced event that is still ahead", async () => {
@@ -2583,7 +2591,7 @@ describe("publicEventPhoto", () => {
     ["not announced", { announced: false }],
     ["not an event", { model: "functional" }],
     ["cancelled", { status: "cancelled" }],
-    ["already over", { startsAt: new Date("2026-10-21T09:00:00Z") }],
+    ["already over", { endsAt: new Date("2026-10-21T10:00:00Z") }],
   ])("keeps the photo private when the ride is %s", async (_, ride) => {
     db.storedFile.findUnique.mockResolvedValue(file(ride));
     expect(await rides.publicEventPhoto("f-1", NOW)).toBeNull();

@@ -16,6 +16,10 @@ import type { Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
 import { MemberTitle } from "../../../../_components/member-title";
+import {
+  DetailLead,
+  DetailLayout,
+} from "../../../../_components/ride-detail/detail-layout";
 import { PersonalHeader } from "../../../../_components/ride-detail/personal-header";
 import { TimelineStop } from "../../../../_components/ride-detail/timeline-stop";
 import { ChapterMail } from "../../../../_components/chapter-mail";
@@ -101,210 +105,221 @@ export function PersonalRide({
   return (
     <>
       <MemberTitle title={headline} />
-      <PersonalHeader
-        badge={
-          ride.status !== "scheduled" ? (
-            <Badge
-              className={cn(
-                "w-fit",
-                ride.status === "cancelled"
-                  ? "bg-canvas-deeper text-ink"
-                  : "bg-mint-tint text-ink",
-              )}
+      <DetailLayout
+        media={
+          map && start ? (
+            <OpenInMapsSheet
+              place={pickupPlace}
+              strings={dict.member.rides.map}
+              words={words}
             >
-              {ride.status === "cancelled"
-                ? detail.state.cancelled
-                : detail.state.completed}
-            </Badge>
+              <StaticMap
+                lat={ride.latitude}
+                lng={ride.longitude}
+                label={formatMessage(detail.mapOf, { place: start }, words)}
+              />
+            </OpenInMapsSheet>
           ) : null
         }
-        title={headline}
-        startsAt={ride.startsAt}
-        endsAt={ride.endsAt}
-        timeZone={zone}
-        locale={locale}
-      />
-
-      <RideState
-        ride={ride}
-        strings={strings}
-      />
-
-      {map && start ? (
-        <OpenInMapsSheet
-          place={pickupPlace}
-          strings={dict.member.rides.map}
-          words={words}
-        >
-          <StaticMap
-            lat={ride.latitude}
-            lng={ride.longitude}
-            label={formatMessage(detail.mapOf, { place: start }, words)}
+      >
+        <DetailLead>
+          <PersonalHeader
+            badge={
+              ride.status !== "scheduled" ? (
+                <Badge
+                  className={cn(
+                    "w-fit",
+                    ride.status === "cancelled"
+                      ? "bg-canvas-deeper text-ink"
+                      : "bg-mint-tint text-ink",
+                  )}
+                >
+                  {ride.status === "cancelled"
+                    ? detail.state.cancelled
+                    : detail.state.completed}
+                </Badge>
+              ) : null
+            }
+            title={headline}
+            startsAt={ride.startsAt}
+            endsAt={ride.endsAt}
+            timeZone={zone}
+            locale={locale}
           />
-        </OpenInMapsSheet>
-      ) : null}
 
-      {pilots.length || ahead ? (
-        <PilotCard
-          pilots={pilots}
-          phones={phones}
-          chatId={chatId}
-          strings={strings}
-          words={words}
-        />
-      ) : null}
+          <RideState
+            ride={ride}
+            strings={strings}
+          />
+        </DetailLead>
+        {pilots.length || ahead ? (
+          <PilotCard
+            pilots={pilots}
+            phones={phones}
+            chatId={chatId}
+            strings={strings}
+            words={words}
+          />
+        ) : null}
 
-      <section className="flex flex-col gap-4">
-        <h2 className="text-base">{detail.day}</h2>
-        <ol className="flex flex-col">
-          <TimelineStop
-            kind="pickup"
-            title={formatMessage(
-              detail.pickupAt,
-              { time: formatTime(ride.startsAt, locale, zone) },
-              words,
-            )}
-          >
-            {start ? (
-              <>
-                <span>{start}</span>
-                {startAddress ? (
-                  <span className="text-2sm text-ink-soft">{startAddress}</span>
-                ) : null}
-                {map ? null : (
-                  <OpenInMapsSheet
-                    place={pickupPlace}
-                    strings={dict.member.rides.map}
-                    words={words}
-                    className="w-fit"
-                  >
-                    <span className="text-2sm underline underline-offset-4">
-                      {detail.openInMaps}
-                    </span>
-                  </OpenInMapsSheet>
-                )}
-              </>
-            ) : (
-              <span className="text-ink-soft">{detail.placeTbd}</span>
-            )}
-          </TimelineStop>
-          {destination ? (
-            <TimelineStop
-              kind="arrive"
-              title={formatMessage(detail.arriveAt, { destination }, words)}
-            >
-              {ride.destinationName?.trim() &&
-              ride.destinationAddress?.trim() ? (
-                <span className="text-2sm text-ink-soft">
-                  {ride.destinationAddress}
-                </span>
-              ) : null}
-            </TimelineStop>
-          ) : null}
-          {back ? (
-            <TimelineStop
-              kind="return"
-              title={formatMessage(
-                detail.returnAt,
-                { time: formatTime(back.startsAt, locale, zone) },
-                words,
-              )}
-              href={`/passenger/rides/${back.id}`}
-            />
-          ) : null}
-          {there ? (
+        <section className="flex flex-col gap-4">
+          <h2 className="text-base">{detail.day}</h2>
+          <ol className="flex flex-col">
             <TimelineStop
               kind="pickup"
               title={formatMessage(
-                detail.wayThereAt,
-                { time: formatTime(there.startsAt, locale, zone) },
+                detail.pickupAt,
+                { time: formatTime(ride.startsAt, locale, zone) },
                 words,
               )}
-              href={`/passenger/rides/${there.id}`}
-            />
-          ) : null}
-        </ol>
-      </section>
-
-      {trishaw ? (
-        <section className="flex items-center gap-4 rounded-2xl bg-mint-tint p-4">
-          <Image
-            src="/illustrations/trishaw.svg"
-            alt=""
-            width={440}
-            height={326}
-            className="w-28 shrink-0"
-          />
-          <div className="flex min-w-0 flex-col gap-1">
-            <p className="font-display text-base font-semibold text-balance">
-              {formatMessage(detail.trishaw, { name: trishaw }, words)}
-            </p>
-            <p className="text-2sm text-ink-soft">
-              {formatMessage(
-                detail.trishawHint,
-                { chapter: ride.chapter.name },
-                words,
-              )}
-            </p>
-          </div>
-        </section>
-      ) : null}
-
-      {seats}
-
-      {ahead && holdsSeat ? (
-        <div className="flex flex-wrap gap-3">
-          {changeFrom ? (
-            <Button
-              asChild
-              variant="outline"
-              className="min-h-12 flex-1 rounded-full border-line"
             >
-              <Link
-                href={`/passenger/rides/new?from=${changeFrom}`}
-                transitionTypes={["push"]}
+              {start ? (
+                <>
+                  <span>{start}</span>
+                  {startAddress ? (
+                    <span className="text-2sm text-ink-soft">
+                      {startAddress}
+                    </span>
+                  ) : null}
+                  {map ? null : (
+                    <OpenInMapsSheet
+                      place={pickupPlace}
+                      strings={dict.member.rides.map}
+                      words={words}
+                      className="w-fit"
+                    >
+                      <span className="text-2sm underline underline-offset-4">
+                        {detail.openInMaps}
+                      </span>
+                    </OpenInMapsSheet>
+                  )}
+                </>
+              ) : (
+                <span className="text-ink-soft">{detail.placeTbd}</span>
+              )}
+            </TimelineStop>
+            {destination ? (
+              <TimelineStop
+                kind="arrive"
+                title={formatMessage(detail.arriveAt, { destination }, words)}
               >
-                <CalendarClock aria-hidden />
-                {detail.changeTime}
-              </Link>
-            </Button>
-          ) : null}
-          <CancelRideButton
-            rideId={ride.id}
-            leaveTo="/passenger/rides"
-            labels={detail.cancelRide}
-            errors={{ ...dict.common.errors, ...strings.seat.errors }}
-          />
-        </div>
-      ) : null}
+                {ride.destinationName?.trim() &&
+                ride.destinationAddress?.trim() ? (
+                  <span className="text-2sm text-ink-soft">
+                    {ride.destinationAddress}
+                  </span>
+                ) : null}
+              </TimelineStop>
+            ) : null}
+            {back ? (
+              <TimelineStop
+                kind="return"
+                title={formatMessage(
+                  detail.returnAt,
+                  { time: formatTime(back.startsAt, locale, zone) },
+                  words,
+                )}
+                href={`/passenger/rides/${back.id}`}
+              />
+            ) : null}
+            {there ? (
+              <TimelineStop
+                kind="pickup"
+                title={formatMessage(
+                  detail.wayThereAt,
+                  { time: formatTime(there.startsAt, locale, zone) },
+                  words,
+                )}
+                href={`/passenger/rides/${there.id}`}
+              />
+            ) : null}
+          </ol>
+        </section>
 
-      <section className="flex flex-col gap-3 border-t border-line pt-5">
-        <h2 className="text-base">{detail.help}</h2>
-        <p className="text-sm text-ink-soft">
-          {formatMessage(detail.contact, { chapter: ride.chapter.name }, words)}
-        </p>
-        <ChapterPhones
-          phones={adminPhones}
-          call={detail.call}
-          words={words}
-        />
-        {chapterEmail ? (
-          <ChapterMail
-            email={chapterEmail}
-            subject={formatMessage(
-              detail.subject,
-              {
-                date: formatDateMedium(
-                  calendarDate(ride.startsAt, zone),
-                  locale,
-                ),
-              },
+        {trishaw ? (
+          <section className="flex items-center gap-4 rounded-2xl bg-mint-tint p-4">
+            <Image
+              src="/illustrations/trishaw.svg"
+              alt=""
+              width={440}
+              height={326}
+              className="w-28 shrink-0"
+            />
+            <div className="flex min-w-0 flex-col gap-1">
+              <p className="font-display text-base font-semibold text-balance">
+                {formatMessage(detail.trishaw, { name: trishaw }, words)}
+              </p>
+              <p className="text-2sm text-ink-soft">
+                {formatMessage(
+                  detail.trishawHint,
+                  { chapter: ride.chapter.name },
+                  words,
+                )}
+              </p>
+            </div>
+          </section>
+        ) : null}
+
+        {seats}
+
+        {ahead && holdsSeat ? (
+          <div className="flex flex-wrap gap-3">
+            {changeFrom ? (
+              <Button
+                asChild
+                variant="outline"
+                className="min-h-12 flex-1 rounded-full border-line"
+              >
+                <Link
+                  href={`/passenger/rides/new?from=${changeFrom}`}
+                  transitionTypes={["push"]}
+                >
+                  <CalendarClock aria-hidden />
+                  {detail.changeTime}
+                </Link>
+              </Button>
+            ) : null}
+            <CancelRideButton
+              rideId={ride.id}
+              leaveTo="/passenger/rides"
+              labels={detail.cancelRide}
+              errors={{ ...dict.common.errors, ...strings.seat.errors }}
+            />
+          </div>
+        ) : null}
+
+        <section className="flex flex-col gap-3 border-t border-line pt-5">
+          <h2 className="text-base">{detail.help}</h2>
+          <p className="text-sm text-ink-soft">
+            {formatMessage(
+              detail.contact,
+              { chapter: ride.chapter.name },
               words,
             )}
-            label={strings.write}
+          </p>
+          <ChapterPhones
+            phones={adminPhones}
+            call={detail.call}
+            words={words}
           />
-        ) : null}
-      </section>
+          {chapterEmail ? (
+            <ChapterMail
+              email={chapterEmail}
+              subject={formatMessage(
+                detail.subject,
+                {
+                  date: formatDateMedium(
+                    calendarDate(ride.startsAt, zone),
+                    locale,
+                  ),
+                },
+                words,
+              )}
+              label={strings.write}
+            />
+          ) : null}
+        </section>
+      </DetailLayout>
     </>
   );
 }

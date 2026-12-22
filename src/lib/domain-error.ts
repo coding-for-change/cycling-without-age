@@ -109,6 +109,7 @@ export type DomainErrorCode =
   | "unknownConversation"
   | "unknownCountry"
   | "unknownDamage"
+  | "unknownEmbed"
   | "unknownLocation"
   | "unknownPassenger"
   | "unknownPool"

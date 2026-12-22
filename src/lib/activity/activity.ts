@@ -3,6 +3,7 @@ import type { RecordEventInput } from "./schemas";
 import {
   findEventsOfChapter,
   findEventsOfChapters,
+  findEventsOfEmbed,
   findEventsOfPassenger,
   findEventsOfUser,
   insertEvent,
@@ -14,14 +15,22 @@ export type ActivityEvent = Awaited<
 >[number];
 
 const rowOf = (input: RecordEventInput) => {
-  const { userId, type, actorUserId, chapterId, passengerId, payload } =
-    recordEventInput.parse(input);
+  const {
+    userId,
+    type,
+    actorUserId,
+    chapterId,
+    passengerId,
+    embedId,
+    payload,
+  } = recordEventInput.parse(input);
   return {
     userId,
     type,
     actorUserId: actorUserId ?? null,
     chapterId: chapterId ?? null,
     passengerId: passengerId ?? null,
+    embedId: embedId ?? null,
     payload,
   };
 };
@@ -50,3 +59,6 @@ export const listForChapters = async (chapterIds: string[], take: number) =>
 /** The history of a rider without an account of their own. */
 export const listForPassenger = (passengerId: string, take: number) =>
   findEventsOfPassenger(passengerId, take);
+
+export const listForEmbed = (embedId: string, take: number) =>
+  findEventsOfEmbed(embedId, take);

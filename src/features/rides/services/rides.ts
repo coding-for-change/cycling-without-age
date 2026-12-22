@@ -1616,3 +1616,145 @@ export const findAnnouncedEvent = (
     where: { id: rideId, ...announcedIn(chapterIds, now) },
     select: announcedSelect,
   });
+
+const publicEventSelect = {
+  id: true,
+  title: true,
+  description: true,
+  startsAt: true,
+  endsAt: true,
+  locationName: true,
+  locationAddress: true,
+  capacity: true,
+  chapter: { select: { id: true, name: true, city: true, timeZone: true } },
+  photos: {
+    orderBy: [{ position: "asc" }, { createdAt: "asc" }],
+    select: { fileId: true },
+  },
+  _count: { select: { roster: activeRoster } },
+} satisfies Prisma.RideSelect;
+
+export type PublicEventRow = Prisma.RideGetPayload<{
+  select: typeof publicEventSelect;
+}>;
+
+export type PublicEventTense = "upcoming" | "past";
+export type PublicEventWindow = { now: Date; pastSince: Date };
+
+const PUBLIC_EVENT = {
+  model: "event",
+  announced: true,
+} satisfies Prisma.RideWhereInput;
+
+const publicTense = (
+  tense: PublicEventTense,
+  { now, pastSince }: PublicEventWindow,
+): Prisma.RideWhereInput =>
+  tense === "upcoming"
+    ? { status: "scheduled", endsAt: { gt: now } }
+    : {
+        status: { in: ["scheduled", "completed"] },
+        endsAt: { lte: now, gte: pastSince },
+      };
+
+const publicEitherTense = (window: PublicEventWindow) => ({
+  OR: [publicTense("upcoming", window), publicTense("past", window)],
+});
+
+const literalLike = (text: string) => text.replace(/[\\%_]/g, "\\$&");
+
+const matchingText = (q: string | undefined): Prisma.RideWhereInput => {
+  if (!q) return {};
+  const contains = literalLike(q);
+  return {
+    OR: [
+      { title: { contains } },
+      { description: { contains } },
+      { locationName: { contains } },
+      { locationAddress: { contains } },
+    ],
+  };
+};
+
+export const findPublicEvents = ({
+  chapterIds,
+  tense,
+  window,
+  q,
+  between,
+  after,
+  take,
+}: {
+  chapterIds: string[];
+  tense: PublicEventTense;
+  window: PublicEventWindow;
+  q?: string;
+  between?: { from: Date; to: Date };
+  after: RideCursor | null;
+  take: number;
+}) => {
+  const direction = tense === "upcoming" ? "asc" : "desc";
+  const beyond = tense === "upcoming" ? "gt" : "lt";
+  return prisma.ride.findMany({
+    where: {
+      ...PUBLIC_EVENT,
+      chapterId: { in: chapterIds },
+      AND: [
+        publicTense(tense, window),
+        matchingText(q),
+        between ? { startsAt: { gte: between.from, lt: between.to } } : {},
+        after
+          ? {
+              OR: [
+                { startsAt: { [beyond]: after.startsAt } },
+                { startsAt: after.startsAt, id: { [beyond]: after.id } },
+              ],
+            }
+          : {},
+      ],
+    },
+    orderBy: [{ startsAt: direction }, { id: direction }],
+    select: publicEventSelect,
+    take,
+  });
+};
+
+export const findPublicEventsBetween = ({
+  chapterIds,
+  window,
+  q,
+  between,
+  take,
+}: {
+  chapterIds: string[];
+  window: PublicEventWindow;
+  q?: string;
+  between: { from: Date; to: Date };
+  take: number;
+}) =>
+  prisma.ride.findMany({
+    where: {
+      ...PUBLIC_EVENT,
+      chapterId: { in: chapterIds },
+      startsAt: { gte: between.from, lt: between.to },
+      AND: [publicEitherTense(window), matchingText(q)],
+    },
+    orderBy: [{ startsAt: "asc" }, { id: "asc" }],
+    select: publicEventSelect,
+    take,
+  });
+
+export const findPublicEventInScope = (
+  rideId: string,
+  chapterIds: string[],
+  window: PublicEventWindow,
+) =>
+  prisma.ride.findFirst({
+    where: {
+      ...PUBLIC_EVENT,
+      id: rideId,
+      chapterId: { in: chapterIds },
+      ...publicEitherTense(window),
+    },
+    select: publicEventSelect,
+  });

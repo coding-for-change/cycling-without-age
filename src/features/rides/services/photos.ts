@@ -35,6 +35,7 @@ export const findRidePhotoFile = (id: string) =>
               announced: true,
               status: true,
               startsAt: true,
+              endsAt: true,
               chapter: { select: { countryId: true } },
             },
           },

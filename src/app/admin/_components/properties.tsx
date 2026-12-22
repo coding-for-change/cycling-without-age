@@ -130,7 +130,7 @@ export function PropertySelect<V extends string>({
       </select>
       <ChevronDown
         aria-hidden
-        className="pointer-events-none absolute top-1/2 -right-1 size-3.5 -translate-y-1/2 text-ink-soft opacity-0 transition-opacity group-hover/select:opacity-100 group-focus-within/select:opacity-100 pointer-coarse:opacity-100"
+        className="pointer-events-none absolute top-1/2 -right-1 size-3.5 -translate-y-1/2 text-ink-soft"
       />
     </div>
   );

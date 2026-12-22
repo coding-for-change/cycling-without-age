@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import {
+  expirePublicEvents,
   invalidateAccess,
   invalidateAdminScopes,
   invalidateReports,
@@ -95,6 +96,7 @@ export async function deleteCountryAction(
     revalidatePath("/admin", "layout");
     invalidateReports();
     invalidateAccess({ chapterIds });
+    expirePublicEvents(...chapterIds);
     return { ok: true };
   } catch (error) {
     return failed(error);

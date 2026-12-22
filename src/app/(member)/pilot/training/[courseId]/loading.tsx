@@ -3,7 +3,7 @@ import { CourseOverviewSkeleton } from "../_components/skeletons";
 
 export default function Loading() {
   return (
-    <MemberPageShell wide>
+    <MemberPageShell width="wide">
       <CourseOverviewSkeleton />
     </MemberPageShell>
   );

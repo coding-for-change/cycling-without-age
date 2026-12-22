@@ -81,3 +81,26 @@ export const passkeysTag = (userId: string) => `passkeys:${userId}`;
 export function expirePasskeys(userId: string) {
   revalidateTag(passkeysTag(userId), { expire: 0 });
 }
+
+export const publicEventsTag = (chapterId: string) =>
+  `public-events:${chapterId}`;
+
+const WIDE_PUBLIC_EVENTS_TAG = "public-events:wide";
+const MAX_PUBLIC_EVENTS_TAGS = MAX_TAGS_PER_ENTRY - 2;
+
+export const publicEventsCacheTags = (chapterIds: string[]) =>
+  chapterIds.length <= MAX_PUBLIC_EVENTS_TAGS
+    ? chapterIds.map(publicEventsTag)
+    : [WIDE_PUBLIC_EVENTS_TAG];
+
+export function expirePublicEvents(...chapterIds: string[]) {
+  revalidateTag(WIDE_PUBLIC_EVENTS_TAG, { expire: 0 });
+  for (const chapterId of new Set(chapterIds))
+    revalidateTag(publicEventsTag(chapterId), { expire: 0 });
+}
+
+export const embedTag = (embedId: string) => `embed:${embedId}`;
+
+export function invalidateEmbed(embedId: string) {
+  updateTag(embedTag(embedId));
+}

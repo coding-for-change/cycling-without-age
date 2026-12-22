@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import {
+  expirePublicEvents,
   invalidateAccess,
   invalidateAdminScopes,
   invalidateReports,
@@ -84,6 +85,7 @@ export async function updateChapterAction(
     });
     revalidatePath("/admin", "layout");
     invalidateReports(parsedId.data);
+    expirePublicEvents(parsedId.data);
     return { ok: true };
   } catch (error) {
     return failed(error);
@@ -106,6 +108,7 @@ export async function deleteChapterAction(
     });
     revalidatePath("/admin", "layout");
     invalidateReports(parsedId.data);
+    expirePublicEvents(parsedId.data);
     return { ok: true };
   } catch (error) {
     return failed(error);
