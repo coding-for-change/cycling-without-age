@@ -1,0 +1,22 @@
+{
+  "map": {
+    "attribution": "Vis eller skjul kortets kildeangivelse",
+    "logo": "Mapbox' hjemmeside",
+    "resetBearing": "Vend kortet mod nord",
+    "scrollCmd": "Brug ⌘ + rul for at zoome på kortet",
+    "scrollCtrl": "Brug ctrl + rul for at zoome på kortet",
+    "title": "Kort",
+    "twoFingers": "Brug to fingre til at flytte kortet",
+    "zoomIn": "Zoom ind",
+    "zoomOut": "Zoom ud"
+  },
+  "sortable": {
+    "cancelled": "Annulleret. Tilbage på plads {position} af {total}.",
+    "dropped": "Sluppet på plads {position} af {total}.",
+    "droppedOutside": "Sluppet. Intet blev ændret.",
+    "grabbed": "Taget op. Plads {position} af {total}. Brug piletasterne til at flytte, mellemrum til at slippe.",
+    "instructions": "Tryk på mellemrum eller enter for at tage et element op. Brug piletasterne til at flytte det, mens du trækker. Tryk på mellemrum eller enter igen for at slippe det på den nye plads, eller tryk på escape for at annullere.",
+    "moved": "Flyttet til plads {position} af {total}.",
+    "outside": "Ikke længere over et sted, hvor du kan slippe. Tryk på escape for at annullere."
+  }
+}

@@ -1,11 +1,10 @@
 import { Suspense, ViewTransition } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { reportRangeParams } from "@/features/rides";
 import { activityReport } from "@/use-cases/activity-report";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
-import { formatDateMedium, formatPeriod, resolveLocale } from "@/lib/format";
+import { formatDateMedium, formatPeriod } from "@/lib/format";
 import { first } from "@/lib/search-params";
 import { readActiveScope, type AdminSearchParams } from "../active-scope";
 import { AdminPageHeader, AdminPageShell } from "../_components/admin-page";
@@ -64,7 +63,7 @@ async function Reports({
   );
   const params = await searchParams;
 
-  const [report, dict, language, head] = await Promise.all([
+  const [report, dict, language, notation] = await Promise.all([
     activityReport({
       chapterIds: chapterIds.toSorted(),
       includePeople: active.kind === "chapter",
@@ -76,9 +75,8 @@ async function Reports({
     }),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
-  const notation = resolveLocale(head.get("accept-language"));
   const strings = dict.admin.reports;
   const scopeArg = scopeArgOf(active);
   const { range } = report;

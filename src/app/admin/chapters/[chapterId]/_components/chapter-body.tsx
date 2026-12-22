@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Armchair, Inbox, Users } from "lucide-react";
@@ -22,9 +21,8 @@ import { activity } from "@/lib/activity";
 import { chapters } from "@/features/chapters";
 import { fleet } from "@/features/fleet";
 import { joinUrl } from "@/lib/app-url";
-import { resolveLocale } from "@/lib/format";
 import { formatInstantDate } from "@/lib/instant-date";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { supportedTimeZones } from "@/lib/time-zone";
 import { isCountryAdmin } from "@/lib/access";
 import { readActiveScope } from "../../../active-scope";
@@ -54,7 +52,7 @@ export async function ChapterBody({
     all,
     dict,
     language,
-    head,
+    notation,
   ] = await Promise.all([
     chapters.getChapter(chapterId),
     chapters.getChapterFootprint(chapterId),
@@ -63,13 +61,12 @@ export async function ChapterBody({
     chapters.listChapters(),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   if (!chapter || !footprint) notFound();
 
   const country = await chapters.getCountry(chapter.countryId);
 
-  const notation = resolveLocale(head.get("accept-language"));
   const strings = dict.admin.chapters;
   const detail = strings.detail;
 

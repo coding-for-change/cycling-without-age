@@ -31,7 +31,7 @@ import {
 } from "@/lib/format";
 import type { RideHistoryStrings } from "@/features/rides/components/strings";
 import type { Dictionary } from "@/lib/i18n";
-import { formatMessage } from "@/lib/i18n/format";
+import { formatMessage, sentenceCase } from "@/lib/i18n/format";
 import {
   asRecord as record,
   asText as text,
@@ -167,13 +167,17 @@ export function RideHistory({
         const payload = record(entry.payload);
         const actor = {
           who: entry.actor && entry.actor.id === viewerId ? "you" : "other",
-          actor: entry.actor?.name ?? labels.someone,
+          actor: entry.actor
+            ? entry.actor.name || labels.unnamedMember
+            : labels.someone,
         };
         const name =
           text(payload.name) ||
           (ON_THE_ROSTER.includes(entry.type)
             ? labels.formerRider
-            : labels.formerMember);
+            : payload.name === "" && typeof payload.userId === "string"
+              ? labels.unnamedMember
+              : labels.formerMember);
         const self = entry.actor !== null && entry.actor.id === payload.userId;
 
         let sentence: string;
@@ -338,7 +342,7 @@ export function RideHistory({
             icon={ICON[entry.type]}
           >
             <TimelineHeadline
-              sentence={sentence}
+              sentence={sentenceCase(sentence, words)}
               at={entry.createdAt}
               notation={notation}
               words={words}

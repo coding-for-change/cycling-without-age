@@ -1,3 +1,4 @@
+import { formatTimeZone, type Locale } from "@/lib/format";
 import { FALLBACK_TIME_ZONE } from "@/lib/time-zone";
 
 type ChapterZone = { id: string; name: string; timeZone: string };
@@ -10,7 +11,10 @@ type ChapterZone = { id: string; name: string; timeZone: string };
  * widest scope picks the first and says whose clock it is rather than showing
  * times that are quietly wrong for everyone else.
  */
-export function calendarTimeZone(chapters: ChapterZone[]): {
+export function calendarTimeZone(
+  chapters: ChapterZone[],
+  locale?: Locale,
+): {
   timeZone: string;
   label: string | null;
 } {
@@ -21,6 +25,6 @@ export function calendarTimeZone(chapters: ChapterZone[]): {
 
   return {
     timeZone: chapters[0].timeZone,
-    label: `${chapters[0].timeZone.replace(/_/g, " ")} · ${chapters[0].name}`,
+    label: `${locale ? formatTimeZone(chapters[0].timeZone, locale) : chapters[0].timeZone.replace(/_/g, " ")} · ${chapters[0].name}`,
   };
 }

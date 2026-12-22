@@ -1,5 +1,4 @@
 import { Suspense, type ReactNode } from "react";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, HeartHandshake } from "lucide-react";
@@ -23,8 +22,13 @@ import {
 } from "@/features/person-profiles/components/profile-view";
 import { requirePerspective, type Session } from "@/lib/auth-guards";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
-import { resolveLocale, toIsoDateUtc } from "@/lib/format";
-import { getDictionary, getLocale, type Locale } from "@/lib/i18n";
+import { toIsoDateUtc } from "@/lib/format";
+import {
+  getDictionary,
+  getLocale,
+  type Locale,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { PERSPECTIVE_HOME } from "@/lib/redirects";
 import {
@@ -285,11 +289,11 @@ async function ManagedRiderDetails({
   passengerId: string;
   backHref: string;
 }) {
-  const [rider, dict, language, head] = await Promise.all([
+  const [rider, dict, language, notation] = await Promise.all([
     passengers.getPassenger(passengerId),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   if (!rider || rider.userId) return null;
   const strings = dict.personProfile.managed;
@@ -329,7 +333,7 @@ async function ManagedRiderDetails({
         labels={dict.account.field}
         lookup={{ search: suggestAddresses, resolve: resolveAddress }}
         language={language}
-        notation={resolveLocale(head.get("accept-language"))}
+        notation={notation}
         backHref={backHref}
       />
     </ProfileSection>

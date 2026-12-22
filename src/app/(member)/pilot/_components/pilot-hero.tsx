@@ -1,5 +1,4 @@
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { countdownOf } from "@/components/illustrations/countdown";
 import { Skeleton } from "@/components/ui/skeleton";
 import { profile } from "@/features/profile";
@@ -14,11 +13,15 @@ import {
   formatRelativeTime,
   formatShortDateWithWeekday,
   formatTime,
-  resolveLocale,
   wordsLocale,
   type Locale,
 } from "@/lib/format";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import {
+  getDictionary,
+  getLocale,
+  getNotationLocale,
+  type Dictionary,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { MEMBER_LIFE } from "../../_components/instant";
 import { SetupRow } from "../../_components/home/setup-checklist";
@@ -48,10 +51,10 @@ export async function PilotHero() {
 
   const session = await requirePerspective("pilot");
   const userId = session.user.id;
-  const [dict, language, head] = await Promise.all([
+  const [dict, language, locale] = await Promise.all([
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
 
   if (await trainingOpen(userId, language))
@@ -78,7 +81,6 @@ export async function PilotHero() {
   const awaitingFinish =
     latest && latest.id !== today?.id && latest.endsAt <= now ? latest : null;
 
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const view = { dict, locale, words, now, userId };
 

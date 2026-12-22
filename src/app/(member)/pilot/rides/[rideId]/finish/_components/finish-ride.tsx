@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import {
   Accessibility,
@@ -36,7 +35,6 @@ import { calendarDate } from "@/lib/calendar";
 import {
   formatShortDateWithWeekday,
   formatTime,
-  resolveLocale,
   wordsLocale,
   type Locale,
 } from "@/lib/format";
@@ -46,6 +44,7 @@ import {
   getLocale,
   type Dictionary,
   type Locale as UiLocale,
+  getNotationLocale,
 } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { finishRideView } from "@/use-cases/finish-ride";
@@ -63,15 +62,14 @@ export async function FinishRide({
     params,
     requirePerspective("pilot"),
   ]);
-  const [view, dict, language, head] = await Promise.all([
+  const [view, dict, language, locale] = await Promise.all([
     finishRideView(rideId, session.user.id),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   if (!view) notFound();
 
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const { finish } = dict.fleet;
   const common = fleetCommon(dict);

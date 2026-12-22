@@ -125,9 +125,13 @@ the two in full, with page references. Don't cite the book for a rule it doesn't
   - `Intl.DateTimeFormat` / `Intl.NumberFormat` / `Intl.RelativeTimeFormat` only. Never
     hand-roll, and never `hour12: false` — `en-US` wants 12h, `de-DE` wants 24h, and
     `Intl` already knows. Override only for a stated reason.
-  - **Resolve the locale on the server and pass it down.** Reading `navigator.language`
-    during render makes the server and client format differently and React will throw a
-    hydration mismatch. Pin `timeZone` explicitly for the same reason — the server is
+  - **Resolve the locale on the server and pass it down**: `await getNotationLocale()`
+    from `@/lib/i18n`. It follows the language the page is in (a Danish page gets
+    `da-DK`), and the browser only chooses between variants of that language (`en-US`
+    or `en-GB`). Never read `Accept-Language` for it yourself: a Danish page then shows
+    "Wed, 11/25 · 11:45 AM" and miles to anyone with an American browser. Reading
+    `navigator.language` during render makes the server and client format differently
+    and React will throw a hydration mismatch. Pin `timeZone` explicitly for the same reason — the server is
     UTC, the browser is not.
   - Cache formatters per `(locale, options)`. Constructing `Intl.*` inside a component
     body runs on every render and is genuinely slow.
@@ -147,9 +151,9 @@ the two in full, with page references. Don't cite the book for a rule it doesn't
   - **Words are not notation.** `Intl.RelativeTimeFormat` and unit durations come out as
     words ("2 min ago", "vor 2 Min."), so `formatRelativeTime` and `formatDuration` take
     `wordsLocale(uiLanguage)` (the `getLocale()` value passed down as `words`/`language`),
-    never the browser's notation locale — otherwise an English UI reads "Saved jetzt".
+    which is always in the UI language — otherwise an English UI reads "Saved jetzt".
   - **Use `@/lib/format`** — `formatDate`, `formatDateTime`, `formatTime`,
-    `formatNumber`, `formatCurrency`, plus `resolveLocale` and the ISO helpers. Every
+    `formatNumber`, `formatCurrency`, `formatTimeZone`, plus the ISO helpers. Every
     function takes the locale explicitly, and the instant-based ones require a
     `timeZone`, so the two hazards above are unrepresentable rather than merely
     discouraged. Extend that module instead of formatting inline.

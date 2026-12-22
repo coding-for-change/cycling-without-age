@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { CalendarX2, UsersRound } from "lucide-react";
 import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
@@ -22,11 +21,15 @@ import {
   formatList,
   formatLongDateWithWeekday,
   formatShortDateWithWeekday,
-  resolveLocale,
   wordsLocale,
   type Locale as Notation,
 } from "@/lib/format";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import {
+  getDictionary,
+  getLocale,
+  type Dictionary,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { isoWeekday } from "@/lib/operating-hours";
 import { first } from "@/lib/search-params";
@@ -242,16 +245,15 @@ export async function NewRideRequest({
 }) {
   const [session, params] = await Promise.all([requireAuth(), searchParams]);
   const slug = first(params.chapter)?.slice(0, 60);
-  const [riders, dict, language, head, asked] = await Promise.all([
+  const [riders, dict, language, notation, asked] = await Promise.all([
     ridersToBook(session.user.id),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
     slug ? chapters.getChapterBySlug(slug) : null,
   ]);
   const strings = dict.passenger.request;
   const words = wordsLocale(language);
-  const notation = resolveLocale(head.get("accept-language"));
   const memberOf = (chapterId: string) =>
     session.access.memberships.some(
       (entry) => entry.chapterId === chapterId && entry.roles.length > 0,

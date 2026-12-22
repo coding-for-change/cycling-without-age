@@ -1,6 +1,5 @@
 import { Plus } from "lucide-react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { BenchIllustration } from "@/components/illustrations";
 import { Button } from "@/components/ui/button";
@@ -9,8 +8,8 @@ import { rides } from "@/features/rides";
 import { PastRides } from "@/features/rides/components/past-rides";
 import { RideAgenda, RideCard } from "@/features/rides/components/ride-agenda";
 import { perspectiveViewerSession } from "@/lib/auth-guards";
-import { resolveLocale, wordsLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { wordsLocale } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { MEMBER_LIFE } from "../../../_components/instant";
 import { GuestLocked } from "../../../_components/guest-locked";
@@ -28,19 +27,18 @@ export async function PassengerRides() {
 
   const session = await perspectiveViewerSession("passenger");
   if (!session) return <GuestLocked page="rides" />;
-  const [mine, requests, dict, language, head] = await Promise.all([
+  const [mine, requests, dict, language, locale] = await Promise.all([
     passengers.listRidersOfAccount(session.user.id),
     loadRideRequests(session.user.id),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   const { upcoming, past } = await rides.listPassengerRides(
     mine.map((passenger) => passenger.id),
   );
   const avatars = await pilotAvatars([...upcoming, ...past]);
 
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const strings = dict.passenger.rides.list;
   const book = dict.member.action.passenger;

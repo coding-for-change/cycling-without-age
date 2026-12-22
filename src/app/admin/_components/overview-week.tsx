@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { ArrowRight } from "lucide-react";
 import {
   MODEL_ICON,
@@ -9,10 +8,9 @@ import { calendarDate, dayKey } from "@/lib/calendar";
 import {
   formatShortDateWithWeekday,
   formatTimeRange,
-  resolveLocale,
   wordsLocale,
 } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { hrefWith } from "@/lib/search-params";
 import { cn } from "@/lib/utils";
@@ -25,15 +23,15 @@ export async function OverviewWeek({
 }: {
   searchParams: Promise<AdminSearchParams>;
 }) {
-  const [{ chapterIds, scopeQuery }, dict, language, head] = await Promise.all([
-    readActiveScope(searchParams, "overview"),
-    getDictionary(),
-    getLocale(),
-    headers(),
-  ]);
+  const [{ chapterIds, scopeQuery }, dict, language, notation] =
+    await Promise.all([
+      readActiveScope(searchParams, "overview"),
+      getDictionary(),
+      getLocale(),
+      getNotationLocale(),
+    ]);
   const week = await weekAhead(chapterIds, new Date());
   const strings = dict.admin.overview.week;
-  const notation = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
 
   const calendar = (

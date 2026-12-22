@@ -1,10 +1,9 @@
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { rides } from "@/features/rides";
 import { RideCard } from "@/features/rides/components/ride-agenda";
 import { requirePerspective } from "@/lib/auth-guards";
-import { formatTimeRange, resolveLocale, wordsLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { formatTimeRange, wordsLocale } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { listOpenRides } from "@/use-cases/open-rides";
 import {
@@ -31,7 +30,7 @@ export async function PilotCalendar({ month }: { month: string | null }) {
   const session = await requirePerspective("pilot");
   const userId = session.user.id;
   const chapterIds = pilotChapterIds(session.access);
-  const [frame, open, dict, language, head] = await Promise.all([
+  const [frame, open, dict, language, locale] = await Promise.all([
     calendarFrame(
       chapterIds.length
         ? chapterIds
@@ -41,12 +40,11 @@ export async function PilotCalendar({ month }: { month: string | null }) {
     listOpenRides(userId, chapterIds),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   const mine = await rides.listRidesForPilot(userId, frame.from, frame.to);
   const avatars = await pilotAvatars(mine);
 
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const now = frame.now.getTime();
 

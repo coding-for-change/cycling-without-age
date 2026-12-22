@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { HeartHandshake } from "lucide-react";
@@ -17,8 +16,8 @@ import {
   isPhoneTempEmail,
   type CountryCode,
 } from "@/lib/identity";
-import { resolveLocale, toIsoDateUtc } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { toIsoDateUtc } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
 import {
@@ -74,7 +73,7 @@ export async function PassengerBody({
     manager,
     dict,
     language,
-    head,
+    notation,
     bookings,
     members,
     handOvers,
@@ -85,7 +84,7 @@ export async function PassengerBody({
     rider.managedByUserId ? profile.getProfile(rider.managedByUserId) : null,
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
     removable ? passengers.countRiderBookings(rider.id) : 0,
     admin ? membership.listMembersOfChapters([rider.chapterId]) : [],
     admin ? activity.listForPassenger(rider.id, 50) : [],
@@ -93,7 +92,6 @@ export async function PassengerBody({
     chapterZones([rider.chapterId]),
   ]);
   const strings = dict.admin.passengers.detail;
-  const notation = resolveLocale(head.get("accept-language"));
   const code = country?.code.toUpperCase();
   const dialling =
     code && COUNTRIES.includes(code as CountryCode)

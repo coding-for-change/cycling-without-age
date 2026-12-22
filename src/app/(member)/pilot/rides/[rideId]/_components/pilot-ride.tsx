@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import {
   ArrowRight,
   Bike,
@@ -35,11 +34,15 @@ import {
   formatRelativeTime,
   formatShortDateWithWeekday,
   formatTime,
-  resolveLocale,
   wordsLocale,
   type Locale,
 } from "@/lib/format";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import {
+  getDictionary,
+  getLocale,
+  type Dictionary,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { cn, fullName } from "@/lib/utils";
 import { pickupView } from "@/use-cases/finish-ride";
@@ -75,13 +78,12 @@ export async function PilotRide({
     requirePerspective("pilot"),
   ]);
   const userId = session.user.id;
-  const [ride, dict, language, head] = await Promise.all([
+  const [ride, dict, language, locale] = await Promise.all([
     rides.getRideForPilot(rideId, userId),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   if (!ride)
     return (

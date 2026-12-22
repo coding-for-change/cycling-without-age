@@ -1,11 +1,9 @@
 import { Suspense, type ReactNode } from "react";
 import { preconnect } from "react-dom";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { requireAuth } from "@/lib/auth-guards";
 import { isTrainingRequired } from "@/lib/feature-flags";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { courseOverview } from "@/use-cases/training-access";
 import { CourseFrame, CourseOutlinePanel } from "../_components/course-frame";
 import { TRAINING_LIFE } from "../_components/format";
@@ -53,14 +51,13 @@ async function OutlineBody({ courseId }: { courseId: string }) {
 
   const session = await requireAuth();
   if (!isTrainingRequired()) return null;
-  const [card, dict, language, head] = await Promise.all([
+  const [card, dict, language, notation] = await Promise.all([
     courseOverview(session.user.id, courseId),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   if (!card) return null;
-  const notation = resolveLocale(head.get("accept-language"));
   const outline = outlineOf(card, dict, language, notation);
 
   return (

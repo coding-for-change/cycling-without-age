@@ -1,9 +1,7 @@
 import { Suspense } from "react";
-import { headers } from "next/headers";
 import { chapters } from "@/features/chapters";
 import { getSession } from "@/lib/auth-guards";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { readJoinPreset } from "@/lib/join-preset";
 import { stepProgress } from "@/lib/onboarding";
 import { LocationScreen } from "./_components/location-screen";
@@ -46,15 +44,16 @@ async function Location({
 }: {
   searchParams: Promise<{ as?: string }>;
 }) {
-  const [dict, words, session, pins, params, head, preset] = await Promise.all([
-    getDictionary(),
-    getLocale(),
-    getSession(),
-    getChapterPins(),
-    searchParams,
-    headers(),
-    readJoinPreset(),
-  ]);
+  const [dict, words, session, pins, params, notation, preset] =
+    await Promise.all([
+      getDictionary(),
+      getLocale(),
+      getSession(),
+      getChapterPins(),
+      searchParams,
+      getNotationLocale(),
+      readJoinPreset(),
+    ]);
 
   const mode = !session
     ? "guest"
@@ -80,7 +79,7 @@ async function Location({
       chapters={pins}
       strings={dict.location}
       words={words}
-      notation={resolveLocale(head.get("accept-language"))}
+      notation={notation}
       progress={at && withStepLabel(at, dict.common.stepProgress, words)}
     />
   );

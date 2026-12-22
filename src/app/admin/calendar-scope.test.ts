@@ -32,6 +32,17 @@ describe("calendarTimeZone", () => {
     expect(label).toContain("Europe/Berlin");
   });
 
+  it("names the clock in the reader's language", () => {
+    const { label } = calendarTimeZone(
+      [
+        chapter("a", "København", "Europe/Copenhagen"),
+        chapter("b", "London", "Europe/London"),
+      ],
+      "da-DK",
+    );
+    expect(label).toBe("Centraleuropæisk tid · København");
+  });
+
   it("falls back rather than crashing on an empty scope", () => {
     expect(calendarTimeZone([])).toEqual({ timeZone: "UTC", label: null });
   });

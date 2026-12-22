@@ -1,12 +1,11 @@
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { passengers } from "@/features/passengers";
 import { rides } from "@/features/rides";
 import { RideCard } from "@/features/rides/components/ride-agenda";
 import { perspectiveViewerSession } from "@/lib/auth-guards";
 import { GuestLocked } from "../../../_components/guest-locked";
-import { formatTimeRange, resolveLocale, wordsLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { formatTimeRange, wordsLocale } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import {
   calendarFrame,
@@ -35,13 +34,13 @@ export async function PassengerCalendar({ month }: { month: string | null }) {
   const session = await perspectiveViewerSession("passenger");
   if (!session) return <GuestLocked page="calendar" />;
   const userId = session.user.id;
-  const [riders, requests, events, dict, language, head] = await Promise.all([
+  const [riders, requests, events, dict, language, locale] = await Promise.all([
     passengers.listRidersOfAccount(userId),
     loadRideRequests(userId),
     loadUpcomingEvents(userId),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   const frame = await calendarFrame(
     [
@@ -57,7 +56,6 @@ export async function PassengerCalendar({ month }: { month: string | null }) {
   );
   const avatars = await pilotAvatars(mine);
 
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const eventStrings = dict.passenger.rides.events.bar;
   const booked = new Set(mine.map((ride) => ride.id));
