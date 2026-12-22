@@ -3,7 +3,7 @@ import { RideDetailFallback } from "./_components/ride-detail-fallback";
 
 export default function Loading() {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <RideDetailFallback />
     </MemberPageShell>
   );

@@ -316,7 +316,8 @@
       "viewAsPassenger": "Visa som passagerare",
       "viewAsPilot": "Visa som pilot",
       "newCourse": "Skapa en utbildningskurs",
-      "inviteSuperadmin": "Bjud in en superadmin"
+      "inviteSuperadmin": "Bjud in en superadmin",
+      "newEmbed": "Skapa en webbplatsinbäddning"
     },
     "countries": {
       "admins": "Landsadmins",
@@ -386,7 +387,8 @@
       "lessons": "{count, plural, one {1 lektion} other {# lektioner}}",
       "questions": "{count, plural, one {1 quizfråga} other {# quizfrågor}}",
       "enrollments": "{count, plural, one {framstegen för 1 pilot} other {framstegen för # piloter}}",
-      "completions": "{count, plural, one {1 godkänd kurs} other {# godkända kurser}}"
+      "completions": "{count, plural, one {1 godkänd kurs} other {# godkända kurser}}",
+      "embeds": "{count, plural, one {1 webbplatsinbäddning} other {# webbplatsinbäddningar}}"
     },
     "history": {
       "accountClaimed": "Personen tog själv över kontot",
@@ -411,7 +413,10 @@
         "location": "platsen",
         "logo": "logotypen",
         "name": "namnet",
-        "serviceRadiusKm": "räckvidden"
+        "serviceRadiusKm": "räckvidden",
+        "locale": "språket",
+        "layout": "layouten",
+        "showPastPhotos": "foton på tidigare turer"
       },
       "invited": "{actor} skickade en inbjudan",
       "memberRemoved": "{actor} tog bort personen från avdelningen",
@@ -466,7 +471,18 @@
       "trainingPassed": "{actor} klarade kursen {name}",
       "trainingExemptionGranted": "{actor} befriade personen från {scope, select, all {alla kurser} other {kursen {name}}}",
       "trainingExemptionRevoked": "{actor} tog tillbaka befrielsen från {scope, select, all {alla kurser} other {kursen {name}}}",
-      "inPersonTrainingConfirmed": "{actor} bekräftade utbildningen på plats"
+      "inPersonTrainingConfirmed": "{actor} bekräftade utbildningen på plats",
+      "embedCreated": "{actor} skapade webbplatsinbäddningen {name}",
+      "embedUpdated": "{actor} ändrade {field} för webbplatsinbäddningen {name}",
+      "embedDeleted": "{actor} raderade webbplatsinbäddningen {name}",
+      "embedValues": {
+        "list": "Lista",
+        "cards": "Kort",
+        "calendar": "Kalender",
+        "browser": "Besökarens språk",
+        "on": "På",
+        "off": "Av"
+      }
     },
     "members": {
       "actions": "Åtgärder för {name}",
@@ -580,7 +596,8 @@
       "reports": "Rapporter",
       "rides": "Turer",
       "myChapter": "Min avdelning",
-      "training": "Utbildning"
+      "training": "Utbildning",
+      "embeds": "Webbplatsinbäddningar"
     },
     "navGroups": {
       "footer": "Konto",
@@ -691,6 +708,10 @@
       "training": {
         "title": "Utbildning",
         "body": "Kurser och videor som gör nya piloter redo att cykla."
+      },
+      "embeds": {
+        "title": "Webbplatsinbäddningar",
+        "body": "Visa era utannonserade evenemang på er egen webbplats. Skapa en inbäddning här och klistra in koden på en sida."
       }
     },
     "passengers": {
@@ -1838,6 +1859,126 @@
         "lastSuperadmin": "Plattformen behöver minst en superadmin, så den här stannar kvar.",
         "inviteClosed": "Den inbjudan har redan accepterats eller dragits tillbaka.",
         "stepUpFailed": "Din passkey bekräftades inte, så inget har ändrats."
+      }
+    },
+    "embeds": {
+      "new": "Ny inbäddning",
+      "cancel": "Avbryt",
+      "emptyTitle": "Era evenemang på er egen webbplats",
+      "empty": "En webbplatsinbäddning visar en avdelnings eller ett lands utannonserade evenemang för alla som besöker er webbplats. Skapa en, kopiera koden och klistra in den på en sida.",
+      "fields": {
+        "name": "Namn",
+        "scope": "Visar",
+        "kind": "Omfattning",
+        "layout": "Standardlayout",
+        "language": "Språk",
+        "views": "Visningar (30 dagar)",
+        "created": "Skapad"
+      },
+      "scopes": {
+        "country": "Land",
+        "chapter": "Avdelning"
+      },
+      "layouts": {
+        "list": "Lista",
+        "cards": "Kort",
+        "calendar": "Kalender"
+      },
+      "browserLanguage": "Besökarens språk",
+      "errors": {
+        "generic": "Det fungerade inte. Försök igen.",
+        "unknownEmbed": "Inbäddningen finns inte längre.",
+        "nameRequired": "Ge inbäddningen ett namn.",
+        "ownerRequired": "Välj vems evenemang den ska visa."
+      },
+      "create": {
+        "title": "Ny webbplatsinbäddning",
+        "body": "Bara utannonserade evenemang visas. Personliga turer visas aldrig.",
+        "namePlaceholder": "Inbäddning för startsidan",
+        "nameHint": "Bara administratörer ser namnet.",
+        "scopeHint": "Det går inte att ändra senare.",
+        "country": "Land",
+        "chapter": "Avdelning",
+        "pickCountry": "Sök länder",
+        "pickChapter": "Sök avdelningar",
+        "noMatch": "Inget har det namnet.",
+        "submit": "Skapa inbäddning",
+        "created": "{name} är redo för er webbplats."
+      },
+      "detail": {
+        "back": "Tillbaka till webbplatsinbäddningar",
+        "edit": "Redigera",
+        "saved": "Sparat {when}",
+        "saving": "Sparar",
+        "undo": "Ångra",
+        "undone": "Återställt.",
+        "savedToast": "Sparat.",
+        "properties": "Egenskaper",
+        "createdBy": "Skapad av",
+        "pastPhotos": "Foton på tidigare turer",
+        "pastPhotosHint": "Visar fotona från tidigare evenemang för alla på internet. Slå bara på det om alla på bilderna har sagt ja.",
+        "preview": {
+          "title": "Förhandsvisning",
+          "body": "Så här ser det ut för besökare. Visningar härifrån räknas inte.",
+          "width": "Förhandsvisningens bredd",
+          "desktop": "Dator",
+          "tablet": "Surfplatta",
+          "phone": "Telefon",
+          "frame": "Förhandsvisning av {name}"
+        },
+        "code": {
+          "title": "Kod till er webbplats",
+          "body": "Klistra in den på vilken webbplats som helst. Nya turer dyker upp av sig själva.",
+          "kind": "Typ av kod",
+          "auto": "Anpassar höjden",
+          "fixed": "Fast höjd",
+          "autoHint": "Växer med innehållet.",
+          "fixedHint": "För webbplatser som blockerar skript. Rullar inuti sin ram.",
+          "copy": "Kopiera kod",
+          "copied": "Kopierat",
+          "page": "Hel sida",
+          "pageBody": "Samma inbäddning som en egen sida, för e-post eller sociala medier.",
+          "copyLink": "Kopiera länk",
+          "open": "Öppna hel sida",
+          "help": {
+            "label": "Så fungerar det",
+            "how": "Så fungerar det",
+            "howBody": "Koden visar inbäddningen i en ram på er sida. Nya turer och ändringar du gör här dyker upp av sig själva, så du klistrar bara in den en gång.",
+            "add": "Lägg till den på er webbplats",
+            "steps": {
+              "1": "Kopiera koden.",
+              "2": "Öppna sidan i webbplatsens redigerare och lägg till ett block för HTML.",
+              "3": "Klistra in koden och publicera sidan."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "Blocket heter \"Anpassad HTML\".",
+            "other": "Andra webbplatser",
+            "otherBody": "Leta efter ett block som heter \"HTML\", \"Kod\" eller \"Embed\". Om inbäddningen fortfarande är avklippt, använd den fasta höjden."
+          }
+        },
+        "usage": {
+          "title": "Användning",
+          "body": "De senaste 30 dagarna. Siffrorna är ungefärliga och inget om besökarna sparas.",
+          "views": "{count, plural, one {# visning} other {# visningar}}",
+          "empty": "Ingen har sett den än. När koden finns på en webbplats dyker den upp här.",
+          "lastSeen": "Senast sedd {date}",
+          "other": "Andra eller okända webbplatser"
+        },
+        "history": "Historik",
+        "historyEmpty": "Inget att berätta än. Varje ändring av inbäddningen hamnar här.",
+        "danger": "Radera",
+        "dangerHint": "Webbplatser som fortfarande har koden visar ett kort meddelande i stället.",
+        "delete": {
+          "body": "Webbplatser med koden visar ett kort meddelande i stället. Det går inte att ångra.",
+          "done": "{name} är borta.",
+          "label": "Skriv {word} för att bekräfta",
+          "open": "Radera inbäddning",
+          "submit": "Radera inbäddning",
+          "title": "Vill du radera {name} för gott?",
+          "word": "DELETE",
+          "consequences": "De senaste 30 dagarna har den synts på:",
+          "more": "{count, plural, one {1 webbplats till} other {# webbplatser till}}"
+        }
       }
     }
   },
@@ -4249,6 +4390,75 @@
       "passkeyRequired": "Skapa en passkey först och tacka sedan ja.",
       "inviteClosed": "Den här inbjudan har redan accepterats eller dragits tillbaka.",
       "inviteExpired": "Den här inbjudan har gått ut. Be om en ny."
+    }
+  },
+  "embed": {
+    "title": "Turer i {place}",
+    "tense": {
+      "label": "Vilka turer",
+      "upcoming": "Kommande",
+      "past": "Tidigare"
+    },
+    "views": {
+      "label": "Layout",
+      "list": "Lista",
+      "cards": "Kort",
+      "calendar": "Kalender"
+    },
+    "filters": {
+      "label": "Filtrera turerna",
+      "search": "Sök turer",
+      "searchPlaceholder": "Sök på namn eller plats",
+      "chapter": "Avdelning",
+      "allChapters": "Alla avdelningar",
+      "month": "Månad",
+      "allMonths": "Alla månader",
+      "seats": "Lediga platser",
+      "apply": "Använd",
+      "clear": "Rensa filter"
+    },
+    "card": {
+      "live": "Pågår nu",
+      "full": "Fullbokad",
+      "seatsLeft": "{count, plural, one {1 plats kvar} other {# platser kvar}}",
+      "eventIn": "Evenemang i {chapter}"
+    },
+    "more": "Visa fler turer",
+    "loading": "Läser in …",
+    "moreFailed": "Det fungerade inte. Försök igen.",
+    "calendar": {
+      "previous": "Föregående månad",
+      "next": "Nästa månad",
+      "today": "Den här månaden",
+      "moreOnDay": "{count, plural, one {1 till} other {# till}}",
+      "emptyMonth": "Inga turer den här månaden."
+    },
+    "empty": {
+      "upcomingTitle": "Inga turer planerade än",
+      "upcoming": "Nya turer dyker upp här så snart de har utannonserats.",
+      "pastTitle": "Inga tidigare turer",
+      "past": "Turer från de senaste 12 månaderna visas här.",
+      "filteredTitle": "Inget matchar",
+      "filtered": "Prova ett annat ord eller färre filter.",
+      "busyTitle": "Ett ögonblick",
+      "busy": "Det var många sökningar. Försök igen om en minut."
+    },
+    "detail": {
+      "back": "Alla turer",
+      "book": "Boka en plats",
+      "newTab": "öppnas i en ny flik",
+      "maps": "Öppna i kartor",
+      "when": "När",
+      "where": "Var",
+      "organiser": "Arrangeras av {chapter}",
+      "pastNotice": "Den här turen har redan ägt rum.",
+      "unavailableTitle": "Den här turen är inte längre tillgänglig",
+      "unavailable": "Den kan ha ställts in eller flyttats. Ta en titt på de andra turerna."
+    },
+    "unavailable": {
+      "title": "Den här kalendern är inte längre tillgänglig",
+      "description": "Avdelningen kan ha ersatt den. Du hittar fortfarande turer i Cycling Without Age-appen.",
+      "open": "Öppna appen"
     }
   }
 }

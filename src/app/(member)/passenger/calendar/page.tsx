@@ -11,7 +11,7 @@ export default function PassengerCalendarPage({
   searchParams: Promise<SearchParams>;
 }) {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <Suspense fallback={<CalendarFallback />}>
         <PassengerCalendarRoute searchParams={searchParams} />
       </Suspense>
