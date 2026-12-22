@@ -234,6 +234,33 @@ describe("writing a chapter's settings", () => {
     );
   });
 
+  it("stores a local phone number in E.164, read in the chapter's country", async () => {
+    db.country.findUnique.mockResolvedValue({ id: COUNTRY, code: "DE" });
+
+    await chapters.updateSettings(CHAPTER, { phoneNumber: " 0162 7120125 " });
+
+    expect(db.chapterSettings.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({ update: { phoneNumber: "+491627120125" } }),
+    );
+  });
+
+  it("refuses a phone number nobody can ring", async () => {
+    db.country.findUnique.mockResolvedValue({ id: COUNTRY, code: "DE" });
+
+    await expect(
+      chapters.updateSettings(CHAPTER, { phoneNumber: "+49 1" }),
+    ).rejects.toMatchObject({ code: "invalidPhone" });
+    expect(db.chapterSettings.upsert).not.toHaveBeenCalled();
+  });
+
+  it("clears the phone number", async () => {
+    await chapters.updateSettings(CHAPTER, { phoneNumber: null });
+
+    expect(db.chapterSettings.upsert).toHaveBeenCalledWith(
+      expect.objectContaining({ update: { phoneNumber: null } }),
+    );
+  });
+
   it("refuses an address that is not one", async () => {
     await expect(
       chapters.updateSettings(CHAPTER, { replyToEmail: "hej@" }),

@@ -326,6 +326,8 @@ model ChapterSettings {
   notifyOnMemberJoined Boolean      @default(true)
   applicationAlertPush Boolean      @default(true)
   replyToEmail         String?      @db.VarChar(254)
+  /// The number people ring, in E.164. Without one the first chapter admin's own number stands in.
+  phoneNumber          String?      @db.VarChar(20)
   welcomeNote          String?      @db.Text
   postRideInstructions String?      @db.Text
   damageAlertPush      Boolean      @default(true)

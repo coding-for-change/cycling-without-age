@@ -72,6 +72,8 @@ export function NotificationSettings({
         hint={labels.replyTo.hint}
       >
         <InlineField
+          boxed
+          className="mt-1"
           type="email"
           inputMode="email"
           maxLength={254}
@@ -88,6 +90,8 @@ export function NotificationSettings({
         hint={labels.welcomeNote.hint}
       >
         <InlineField
+          boxed
+          className="mt-1"
           multiline
           maxLength={CHAPTER_WELCOME_NOTE_MAX}
           value={settings.welcomeNote}

@@ -95,6 +95,7 @@ export const chapterUpdateInput = chapterInput
 export type ChapterUpdateInput = z.infer<typeof chapterUpdateInput>;
 
 export const CHAPTER_WELCOME_NOTE_MAX = 600;
+export const CHAPTER_PHONE_MAX = 40;
 
 const MINUTES_PER_DAY = 24 * 60;
 
@@ -123,6 +124,7 @@ export type ChapterSettings = {
   notifyOnMemberJoined: boolean;
   applicationAlertPush: boolean;
   replyToEmail: string | null;
+  phoneNumber: string | null;
   welcomeNote: string | null;
   postRideInstructions: string | null;
   damageAlertPush: boolean;
@@ -144,6 +146,7 @@ export const DEFAULT_CHAPTER_SETTINGS: ChapterSettings = {
   notifyOnMemberJoined: true,
   applicationAlertPush: true,
   replyToEmail: null,
+  phoneNumber: null,
   welcomeNote: null,
   postRideInstructions: null,
   damageAlertPush: true,
@@ -181,6 +184,7 @@ export const chapterSettingsInput = z
           .transform((value) => value.toLowerCase()),
       )
       .nullable(),
+    phoneNumber: z.string().trim().min(1).max(CHAPTER_PHONE_MAX).nullable(),
     welcomeNote: z
       .string()
       .trim()

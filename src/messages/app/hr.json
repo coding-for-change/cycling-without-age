@@ -1177,6 +1177,16 @@
         },
         "title": "Raspored pilota"
       },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Broj koji piloti i putnici zovu u vezi s vožnjom.",
+        "label": "Telefonski broj",
+        "hint": "Isprazni polje za povratak na osobni broj prvog administratora.",
+        "default": "Ovo je osobni broj koji koristi {name}. Vrijedi dok ne upišeš drugi.",
+        "placeholder": "Dodaj telefonski broj",
+        "missing": "Tvoj ogranak još nitko ne može nazvati: nijedan administrator nema telefonski broj na svom računu. Neposredno prije vožnje piloti se mogu odjaviti samo telefonom, pa dodaj broj.",
+        "invalid": "Taj telefonski broj ne radi. Provjeri ga ili počni s pozivnim brojem države."
+      },
       "hours": {
         "title": "Vrijeme vožnji",
         "body": "Kad tvoj ogranak vozi. Tjedni prikaz zasjenjuje ostatak, a planiranje upozorava kad vožnja ispadne izvan tog vremena.",
@@ -3257,7 +3267,8 @@
           "label": "Odjavi se s ove vožnje",
           "title": "Odjaviti se s ove vožnje?"
         },
-        "withdrawClosed": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se odjava rješava telefonom: nazovi ogranak {chapter}."
+        "withdrawClosed": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se odjava rješava telefonom: nazovi ogranak {chapter}.",
+        "withdrawClosedNoPhone": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se ovdje više ne možeš odjaviti. Javi ogranku {chapter} što prije."
       },
       "errors": {
         "notAssigned": "Više nisi na ovoj vožnji.",

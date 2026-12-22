@@ -1,8 +1,10 @@
 import {
   defaultCountryFor,
   dialCodeOf,
+  formatPhone,
   looksLikePhone,
   parseIdentity,
+  parsePhone,
 } from "@/lib/identity";
 
 describe("looksLikePhone", () => {
@@ -83,4 +85,21 @@ describe("country helpers", () => {
     expect(dialCodeOf("DE")).toBe("+49");
     expect(dialCodeOf("DK")).toBe("+45");
   });
+});
+
+describe("parsePhone", () => {
+  it("reads a local number in the given country", () =>
+    expect(parsePhone("(0162) 712 0125", "DE")).toBe("+491627120125"));
+
+  it("needs a country code when the country is unknown", () => {
+    expect(parsePhone("0162 7120125")).toBeNull();
+    expect(parsePhone("+49 162 7120125", "XX")).toBe("+491627120125");
+  });
+
+  it.each(["", "abc", "+49 1"])("refuses %p", (input) =>
+    expect(parsePhone(input, "DE")).toBeNull(),
+  );
+
+  it("reads back what it formats", () =>
+    expect(parsePhone(formatPhone("+491627120125"))).toBe("+491627120125"));
 });

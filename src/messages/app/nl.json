@@ -1177,6 +1177,16 @@
         },
         "title": "Bezetting"
       },
+      "contact": {
+        "title": "Contact",
+        "body": "Het nummer dat piloten en passagiers bellen over een rit.",
+        "label": "Telefoonnummer",
+        "hint": "Maak het veld leeg om terug te gaan naar het eigen nummer van de eerste beheerder.",
+        "default": "Dit is het eigen nummer van {name}. Het geldt tot je een ander nummer invult.",
+        "placeholder": "Voeg een telefoonnummer toe",
+        "missing": "Niemand kan je afdeling nog bellen: geen van de beheerders heeft een telefoonnummer in hun account. Kort voor een rit kunnen piloten zich alleen telefonisch afmelden, dus voeg er een toe.",
+        "invalid": "Dat telefoonnummer werkt niet. Controleer het of begin met de landcode."
+      },
       "hours": {
         "title": "Rijtijden",
         "body": "Wanneer jouw afdeling rijdt. De weekweergave maakt de rest grijs, en de planning waarschuwt als een rit erbuiten valt.",
@@ -3257,7 +3267,8 @@
           "label": "Afmelden voor deze rit",
           "title": "Afmelden voor deze rit?"
         },
-        "withdrawClosed": "Met minder dan {hours, plural, one {# uur} other {# uur}} te gaan kun je je alleen nog telefonisch afmelden: bel {chapter}."
+        "withdrawClosed": "Met minder dan {hours, plural, one {# uur} other {# uur}} te gaan kun je je alleen nog telefonisch afmelden: bel {chapter}.",
+        "withdrawClosedNoPhone": "Met minder dan {hours, plural, one {# uur} other {# uur}} te gaan kun je je hier niet meer afmelden. Laat het {chapter} zo snel mogelijk weten."
       },
       "errors": {
         "notAssigned": "Je staat niet meer op deze rit.",

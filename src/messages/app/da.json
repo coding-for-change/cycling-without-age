@@ -1177,6 +1177,16 @@
         },
         "title": "Bemanding"
       },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Det nummer, piloter og passagerer ringer til om en tur.",
+        "label": "Telefonnummer",
+        "hint": "Ryd feltet for at gå tilbage til den første administrators eget nummer.",
+        "default": "Det er {name}s eget nummer. Det bruges, indtil du skriver et andet.",
+        "placeholder": "Tilføj et telefonnummer",
+        "missing": "Ingen kan ringe til din afdeling endnu: Ingen af administratorerne har et telefonnummer på deres konto. Tæt på en tur kan piloter kun melde fra over telefonen, så tilføj venligst et.",
+        "invalid": "Det telefonnummer virker ikke. Tjek det, eller start med landekoden."
+      },
       "hours": {
         "title": "Køretider",
         "body": "Hvornår jeres afdeling kører. Ugen skraverer resten, og planlægningen advarer, når en tur ligger udenfor.",
@@ -3257,7 +3267,8 @@
           "label": "Meld fra til turen",
           "title": "Meld fra til turen?"
         },
-        "withdrawClosed": "Med mindre end {hours, plural, one {# time} other {# timer}} til turen sker afmelding over telefonen: Ring venligst til {chapter}."
+        "withdrawClosed": "Med mindre end {hours, plural, one {# time} other {# timer}} til turen sker afmelding over telefonen: Ring venligst til {chapter}.",
+        "withdrawClosedNoPhone": "Med mindre end {hours, plural, one {# time} other {# timer}} til turen kan du ikke længere melde fra her. Giv venligst {chapter} besked så hurtigt som muligt."
       },
       "errors": {
         "notAssigned": "Du er ikke længere på turen.",

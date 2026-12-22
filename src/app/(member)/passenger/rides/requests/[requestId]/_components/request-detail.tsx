@@ -16,6 +16,7 @@ import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
 import { requireAuth } from "@/lib/auth-guards";
 import { calendarDate } from "@/lib/calendar";
+import { chapterContact } from "@/lib/chapter-contact";
 import {
   formatDate,
   formatDateMedium,
@@ -28,7 +29,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { MEMBER_LIFE } from "../../../../../_components/instant";
 import { ChapterMail } from "../../../../../_components/chapter-mail";
-import { ChapterPhones } from "../../../../../_components/chapter-phones";
+import { ChapterPhone } from "../../../../../_components/chapter-phone";
 import { MemberTitle } from "../../../../../_components/member-title";
 import { DetailSection } from "../../../../../_components/ride-detail/detail-section";
 import { PersonalHeader } from "../../../../../_components/ride-detail/personal-header";
@@ -78,6 +79,12 @@ async function OwnRequest({ id }: { id: string }) {
       : [],
   ]);
   const chapterEmail = settings.replyToEmail?.trim() || null;
+  const contact = chapterContact({
+    chapterName: request.chapter.name,
+    phoneNumber: settings.phoneNumber,
+    adminPhones,
+    viewerId: session.user.id,
+  });
 
   const strings = dict.passenger.request;
   const page = strings.page;
@@ -314,10 +321,8 @@ async function OwnRequest({ id }: { id: string }) {
         <p className="text-sm text-ink-soft">
           {formatMessage(detail.contact, { chapter }, words)}
         </p>
-        <ChapterPhones
-          phones={adminPhones.filter(
-            (phone) => phone.userId !== session.user.id,
-          )}
+        <ChapterPhone
+          contact={contact}
           call={detail.call}
           words={words}
         />
