@@ -8,19 +8,13 @@ import { useDrawerParam } from "@/hooks/use-drawer-param";
 import { chatIllustration } from "./chat-empty-pane";
 import type { ChatListStrings } from "./strings";
 
-export function ChatEmptyList({
-  strings,
-  illustrations = false,
-}: {
-  strings: ChatListStrings;
-  illustrations?: boolean;
-}) {
+export function ChatEmptyList({ strings }: { strings: ChatListStrings }) {
   const { openHref } = useDrawerParam();
 
   return (
     <EmptyState
       icon={MessageSquarePlus}
-      illustration={chatIllustration("no-conversations", illustrations)}
+      illustration={chatIllustration("no-conversations")}
       title={strings.empty.title}
       className="border-none"
       action={
@@ -37,17 +31,11 @@ export function ChatEmptyList({
   );
 }
 
-export function ChatSearchEmpty({
-  strings,
-  illustrations = false,
-}: {
-  strings: ChatListStrings;
-  illustrations?: boolean;
-}) {
+export function ChatSearchEmpty({ strings }: { strings: ChatListStrings }) {
   return (
     <EmptyState
       icon={SearchX}
-      illustration={chatIllustration("no-results", illustrations)}
+      illustration={chatIllustration("no-results")}
       title={strings.noResults}
       className="border-none"
     >

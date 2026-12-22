@@ -279,10 +279,10 @@ needs one, give it its own module in its own slice rather than growing this one.
 
 ## What is deliberately not here yet
 
-There is no illustration system beyond the character. The one hook for artwork is
-`EmptyState`'s optional `illustration` prop (`@/components/empty-state`): a public URL such as
-`/illustrations/chat/no-conversations.svg` replaces the lucide icon, and the icon stays the
-fallback while the file does not exist. Every empty state in the app goes through that one
+Artwork is `.svg` files under `public/illustrations/` (style in `docs-internal/BRAND.md`), all
+440×326, shown with `next/image` and `alt=""`, never drawn as JSX. `EmptyState`'s optional
+`illustration` prop (`@/components/empty-state`) takes such a URL and replaces the lucide icon.
+Every empty state in the app goes through that one
 component — chat's wrappers in `features/chat/components/chat-empty-*.tsx` only bind strings
 and file names. If a task needs something new, build it in the right layer per `AGENTS.md`
 and extend this skill in the same change.

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { CalendarClock, MessageCircle, Phone } from "lucide-react";
-import { FindingPilot, TrishawIllustration } from "@/components/illustrations";
 import { PersonAvatar } from "@/components/person-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -228,7 +228,13 @@ export function PersonalRide({
 
       {trishaw ? (
         <section className="flex items-center gap-4 rounded-2xl bg-mint-tint p-4">
-          <TrishawIllustration className="w-24 shrink-0" />
+          <Image
+            src="/illustrations/trishaw.svg"
+            alt=""
+            width={440}
+            height={326}
+            className="w-28 shrink-0"
+          />
           <div className="flex min-w-0 flex-col gap-1">
             <p className="font-display text-base font-semibold text-balance">
               {formatMessage(detail.trishaw, { name: trishaw }, words)}
@@ -387,7 +393,13 @@ function PilotCard({
         </ul>
       ) : (
         <div className="flex flex-col items-center gap-1.25 py-1 text-center">
-          <FindingPilot className="w-56" />
+          <Image
+            src="/illustrations/finding-pilot.svg"
+            alt=""
+            width={440}
+            height={326}
+            className="w-64"
+          />
           <p className="font-display text-base font-semibold text-balance">
             {detail.findingPilot}
           </p>
