@@ -48,6 +48,7 @@ import {
   findConversationById,
   findConversationWithCounts,
   findConversationsInScope,
+  findGroupChatIdsOfMember,
   findRideIdsOfMemberChats,
   insertConversation,
   lockConversation,
@@ -580,6 +581,10 @@ async function announceMemberChanges(
 /** The rides of this chapter whose chat this person is in. */
 export const listRideChatsOf = (userId: string, chapterId: string) =>
   findRideIdsOfMemberChats(userId, chapterId);
+
+/** The chapter's hand-made groups this person sits in. */
+export const listGroupChatsOf = (userId: string, chapterId: string) =>
+  findGroupChatIdsOfMember(userId, chapterId);
 
 /** The ride's chat, when this person is in it. */
 export async function getRideConversationId(rideId: string, userId: string) {

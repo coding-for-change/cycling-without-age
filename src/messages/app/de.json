@@ -523,6 +523,8 @@
       "remove": "Aus der Ortsgruppe entfernen",
       "removeBody": "Der Zugang zur Ortsgruppe ist damit weg. Gefahrene Ausfahrten bleiben im Protokoll.",
       "removed": "{name} ist nicht mehr in der Ortsgruppe.",
+      "removeRides": "{count, plural, one {Diese anstehende Ausfahrt braucht dann eine andere Pilot:in:} other {Diese # anstehenden Ausfahrten brauchen dann eine andere Pilot:in:}}",
+      "removeRidesMore": "{count, plural, one {+# weitere Ausfahrt} other {+# weitere Ausfahrten}}",
       "removeTitle": "{name} aus der Ortsgruppe entfernen?",
       "title": "Alle in der Ortsgruppe",
       "training": {
@@ -3280,6 +3282,8 @@
         "goneTitle": "Hier wird kein Pilot mehr gesucht",
         "goneBody": "Vielleicht hat schon jemand übernommen, oder die Fahrt wurde verschoben oder abgesagt. Die anderen offenen Fahrten deiner Ortsgruppe findest du unter Meine Ausfahrten.",
         "goneCta": "Offene Fahrten ansehen",
+        "removedTitle": "Du bist bei dieser Ausfahrt nicht mehr dabei",
+        "removedBody": "Du bist in dieser Ortsgruppe nicht mehr Pilot:in, deshalb wird für die Ausfahrt jemand anderes gesucht. Melde dich bei der Ortsgruppe, falls dich das überrascht.",
         "staffed": "Für diese Veranstaltung sind schon alle Piloten eingeteilt. Was geplant ist, kannst du dir trotzdem ansehen."
       },
       "signUp": {
@@ -3674,6 +3678,7 @@
       "formerRider": "einen ehemaligen Fahrgast",
       "note": "{who, select, you {Du hast} other {{actor} hat}} kommentiert",
       "pilotAssigned": "{who, select, you {Du hast} other {{actor} hat}} {name} als Pilot:in eingeteilt",
+      "pilotLeftChapter": "{who, select, you {Du hast} other {{actor} hat}} {name} aus der Ortsgruppe entfernt, damit auch als Pilot:in dieser Ausfahrt",
       "pilotNoShow": "{who, select, you {Du hast} other {{actor} hat}} {name} als nicht erschienen markiert",
       "pilotShowed": "{who, select, you {Du hast} other {{actor} hat}} {name} als gefahren markiert",
       "pilotSignedUp": "{name} hat sich als Pilot:in eingetragen",

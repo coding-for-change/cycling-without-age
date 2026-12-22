@@ -324,7 +324,9 @@ trip), a personal ride's once a pilot is on it; `rider.handedOver` has it too an
 syncs the chat of every ride still ahead that the rider is booked on (`syncRiderChats`), so the
 old manager leaves those chats and the new one joins. `member.roleChanged` has a
 `leaveRideCrews` listener: a demotion or removal checks the person's upcoming rides for pilots
-again and syncs every ride chat of the chapter they are in (`use-cases/leave-ride-crews.ts`).
+again, notes it in each of those rides' history and syncs every ride chat of the chapter they
+are in; a removal also takes them out of the chapter's group chats
+(`use-cases/leave-ride-crews.ts`).
 
 **A round trip is announced once.** When one change reaches both legs — cancelling the way
 there with the way back, moving the way there (which moves the way back), or scheduling a

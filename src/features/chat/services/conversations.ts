@@ -46,6 +46,22 @@ export const findRideIdsOfMemberChats = async (
     })
   ).flatMap(({ rideId }) => (rideId ? [rideId] : []));
 
+export const findGroupChatIdsOfMember = async (
+  userId: string,
+  chapterId: string,
+) =>
+  (
+    await prisma.conversation.findMany({
+      where: {
+        kind: "group",
+        origin: "manual",
+        chapterId,
+        members: { some: { userId } },
+      },
+      select: { id: true },
+    })
+  ).map(({ id }) => id);
+
 export const findConversationByDirectKey = (
   directKey: string,
   db: Prisma.TransactionClient = prisma,

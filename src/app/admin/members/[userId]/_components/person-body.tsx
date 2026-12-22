@@ -37,7 +37,7 @@ import { memberTrainingPanel } from "@/use-cases/training-progress";
 import type { ChapterRole } from "@/lib/access";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
 import { isPhoneTempEmail } from "@/lib/identity";
-import { resolveLocale } from "@/lib/format";
+import { formatDateTime, resolveLocale } from "@/lib/format";
 import { formatInstantDate } from "@/lib/instant-date";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
@@ -178,6 +178,35 @@ export async function PersonBody({
     rides: rideStats,
   });
   const chapterNames = new Map(chapters.map((c) => [c.id, c.name]));
+  const pilotingIn = inScope
+    .filter((entry) => entry.roles.includes("pilot"))
+    .map((entry) => entry.chapterId);
+  const [seatZones, ...seatLists] = await Promise.all([
+    chapterFeature.getChapterTimeZones(pilotingIn),
+    ...pilotingIn.map((chapterId) =>
+      rides.listUpcomingPilotSeats(userId, chapterId),
+    ),
+  ]);
+  const upcomingRides = new Map(
+    pilotingIn.map((chapterId, index) => {
+      const zone =
+        seatZones.find((entry) => entry.id === chapterId)?.timeZone ??
+        FALLBACK_TIME_ZONE;
+      return [
+        chapterId,
+        rides
+          .outingsOf(seatLists[index])
+          .map((seat) =>
+            [
+              formatDateTime(seat.startsAt, notation, zone),
+              seat.title ?? seat.locationName,
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          ),
+      ];
+    }),
+  );
   const roleLabel = (role: ChapterRole) =>
     role === "admin" ? dict.admin.roles.chapterAdmin : dict.admin.roles[role];
 
@@ -287,6 +316,8 @@ export async function PersonBody({
                           name,
                           isAdmin: entry.roles.includes("admin"),
                           isSelf,
+                          upcomingRides:
+                            upcomingRides.get(entry.chapterId) ?? [],
                         }}
                         labels={dict.admin.members}
                         cancel={dict.admin.chapters.cancel}

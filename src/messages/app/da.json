@@ -523,6 +523,8 @@
       "remove": "Fjern fra afdelingen",
       "removeBody": "Adgangen til afdelingen forsvinder. De ture, der er kørt, bliver stående.",
       "removed": "{name} er ude af afdelingen.",
+      "removeRides": "{count, plural, one {Denne kommende tur skal så have en anden pilot:} other {Disse # kommende ture skal så have en anden pilot:}}",
+      "removeRidesMore": "{count, plural, one {+# tur mere} other {+# ture mere}}",
       "removeTitle": "Fjern {name} fra afdelingen?",
       "title": "Alle i afdelingen",
       "training": {
@@ -3280,6 +3282,8 @@
         "goneTitle": "Turen mangler ikke længere en pilot",
         "goneBody": "Måske har en anden taget den, eller turen er flyttet eller aflyst. Afdelingens andre åbne ture finder du under Mine ture.",
         "goneCta": "Se åbne ture",
+        "removedTitle": "Du er ikke længere med på denne tur",
+        "removedBody": "Du er ikke længere pilot i afdelingen, så turen skal have en anden pilot. Kontakt afdelingen, hvis det kommer bag på dig.",
         "staffed": "Arrangementet har allerede alle de piloter, det skal bruge. Du kan stadig se, hvad der er planlagt."
       },
       "signUp": {
@@ -3674,6 +3678,7 @@
       "formerRider": "en tidligere passager",
       "note": "{who, select, you {Du} other {{actor}}} kommenterede",
       "pilotAssigned": "{who, select, you {Du} other {{actor}}} satte {name} på som pilot",
+      "pilotLeftChapter": "{who, select, you {Du} other {{actor}}} fjernede {name} fra afdelingen, som derfor ikke længere er pilot på turen",
       "pilotNoShow": "{who, select, you {Du} other {{actor}}} markerede {name} som udeblevet",
       "pilotShowed": "{who, select, you {Du} other {{actor}}} markerede, at {name} kørte",
       "pilotSignedUp": "{name} meldte sig som pilot",
