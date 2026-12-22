@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { $Enums, Prisma } from "@/generated/prisma";
+import type { $Enums, Prisma } from "@/generated/prisma/client";
 
 const logSelect = {
   id: true,

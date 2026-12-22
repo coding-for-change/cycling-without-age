@@ -22,6 +22,14 @@ You must strictly adhere to these four layers. Imports may only flow downward.
 ### 4. The Data Access Layer (`src/features/*/services/`)
 - **Role**: Infrastructure-specific code (Drizzle/Prisma queries, external API fetches).
 - **Law**: "Dumb" and reusable. Does not know about the user session or complex business workflows.
+- **Client**: Prisma 7 with the `prisma-client` generator (`src/generated/prisma`, imported as
+  `@/generated/prisma/client`). There is no Rust engine: `lib/prisma` connects through
+  `@prisma/adapter-mariadb`, and the connection URL for the CLI lives in `prisma.config.ts`, not
+  in the schema. The `mariadb` driver reads the clock when it takes a connection, which Cache
+  Components rejects during prerendering, so `lib/prisma` awaits `io()` (`next/cache`) before every
+  driver call: a query outside `"use cache"` never runs in a prerender, and in the worker `io()`
+  resolves at once. `migrate dev` and `db push` no longer generate the client or seed;
+  `npm run db:migrate` and `npm run db:push` run `prisma generate` themselves.
 
 ### 5. The Worker (`src/worker/`)
 

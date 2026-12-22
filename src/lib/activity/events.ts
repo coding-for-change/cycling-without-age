@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 
 export const insertEvent = (data: Prisma.ActivityEventUncheckedCreateInput) =>
   prisma.activityEvent.create({ data });

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM node:22-bookworm-slim AS base
+FROM node:22-bookworm-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS base
 RUN apt-get update \
   && apt-get upgrade -y \
   && apt-get install -y --no-install-recommends openssl ca-certificates \
@@ -24,10 +24,9 @@ FROM base AS prisma-cli
 WORKDIR /opt/prisma
 COPY --from=prisma-version /prisma-version ./
 RUN --mount=type=cache,target=/root/.npm \
-  echo '{"private":true,"overrides":{"effect":"3.22.1","deepmerge-ts":"8.0.0"}}' > package.json \
+  echo '{"private":true,"overrides":{"effect":"3.22.1"}}' > package.json \
   && npm install --omit=dev --no-audit --no-fund --no-package-lock "prisma@$(cat prisma-version)" \
-  && find node_modules \( -name '*.map' -o -name '*.d.ts' -o -name '*.d.mts' -o -name '*.d.cts' \) -delete \
-  && rm -rf node_modules/prisma/prisma-client
+  && find node_modules \( -name '*.map' -o -name '*.d.ts' -o -name '*.d.mts' -o -name '*.d.cts' \) -delete
 
 FROM deps AS builder
 COPY . .
@@ -66,16 +65,14 @@ RUN npm run build:worker
 RUN if [ "$NEXT_PUBLIC_TRANSLATOR_MODE" = "1" ]; then npm run build:seed; else rm -f seed.js; fi
 
 RUN node scripts/docker-runtime-deps.mjs .next/standalone worker.js worker-instrument.js $(ls seed.js 2>/dev/null) \
-  && mkdir -p /out/app/src/generated \
+  && mkdir -p /out/app \
   && mv .next/standalone/node_modules /out/node_modules \
   && mv .next/standalone/server.js .next/standalone/package.json .next/standalone/.next /out/app/ \
   && mkdir -p /out/app/.next/cache \
   && mv .next/static /out/app/.next/static \
-  && mv public prisma worker.js worker-instrument.js $(ls seed.js 2>/dev/null) /out/app/ \
+  && mv public prisma prisma.config.ts worker.js worker-instrument.js $(ls seed.js 2>/dev/null) /out/app/ \
   && mkdir -p /out/app/src/messages \
-  && mv src/messages/legal /out/app/src/messages/legal \
-  && mv src/generated/prisma /out/app/src/generated/prisma \
-  && find /out/app/src/generated/prisma -name '*.d.ts' -delete
+  && mv src/messages/legal /out/app/src/messages/legal
 
 FROM base AS runtime
 WORKDIR /app

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { fullName } from "@/lib/utils";
-import { Prisma, type $Enums } from "@/generated/prisma";
+import { Prisma, type $Enums } from "@/generated/prisma/client";
 
 const pickupColumns = {
   residence: true,

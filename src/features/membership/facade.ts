@@ -1,4 +1,4 @@
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 import { DomainError, mapping } from "@/lib/domain-error";
 import { transaction } from "@/lib/events";
 import { parseRoles } from "@/lib/access";
@@ -36,7 +36,7 @@ import {
   setApplicationDecision,
   upsertPilotApplication,
 } from "./services/applications";
-import type { ApplicationStatus } from "@/generated/prisma";
+import type { ApplicationStatus } from "@/generated/prisma/client";
 
 export const listMembershipsOfUser = async (
   userId: string,
