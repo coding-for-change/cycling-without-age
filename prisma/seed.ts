@@ -62,6 +62,33 @@ const COUNTRIES: CountrySeed[] = [
   { code: "DK", name: "Danmark" },
 ];
 
+const PLACES = {
+  sonnenhof: {
+    name: "Seniorenheim Sonnenhof",
+    address: "Sonnenstraße 12, 80331 München",
+    latitude: 48.1361,
+    longitude: 11.5647,
+  },
+  englischerGarten: {
+    name: "Englischer Garten",
+    address: "Englischer Garten, 80538 München",
+    latitude: 48.1642,
+    longitude: 11.6056,
+  },
+  drWeber: {
+    name: "Hausarzt Dr. Weber",
+    address: "Marienplatz 1, 80331 München",
+    latitude: 48.1374,
+    longitude: 11.5755,
+  },
+  alstergarten: {
+    name: "Alstergarten",
+    address: "Alsterufer 5, 20354 Hamburg",
+    latitude: 53.5603,
+    longitude: 9.9906,
+  },
+};
+
 const CHAPTERS: ChapterSeed[] = [
   {
     slug: "muenchen",
@@ -424,7 +451,7 @@ async function seedRides(
       title: "Sommerfest im Sonnenhof",
       // A Multiple Ride Event running two trishaws at once — the case a single
       // FK could not express.
-      location: "Seniorenheim Sonnenhof",
+      location: PLACES.sonnenhof,
       staff: [pilot, multi],
       riders: [...(rider ? [rider.id] : []), ...cared(inge, walter)],
     },
@@ -436,7 +463,7 @@ async function seedRides(
       to: 16,
       model: "event" as const,
       title: "Ausfahrt in den Englischen Garten",
-      location: "Englischer Garten",
+      location: PLACES.englischerGarten,
       staff: [pilot],
       riders: cared(walter),
     },
@@ -447,8 +474,8 @@ async function seedRides(
       from: 9,
       to: 10,
       model: "functional" as const,
-      location: "Seniorenheim Sonnenhof",
-      destination: "Hausarzt Dr. Weber",
+      location: PLACES.sonnenhof,
+      destination: PLACES.drWeber,
       staff: [],
       riders: rider ? [rider.id] : [],
     },
@@ -459,7 +486,7 @@ async function seedRides(
       from: 15,
       to: 17,
       model: "pleasure" as const,
-      location: "Seniorenheim Sonnenhof",
+      location: PLACES.sonnenhof,
       staff: [pilot],
       riders: cared(inge),
     },
@@ -471,7 +498,7 @@ async function seedRides(
       to: 13,
       model: "event" as const,
       title: "Rund um die Alster",
-      location: "Alstergarten",
+      location: PLACES.alstergarten,
       staff: [pilot, multi],
       riders: [],
     },
@@ -483,7 +510,7 @@ async function seedRides(
       to: 12,
       model: "event" as const,
       title: "Hafenrundfahrt",
-      location: "Alstergarten",
+      location: PLACES.alstergarten,
       staff: [multi],
       riders: [],
       cancel: "Weather — storm warning",
@@ -498,8 +525,14 @@ async function seedRides(
         model: item.model,
         startsAt: at(today, item.day, item.from),
         endsAt: at(today, item.day, item.to),
-        locationName: item.location,
-        destinationName: item.destination ?? null,
+        locationName: item.location.name,
+        locationAddress: item.location.address,
+        latitude: item.location.latitude,
+        longitude: item.location.longitude,
+        destinationName: item.destination?.name ?? null,
+        destinationAddress: item.destination?.address ?? null,
+        destinationLatitude: item.destination?.latitude ?? null,
+        destinationLongitude: item.destination?.longitude ?? null,
         title: item.title ?? null,
         capacity: item.model === "event" ? 8 : null,
         requiredPilots: Math.max(item.staff.length, 1),

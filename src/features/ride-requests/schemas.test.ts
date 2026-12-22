@@ -2,7 +2,7 @@ import { rideRequestInput, type RideRequestInput } from "./schemas";
 
 const HOME = {
   name: "Lindenweg 3",
-  address: null,
+  address: "Lindenweg 3, 80331 München",
   latitude: null,
   longitude: null,
 };
@@ -69,6 +69,42 @@ describe("rideRequestInput", () => {
   });
 
   describe("the places", () => {
+    it("refuses a place that only has a name", () => {
+      expect(
+        issuesOf(
+          request({
+            pickup: {
+              name: "Seniorenheim Sonnenhof",
+              address: null,
+              latitude: null,
+              longitude: null,
+            },
+          }),
+        ),
+      ).toEqual([{ path: "pickup.address", message: "placeUnlocated" }]);
+    });
+
+    it("takes a place found only by its coordinates", () => {
+      expect(
+        issuesOf(
+          request({
+            pickup: {
+              name: "Seniorenheim Sonnenhof",
+              address: null,
+              latitude: 48.13,
+              longitude: 11.57,
+            },
+          }),
+        ),
+      ).toEqual([]);
+    });
+
+    it("refuses half a coordinate", () => {
+      expect(
+        issuesOf(request({ pickup: { ...DOCTOR, longitude: null } })),
+      ).toEqual([{ path: "pickup.longitude", message: "halfCoordinates" }]);
+    });
+
     it("needs a place to be picked up", () => {
       expect(issuesOf(request({ pickup: null }))).toEqual([
         { path: "pickup", message: "pickupRequired" },

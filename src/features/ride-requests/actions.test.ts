@@ -78,7 +78,12 @@ const form = (overrides: object = {}) => ({
 const ask = (overrides: object = {}) => ({
   passengerIds: ["mother"],
   model: "pleasure",
-  pickup: { name: "Home", address: null, latitude: null, longitude: null },
+  pickup: {
+    name: "Home",
+    address: "Lindenweg 3",
+    latitude: null,
+    longitude: null,
+  },
   window: { date: "2026-10-08", startMinute: 600, endMinute: 660 },
   ...overrides,
 });
