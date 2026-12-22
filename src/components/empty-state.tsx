@@ -33,7 +33,7 @@ export function EmptyState({
             <span
               aria-hidden
               style={{ backgroundImage: `url(${illustration})` }}
-              className="block size-32 bg-contain bg-center bg-no-repeat"
+              className="block h-36 w-48 bg-contain bg-center bg-no-repeat"
             />
           </EmptyMedia>
         ) : (
