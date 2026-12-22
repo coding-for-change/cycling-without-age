@@ -1,4 +1,9 @@
-import { rideCardPlace, rideHeadline } from "./ride-presentation";
+import {
+  rideCardPlace,
+  rideHeadline,
+  riderContact,
+  riderPickup,
+} from "./ride-presentation";
 
 const strings = {
   via: "to",
@@ -138,5 +143,78 @@ describe("rideCardPlace", () => {
         ride({ model: "event", title: "Picnic", locationName: "Park" }),
       ),
     ).toBe("Park");
+  });
+});
+
+describe("riderContact", () => {
+  const relative = { name: "Rita Relative", phoneNumber: null };
+
+  it("names the booker even when nobody has a phone number", () => {
+    expect(
+      riderContact({
+        userId: null,
+        managedByUserId: "relative",
+        user: null,
+        managedBy: relative,
+      }),
+    ).toEqual({
+      bookedBy: "Rita Relative",
+      phone: null,
+      chatUserId: "relative",
+    });
+  });
+
+  it("rings the booker when the rider has no number of their own", () => {
+    expect(
+      riderContact({
+        userId: null,
+        managedByUserId: "relative",
+        user: null,
+        managedBy: { ...relative, phoneNumber: "+45 12 34 56 78" },
+      }),
+    ).toEqual({
+      bookedBy: "Rita Relative",
+      phone: "+45 12 34 56 78",
+      chatUserId: "relative",
+    });
+  });
+
+  it("reaches a rider with their own account directly", () => {
+    expect(
+      riderContact({
+        userId: "rider",
+        managedByUserId: "rider",
+        user: { phoneNumber: null },
+        managedBy: { name: "Rhea Rider", phoneNumber: null },
+      }),
+    ).toEqual({ bookedBy: null, phone: null, chatUserId: "rider" });
+  });
+
+  it("writes to the booker of a rider whose own account has no number", () => {
+    expect(
+      riderContact({
+        userId: "rider",
+        managedByUserId: "relative",
+        user: { phoneNumber: null },
+        managedBy: relative,
+      }).chatUserId,
+    ).toBe("relative");
+  });
+});
+
+describe("riderPickup", () => {
+  const home = {
+    residence: "home" as const,
+    address: "Kongevejen 100, Kongens Lyngby",
+    latitude: null,
+    longitude: null,
+  };
+
+  it("leaves the home address off an event, where riders come to the start", () => {
+    expect(riderPickup("event", home, "Care home")).toBeNull();
+  });
+
+  it("keeps the pickup on a personal ride", () => {
+    expect(riderPickup("pleasure", home, "Care home")).toBe("Kongevejen 100");
   });
 });

@@ -3222,6 +3222,7 @@
     "rides": {
       "detail": {
         "about": "About this ride",
+        "bookedBy": "Booked by {name}",
         "call": "Call {name}",
         "cantMake": {
           "body": "Step back while there's still time, so your chapter can find someone else.",
@@ -3236,6 +3237,8 @@
         "completed": "This ride has taken place. Thanks for piloting it.",
         "crew": "Riding with you",
         "day": "Your ride",
+        "meetAt": "Riders meet you at {place}",
+        "message": "Message {name}",
         "noPlace": "No place set yet.",
         "noRiders": "Nobody is booked yet.",
         "note": "Note for pilots",
@@ -3247,7 +3250,6 @@
         "riders": "Riders",
         "solo": "Just you on this one.",
         "trishaws": "Trishaws",
-        "via": "via {name}",
         "withdraw": {
           "body": "Your chapter will be told and can look for someone else.",
           "bodyBoth": "You'll step back from both legs of the round trip, as far as there is still time. Your chapter will be told and can look for someone else.",

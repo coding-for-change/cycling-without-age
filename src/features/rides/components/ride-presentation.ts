@@ -3,7 +3,11 @@ import type { Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/format";
 import { fullName } from "@/lib/utils";
-import { pickupLabel, pickupOf } from "@/features/passengers/pickup";
+import {
+  pickupLabel,
+  pickupOf,
+  type PickupSource,
+} from "@/features/passengers/pickup";
 import type { SubjectRef } from "@/features/person-profiles";
 import type { PilotRideRow, RideCalendarRow } from "../facade";
 import type { RideModelName } from "../schemas";
@@ -124,9 +128,44 @@ export function rideTrishawNames(
   return names.length ? names.join(", ") : strings.noTrishaw;
 }
 
+type ContactSource = {
+  userId: string | null;
+  managedByUserId: string;
+  user: { phoneNumber: string | null } | null;
+  managedBy: { name: string; phoneNumber: string | null };
+};
+
+export type RiderContact = {
+  bookedBy: string | null;
+  phone: string | null;
+  chatUserId: string;
+};
+
+export function riderContact(passenger: ContactSource): RiderContact {
+  const own = passenger.user?.phoneNumber?.trim() || null;
+  const managed = passenger.managedBy.phoneNumber?.trim() || null;
+  const selfManaged = passenger.userId === passenger.managedByUserId;
+  return {
+    bookedBy: selfManaged ? null : passenger.managedBy.name,
+    phone: own ?? managed,
+    chatUserId:
+      passenger.userId && (own || selfManaged)
+        ? passenger.userId
+        : passenger.managedByUserId,
+  };
+}
+
+export const riderPickup = (
+  model: RideModelName,
+  passenger: PickupSource,
+  careHome: string,
+): string | null =>
+  model === "event" ? null : pickupLabel(pickupOf(passenger), careHome);
+
 export const rideRiderRefs = (
   roster: PilotRideRow["roster"],
   careHome: string,
+  model: RideModelName,
 ): { ref: SubjectRef; name: string; pickup: string | null }[] =>
   roster.flatMap(({ passenger }) =>
     passenger
@@ -136,7 +175,7 @@ export const rideRiderRefs = (
               ? { kind: "user" as const, id: passenger.userId }
               : { kind: "passenger" as const, id: passenger.id },
             name: fullName(passenger),
-            pickup: pickupLabel(pickupOf(passenger), careHome),
+            pickup: riderPickup(model, passenger, careHome),
           },
         ]
       : [],

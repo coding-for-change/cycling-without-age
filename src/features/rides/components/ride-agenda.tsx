@@ -111,7 +111,7 @@ export function RideCard({
   const pilots = ridePilots(ride);
   const photo = ride.model === "event" ? ride.photos[0]?.fileId : undefined;
   const riders = ride.roster?.length
-    ? rideRiderRefs(ride.roster, strings.pickupCareHome)
+    ? rideRiderRefs(ride.roster, strings.pickupCareHome, ride.model)
     : [];
 
   return (

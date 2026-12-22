@@ -3222,6 +3222,7 @@
     "rides": {
       "detail": {
         "about": "Over deze rit",
+        "bookedBy": "Geboekt door {name}",
         "call": "{name} bellen",
         "cantMake": {
           "body": "Meld je af zolang er nog tijd is, zodat je afdeling iemand anders kan vinden.",
@@ -3236,6 +3237,8 @@
         "completed": "Deze rit heeft plaatsgevonden. Bedankt dat je hem hebt gereden.",
         "crew": "Rijden met je mee",
         "day": "Jouw rit",
+        "meetAt": "De passagiers ontmoeten je bij {place}",
+        "message": "Bericht aan {name}",
         "noPlace": "Nog geen plek vastgelegd.",
         "noRiders": "Er is nog niemand geboekt.",
         "note": "Opmerking voor piloten",
@@ -3247,7 +3250,6 @@
         "riders": "Passagiers",
         "solo": "Deze keer alleen jij.",
         "trishaws": "Riksja's",
-        "via": "via {name}",
         "withdraw": {
           "body": "Je afdeling krijgt bericht en kan iemand anders zoeken.",
           "bodyBoth": "Je meldt je af voor de heen- en de terugrit, voor zover er nog tijd is. Je afdeling krijgt bericht en kan iemand anders zoeken.",

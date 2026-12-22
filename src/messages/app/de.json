@@ -3222,6 +3222,7 @@
     "rides": {
       "detail": {
         "about": "Über diese Ausfahrt",
+        "bookedBy": "Gebucht von {name}",
         "call": "{name} anrufen",
         "cantMake": {
           "body": "Trag dich aus, solange noch Zeit ist, damit deine Ortsgruppe jemand anderen finden kann.",
@@ -3236,6 +3237,8 @@
         "completed": "Diese Ausfahrt hat stattgefunden. Danke, dass du sie gefahren bist.",
         "crew": "Mit dir unterwegs",
         "day": "Deine Fahrt",
+        "meetAt": "Die Fahrgäste treffen dich hier: {place}",
+        "message": "{name} schreiben",
         "noPlace": "Noch kein Ort festgelegt.",
         "noRiders": "Noch niemand gebucht.",
         "note": "Hinweis für Pilot:innen",
@@ -3247,7 +3250,6 @@
         "riders": "Fahrgäste",
         "solo": "Diesmal fährst du allein.",
         "trishaws": "Rikschas",
-        "via": "über {name}",
         "withdraw": {
           "body": "Deine Ortsgruppe erfährt es und kann jemand anderen suchen.",
           "bodyBoth": "Du trägst dich von beiden Strecken der Fahrt aus, soweit noch Zeit ist. Deine Ortsgruppe erfährt es und kann jemand anderen suchen.",

@@ -3222,6 +3222,7 @@
     "rides": {
       "detail": {
         "about": "O ovoj vožnji",
+        "bookedBy": "Rezervirao/la: {name}",
         "call": "Nazovi: {name}",
         "cantMake": {
           "body": "Odjavi se dok još ima vremena, kako bi tvoj ogranak mogao naći nekoga drugog.",
@@ -3236,6 +3237,8 @@
         "completed": "Ova je vožnja održana. Hvala ti što si je vozio.",
         "crew": "S tobom na vožnji",
         "day": "Tvoja vožnja",
+        "meetAt": "Putnici te čekaju ovdje: {place}",
+        "message": "Poruka za: {name}",
         "noPlace": "Mjesto još nije određeno.",
         "noRiders": "Još nitko nije rezerviran.",
         "note": "Napomena za pilote",
@@ -3247,7 +3250,6 @@
         "riders": "Putnici",
         "solo": "Ovaj put voziš bez drugih pilota.",
         "trishaws": "Rikše",
-        "via": "putem: {name}",
         "withdraw": {
           "body": "Tvoj će ogranak dobiti obavijest i moći će potražiti nekoga drugog.",
           "bodyBoth": "Odjavljuješ se s obje dionice povratne vožnje, koliko još ima vremena. Tvoj će ogranak dobiti obavijest i moći će potražiti nekoga drugog.",
