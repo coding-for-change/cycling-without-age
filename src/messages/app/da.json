@@ -1136,7 +1136,7 @@
         "body": "Det, piloter ser, når de afslutter en tur: hvor rickshawen skal hen, hvad der skal tjekkes, hvem man ringer til.",
         "hint": "Understøtter Markdown: **fed**, lister, links.",
         "label": "Instruktioner efter turen",
-        "placeholder": "Sæt laderen i, tør sædet af, og læg nøglen tilbage i boksen.",
+        "placeholder": "For eksempel: sæt laderen i, tør sædet af, og læg nøglen tilbage i boksen.",
         "title": "Efter turen"
       },
       "reminders": {
@@ -2178,7 +2178,7 @@
     "finish": {
       "accessCode": "Adgangskode",
       "accessNotes": "Sådan kommer du ind",
-      "beforeYouLeave": "Før du går",
+      "beforeYouLeave": "Efter turen",
       "done": "Færdig",
       "entrance": "Indgang",
       "entrancePhoto": "Indgang til {location}",

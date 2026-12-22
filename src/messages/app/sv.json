@@ -1136,7 +1136,7 @@
         "body": "Det piloterna ser när de avslutar en tur: var rickshawn ska lämnas, vad som ska kollas, vem man ringer.",
         "hint": "Markdown fungerar: **fetstil**, listor, länkar.",
         "label": "Instruktioner efter turen",
-        "placeholder": "Sätt i laddaren, torka av sätet och lägg tillbaka nyckeln i nyckelskåpet.",
+        "placeholder": "Till exempel: sätt i laddaren, torka av sätet och lägg tillbaka nyckeln i nyckelskåpet.",
         "title": "Efter turen"
       },
       "reminders": {
@@ -2178,7 +2178,7 @@
     "finish": {
       "accessCode": "Åtkomstkod",
       "accessNotes": "Så kommer du in",
-      "beforeYouLeave": "Innan du går",
+      "beforeYouLeave": "Efter turen",
       "done": "Klar",
       "entrance": "Ingång",
       "entrancePhoto": "Ingången till {location}",

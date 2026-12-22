@@ -19,6 +19,6 @@
 7. Scroll down and tap **Done**. Toast: "Thanks for riding!". The app returns to Home.
 
 Notes:
-- "Done" only closes the page. The "Finish your last ride" card stays on Home until 24 h after the ride ends.
+- "Done" only closes the page. The "Finish your last ride" card stays on Home until the ride is completed, or 24 h after it ends.
 - If no trishaw was allocated: "No trishaw was allocated to this ride, so there is nothing to bring back." If no return location is set: "No return location is set for this trishaw. Ask your chapter where it goes."
 - Side effect: this left one open damage report on Isarwind (München fleet).

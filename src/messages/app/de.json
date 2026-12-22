@@ -1136,7 +1136,7 @@
         "body": "Was Pilot:innen sehen, wenn sie eine Fahrt beenden: wohin mit der Rikscha, was zu prüfen ist, wen man anruft.",
         "hint": "Markdown möglich: **fett**, Listen, Links.",
         "label": "Hinweise nach der Fahrt",
-        "placeholder": "Ladegerät einstecken, Sitz abwischen und den Schlüssel zurück in den Tresor legen.",
+        "placeholder": "Zum Beispiel: Ladegerät einstecken, Sitz abwischen und den Schlüssel zurück in den Tresor legen.",
         "title": "Nach der Fahrt"
       },
       "reminders": {
@@ -2178,7 +2178,7 @@
     "finish": {
       "accessCode": "Zugangscode",
       "accessNotes": "So kommst du rein",
-      "beforeYouLeave": "Bevor du gehst",
+      "beforeYouLeave": "Nach der Fahrt",
       "done": "Fertig",
       "entrance": "Eingang",
       "entrancePhoto": "Eingang von {location}",

@@ -1203,7 +1203,7 @@ export const findLatestRideForPilot = (userId: string, now: Date) =>
     where: {
       ...runningPilotWhere(userId),
       ...finishableAt(now),
-      status: { not: "cancelled" },
+      status: "scheduled",
       startsAt: { lte: now },
     },
     orderBy: [{ startsAt: "desc" }, { id: "desc" }],

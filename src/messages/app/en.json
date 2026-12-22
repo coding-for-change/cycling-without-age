@@ -1136,7 +1136,7 @@
         "body": "What pilots see when they finish a ride: where to return the trishaw, what to check, who to call.",
         "hint": "Markdown works: **bold**, lists, links.",
         "label": "Post-ride instructions",
-        "placeholder": "Plug in the charger, wipe the seat, and drop the key back in the safe.",
+        "placeholder": "For example: plug in the charger, wipe the seat, and drop the key back in the safe.",
         "title": "After the ride"
       },
       "reminders": {
@@ -2178,7 +2178,7 @@
     "finish": {
       "accessCode": "Access code",
       "accessNotes": "Getting in",
-      "beforeYouLeave": "Before you leave",
+      "beforeYouLeave": "After the ride",
       "done": "Done",
       "entrance": "Entrance",
       "entrancePhoto": "Entrance of {location}",

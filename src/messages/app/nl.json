@@ -1136,7 +1136,7 @@
         "body": "Wat piloten zien als ze een rit afronden: waar de riksja terug moet, wat ze controleren, wie ze bellen.",
         "hint": "Markdown werkt: **vet**, lijsten, links.",
         "label": "Instructies na de rit",
-        "placeholder": "Sluit de lader aan, veeg de zitting af en leg de sleutel terug in de kluis.",
+        "placeholder": "Bijvoorbeeld: sluit de lader aan, veeg de zitting af en leg de sleutel terug in de kluis.",
         "title": "Na de rit"
       },
       "reminders": {
@@ -2178,7 +2178,7 @@
     "finish": {
       "accessCode": "Toegangscode",
       "accessNotes": "Zo kom je binnen",
-      "beforeYouLeave": "Voordat je weggaat",
+      "beforeYouLeave": "Na de rit",
       "done": "Klaar",
       "entrance": "Ingang",
       "entrancePhoto": "Ingang van {location}",
