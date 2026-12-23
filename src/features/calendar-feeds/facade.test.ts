@@ -1,4 +1,4 @@
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import { calendarFeeds } from "@/features/calendar-feeds";
 import { feedToken } from "@/lib/crypto/feed-signature";
 import { prisma } from "@/lib/prisma";

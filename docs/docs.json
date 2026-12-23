@@ -410,6 +410,260 @@
             ]
           }
         ]
+      },
+      {
+        "language": "sv",
+        "tabs": [
+          {
+            "tab": "Kom igång",
+            "icon": "rocket",
+            "groups": [
+              {
+                "group": "Grunderna",
+                "pages": [
+                  "sv/index",
+                  "sv/getting-started/sign-in",
+                  "sv/getting-started/install-the-app",
+                  "sv/getting-started/your-account"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Piloter",
+            "icon": "bicycle",
+            "groups": [
+              {
+                "group": "Börja här",
+                "pages": ["sv/pilots/join-a-chapter"]
+              },
+              {
+                "group": "Turer",
+                "pages": [
+                  "sv/pilots/sign-up-for-a-ride",
+                  "sv/pilots/ride-day",
+                  "sv/pilots/finish-your-ride",
+                  "sv/pilots/stepping-back"
+                ]
+              },
+              {
+                "group": "Håll kontakten",
+                "pages": ["sv/pilots/chat", "sv/pilots/notifications"]
+              }
+            ]
+          },
+          {
+            "tab": "Passagerare",
+            "icon": "heart",
+            "groups": [
+              {
+                "group": "Börja här",
+                "pages": [
+                  "sv/riders/join",
+                  "sv/riders/booking-for-someone-else"
+                ]
+              },
+              {
+                "group": "Turer",
+                "pages": [
+                  "sv/riders/your-rides",
+                  "sv/riders/book-an-event",
+                  "sv/riders/ask-for-a-ride",
+                  "sv/riders/chat"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Avdelningsadmins",
+            "icon": "users",
+            "groups": [
+              {
+                "group": "Uppstart",
+                "pages": [
+                  "sv/chapter-admins/first-week",
+                  "sv/chapter-admins/working-faster"
+                ]
+              },
+              {
+                "group": "Människor",
+                "pages": [
+                  "sv/chapter-admins/pilots-and-invites",
+                  "sv/chapter-admins/passengers",
+                  "sv/chapter-admins/offboarding"
+                ]
+              },
+              {
+                "group": "Flotta",
+                "pages": [
+                  "sv/chapter-admins/locations-and-trishaws",
+                  "sv/chapter-admins/damage"
+                ]
+              },
+              {
+                "group": "Turer",
+                "pages": [
+                  "sv/chapter-admins/schedule-a-ride",
+                  "sv/chapter-admins/staffing",
+                  "sv/chapter-admins/events",
+                  "sv/chapter-admins/change-or-cancel"
+                ]
+              },
+              {
+                "group": "Insikter & meddelanden",
+                "pages": [
+                  "sv/chapter-admins/reports",
+                  "sv/chapter-admins/messages"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Super- & landsadmins",
+            "icon": "globe",
+            "groups": [
+              {
+                "group": "Organisation",
+                "pages": [
+                  "sv/organisation/scopes",
+                  "sv/organisation/countries",
+                  "sv/organisation/new-chapter",
+                  "sv/organisation/pools",
+                  "sv/organisation/models",
+                  "sv/organisation/reports",
+                  "sv/organisation/deleting"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "language": "nl",
+        "tabs": [
+          {
+            "tab": "Aan de slag",
+            "icon": "rocket",
+            "groups": [
+              {
+                "group": "Basis",
+                "pages": [
+                  "nl/index",
+                  "nl/getting-started/sign-in",
+                  "nl/getting-started/install-the-app",
+                  "nl/getting-started/your-account"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Piloten",
+            "icon": "bicycle",
+            "groups": [
+              {
+                "group": "Beginnen",
+                "pages": ["nl/pilots/join-a-chapter"]
+              },
+              {
+                "group": "Ritten",
+                "pages": [
+                  "nl/pilots/sign-up-for-a-ride",
+                  "nl/pilots/ride-day",
+                  "nl/pilots/finish-your-ride",
+                  "nl/pilots/stepping-back"
+                ]
+              },
+              {
+                "group": "Contact houden",
+                "pages": ["nl/pilots/chat", "nl/pilots/notifications"]
+              }
+            ]
+          },
+          {
+            "tab": "Passagiers",
+            "icon": "heart",
+            "groups": [
+              {
+                "group": "Beginnen",
+                "pages": [
+                  "nl/riders/join",
+                  "nl/riders/booking-for-someone-else"
+                ]
+              },
+              {
+                "group": "Ritten",
+                "pages": [
+                  "nl/riders/your-rides",
+                  "nl/riders/book-an-event",
+                  "nl/riders/ask-for-a-ride",
+                  "nl/riders/chat"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Afdelingsbeheerders",
+            "icon": "users",
+            "groups": [
+              {
+                "group": "Inrichten",
+                "pages": [
+                  "nl/chapter-admins/first-week",
+                  "nl/chapter-admins/working-faster"
+                ]
+              },
+              {
+                "group": "Mensen",
+                "pages": [
+                  "nl/chapter-admins/pilots-and-invites",
+                  "nl/chapter-admins/passengers",
+                  "nl/chapter-admins/offboarding"
+                ]
+              },
+              {
+                "group": "Vloot",
+                "pages": [
+                  "nl/chapter-admins/locations-and-trishaws",
+                  "nl/chapter-admins/damage"
+                ]
+              },
+              {
+                "group": "Ritten",
+                "pages": [
+                  "nl/chapter-admins/schedule-a-ride",
+                  "nl/chapter-admins/staffing",
+                  "nl/chapter-admins/events",
+                  "nl/chapter-admins/change-or-cancel"
+                ]
+              },
+              {
+                "group": "Inzicht & berichten",
+                "pages": [
+                  "nl/chapter-admins/reports",
+                  "nl/chapter-admins/messages"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Superadmins & landbeheerders",
+            "icon": "globe",
+            "groups": [
+              {
+                "group": "Organisatie",
+                "pages": [
+                  "nl/organisation/scopes",
+                  "nl/organisation/countries",
+                  "nl/organisation/new-chapter",
+                  "nl/organisation/pools",
+                  "nl/organisation/models",
+                  "nl/organisation/reports",
+                  "nl/organisation/deleting"
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },

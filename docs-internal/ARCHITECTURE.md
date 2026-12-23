@@ -22,6 +22,14 @@ You must strictly adhere to these four layers. Imports may only flow downward.
 ### 4. The Data Access Layer (`src/features/*/services/`)
 - **Role**: Infrastructure-specific code (Drizzle/Prisma queries, external API fetches).
 - **Law**: "Dumb" and reusable. Does not know about the user session or complex business workflows.
+- **Client**: Prisma 7 with the `prisma-client` generator (`src/generated/prisma`, imported as
+  `@/generated/prisma/client`). There is no Rust engine: `lib/prisma` connects through
+  `@prisma/adapter-mariadb`, and the connection URL for the CLI lives in `prisma.config.ts`, not
+  in the schema. The `mariadb` driver reads the clock when it takes a connection, which Cache
+  Components rejects during prerendering, so `lib/prisma` awaits `io()` (`next/cache`) before every
+  driver call: a query outside `"use cache"` never runs in a prerender, and in the worker `io()`
+  resolves at once. `migrate dev` and `db push` no longer generate the client or seed;
+  `npm run db:migrate` and `npm run db:push` run `prisma generate` themselves.
 
 ### 5. The Worker (`src/worker/`)
 
@@ -228,6 +236,7 @@ one Tolgee namespace per folder — `app` (UI), `email` (mail, push, inbox, cale
 truth; Tolgee Cloud is where people edit, synced with `npm run i18n:push` / `i18n:pull`.
 Production never calls Tolgee.
 
+- **Languages**: `en`, `da`, `de`, `sv`, `nl`, `hr` (`locales` in `src/lib/i18n/locales.ts`).
 - **Locale**: `getLocale()` in `src/lib/i18n` — `NEXT_LOCALE` cookie, then Accept-Language.
   No locale in the URL. `User.locale` drives email, push and the calendar feed only.
 - **Loading**: `loadMessages(locale)` in `src/lib/i18n/messages.ts` is the one loader.
@@ -245,7 +254,11 @@ Production never calls Tolgee.
   layout starts Tolgee's observer so Alt+click opens the in-context editor. The translator's
   own key comes from the Tolgee Tools browser extension, never from the bundle. Production
   builds compile the path away (`translatorModeBuilt` is false) and the server refuses it
-  when `SENTRY_ENVIRONMENT=production`.
+  when `SENTRY_ENVIRONMENT=production`. The mode runs on the translate sandbox, a web-only
+  deployment with seeded demo data, and `isTranslatorMode()` is also the one switch for what
+  the sandbox loosens: `sendMail` and `sendSms` deliver to its Mailpit inbox, and the admin
+  passkey gate and step-up in `lib/auth-guards` let demo admins through. See
+  `TRANSLATION.md` → Translator mode.
 
 ### Legal texts are versioned documents, not Tolgee messages
 

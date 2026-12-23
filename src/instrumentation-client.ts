@@ -22,6 +22,9 @@ const dictionaryLoaders: Record<Locale, () => Promise<{ default: unknown }>> = {
   en: () => import("@/messages/app/en.json"),
   da: () => import("@/messages/app/da.json"),
   de: () => import("@/messages/app/de.json"),
+  sv: () => import("@/messages/app/sv.json"),
+  nl: () => import("@/messages/app/nl.json"),
+  hr: () => import("@/messages/app/hr.json"),
 };
 
 const loadStaticText = () => {

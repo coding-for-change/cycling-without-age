@@ -1,4 +1,4 @@
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 import { DomainError, isUniqueViolation } from "@/lib/domain-error";
 import { transaction } from "@/lib/events";
 import {

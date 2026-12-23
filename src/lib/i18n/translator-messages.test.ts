@@ -128,7 +128,7 @@ describe("liveMessages caching", () => {
     jest.useFakeTimers({ now: 0, doNotFake: ["setImmediate"] });
     const fetch = serve({ save: "Sichern" });
     const first = await load();
-    jest.setSystemTime(LIVE_TTL_MS + 1);
+    jest.advanceTimersByTime(LIVE_TTL_MS + 1);
     const [stale, again] = await Promise.all([load(), load()]);
     expect(stale).toBe(first);
     expect(again).toBe(first);
@@ -169,11 +169,11 @@ describe("the Tolgee breaker", () => {
       "tolgee breaker open",
     );
 
-    jest.setSystemTime(BREAKER_MS - 1);
+    jest.advanceTimersByTime(BREAKER_MS - 1);
     await Promise.all(Array.from({ length: 50 }, load));
     expect(fetch).toHaveBeenCalledTimes(1);
 
-    jest.setSystemTime(BREAKER_MS + 1);
+    jest.advanceTimersByTime(2);
     serve({ save: "Sichern" });
     expect(visible((await load()).save)).toBe("Sichern");
   });

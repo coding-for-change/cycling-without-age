@@ -379,8 +379,8 @@ on guards itself again.
 
 The params carry the ride's start and end as ISO strings plus the chapter's zone, and
 `rideWords` writes them per recipient, in their language, on the chapter's wall clock: a carer
-abroad still reads the time the ride starts in Munich. German copy is du-form for pilots,
-Sie-form for riders' accounts and admins, and impersonal where one mail reaches all of them.
+abroad still reads the time the ride starts in Munich. German copy is du-form
+throughout, and impersonal where one mail reaches several kinds of recipient.
 
 ## Ride requests and hand-overs (COD-261)
 

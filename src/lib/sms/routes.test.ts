@@ -1,6 +1,15 @@
+import { sendMail } from "@/lib/mailer";
+import { isTranslatorMode } from "@/lib/i18n/translator-mode";
 import { sendSms } from "./index";
 import { routes } from "./routes";
 import type { SmsProvider } from "./types";
+
+jest.mock("@/lib/mailer", () => ({ sendMail: jest.fn() }));
+jest.mock("@/lib/i18n/translator-mode", () => ({
+  isTranslatorMode: jest.fn(() => false),
+}));
+
+const translatorMode = isTranslatorMode as jest.Mock;
 
 describe("provider routing", () => {
   const fetchMock = jest.fn();
@@ -62,5 +71,27 @@ describe("provider routing", () => {
 
     expect(twilio).not.toHaveBeenCalled();
     expect(fetchMock).toHaveBeenCalled();
+  });
+
+  describe("in the translation sandbox", () => {
+    beforeEach(() => translatorMode.mockReturnValue(true));
+    afterEach(() => translatorMode.mockReturnValue(false));
+
+    it("puts the text in the mail inbox and never calls a provider", async () => {
+      const twilio = spy();
+      routes["1"] = twilio;
+
+      await sendSms("+4512345678", "code 123456");
+      await sendSms("+1 555 123 4567", "code 654321");
+
+      expect(sendMail).toHaveBeenCalledWith({
+        to: "4512345678@sms.cwa.local",
+        subject: "SMS +4512345678",
+        text: "code 123456",
+      });
+      expect(sendMail).toHaveBeenCalledTimes(2);
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(twilio).not.toHaveBeenCalled();
+    });
   });
 });

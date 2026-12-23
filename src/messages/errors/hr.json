@@ -1,0 +1,17 @@
+{
+  "body": "Ova je stranica stala usred vožnje. Pokušaj ponovno — a ako se to nastavi događati, javi nam što se radilo u tom trenutku.",
+  "drawer": {
+    "cancel": "Odustani",
+    "description": "Rečenica ili dvije sasvim su dovoljne. Poruka ide ravno ljudima koji to mogu popraviti.",
+    "done": "Hvala. To pomaže više nego što misliš.",
+    "failed": "Slanje nije uspjelo. Pokušaj ponovno za koji trenutak.",
+    "placeholder": "Na profilu je dodirnuto Spremi i zaslon je ostao prazan.",
+    "submit": "Pošalji",
+    "title": "Reci nam što se dogodilo",
+    "tooShort": "Još nekoliko riječi, molim — najmanje deset znakova."
+  },
+  "errorId": "ID pogreške: {id}",
+  "report": "Reci nam što se dogodilo",
+  "retry": "Pokušaj ponovno",
+  "title": "Spao je lanac"
+}

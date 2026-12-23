@@ -1,0 +1,4254 @@
+{
+  "account": {
+    "appearance": {
+      "body": "Mörkt läge är skonsammare för ögonen på kvällen. System följer din enhet.",
+      "title": "Utseende"
+    },
+    "calendar": {
+      "addTo": "Lägg till i",
+      "apps": {
+        "apple": "Apple Kalender",
+        "google": "Google Kalender",
+        "outlook": "Outlook.com",
+        "outlookWork": "Outlook för arbete eller skola"
+      },
+      "body": "Dina turer, i kalendern du redan använder. Prenumerera en gång så sköter den sig själv: nya turer dyker upp, flyttade flyttas med och inställda markeras som inställda.",
+      "cadence": "Kalendrar letar efter ändringar i sin egen takt — oftast inom några timmar, hos Google ibland efter ett dygn.",
+      "cancel": "Behåll den",
+      "checked": "Senast hämtad av en kalender {when}.",
+      "copied": "Kopierad",
+      "copy": "Kopiera länk",
+      "disable": {
+        "body": "Länken slutar fungera och kalendrar som använder den slutar uppdateras. Du kan skapa en ny när du vill.",
+        "confirm": "Stäng av",
+        "done": "Kalenderlänken är avstängd.",
+        "open": "Stäng av",
+        "title": "Stänga av din kalenderlänk?"
+      },
+      "enable": "Skapa min kalenderlänk",
+      "enabled": "Din kalenderlänk är klar.",
+      "errors": {
+        "generic": "Det gick inte. Försök igen.",
+        "rateLimited": "Vänta en liten stund och försök igen."
+      },
+      "googleOnPhone": "Använder du Google Kalender? Google lägger bara till en kalender från en länk på en dator: kopiera länken, öppna calendar.google.com där och välj Andra kalendrar → Från webbadress.",
+      "link": "Din kalenderlänk",
+      "otherApps": "En annan app? Kopiera länken och leta efter ”Prenumerera på kalender” eller ”Lägg till från URL”.",
+      "private": "Alla som har den här länken kan se när och var dina turer är. Behåll den för dig själv, och skapa en ny om den skulle komma på avvägar.",
+      "reset": {
+        "body": "Den nuvarande länken slutar fungera direkt. Kalendrar som använder den slutar uppdateras tills du lägger till den nya.",
+        "confirm": "Skapa ny länk",
+        "done": "Ny länk klar. Lägg till den i din kalender igen.",
+        "open": "Ny länk",
+        "title": "Skapa en ny länk?"
+      },
+      "title": "Kalender",
+      "waiting": "Ingen kalender har hämtat den än."
+    },
+    "danger": {
+      "body": "Loggar du ut finns allt kvar. Raderar du försvinner ditt konto, dina avdelningar och din historik — turer som redan är cyklade finns kvar i registret.",
+      "delete": {
+        "blocked": "Du ansvarar fortfarande för en avdelning eller ett land. Lämna över det till någon annan först — sedan är knappen din.",
+        "body": "Ditt konto, dina roller, förfrågningar och din historik försvinner. Turer som redan är cyklade finns kvar i registret.",
+        "done": "Ditt konto är borta. Tack för vinden i håret.",
+        "errors": {
+          "generic": "Det gick inte. Försök igen.",
+          "handOverAdmin": "Lämna över din adminroll först.",
+          "rateLimited": "Vänta en liten stund och försök igen.",
+          "managesRiders": "Du tar nu hand om någon som inte står här. Ladda om och kontrollera igen."
+        },
+        "label": "Skriv {word} för att bekräfta",
+        "open": "Radera konto",
+        "riders": "{count, plural, one {Personen du tar hand om} other {Personerna du tar hand om}}: {names}, med alla bokningar",
+        "submit": "Radera konto",
+        "title": "Radera ditt konto för gott?",
+        "word": "DELETE",
+        "bodyWithRiders": "Ditt konto, dina roller, förfrågningar och din historik försvinner. Turer som redan är cyklade finns kvar i registret. Om de du tar hand om ska kunna fortsätta åka med, be deras avdelning att lämna över dem till någon annan innan du raderar ditt konto."
+      },
+      "title": "Logga ut eller radera"
+    },
+    "description": "Dina uppgifter, ditt språk, hur vi når dig och hur du loggar in.",
+    "field": {
+      "edit": "Ändra",
+      "errors": {
+        "generic": "Det gick inte. Försök igen."
+      },
+      "invalid": "Det ser inte rätt ut.",
+      "saved": "Sparat.",
+      "undo": "Ångra",
+      "undone": "Återställt."
+    },
+    "language": {
+      "body": "Mejl och aviseringar kommer också på det här språket.",
+      "title": "Språk"
+    },
+    "legal": {
+      "title": "Juridiskt"
+    },
+    "notifications": {
+      "body": "Det viktigaste — en bekräftad tur, ett svar från en avdelning — når dig alltid. Här är det som är extra.",
+      "chat": {
+        "email": {
+          "hint": "Bara när din telefon inte går att nå: ett mejl med det du missade.",
+          "label": "Meddelanden via mejl"
+        },
+        "push": {
+          "hint": "Ett surr när någon skriver — om du inte redan har chatten öppen.",
+          "label": "Meddelanden"
+        }
+      },
+      "email": {
+        "hint": "Samma nyheter, i din inkorg.",
+        "label": "E-post"
+      },
+      "permissionDenied": "Din telefon blockerar aviseringar. Tillåt dem i Inställningar och försök sedan igen.",
+      "push": {
+        "hint": "En knackning på telefonen när något händer.",
+        "label": "Push"
+      },
+      "title": "Aviseringar"
+    },
+    "passkeys": {
+      "add": "Lägg till en passkey",
+      "added": "Passkey tillagd.",
+      "back": "Tillbaka",
+      "body": "Med en passkey loggar din egen enhet in dig — ett fingeravtryck, ett ansikte, en pinkod. Inget att komma ihåg, inget att skriva.",
+      "empty": "Inga passkeys än. Lägg till en så känner den här enheten igen dig.",
+      "failed": "Det gick inte. Försök igen.",
+      "nameLabel": "Ge din passkey ett namn (valfritt)",
+      "namePlaceholder": "Namn (valfritt)",
+      "remove": "Ta bort",
+      "removeBody": "För att logga in på den enheten behöver du då en annan passkey, eller en kod via mejl eller sms.",
+      "removeConfirm": "Ta bort {name}?",
+      "signInAgain": "Det var ett tag sedan. Logga in igen innan du lägger till en passkey.",
+      "signInAgainAction": "Logga in igen",
+      "synced": "Synkroniserad",
+      "thisDevice": "Den här enheten",
+      "title": "Passkeys",
+      "unnamed": "Passkey"
+    },
+    "perspective": {
+      "title": "Visar som"
+    },
+    "profile": {
+      "birthDate": "Födelsedag",
+      "birthDatePlaceholder": "Lägg till din födelsedag",
+      "gender": "Kön",
+      "genderPlaceholder": "Inte angivet",
+      "genders": {
+        "female": "Kvinna",
+        "male": "Man",
+        "other": "Annat"
+      },
+      "invalidBirthDate": "Den födelsedagen ser inte rätt ut. Kontrollera året.",
+      "name": "Namn",
+      "namePlaceholder": "Ditt namn",
+      "title": "Profil"
+    },
+    "status": {
+      "saved": "Sparat {when}",
+      "saving": "Sparar"
+    },
+    "support": {
+      "body": "Berätta vad som hände så letar vi. Inga skärmbilder behövs — de tekniska detaljerna följer med av sig själva.",
+      "drawer": {
+        "cancel": "Avbryt",
+        "description": "En mening eller två räcker gott. Det går direkt till dem som kan laga det.",
+        "done": "Tack. Det hjälper mer än du tror.",
+        "failed": "Det skickades inte. Försök igen om en stund.",
+        "placeholder": "Jag tryckte på Spara i min profil och skärmen blev tom.",
+        "submit": "Skicka",
+        "title": "Berätta vad som hände",
+        "tooShort": "Några ord till, tack — minst tio tecken."
+      },
+      "guides": "Guider",
+      "open": "Rapportera ett problem",
+      "title": "Är det något som inte fungerar?"
+    },
+    "title": "Konto"
+  },
+  "admin": {
+    "chapters": {
+      "cancel": "Avbryt",
+      "create": {
+        "addCountry": "Lägg till {country}",
+        "address": {
+          "hint": "Skriv en adress eller vårdboendets namn.",
+          "label": "Hitta adressen",
+          "noResults": "Inget hittades. Prova med gatan eller orten.",
+          "placeholder": "Gata, vårdboende eller ort",
+          "searching": "Söker"
+        },
+        "changeAddress": "Sök igen",
+        "counter": "{count} / {max}",
+        "countryAdded": "{country} är med i rörelsen.",
+        "countryDetected": "Hämtat från adressen.",
+        "countryMissing": "{country} finns inte i systemet än.",
+        "done": {
+          "another": "Starta en till",
+          "body": "Skriv ut affischen till vårdboendets vägg, eller öppna avdelningen och lägg till dess människor.",
+          "open": "Öppna avdelningen",
+          "title": "{name} finns på kartan."
+        },
+        "dragHint": "Dra i nålen för att finjustera. Adressen följer med.",
+        "intro": "Ett namn och en adress är allt som behövs. Resten kan komma senare.",
+        "logoPreview": "Så här kommer det att se ut",
+        "needCountryAdmin": "Be en superadmin att lägga till {country} först.",
+        "optional": "Valfritt",
+        "overlap": "Överlappar med {name}, {distance} bort.",
+        "pending": "Skapar",
+        "radius": "Hur långt den cyklar",
+        "radiusValue": "{distance} runt nålen",
+        "shortcut": "⌘↵",
+        "slugChecking": "Kontrollerar",
+        "slugDone": "Klar",
+        "slugEdit": "Ändra",
+        "slugFree": "Ledig",
+        "slugTaken": "Upptagen",
+        "submit": "Skapa avdelning",
+        "webAddress": "Webbadress"
+      },
+      "created": "{name} finns på kartan.",
+      "detail": {
+        "about": "Om avdelningen",
+        "back": "Tillbaka till avdelningar",
+        "country": "Land",
+        "createdLabel": "Startad",
+        "delete": {
+          "body": "Allt som hör till avdelningen försvinner med den. Det går inte att ångra.",
+          "done": "{name} är borta.",
+          "label": "Skriv {word} för att bekräfta",
+          "open": "Radera avdelning",
+          "submit": "Radera avdelning",
+          "title": "Radera {name} för gott?",
+          "word": "DELETE"
+        },
+        "edit": "Ändra",
+        "history": "Historik",
+        "historyEmpty": "Inget att berätta än. Varje ändring av avdelningen hamnar här.",
+        "invalidUrl": "Det där är ingen webbadress.",
+        "joinLink": "Anslutningslänk",
+        "location": "Plats",
+        "members": "Medlemmar",
+        "passengers": "Passagerare",
+        "pending": "Väntar på godkännande",
+        "people": "Människor",
+        "placeholders": {
+          "careHome": "Lägg till vårdboendet",
+          "description": "Berätta vad avdelningen handlar om",
+          "logo": "Klistra in webbadressen till en logotyp"
+        },
+        "properties": "Egenskaper",
+        "radius": "Hur långt den cyklar",
+        "saved": "Sparat {when}",
+        "saving": "Sparar",
+        "sections": {
+          "booking": "Bokning & turtider",
+          "notifications": "Aviseringar & påminnelser"
+        },
+        "slug": "Webbadress",
+        "started": "Startad {date}",
+        "timeZone": "Tidszon",
+        "timeZoneHint": "Turernas tider visas i den här zonen. Den följer nålen om du inte ställer in den här.",
+        "undo": "Ångra",
+        "undone": "Återställt."
+      },
+      "edit": "Redigera avdelning",
+      "empty": "Inga avdelningar än. Starta den första.",
+      "errors": {
+        "generic": "Det gick inte. Försök igen.",
+        "slugTaken": "Den webbadressen är upptagen. Välj en annan."
+      },
+      "fields": {
+        "address": "Adress",
+        "careHomeName": "Vårdboende",
+        "city": "Ort",
+        "country": "Land",
+        "description": "Beskrivning",
+        "latitude": "Latitud",
+        "location": "Plats",
+        "logo": "Logotypens webbadress",
+        "longitude": "Longitud",
+        "name": "Avdelningens namn",
+        "serviceRadiusKm": "Hur långt den cyklar (km)",
+        "slug": "Webbadress"
+      },
+      "mapLabel": "Karta över avdelningar",
+      "mapUnavailable": "Kartan behöver en Mapbox-token. Ange NEXT_PUBLIC_MAPBOX_TOKEN för att se den.",
+      "new": "Ny avdelning",
+      "open": "Öppna avdelningen",
+      "save": "Spara avdelning",
+      "saved": "Sparat.",
+      "views": {
+        "list": "Lista",
+        "map": "Karta"
+      }
+    },
+    "commands": {
+      "chapterMap": "Visa avdelningar på kartan",
+      "dialogDescription": "Hoppa till en sida, byt perspektiv eller kör en åtgärd från tangentbordet.",
+      "dialogTitle": "Kommandofält",
+      "empty": "Det finns inget med det namnet.",
+      "groups": {
+        "account": "Konto",
+        "create": "Skapa",
+        "navigate": "Gå till",
+        "perspective": "Perspektiv",
+        "scope": "Omfång"
+      },
+      "hint": "för allt",
+      "joinPool": "Gå med i en rickshawpool",
+      "language": "Språk: {name}",
+      "newChapter": "Starta en ny avdelning",
+      "newCountry": "Lägg till ett nytt land",
+      "newLocation": "Lägg till en förvaringsplats",
+      "newPool": "Skapa en rickshawpool",
+      "newRide": "Planera en tur",
+      "newTrishaw": "Lägg till en rickshaw",
+      "newTrishawType": "Lägg till en rickshawmodell",
+      "open": "Öppna kommandofältet",
+      "placeholder": "Sök efter en sida eller en åtgärd",
+      "ridesList": "Turer som lista",
+      "signOut": "Logga ut",
+      "theme": "Utseende: {name}",
+      "toggleSidebar": "Visa eller dölj sidofältet",
+      "viewAsAdmin": "Visa som admin",
+      "viewAsPassenger": "Visa som passagerare",
+      "viewAsPilot": "Visa som pilot",
+      "newCourse": "Skapa en utbildningskurs",
+      "inviteSuperadmin": "Bjud in en superadmin"
+    },
+    "countries": {
+      "admins": "Landsadmins",
+      "appoint": "Lägg till en landsadmin",
+      "appointBody": "Vi mejlar en inbjudan och skapar ett konto om personen inte har något. Personen blir landsadmin när inbjudan har accepterats med en passkey.",
+      "appointed": "Inbjudan skickad till {email}.",
+      "appointLabel": "E-postadress",
+      "appointNameLabel": "Namn",
+      "appointNamePlaceholder": "För- och efternamn",
+      "appointPlaceholder": "namn@exempel.se",
+      "appointShort": "Lägg till admin",
+      "cancel": "Avbryt",
+      "confirmRemoveAdmin": "Ta bort {name} som landsadmin?",
+      "confirmRevokeInvite": "Dra tillbaka inbjudan till {name}?",
+      "created": "{name} är med i rörelsen.",
+      "delete": {
+        "body": "Alla avdelningar i landet försvinner med det, och allt som hör till dem. Det går inte att ångra.",
+        "done": "{name} är borta.",
+        "label": "Skriv {word} för att bekräfta",
+        "open": "Radera land",
+        "submit": "Radera land",
+        "title": "Radera {name} för gott?",
+        "word": "DELETE"
+      },
+      "edit": "Redigera land",
+      "empty": "Inga länder än.",
+      "errors": {
+        "alreadyAdmin": "Personen ansvarar redan för det här landet.",
+        "codeTaken": "Den landskoden är upptagen.",
+        "generic": "Det gick inte. Försök igen.",
+        "inviteClosed": "Den inbjudan har redan accepterats eller dragits tillbaka."
+      },
+      "fields": {
+        "code": "Landskod",
+        "name": "Landets namn"
+      },
+      "nameHint": "Så här står det i sidofältet och på avdelningarnas sidor.",
+      "new": "Nytt land",
+      "pendingInvite": "{name} · inbjuden",
+      "pick": {
+        "empty": "Inget land har det namnet.",
+        "label": "Land",
+        "placeholder": "Skriv ett land"
+      },
+      "removeAdmin": "Ta bort {name}",
+      "revoked": "Inbjudan har dragits tillbaka.",
+      "revokeInvite": "Dra tillbaka inbjudan till {name}",
+      "save": "Spara land",
+      "saved": "Sparat."
+    },
+    "deletion": {
+      "chapters": "{count, plural, one {1 avdelning} other {# avdelningar}}",
+      "consequences": "Det här raderar också, för gott:",
+      "damages": "{count, plural, one {1 skadeanmälan} other {# skadeanmälningar}}",
+      "history": "{count, plural, one {1 historikpost} other {# historikposter}}",
+      "lookedAfter": "{count, plural, one {1 passagerare som de tar hand om} other {# passagerare som de tar hand om}}",
+      "locations": "{count, plural, one {1 förvaringsplats} other {# förvaringsplatser}}",
+      "members": "{count, plural, one {1 medlemskap (kontot finns kvar)} other {# medlemskap (kontona finns kvar)}}",
+      "models": "{count, plural, one {1 rickshawmodell} other {# rickshawmodeller}}",
+      "passengers": "{count, plural, one {1 passagerare} other {# passagerare}}",
+      "pending": "{count, plural, one {1 öppen ansökan} other {# öppna ansökningar}}",
+      "pilots": "{count, plural, one {1 pilotuppdrag} other {# pilotuppdrag}}",
+      "riders": "{count, plural, one {1 passagerarbokning} other {# passagerarbokningar}}",
+      "rides": "{count, plural, one {1 tur, även tidigare} other {# turer, även tidigare}}",
+      "roles": "{count, plural, one {1 medlemskap i en avdelning} other {# medlemskap i avdelningar}}",
+      "trishaws": "{count, plural, one {1 rickshaw} other {# rickshaws}}",
+      "lessons": "{count, plural, one {1 lektion} other {# lektioner}}",
+      "questions": "{count, plural, one {1 quizfråga} other {# quizfrågor}}",
+      "enrollments": "{count, plural, one {framstegen för 1 pilot} other {framstegen för # piloter}}",
+      "completions": "{count, plural, one {1 godkänd kurs} other {# godkända kurser}}"
+    },
+    "history": {
+      "accountClaimed": "Personen tog själv över kontot",
+      "accountCreated": "{actor} skapade det här kontot",
+      "applicationApproved": "{actor} godkände ansökan",
+      "applicationRejected": "{actor} avslog ansökan",
+      "applicationSubmitted": "{actor} ansökte om att bli pilot här",
+      "change": "{from} → {to}",
+      "chapterCreated": "{actor} satte avdelningen på kartan",
+      "chapterDeleted": "{actor} raderade avdelningen {name}",
+      "chapterUpdated": "{actor} ändrade {field}",
+      "countryAdminAppointed": "{actor} gjorde personen till landsadmin",
+      "countryAdminRemoved": "{actor} tog bort personen som landsadmin",
+      "superadminGranted": "{actor} gjorde personen till superadmin",
+      "superadminRemoved": "{actor} tog bort personen som superadmin",
+      "countryDeleted": "{actor} raderade landet {name}",
+      "emailSent": "Ett mejl skickades — {template}",
+      "fields": {
+        "careHomeName": "vårdboendet",
+        "city": "orten",
+        "description": "beskrivningen",
+        "location": "platsen",
+        "logo": "logotypen",
+        "name": "namnet",
+        "serviceRadiusKm": "räckvidden"
+      },
+      "invited": "{actor} skickade en inbjudan",
+      "memberRemoved": "{actor} tog bort personen från avdelningen",
+      "nothing": "inget",
+      "roleGranted": "{actor} delade ut en ny roll",
+      "roleRevoked": "{actor} tog tillbaka en roll",
+      "showMore": "Visa fler",
+      "someone": "Någon",
+      "templates": {
+        "applicationSubmitted": "Ny ansökan",
+        "approval": "Godkänd",
+        "countryAdminAppointed": "Landsadmin",
+        "countryAdminRemoved": "Landsadmin har slutat",
+        "damageReported": "Skada anmäld",
+        "invite": "Inbjudan",
+        "memberJoined": "Ny medlem",
+        "poolAccessDecided": "Poolsvar",
+        "poolAccessRequested": "Poolförfrågan",
+        "rejection": "Avböjd",
+        "rideAnnounced": "Evenemang utannonserat",
+        "rideAssigned": "Pilot tilldelad",
+        "rideBooked": "Plats bokad",
+        "rideBookingCancelled": "Plats lämnad",
+        "rideCancelled": "Tur inställd",
+        "rideChanged": "Tur ändrad",
+        "rideOpened": "Öppen tur",
+        "ridePilotFound": "Pilot hittad",
+        "ridePilotWithdrew": "Pilot har hoppat av",
+        "rideSignedUp": "Anmäld",
+        "rideUnderstaffed": "Obemannad tur",
+        "roleChanged": "Rolländring",
+        "welcome": "Välkommen",
+        "careRequested": "Förfrågan om stöd",
+        "careDecided": "Svar på förfrågan om stöd",
+        "careLinked": "Stödperson kopplad",
+        "careInvited": "Inbjudan till stödperson",
+        "rideRequestSubmitted": "Ny turförfrågan",
+        "rideRequestWithdrawn": "Turförfrågan återtagen",
+        "rideRequestDeclined": "Turförfrågan avböjd",
+        "rideRequestScheduled": "Turförfrågan inplanerad",
+        "riderHandedOver": "Passagerare övertagen",
+        "riderHandedAway": "Passagerare överlämnad",
+        "rideReminder": "Påminnelse till passagerare",
+        "pilotReminder": "Påminnelse till pilot",
+        "rideNoDemand": "Ingen har bokat",
+        "rideRosterRefilled": "Passagerare med igen",
+        "adminInvite": "Admininbjudan",
+        "superadminRemoved": "Superadmin har slutat"
+      },
+      "you": "Du",
+      "riderHandedOver": "{direction, select, in {{self, select, yes {Du} other {{actor}}} lämnade över {riderGone, select, yes {en tidigare passagerare} other {{rider}}} till det här kontot från {previousGone, select, yes {en tidigare medlem} other {{previous}}}} other {{self, select, yes {Du} other {{actor}}} lämnade över {riderGone, select, yes {en tidigare passagerare} other {{rider}}} till {nextGone, select, yes {en tidigare medlem} other {{next}}}}}",
+      "trainingPassed": "{actor} klarade kursen {name}",
+      "trainingExemptionGranted": "{actor} befriade personen från {scope, select, all {alla kurser} other {kursen {name}}}",
+      "trainingExemptionRevoked": "{actor} tog tillbaka befrielsen från {scope, select, all {alla kurser} other {kursen {name}}}",
+      "inPersonTrainingConfirmed": "{actor} bekräftade utbildningen på plats"
+    },
+    "members": {
+      "actions": "Åtgärder för {name}",
+      "caretaker": "Stödperson · {count}",
+      "columns": {
+        "joined": "Med sedan",
+        "person": "Person",
+        "phone": "Telefon",
+        "role": "Roll"
+      },
+      "demote": "Ta bort adminrättigheter",
+      "demoteBody": "Personen är kvar i avdelningen — men fattar inte längre beslut för den.",
+      "demoted": "{name} är inte längre admin.",
+      "demoteTitle": "Ta bort adminrättigheterna för {name}?",
+      "empty": "Inga medlemmar än. Godkänn en pilotansökan så dyker det första namnet upp här.",
+      "errors": {
+        "alreadyDecided": "Någon har redan avgjort det här.",
+        "generic": "Det gick inte. Försök igen.",
+        "lastAdmin": "En avdelning kan inte bli av med sin sista admin. Lägg till en till först.",
+        "self": "Du kan inte ändra din egen roll. Be en annan admin."
+      },
+      "history": "Historik",
+      "invite": {
+        "cancel": "Avbryt",
+        "description": "Personen får ett mejl med en länk för att gå med i {chapter}.",
+        "email": "E-postadress",
+        "emailPlaceholder": "anna@exempel.se",
+        "errors": {
+          "generic": "Det gick inte. Försök igen.",
+          "invalid": "Kontrollera namnet och e-postadressen."
+        },
+        "name": "Personens namn",
+        "namePlaceholder": "Anna Svensson",
+        "open": "Bjud in någon",
+        "role": {
+          "admin": "Avdelningsadmin",
+          "pilot": "Pilot"
+        },
+        "roleHint": {
+          "admin": "Driver avdelningen, godkänner nya piloter och bjuder in folk.",
+          "pilot": "Trampar och tar med passagerare ut på tur."
+        },
+        "sending": "Skickar…",
+        "sent": "Inbjudan skickad till {name}.",
+        "submit": "Skicka inbjudan",
+        "title": "Bjud in någon",
+        "skipTraining": "Hoppa över utbildningen (erfaren pilot)",
+        "skipTrainingHint": "Personen kan cykla direkt: alla kurser räknas som klara och den här inbjudan bekräftar utbildningen på plats."
+      },
+      "promote": "Gör till avdelningsadmin",
+      "promoteBody": "Personen kan godkänna piloter, boka turer och se allas uppgifter.",
+      "promoted": "{name} är avdelningsadmin.",
+      "promoteTitle": "Göra {name} till avdelningsadmin?",
+      "remove": "Ta bort från avdelningen",
+      "removeBody": "Åtkomsten till avdelningen försvinner. De turer som redan har körts finns kvar i historiken.",
+      "removed": "{name} har lämnat avdelningen.",
+      "removeTitle": "Ta bort {name} från avdelningen?",
+      "title": "Alla i avdelningen",
+      "training": {
+        "title": "Utbildning",
+        "description": "Kurserna som piloten måste klara och utbildningen på plats som en admin bekräftar.",
+        "descriptionInPerson": "Utbildningen på plats som en admin bekräftar innan piloten cyklar.",
+        "ready": "Redo att cykla",
+        "notReady": "Inte redo",
+        "inPerson": "Utbildning på plats",
+        "inPersonBy": "Bekräftad av {name} · {date}",
+        "inPersonSystem": "System (migrering) · {date}",
+        "inPersonWaiting": "Väntar på att en admin bekräftar den",
+        "confirm": "Bekräfta",
+        "revoke": "Återkalla",
+        "confirmed": "Utbildningen på plats är bekräftad.",
+        "revoked": "Utbildningen på plats är återkallad.",
+        "experienced": "Erfaren pilot — hoppa över utbildningen",
+        "experiencedHint": "Alla kurser räknas som klara. Utbildningen på plats måste ändå bekräftas.",
+        "experiencedOn": "Befriad från alla kurser.",
+        "experiencedOff": "Befrielsen från utbildningen är återkallad.",
+        "exempt": "Befria",
+        "revokeExemption": "Återkalla befrielsen",
+        "exempted": "{course}: befriad.",
+        "exemptionRevoked": "{course}: befrielsen återkallad.",
+        "grantedBy": "{reason} · beviljad av {name} · {date}",
+        "grantedBySystem": "{reason} · System (migrering) · {date}",
+        "reasons": {
+          "experienced": "Erfaren pilot",
+          "manual": "Befriad",
+          "migration": "Cyklade innan utbildningen fanns"
+        },
+        "coveredByBlanket": "Omfattas av befrielsen för erfarna piloter",
+        "currentLesson": "Är nu på {lesson}",
+        "attempts": "{count, plural, =0 {Inget quizförsök än} one {# quizförsök} other {# quizförsök}}",
+        "passedOn": "Godkänd {date}",
+        "startedOn": "Påbörjad {date}",
+        "noCourses": "Ingen kurs är obligatorisk än. Utbildningen på plats är allt som behövs.",
+        "inPersonConfirmed": "Bekräftad",
+        "inPersonOpen": "Inte bekräftad",
+        "details": "Detaljer för {name}",
+        "formerAdmin": "en tidigare admin"
+      }
+    },
+    "nav": {
+      "admins": "Admins",
+      "bikes": "Rickshaws",
+      "chapters": "Avdelningar",
+      "chat": "Meddelanden",
+      "countries": "Länder",
+      "help": "Få hjälp",
+      "locations": "Förvaringsplatser",
+      "members": "Medlemmar",
+      "overview": "Översikt",
+      "passengers": "Passagerare",
+      "reports": "Rapporter",
+      "rides": "Turer",
+      "myChapter": "Min avdelning",
+      "training": "Utbildning"
+    },
+    "navGroups": {
+      "footer": "Konto",
+      "main": "Avdelningens arbete",
+      "organisation": "Organisation"
+    },
+    "navLabel": "Adminsektioner",
+    "newRide": "Planera en tur",
+    "openMenu": "Öppna menyn",
+    "overview": {
+      "activity": {
+        "empty": "Inget har hänt här än. Varje ändring i dina avdelningar hamnar här.",
+        "title": "Senaste aktivitet"
+      },
+      "attention": {
+        "application": {
+          "action": "Granska",
+          "text": "{name} vill bli pilot i {chapter}"
+        },
+        "damage": {
+          "action": "Kolla",
+          "grounded": "Tagen ur bruk",
+          "text": "{trishaw}: {description}"
+        },
+        "empty": {
+          "body": "Inget väntar på dig just nu. Nya förfrågningar och lösa trådar dyker upp här.",
+          "title": "Allt är klart"
+        },
+        "finish": {
+          "action": "Avsluta",
+          "text": "{ride} är över och behöver avslutas"
+        },
+        "more": "{count, plural, one {# till} other {# till}}",
+        "notReady": {
+          "action": "Öppna",
+          "coursesDone": "{name} är klar med kurserna och behöver bara utbildningen på plats",
+          "someone": "En pilot",
+          "text": "{name} är inte redo att cykla än"
+        },
+        "request": {
+          "action": "Granska",
+          "someone": "Någon",
+          "text": "{name} har bett om en tur den {date}"
+        },
+        "title": "Behöver din uppmärksamhet",
+        "unstaffed": {
+          "action": "Bemanna",
+          "text": "{ride} behöver {missing, plural, one {# pilot till} other {# piloter till}}"
+        }
+      },
+      "showAll": "Visa alla · {count} till",
+      "showLess": "Visa färre",
+      "week": {
+        "empty": "Inga turer de kommande sju dagarna.",
+        "open": "Öppna kalendern",
+        "title": "Den här veckan"
+      }
+    },
+    "pages": {
+      "admins": {
+        "title": "Admins",
+        "body": "Vem som driver plattformen och vem som tar hand om varje land. Bara en superadmin ser det här."
+      },
+      "bikes": {
+        "body": "Varje rickshaw som din avdelning tar hand om, vem som senast hade ute den och när den behöver service nästa gång.",
+        "title": "Rickshaws"
+      },
+      "chapters": {
+        "body": "Avdelningarna du tar hand om och de du kan starta. En avdelning är en plats, ett vårdboende och volontärerna runt omkring.",
+        "title": "Avdelningar"
+      },
+      "countries": {
+        "body": "Alla länder i rörelsen och de admins som driver dem. Bara en superadmin ser det här.",
+        "title": "Länder"
+      },
+      "help": {
+        "body": "Guider för avdelningsadmins och ett sätt att nå en människa när en guide inte räcker.",
+        "title": "Få hjälp"
+      },
+      "locations": {
+        "body": "Var era rickshaws står, hur man kommer in och vilka pooler din avdelning delar.",
+        "title": "Platser"
+      },
+      "members": {
+        "body": "Piloter, avdelningsadmins och de som väntar på att bli godkända. Godkännandena sker just här.",
+        "title": "Medlemmar"
+      },
+      "overview": {
+        "body": "När turer har bokats hamnar veckan som kommer här — dagens turer, piloterna som kör dem och allt som fortfarande väntar på dig.",
+        "title": "Översikt"
+      },
+      "passengers": {
+        "body": "Människorna som din avdelning cyklar med — även de som en anhörig eller stödperson bokar åt.",
+        "title": "Passagerare"
+      },
+      "reports": {
+        "body": "Körda turer, volontärtimmar, cyklade kilometer — siffrorna en avdelning behöver när någon frågar vad den gör.",
+        "title": "Rapporter"
+      },
+      "rides": {
+        "body": "Varje tur som din avdelning har bokat, från förfrågan till vinkningen vid dörren. Inget är bokat än.",
+        "title": "Turer"
+      },
+      "myChapter": {
+        "title": "Min avdelning",
+        "body": "Välj avdelningen du tar hand om. På dess sida finns anslutningslänken, cykeltiderna, bokningsreglerna och allt annat den bygger på."
+      },
+      "training": {
+        "title": "Utbildning",
+        "body": "Kurser och videor som gör nya piloter redo att cykla."
+      }
+    },
+    "passengers": {
+      "add": {
+        "added": "{name} står på listan.",
+        "pickupMissing": "Välj adressen i listan eller välj vårdboende.",
+        "another": "Lägg till en till direkt efteråt",
+        "anotherHint": "Håller formuläret öppet för nästa boende.",
+        "body": "För den som anmäler sig vid dörren i stället för i mobilen. Personen kan ta över kontot senare med samma e-postadress eller nummer.",
+        "contact": "E-post eller telefonnummer",
+        "errors": {
+          "exists": "Den e-postadressen eller det numret har redan ett konto.",
+          "tooMany": "En person kan ta hand om upp till 10 personer.",
+          "generic": "Det gick inte. Försök igen.",
+          "invalid": "Kontrollera uppgifterna — något stämmer inte riktigt."
+        },
+        "helper": "Någon hjälper den här personen",
+        "helperContact": "Stödpersonens e-post eller telefonnummer",
+        "helperName": "Stödpersonens namn",
+        "helperRelationship": "Relation",
+        "open": "Lägg till en passagerare",
+        "submit": "Lägg till passagerare",
+        "title": "Lägg till en passagerare",
+        "helperNext": {
+          "title": "Det här händer sen",
+          "existing": "Om {helper} redan använder appen får hen en förfrågan om att ta hand om {passenger} och kan tacka ja eller nej. {passenger} läggs till när hen har tackat ja.",
+          "fresh": "{channel, select, phone {Annars skapar vi ett konto åt {helper} där {passenger} redan finns med. Vi kan inte skicka sms, så säg till att hen ska logga in med det här numret.} other {Annars skapar vi ett konto åt {helper} där {passenger} redan finns med och mejlar en inbjudan att logga in.}}",
+          "someone": "den här personen"
+        },
+        "sent": "{channel, select, phone {Sparat. Be {helper} logga in med sitt nummer för att ta hand om {name}.} other {Förfrågan skickad till {helper} om att ta hand om {name}.}}"
+      },
+      "columns": {
+        "born": "Född",
+        "caretaker": "Stödperson",
+        "chapter": "Avdelning",
+        "joined": "Med sedan",
+        "name": "Namn",
+        "pickup": "Upphämtning",
+        "via": "via {name}"
+      },
+      "empty": "Inga passagerare än. Lägg till den första eller vänta på att någon går med via avdelningens sida.",
+      "pickChapter": "Välj en enda avdelning för att lägga till en passagerare i den.",
+      "detail": {
+        "back": "Passagerare",
+        "managedBy": "Tas om hand av {name}",
+        "chapter": "Avdelning",
+        "born": "Född",
+        "profile": "Profil",
+        "properties": "Detaljer",
+        "gender": "Kön",
+        "pickup": "Upphämtning",
+        "delete": {
+          "open": "Ta bort från avdelningen",
+          "title": "Ta bort {name} från avdelningen?",
+          "body": "Profilen och fotot försvinner, och personen tas bort från alla turer som den var bokad på. Själva turerna finns kvar. Den som tar hand om personen kan inte längre boka åt den här.",
+          "label": "Skriv {word} för att bekräfta",
+          "word": "REMOVE",
+          "submit": "Ta bort från avdelningen",
+          "done": "{name} togs bort från avdelningen.",
+          "errors": {
+            "generic": "Det gick inte. Försök igen."
+          }
+        },
+        "history": "Historik",
+        "historyEmpty": "Inget än. En överlämning till någon annan visas här.",
+        "handedOver": "{self, select, yes {Du} other {{actor}}} lämnade över {riderGone, select, yes {en tidigare passagerare} other {{rider}}} från {previousGone, select, yes {en tidigare medlem} other {{previous}}} till {nextGone, select, yes {en tidigare medlem} other {{next}}}"
+      },
+      "waiting": {
+        "title": "Väntar på svar",
+        "row": "Frågade {caretaker} · {date}"
+      },
+      "handOver": {
+        "open": "Lämna över…",
+        "title": "Lämna över {rider}",
+        "body": "Välj vem som bokar turer åt {rider} från och med nu. Bokningar, profil och historik är kvar som de är.",
+        "modeLabel": "Vem tar över",
+        "member": "Någon i avdelningen",
+        "invite": "Någon ny",
+        "picker": {
+          "label": "Medlem",
+          "placeholder": "Välj en medlem",
+          "search": "Sök bland medlemmar",
+          "empty": "Ingen medlem hittades",
+          "count": "{count} av {max}",
+          "full": "En person i taget"
+        },
+        "noMembers": "Ingen annan i {chapter} kan ta över än. Bjud in någon ny.",
+        "name": "Namn",
+        "contact": "E-post eller mobilnummer",
+        "contactHint": "Personen får en inbjudan och loggar in med detta.",
+        "invalid": "Ange ett namn och en giltig e-postadress eller ett giltigt mobilnummer.",
+        "submit": "Lämna över",
+        "done": "{name} tar nu hand om {rider}",
+        "invited": "{name} är inbjuden och tar nu hand om {rider}",
+        "errors": {
+          "notChapterMember": "Den personen är inte medlem i passagerarens avdelning. Hen måste gå med i den först.",
+          "sameManager": "Personen tar redan hand om den här passageraren.",
+          "passengerChapterMismatch": "Personen tar redan hand om passagerare i en annan avdelning.",
+          "tooManyRiders": "Personen tar redan hand om så många passagerare som ett konto kan.",
+          "unknownPassenger": "Den här passageraren kan inte lämnas över längre. Ladda om sidan.",
+          "rateLimited": "Det var många överlämningar i rad. Vänta lite och försök igen."
+        }
+      }
+    },
+    "person": {
+      "back": "Tillbaka till medlemmarna",
+      "contact": "Kontakt",
+      "delete": {
+        "body": "Kontot, rollerna, förfrågningarna och historiken försvinner. Turer som redan har körts finns kvar i historiken.",
+        "done": "{name} är borttagen.",
+        "errors": {
+          "generic": "Det gick inte. Försök igen.",
+          "self": "Du kan inte radera ditt eget konto.",
+          "managesRiders": "Det här kontot tar nu hand om passagerare som inte stod med på listan. Ladda om och kontrollera igen."
+        },
+        "label": "Skriv {word} för att bekräfta",
+        "open": "Radera användare",
+        "submit": "Radera användare",
+        "title": "Radera {name} för gott?",
+        "word": "DELETE"
+      },
+      "history": "Historik",
+      "historyEmpty": "Inget att berätta än. Varje godkännande, rolländring och mejl hamnar här.",
+      "joined": "Med sedan {date}",
+      "noEmail": "Ingen e-postadress",
+      "noPhone": "Inget telefonnummer",
+      "noRoles": "Ingen roll än",
+      "roles": "Roller",
+      "overview": {
+        "label": "Översikt",
+        "training": "Utbildning",
+        "ready": "Redo",
+        "notReady": "Inte redo",
+        "readyIn": "Redo i {ready} av {total}",
+        "percentDone": "{percent} av utbildningen klar",
+        "rides": "Turer",
+        "upcoming": "{count, plural, =0 {Inga planerade} one {# kommande} other {# kommande}}",
+        "lastRide": "Senaste turen",
+        "noRide": "Ingen tur än",
+        "attention": "Behöver uppmärksamhet",
+        "allGood": "Allt ser bra ut",
+        "more": "{count, plural, one {+# till} other {+# till}}",
+        "items": {
+          "inPerson": "Utbildning på plats inte bekräftad",
+          "notStarted": "{course} inte påbörjad",
+          "inProgress": "{course} inte avslutad"
+        }
+      },
+      "profile": "Profil",
+      "caretaker": {
+        "title": "Tar hand om",
+        "relationship": "Relation: {relationship}",
+        "handOverHint": "Om du raderar det här kontot raderas också passagerarna här som saknar eget konto. Lämna först över dem till någon annan från deras egen sida, så att de kan fortsätta åka."
+      },
+      "carer": {
+        "title": "Stödperson",
+        "none": "Bokar sina turer själv.",
+        "open": "Koppla en stödperson…",
+        "drawerTitle": "Koppla en stödperson till {rider}",
+        "drawerBody": "Välj någon i {chapter} som ska boka turer åt {rider}. Personen får en förfrågan, och inget ändras förrän den har tackat ja. {rider} behåller sitt eget konto och ser fortfarande sina turer.",
+        "noMembers": "Det finns ingen annan i {chapter} som kan kopplas än. Stödpersonen behöver först gå med i avdelningen.",
+        "submit": "Skicka förfrågan",
+        "done": "{name} har fått en förfrågan om att ta hand om {rider}",
+        "pending": "Väntar på svar från {name}",
+        "errors": {
+          "unknownPassenger": "{rider} har redan en stödperson. Ladda om sidan.",
+          "sameManager": "{rider} kan inte vara sin egen stödperson."
+        }
+      }
+    },
+    "perspectives": {
+      "admin": "Admin",
+      "passenger": "Passagerare",
+      "pilot": "Pilot"
+    },
+    "reports": {
+      "filters": {
+        "label": "Rapportfilter",
+        "timeframe": "Tidsperiod",
+        "presets": {
+          "7d": "7D",
+          "30d": "30D",
+          "90d": "90D",
+          "ytd": "I år",
+          "12m": "12M",
+          "all": "Allt"
+        },
+        "presetNames": {
+          "7d": "Senaste 7 dagarna",
+          "30d": "Senaste 30 dagarna",
+          "90d": "Senaste 90 dagarna",
+          "ytd": "Hittills i år",
+          "12m": "Senaste 12 månaderna",
+          "all": "Hela perioden"
+        },
+        "custom": "Anpassad",
+        "customTitle": "Välj ett datumintervall",
+        "apply": "Använd",
+        "cancel": "Avbryt",
+        "scope": "Område",
+        "open": "Filter",
+        "sheetTitle": "Filter",
+        "period": "{from} – {to}",
+        "comparing": "Jämfört med {from} – {to}",
+        "updated": "Uppdaterad {time}"
+      },
+      "kpis": {
+        "label": "Nyckeltal",
+        "rides": "Turer",
+        "trips": "Utfärder",
+        "riders": "Passagerare",
+        "hours": "Timmar",
+        "cancellations": "Inställda",
+        "ridesHint": "En tur per passagerare på en utfärd",
+        "new": "Nya",
+        "previous": "{value} under föregående period",
+        "rate": "{rate} av utfärderna",
+        "select": "Visa {metric} i diagrammet"
+      },
+      "trend": {
+        "title": "Aktivitet över tid",
+        "previous": "Föregående period",
+        "total": "Totalt",
+        "models": {
+          "event": "Evenemang",
+          "pleasure": "Nöje",
+          "functional": "Nytta"
+        },
+        "weekOf": "Veckan från {date}",
+        "zoom": "Klicka på en stapel för att zooma in",
+        "zoomTo": "Zooma in på {period}",
+        "label": "{metric} per {grain, select, day {dag} week {vecka} other {månad}}"
+      },
+      "empty": {
+        "title": "Inga turer än",
+        "body": "Inga turer mellan {from} och {to}. En längre tidsperiod berättar kanske mer.",
+        "showYear": "Visa 12 månader"
+      },
+      "overview": {
+        "title": "Senaste 30 dagarna",
+        "subtitle": "Jämfört med de 30 dagarna innan",
+        "open": "Öppna rapporter"
+      },
+      "map": {
+        "title": "Var turerna ägde rum",
+        "label": "Karta över avdelningar, storlek efter antal turer",
+        "hint": "Bubblans storlek visar antalet turer. Zooma med Ctrl/⌘ + scroll eller två fingrar, välj en avdelning för att öppna den.",
+        "unavailable": "Kartan behöver en Mapbox-token. Topplistan visar ändå alla avdelningar."
+      },
+      "rankings": {
+        "title": "Topplista",
+        "tabsLabel": "Vad som rangordnas",
+        "metricLabel": "Rangordna efter",
+        "tabs": {
+          "chapters": "Avdelningar",
+          "countries": "Länder",
+          "pilots": "Piloter",
+          "riders": "Passagerare"
+        },
+        "metrics": {
+          "rides": "Turer",
+          "hours": "Timmar",
+          "perPilot": "Per pilot"
+        },
+        "values": {
+          "rides": "{value}",
+          "hours": "{value} h",
+          "perPilot": "{value} per pilot"
+        },
+        "seeAll": "Visa alla",
+        "open": "Öppna {name}",
+        "up": "Upp {count, plural, one {# plats} other {# platser}}",
+        "down": "Ned {count, plural, one {# plats} other {# platser}}",
+        "same": "Samma plats som förra perioden",
+        "new": "Ny",
+        "newAria": "Ny på topplistan den här perioden",
+        "empty": {
+          "title": "Inget att rangordna än",
+          "body": "Topplistan fylls på så snart turer avslutas under den här perioden."
+        },
+        "drawer": {
+          "chapters": "Alla avdelningar",
+          "countries": "Alla länder",
+          "pilots": "Alla piloter",
+          "riders": "Alla passagerare",
+          "description": "{period}, jämfört med perioden innan. Sortera efter valfri kolumn."
+        },
+        "columns": {
+          "rank": "#",
+          "name": "Namn",
+          "rides": "Turer",
+          "trips": "Utfärder",
+          "hours": "Timmar",
+          "activePilots": "Aktiva piloter",
+          "perPilot": "Turer per pilot",
+          "change": "Förändring"
+        }
+      },
+      "cancellations": {
+        "title": "Inställda utfärder",
+        "rate": "Andel inställda",
+        "count": "{count, plural, one {# inställd utfärd} other {# inställda utfärder}}",
+        "points": "{points} p.e.",
+        "byCategory": "Varför utfärder ställdes in",
+        "share": "{share} av de inställda",
+        "categories": {
+          "weather": "Väder",
+          "rider": "Passagerare",
+          "facility": "Vårdboende",
+          "volunteers": "Ingen pilot tillgänglig",
+          "equipment": "Problem med rickshawn",
+          "noRiders": "Inga passagerare",
+          "other": "Annat",
+          "uncategorised": "Ingen orsak angiven"
+        },
+        "empty": {
+          "title": "Inga inställda utfärder",
+          "body": "Alla planerade utfärder under den här perioden blev av. Vind i håret, varje gång."
+        }
+      },
+      "models": {
+        "title": "Turtyper",
+        "share": "{share} av turerna",
+        "hours": "{value} h på vägen",
+        "names": {
+          "event": "Evenemang",
+          "pleasure": "Nöje",
+          "functional": "Nytta"
+        },
+        "empty": {
+          "title": "Inga turer än",
+          "body": "När turer avslutas under den här perioden ser du hur de fördelar sig på evenemangsturer, nöjesturer och nyttoturer."
+        }
+      },
+      "people": {
+        "title": "Människor",
+        "window": "Senaste 12 månaderna",
+        "windowHint": "Aktiv betyder minst en tur under de senaste 12 månaderna, oavsett vilken tidsperiod som är vald ovan.",
+        "pilots": "Piloter",
+        "riders": "Passagerare",
+        "active": "{count, plural, one {# aktiv} other {# aktiva}}",
+        "inactive": "{count, plural, one {# inaktiv} other {# inaktiva}}",
+        "activeShare": "{share} aktiva",
+        "newRiders": "Nya passagerare",
+        "newRidersHint": "Allra första turen under den valda perioden",
+        "empty": {
+          "title": "Inga piloter eller passagerare än",
+          "body": "Piloter och passagerare dyker upp här så snart de går med i en avdelning inom det här området."
+        }
+      },
+      "delta": {
+        "up": "Upp {value} jämfört med föregående period",
+        "down": "Ned {value} jämfört med föregående period",
+        "flat": "Samma som föregående period",
+        "none": "Inget att jämföra med"
+      }
+    },
+    "requests": {
+      "approve": "Godkänn",
+      "approveBody": "Personen får ett mejl med de tre stegen till sin första tur.",
+      "approved": "{name} är ombord.",
+      "approveTitle": "Välkomna {name} ombord?",
+      "body": "Alla här har bett om att få bli pilot i din avdelning. Läs, bestäm dig, så hör de från oss i samma minut.",
+      "columns": {
+        "applied": "Frågade",
+        "chapter": "Avdelning",
+        "person": "Person"
+      },
+      "count": "{count} väntar",
+      "empty": "Ingen väntar. Nästa person som ber om att få bli pilot hamnar just här.",
+      "noteLabel": "Ett meddelande till {name} (valfritt)",
+      "notePlaceholder": "Ett utbildningsdatum, ett telefonnummer, ett vänligt ord.",
+      "reject": "Tacka nej",
+      "rejectBody": "Personen får ett mejl och kan fråga en annan avdelning i stället.",
+      "rejected": "{name} har fått besked.",
+      "rejectTitle": "Tacka nej till {name}?",
+      "title": "Väntar på godkännande"
+    },
+    "roles": {
+      "chapterAdmin": "Avdelningsadmin",
+      "countryAdmin": "Landsadmin",
+      "passenger": "Passagerare",
+      "pilot": "Pilot",
+      "superadmin": "Superadmin"
+    },
+    "scope": {
+      "all": "Alla avdelningar",
+      "allInCountry": "Alla avdelningar i {country}",
+      "label": "Område",
+      "perspective": "Perspektiv",
+      "switchLabel": "Byt perspektiv eller avdelning"
+    },
+    "settings": {
+      "joinLink": {
+        "body": "Alla som öppnar den här länken hamnar på din avdelnings sida och kan gå med därifrån. Skriv ut affischen och sätt upp den på väggen i vårdboendet.",
+        "copied": "Länken är kopierad.",
+        "copy": "Kopiera länk",
+        "downloadPng": "Spara QR-koden som PNG",
+        "poster": "Skriv ut affischen"
+      },
+      "notifications": {
+        "applicationPush": {
+          "hint": "Stäng av det, så väntar kortet ändå i inkorgen — med ett mejl två minuter senare, om ingen redan har läst det i appen.",
+          "label": "Pilotansökningar surrar i mobilen"
+        },
+        "body": "Vem som får veta när ett nytt ansikte dyker upp, och vad din avdelnings mejl säger när de landar.",
+        "damagePush": {
+          "hint": "En pilot rapporterar en gnisslande broms eller en punktering. Skador som gör att rickshawn tas ur bruk når alltid alla admins, oavsett vad som står här.",
+          "label": "Mindre skador når dig också"
+        },
+        "field": {
+          "edit": "Redigera",
+          "errors": {
+            "generic": "Det gick inte. Försök igen."
+          },
+          "invalid": "Det där ser inte rätt ut.",
+          "saved": "Sparat.",
+          "undo": "Ångra",
+          "undone": "Återställt."
+        },
+        "memberJoined": {
+          "hint": "Ett kort väntar i admininkorgen varje gång en ny passagerare går med.",
+          "label": "Någon går med i avdelningen"
+        },
+        "replyTo": {
+          "hint": "Tryck på svara i ett mejl från avdelningen, så hamnar svaret här.",
+          "invalid": "Det där är ingen e-postadress.",
+          "label": "Svarsadress",
+          "placeholder": "hej@exempel.se"
+        },
+        "title": "Aviseringar",
+        "welcomeNote": {
+          "hint": "Några rader från dig, framhävda i välkomstmejlet som alla nya piloter och passagerare får.",
+          "label": "Några välkomnande ord",
+          "placeholder": "Vi cyklar tisdagar klockan två, och det finns alltid fika."
+        },
+        "requestPush": {
+          "label": "Turförfrågningar surrar i mobilen",
+          "hint": "Stäng av det, så väntar nya förfrågningar ändå i inkorgen — med ett mejl två minuter senare, om ingen redan har läst dem i appen."
+        }
+      },
+      "postRide": {
+        "body": "Det piloterna ser när de avslutar en tur: var rickshawn ska lämnas, vad som ska kollas, vem man ringer.",
+        "hint": "Markdown fungerar: **fetstil**, listor, länkar.",
+        "label": "Instruktioner efter turen",
+        "placeholder": "Sätt i laddaren, torka av sätet och lägg tillbaka nyckeln i nyckelskåpet.",
+        "title": "Efter turen"
+      },
+      "reminders": {
+        "body": "När passagerare och piloter påminns om en kommande tur, och när en tur som ingen är bokad på flaggas.",
+        "demand": {
+          "hint": "Admins får veta om en tur med tom passagerarlista, så att den kan ställas in i tid.",
+          "label": "Varna för tomma turer"
+        },
+        "hours": "{count, plural, one {# timme innan} other {# timmar innan}}",
+        "minutes": "{count, plural, one {# minut innan} other {# minuter innan}}",
+        "days": "{count, plural, one {# dag innan} other {# dagar innan}}",
+        "rider": {
+          "hint": "Passagerare, eller den som bokar åt dem, får veta att turen närmar sig och kan avboka om planerna har ändrats.",
+          "label": "Påminn passagerare"
+        },
+        "title": "Påminnelser",
+        "volunteer": {
+          "hint": "Piloterna får turen en gång till, med var rickshawn ska hämtas.",
+          "label": "Påminn piloter"
+        }
+      },
+      "staffing": {
+        "body": "Hur piloter hittar turer, och när du får veta om en tur som fortfarande saknar piloter.",
+        "lead": {
+          "days": "{count, plural, one {# dag innan} other {# dagar innan}}",
+          "hint": "Så här långt före en tur som fortfarande saknar piloter får admins besked. Därefter kan piloter inte hoppa av i appen utan ringer dig i stället.",
+          "hours": "{count, plural, one {# timme innan} other {# timmar innan}}",
+          "label": "Varna för obemannade turer"
+        },
+        "requiredPilots": {
+          "hint": "Det en ny tur utgår från. Du kan ändra det för varje tur.",
+          "label": "Piloter per tur",
+          "option": "{count, plural, one {# pilot} other {# piloter}}"
+        },
+        "selfAssign": {
+          "hint": "Piloter ser de turer som fortfarande saknar en pilot och tar en plats utan att fråga.",
+          "label": "Piloter anmäler sig själva"
+        },
+        "title": "Bemanning"
+      },
+      "hours": {
+        "title": "Turtider",
+        "body": "När din avdelning cyklar. Veckovyn tonar ned resten, och schemaläggningen varnar när en tur hamnar utanför.",
+        "unset": "Inga tider än, så varje timme räknas som öppen.",
+        "closed": "Stängt",
+        "addWindow": "Lägg till tider",
+        "from": "Från",
+        "to": "Till",
+        "add": "Lägg till",
+        "cancel": "Avbryt",
+        "remove": "Ta bort {range}",
+        "copyMonday": "Kopiera måndag till vardagarna",
+        "invalid": "Tiderna överlappar, slutar innan de börjar eller är kortare än 30 minuter.",
+        "closures": {
+          "title": "Stängda dagar",
+          "body": "Helgdagar och lediga dagar. Veckovyn tonar ned dem och schemaläggningen varnar.",
+          "date": "Datum",
+          "reason": "Orsak",
+          "reasonPlaceholder": "Julafton",
+          "add": "Lägg till stängd dag",
+          "empty": "Inga stängda dagar framöver.",
+          "remove": "Ta bort {date}",
+          "added": "{date} är markerad som stängd.",
+          "removed": "{date} är öppen igen."
+        },
+        "warnings": {
+          "outsideHours": "Utanför turtiderna ({hours})",
+          "closed": "Avdelningen har stängt den dagen",
+          "closedReason": "Avdelningen har stängt den dagen: {reason}",
+          "shortNotice": "Kortare framförhållning än era bokningsregler ({notice})",
+          "beyondHorizon": "Längre fram än ni tar emot bokningar ({horizon})"
+        },
+        "shade": "Utanför turtiderna"
+      },
+      "booking": {
+        "body": "Hur långt i förväg turer planeras, och vad en ny tur utgår från.",
+        "leadTime": {
+          "label": "Minsta framförhållning",
+          "hint": "Hur långt före en tur den bör vara bokad. Schemaläggningen varnar när det är kortare."
+        },
+        "horizon": {
+          "label": "Hur långt i förväg",
+          "hint": "Så långt fram som en tur som mest kan bokas."
+        },
+        "rideMinutes": {
+          "label": "Vanlig turlängd",
+          "hint": "Det en ny tur börjar med i schemaläggningen."
+        },
+        "stayMinutes": {
+          "label": "Tid vid målet",
+          "hint": "För en tur dit och tillbaka: hur länge passagerarna stannar innan det bär hemåt."
+        },
+        "noNotice": "Inget minimum",
+        "hours": "{count, plural, one {# timme} other {# timmar}}",
+        "days": "{count, plural, one {# dag} other {# dagar}}",
+        "method": {
+          "label": "Schemaläggningsmetod",
+          "hint": "Vem som gör en turförfrågan till en tur. Med ”Automatiskt” bokas en förfrågan så snart den kommer in, om en rickshaw är ledig vid den tiden; alla andra förfrågningar väntar på en admin.",
+          "options": {
+            "scheduler": "En admin bestämmer",
+            "auto": "Automatiskt när en rickshaw är ledig"
+          }
+        }
+      }
+    },
+    "table": {
+      "all": "Alla",
+      "ascending": "Stigande",
+      "clearSearch": "Rensa sökningen",
+      "columns": "Kolumner",
+      "descending": "Fallande",
+      "filterAria": "Filtrera efter {column}",
+      "next": "Nästa",
+      "noResults": "Inga träffar.",
+      "page": "Sida {page}",
+      "pageInfo": "{from}–{to} av {total}",
+      "previous": "Föregående",
+      "search": "Sök…",
+      "sort": "Sortera",
+      "sortAria": "Sortera efter {column}"
+    },
+    "user": {
+      "account": "Konto",
+      "menuLabel": "Ditt konto"
+    },
+    "rideRequests": {
+      "title": "Turförfrågningar",
+      "tabs": {
+        "label": "Turer och turförfrågningar",
+        "rides": "Turer",
+        "requests": "Turförfrågningar"
+      },
+      "waiting": "{count, plural, one {1 förfrågan väntar} other {# förfrågningar väntar}}",
+      "statuses": {
+        "pending": "Väntar",
+        "scheduled": "Schemalagd",
+        "declined": "Avböjd",
+        "withdrawn": "Återkallad",
+        "lapsed": "Passerad",
+        "closed": "Stängd"
+      },
+      "filter": {
+        "label": "Visa förfrågningar",
+        "all": "Alla"
+      },
+      "empty": {
+        "pending": "Inga förfrågningar väntar. Nya hamnar här så fort någon frågar.",
+        "other": "Inga förfrågningar här."
+      },
+      "columns": {
+        "when": "Önskad tid",
+        "riders": "Passagerare",
+        "model": "Tur",
+        "where": "Var",
+        "asked": "Skickad",
+        "status": "Status",
+        "chapter": "Avdelning"
+      },
+      "detail": {
+        "back": "Turförfrågningar",
+        "asked": "{name} frågade {when}",
+        "someone": "En tidigare medlem",
+        "request": "Förfrågan",
+        "when": "Önskad tid",
+        "from": "Från",
+        "to": "Till",
+        "model": "Tur",
+        "note": "{name} skrev",
+        "riders": "Passagerare",
+        "requester": "Förfrågan från",
+        "noPhone": "Inget telefonnummer på kontot",
+        "history": "Historik",
+        "lines": {
+          "submitted": "{self, select, yes {Du bad om turen} other {{name} bad om turen}}",
+          "scheduled": "{self, select, yes {Du schemalade den} other {{name} schemalade den}}",
+          "scheduledAuto": "Schemalagd automatiskt",
+          "declined": "{self, select, yes {Du avböjde den} other {{name} avböjde den}}",
+          "withdrawn": "{self, select, yes {Du tog tillbaka förfrågan} other {{name} tog tillbaka förfrågan}}",
+          "closed": "Stängd eftersom en passagerare eller den som frågade har lämnat"
+        },
+        "seeRide": "Öppna turen",
+        "rideGone": "Turen har raderats sedan dess.",
+        "decision": "Beslut",
+        "schedule": "Schemalägg…",
+        "decline": "Avböj…",
+        "pendingHint": "Schemalägg öppnar turpanelen med förfrågan ifylld. Inget bokas förrän du sparar.",
+        "decided": {
+          "scheduled": "Schemalagd {when}",
+          "declined": "Avböjd {when}",
+          "withdrawn": "Återkallad {when}",
+          "closed": "Stängd {when}"
+        },
+        "conflicts": "Innan du bestämmer dig",
+        "noConflicts": "Inom turtiderna, med tillräcklig framförhållning och inget annat inplanerat.",
+        "conflict": {
+          "outsideHours": "Utanför turtiderna",
+          "closedDate": "Avdelningen har stängt den dagen",
+          "shortNotice": "Kort varsel: {hours, plural, one {1 timme} other {# timmar}} i förväg",
+          "beyondHorizon": "Längre fram än ni tar emot bokningar",
+          "ridesThen": "{count, plural, one {1 annan tur} other {# andra turer}} under den tiden"
+        },
+        "lapsed": "Den önskade tiden har passerat. Du kan fortfarande schemalägga turen till en annan tid eller avböja förfrågan.",
+        "rideCancelled": "Turen har ställts in sedan dess."
+      },
+      "decline": {
+        "title": "Avböj förfrågan",
+        "body": "{name} får ett meddelande. En rad om varför gör det lättare att fråga igen.",
+        "note": "Meddelande till {name}",
+        "placeholder": "Ingen pilot är ledig den förmiddagen — skulle torsdag fungera?",
+        "submit": "Avböj förfrågan",
+        "done": "Förfrågan avböjd",
+        "bodyNobody": "Ingen får något mejl: den som frågade har lämnat. En anteckning sparas i förfrågans historik.",
+        "noteNobody": "Anteckning för historiken"
+      },
+      "schedule": {
+        "fromRequest": "Förfrågan från {name}",
+        "done": "Turen är schemalagd. {name} får en bekräftelse.",
+        "note": "Det här skrev den som frågade till avdelningen. Piloterna ser bara det du skriver i meddelandet till piloterna.",
+        "stale": "Den här förfrågan väntar inte längre: någon har tagit tillbaka den eller redan fattat beslut. Stäng panelen för att se vad som hände.",
+        "requestedRider": "Önskad i förfrågan"
+      },
+      "errors": {
+        "requestNotPending": "Någon har redan fattat beslut om den här förfrågan. Ladda om för att se vad som hände.",
+        "unknownRequest": "Den här förfrågan finns inte längre."
+      }
+    },
+    "training": {
+      "status": {
+        "uploading": "Laddas upp",
+        "queued": "I kö",
+        "processing": "Bearbetas",
+        "ready": "Klar",
+        "failed": "Misslyckades"
+      },
+      "failure": {
+        "unsupportedFormat": "Den här filen har inget videoformat som vi kan spela upp. Prova MP4, MOV eller WebM.",
+        "noVideoStream": "Filen har ingen bild, bara ljud eller metadata.",
+        "tooLong": "Videon är längre än gränsen tillåter.",
+        "tooLarge": "Videons upplösning, bildfrekvens eller storlek ligger över gränsen (4K, 60 fps).",
+        "sourceMissing": "Den uppladdade filen saknas. Ladda upp den igen.",
+        "transcodeFailed": "Något gick fel när videon förbereddes. Försök igen.",
+        "timeout": "Det tog för lång tid att förbereda videon. Försök igen."
+      },
+      "errors": {
+        "unknownTrainingVideo": "Den här videon finns inte längre.",
+        "uploadRejected": "Uppladdningen avvisades. Kontrollera filtyp och storlek.",
+        "videoNotFailed": "Bara en misslyckad video kan köras om.",
+        "videoNotReady": "Videon är inte klar än.",
+        "videoNotUploading": "Den här uppladdningen är redan klar eller har avbrutits.",
+        "rateLimited": "För många uppladdningar på en gång. Vänta några minuter och försök igen.",
+        "generic": "Något gick fel. Försök igen.",
+        "courseEmpty": "Lägg till minst en lektion innan du publicerar.",
+        "courseLanguageTaken": "Den här kursen finns redan på det språket.",
+        "invalidFile": "Den filen går inte att använda här. Ladda upp den igen.",
+        "quizInvalid": "Några quizfrågor är inte klara än. Rätta till dem innan du publicerar.",
+        "unknownTrainingCourse": "Den här kursen finns inte längre.",
+        "unknownTrainingLesson": "Den här lektionen finns inte längre.",
+        "unknownTrainingQuestion": "Den här frågan finns inte längre.",
+        "videoInUse": "Lektioner använder fortfarande den här videon. Välj en annan video till dem först.",
+        "videoNotAllowed": "Den här videon är inte tillgänglig för den här lektionen.",
+        "familyNotAllowed": "Den här kursen kan inte göras obligatorisk eller undantas här.",
+        "unknownTrainingRequirement": "Det här kravet finns inte längre.",
+        "notMember": "Den här personen är varken pilot eller sökande i den här avdelningen.",
+        "unknownChapter": "Den här avdelningen finns inte längre.",
+        "elementKindMismatch": "Det passar inte för den här typen av element.",
+        "courseFull": "Den här kursen rymmer inte fler element.",
+        "quizFull": "Det här quizet rymmer inte fler frågor.",
+        "scopeAmbiguous": "Välj först en avdelning eller ett land högst upp."
+      },
+      "upload": {
+        "invalid": {
+          "type": "Den här videotypen tar vi inte emot.",
+          "size": "Större än {size}.",
+          "duration": "Längre än {duration}.",
+          "empty": "Den här filen är tom."
+        },
+        "new": "Ladda upp ny",
+        "select": "Välj befintlig",
+        "hint": "MP4, MOV eller WebM · upp till {size}",
+        "dropFiles": "Dra och släpp videor",
+        "dropRelease": "Släpp för att ladda upp"
+      },
+      "tray": {
+        "label": "Uppladdningar",
+        "active": "{count, plural, one {Laddar upp # video} other {Laddar upp # videor}}",
+        "processing": "{count, plural, one {Förbereder # video} other {Förbereder # videor}}",
+        "idle": "{count, plural, one {# uppladdning} other {# uppladdningar}}",
+        "collapse": "Fäll ihop uppladdningar",
+        "expand": "Fäll ut uppladdningar",
+        "progress": "{percent} · {loaded} av {total}",
+        "remaining": "{time} kvar",
+        "calculating": "Beräknar tid…",
+        "starting": "Startar…",
+        "paused": "Pausad · {percent}",
+        "finishing": "Slutför uppladdningen…",
+        "queued": "Väntar på att förberedas…",
+        "transcoding": "Förbereder video · {percent}",
+        "ready": "Klar att använda",
+        "cancelled": "Avbruten",
+        "pause": "Pausa",
+        "resume": "Återuppta",
+        "cancel": "Avbryt uppladdning",
+        "retry": "Försök igen",
+        "dismiss": "Dölj",
+        "interrupted": "Uppladdningen avbröts",
+        "resumePick": "Välj samma fil för att fortsätta",
+        "wrongFile": "Det där är en annan fil. Välj ”{name}” igen.",
+        "leaveWarning": "Videor laddas fortfarande upp. Vill du lämna ändå?",
+        "errors": {
+          "network": "Anslutningen bröts. Kontrollera ditt nätverk och försök igen.",
+          "invalid": "Den här filen går inte att ladda upp."
+        }
+      },
+      "courses": {
+        "emptyTitle": "Inga kurser än",
+        "empty": "En kurs är några korta lektioner, var och en med en video och lite text, och ett quiz på slutet. Skapa den första så kan nya piloter börja så fort den är publicerad."
+      },
+      "library": {
+        "archived": "Arkiverad",
+        "owners": {
+          "global": "Global — alla avdelningar överallt",
+          "country": "{name} — alla avdelningar i landet",
+          "chapter": "{name} — bara den här avdelningen"
+        },
+        "pick": {
+          "title": "Välj video",
+          "search": "Sök bland videor",
+          "allLanguages": "Alla språk",
+          "languageFilter": "Språk",
+          "none": "Ingen video matchar din sökning.",
+          "empty": "Inga videor än. Ladda upp den första så dyker den upp här direkt.",
+          "cancel": "Avbryt",
+          "done": "Klar",
+          "selected": "Vald",
+          "uploading": "Laddas upp · {percent}",
+          "preparing": "Förbereds · {percent}",
+          "queued": "Väntar …",
+          "failed": "Misslyckades",
+          "notReady": "Kan väljas när den är klar"
+        }
+      },
+      "detail": {
+        "back": "Bibliotek",
+        "title": "Titel",
+        "description": "Om den här videon",
+        "descriptionPlaceholder": "Inget skrivet än. Lägg till vad piloterna lär sig här …",
+        "preview": "Förhandsvisning",
+        "properties": "Egenskaper",
+        "status": "Status",
+        "language": "Språk",
+        "owner": "Bibliotek",
+        "duration": "Längd",
+        "resolution": "Upplösning",
+        "renditions": "Kvaliteter",
+        "uploaded": "Tillagd",
+        "size": "Originalfil",
+        "processingTitle": "Videon förbereds",
+        "processingBody": "Vi gör om uppladdningen till versioner för alla skärmar. Du kan lämna sidan, det fortsätter ändå.",
+        "queuedBody": "Väntar på sin tur. Det tar oftast bara en stund.",
+        "uploadingBody": "Filen laddas fortfarande upp.",
+        "failedTitle": "Videon kunde inte förberedas",
+        "retry": "Försök igen",
+        "retryDone": "Försöker igen. Det tar några minuter.",
+        "posterFromFrame": "Använd aktuell bildruta som omslagsbild",
+        "posterDone": "Omslagsbilden uppdateras om en stund.",
+        "posterHint": "Pausa där bilden säger mest och använd sedan den bildrutan.",
+        "readOnly": "Den här videon tillhör biblioteket {owner}. Bara dess administratörer kan ändra den.",
+        "archive": "Arkivera",
+        "restore": "Återställ",
+        "archiveHint": "En arkiverad video finns kvar i kurserna som använder den, men kan inte väljas till nya lektioner.",
+        "archivedDone": "{name} är arkiverad.",
+        "restoredDone": "{name} är tillbaka i biblioteket.",
+        "archivedBadge": "Arkiverad",
+        "cancel": "Avbryt",
+        "delete": {
+          "open": "Radera video",
+          "title": "Radera {name}?",
+          "body": "Videon och alla förberedda versioner av den tas bort för gott.",
+          "label": "Skriv {word} för att bekräfta",
+          "word": "DELETE",
+          "submit": "Radera video",
+          "done": "{name} är raderad."
+        }
+      },
+      "create": {
+        "open": "Ny kurs",
+        "title": "Ny kurs",
+        "body": "Börja med en titel och ett språk. Lektioner och quiz kommer sedan, på kurssidan.",
+        "kindLabel": "Vad skapar du?",
+        "kinds": {
+          "family": "En ny kurs",
+          "translation": "En översättning"
+        },
+        "family": "Översättning av",
+        "familyHint": "Piloter får kursen på sitt eget språk. Att klara den på vilket språk som helst räknas.",
+        "language": "Språk",
+        "languageTaken": "{language} (finns redan)",
+        "courseTitle": "Titel",
+        "titlePlaceholder": "t.ex. Grundutbildning för piloter",
+        "owner": "Bibliotek",
+        "ownerHint": "Vilka som kan använda kursen. Ägaren bestämmer över lektioner och quiz.",
+        "submit": "Skapa kurs",
+        "created": "”{name}” är redo för sin första lektion.",
+        "titleRequired": "Ge kursen en titel.",
+        "familyRequired": "Välj kursen som ska översättas.",
+        "noFreeLanguage": "Den här kursen finns redan på alla språk."
+      },
+      "course": {
+        "back": "Kurser",
+        "title": "Titel",
+        "summary": "Sammanfattning",
+        "summaryPlaceholder": "Två meningar om vad piloterna lär sig här …",
+        "lessonCount": "{count, plural, =0 {Inga lektioner än} one {1 lektion} other {# lektioner}}",
+        "newLesson": "Ny lektion",
+        "noVideo": "Läsning",
+        "orderSaved": "Ordningen är sparad.",
+        "properties": "Egenskaper",
+        "language": "Språk",
+        "languages": "Språk",
+        "owner": "Bibliotek",
+        "published": "Publicerad",
+        "publishedHint": "Piloterna ser kursen när den är publicerad. Ändringar efter det syns direkt.",
+        "questionCount": "{count, plural, =0 {Inga frågor än} one {1 fråga} other {# frågor}}",
+        "danger": "Riskzon",
+        "dangerHint": "Radering tar bort det här språket för gott. Kursens andra språk finns kvar.",
+        "cancel": "Avbryt",
+        "delete": {
+          "open": "Radera kurs",
+          "title": "Radera {name}?",
+          "body": "Kursen på det här språket, dess lektioner och dess quiz tas bort för gott. Videorna finns kvar i biblioteket.",
+          "label": "Skriv {word} för att bekräfta",
+          "word": "DELETE",
+          "submit": "Radera kurs",
+          "done": "{name} är raderad."
+        },
+        "elements": "Lektioner och quiz",
+        "elementsHint": "Piloterna går igenom dem i den här ordningen. Ett quiz är en kontrollpunkt: det som kommer efter öppnas när quizet är godkänt.",
+        "addElement": "Lägg till element",
+        "addElementHere": "Lägg till element här",
+        "kinds": {
+          "lesson": "Lektion",
+          "quiz": "Quiz"
+        },
+        "newQuiz": "Nytt quiz",
+        "dragElement": "Flytta {name}",
+        "noElements": "Inget här än. Börja med en lektion och lägg sedan till ett quiz som kontrollpunkt.",
+        "addLanguage": "Lägg till ett språk",
+        "managedBy": "Hanteras av {owner}. Bara dess administratörer kan ändra den.",
+        "managedByRequire": "Hanteras av {owner}. Bara dess administratörer kan ändra den, men du kan göra den obligatorisk för {scope} i kurslistan.",
+        "consequenceQuizzes": "{count, plural, one {1 quiz} other {# quiz}}",
+        "progress": {
+          "title": "Framsteg",
+          "description": "{count, plural, =0 {Ingen pilot i {scope} har börjat än.} one {1 pilot i {scope}} other {# piloter i {scope}}}",
+          "privacy": "Välj en avdelning för att se enskilda piloter. Över flera avdelningar ser du bara totalsiffror.",
+          "empty": "Inga piloter här än.",
+          "statuses": {
+            "passed": "Godkänd",
+            "exempt": "Undantagen",
+            "inProgress": "Pågår",
+            "notStarted": "Inte påbörjad"
+          },
+          "columns": {
+            "pilot": "Pilot",
+            "status": "Status",
+            "progress": "Framsteg",
+            "current": "Är nu på",
+            "attempts": "Quizförsök",
+            "lastActivity": "Senaste aktivitet"
+          },
+          "unnamed": "Pilot utan namn"
+        }
+      },
+      "lesson": {
+        "title": "Titel",
+        "body": "Lektionstext",
+        "bodyPlaceholder": "Vad ska piloterna ta med sig? Några rader räcker …",
+        "video": "Video",
+        "videoNone": "Ingen video än. Välj en från biblioteket, eller låt det här vara en läslektion.",
+        "videoRemove": "Ta bort video",
+        "videoSet": "Videon är vald.",
+        "attachment": "Utdelat material",
+        "attachmentLabels": {
+          "add": "Lägg till en PDF",
+          "hint": "Släpp en PDF här, upp till 20 MB",
+          "name": "Utdelat material (PDF)",
+          "remove": "Ta bort utdelat material",
+          "open": "Öppna i en ny flik",
+          "uploading": "Laddar upp …",
+          "failed": "Den PDF:en kunde inte laddas upp."
+        },
+        "readOnly": "Den här lektionen tillhör {owner}. Bara dess administratörer kan ändra den.",
+        "cancel": "Avbryt",
+        "delete": {
+          "open": "Radera lektion",
+          "title": "Radera {name}?",
+          "body": "Lektionen och allas framsteg i den tas bort. Videon finns kvar i biblioteket.",
+          "label": "Skriv {word} för att bekräfta",
+          "word": "DELETE",
+          "submit": "Radera lektion",
+          "done": "{name} är raderad."
+        },
+        "titlePlaceholder": "Bromsa i en backe",
+        "videoUploading": "Laddar upp · {percent}",
+        "videoPreparing": "Förbereds · {percent}",
+        "videoPending": "Den läggs till i lektionen så snart den är klar.",
+        "videoReplace": "Ersätt",
+        "videoRemoved": "Videon är borttagen.",
+        "videoArchived": "Arkiverad i biblioteket"
+      },
+      "quiz": {
+        "body": "Alla svar måste vara rätt för att bli godkänd. Piloter får försöka igen hur många gånger de vill.",
+        "preview": "Förhandsgranska som pilot",
+        "add": "Lägg till fråga",
+        "emptyTitle": "Inga frågor än",
+        "empty": "Fråga om det som verkligen spelar roll på vägen: att bromsa, passagerarens filt, vad man gör när det regnar.",
+        "number": "Fråga {number}",
+        "kindLabel": "Svarstyp",
+        "kinds": {
+          "single": "Ett svar",
+          "multiple": "Flera svar"
+        },
+        "prompt": "Fråga",
+        "promptPlaceholder": "Vad kollar du före varje tur?",
+        "options": "Svar",
+        "optionPlaceholder": "Svar {number}",
+        "addOption": "Lägg till svar",
+        "removeOption": "Ta bort svar {number}",
+        "markCorrect": "Markera svar {number} som rätt",
+        "correct": "Rätt",
+        "explanation": "Förklaring",
+        "explanationPlaceholder": "Visas efter försöket: varför är det här rätt svar?",
+        "delete": "Radera fråga",
+        "deleted": "Frågan är raderad.",
+        "drag": "Flytta fråga {number}",
+        "readOnly": "Bara admins för {owner} kan ändra det här quizet.",
+        "issues": {
+          "promptMissing": "Skriv frågan.",
+          "tooFewOptions": "Lägg till minst två svar.",
+          "optionTextMissing": "Varje svar behöver en text.",
+          "noCorrect": "Markera det rätta svaret.",
+          "singleNeedsOneCorrect": "Med ett svar markerar du exakt ett som rätt."
+        },
+        "settings": "Inställningar",
+        "shuffle": "Blanda",
+        "shuffleHint": "Frågor och svar kommer i ny ordning vid varje försök.",
+        "draw": "Per försök",
+        "drawAll": "Alla frågor",
+        "drawCount": "{count, plural, one {1 fråga} other {# frågor}}",
+        "questions": "Frågor",
+        "untitled": "Fråga utan text",
+        "needsWork": "Behöver ses över"
+      },
+      "picker": {
+        "trainingIncomplete": "Utbildningen är inte klar",
+        "inPersonMissing": "Utbildning på plats saknas"
+      },
+      "progress": {
+        "statuses": {
+          "passed": "Godkänd",
+          "exempt": "Undantagen",
+          "inProgress": "Pågår",
+          "notStarted": "Inte påbörjad"
+        }
+      },
+      "list": {
+        "columns": {
+          "course": "Kurs",
+          "languages": "Språk",
+          "owner": "Ägare",
+          "status": "Status",
+          "required": "Obligatorisk i",
+          "elements": "Innehåll"
+        },
+        "scopes": {
+          "global": "Global",
+          "country": "Land",
+          "chapter": "Avdelning"
+        },
+        "published": "Publicerad",
+        "draft": "Utkast",
+        "partly": "{published} av {total} publicerade",
+        "statuses": {
+          "published": "Publicerad",
+          "draft": "Utkast"
+        },
+        "requiredTag": "Obligatorisk",
+        "requiredFilter": {
+          "required": "Obligatorisk",
+          "optional": "Frivillig"
+        },
+        "inherited": "{name} (ärvd)",
+        "everywhere": "Överallt",
+        "lessonCount": "{count, plural, =0 {Inga lektioner} one {1 lektion} other {# lektioner}}",
+        "quizCount": "{count, plural, =0 {inget quiz} one {1 quiz} other {# quiz}}",
+        "everyone": "alla avdelningar",
+        "menu": {
+          "label": "Åtgärder för {name}",
+          "open": "Öppna kursen",
+          "publish": "Publicera",
+          "unpublish": "Avpublicera",
+          "publishLanguage": "Publicera {language}",
+          "unpublishLanguage": "Avpublicera {language}",
+          "require": "Gör obligatorisk för {scope}",
+          "unrequire": "Inte obligatorisk för {scope}",
+          "inheritedFrom": "Obligatorisk via {name}"
+        },
+        "confirm": {
+          "title": "Göra {name} obligatorisk?",
+          "body": "Piloter i {scope} måste klara den innan de får köra.",
+          "impact": "{count, plural, one {1 pilot är då inte längre redo att köra} other {# piloter är då inte längre redo att köra}}",
+          "impactHint": "De kan köra igen när de har klarat den, eller när du undantar dem på deras medlemssida.",
+          "submit": "Gör obligatorisk",
+          "cancel": "Avbryt"
+        },
+        "done": {
+          "published": "{name} är publicerad.",
+          "unpublished": "{name} är ett utkast igen.",
+          "required": "{name} är nu obligatorisk för {scope}.",
+          "notRequired": "{name} är inte längre obligatorisk för {scope}."
+        }
+      },
+      "element": {
+        "kinds": {
+          "lesson": "Lektion",
+          "quiz": "Quiz"
+        },
+        "close": "Stäng",
+        "trail": "Kurs och moment",
+        "shortcut": "Klar",
+        "missing": "Det här momentet finns inte längre.",
+        "deleteQuiz": {
+          "open": "Radera quiz",
+          "title": "Radera {name}?",
+          "body": "Quizet, dess frågor och allas försök tas bort för gott.",
+          "label": "Skriv {word} för att bekräfta",
+          "word": "DELETE",
+          "submit": "Radera quiz",
+          "done": "{name} är raderat."
+        }
+      }
+    },
+    "admins": {
+      "invite": "Bjud in superadmin",
+      "inviteBody": "Vi mejlar en inbjudan. Personen blir superadmin först när inbjudan har accepterats, inloggad med en passkey. Inbjudan gäller i 7 dagar.",
+      "fields": {
+        "name": "Namn",
+        "email": "E-postadress"
+      },
+      "namePlaceholder": "För- och efternamn",
+      "emailPlaceholder": "namn@exempel.se",
+      "send": "Skicka inbjudan",
+      "cancel": "Avbryt",
+      "invited": "Inbjudan skickad till {email}.",
+      "superadmins": "Superadmins",
+      "superadminsBody": "De ser och ändrar allt, i alla länder. För att ge eller ta bort rollen behövs din passkey.",
+      "countryAdmins": "Landsadmins",
+      "countryAdminsBody": "Var och en tar hand om ett enda land. Du bjuder in och tar bort dem på sidan Länder.",
+      "noCountryAdmins": "Ingen än",
+      "noCountries": "Inga länder än.",
+      "manage": "Öppna Länder",
+      "empty": "Inga superadmins. Det borde inte hända.",
+      "columns": {
+        "name": "Namn",
+        "email": "E-post",
+        "since": "Sedan",
+        "invitedBy": "Inbjuden av",
+        "passkey": "Passkey",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Aktiv",
+        "pending": "Inbjuden · till {date}"
+      },
+      "passkey": {
+        "yes": "Konfigurerad",
+        "no": "Saknas"
+      },
+      "unknown": "—",
+      "you": "du",
+      "invitedBadge": "Inbjuden",
+      "revoke": "Dra tillbaka",
+      "revokeLabel": "Dra tillbaka inbjudan till {name}",
+      "revokeTitle": "Dra tillbaka inbjudan till {name}?",
+      "revokeBody": "Länken i mejlet slutar fungera. Du kan bjuda in personen igen när som helst.",
+      "revoked": "Inbjudan är tillbakadragen.",
+      "remove": {
+        "open": "Ta bort",
+        "title": "Ta bort {name} som superadmin?",
+        "body": "Kontot finns kvar, men alla rättigheter som följde med rollen försvinner. Inbjudningar som personen har skickat och som ingen har accepterat än dras tillbaka.",
+        "label": "Skriv {word} för att bekräfta",
+        "word": "REMOVE",
+        "submit": "Ta bort superadmin",
+        "done": "{name} är inte längre superadmin."
+      },
+      "lastSuperadmin": "Plattformen behöver minst en superadmin.",
+      "errors": {
+        "generic": "Det gick inte. Försök igen.",
+        "alreadyAdmin": "Personen är redan superadmin.",
+        "lastSuperadmin": "Plattformen behöver minst en superadmin, så den här stannar kvar.",
+        "inviteClosed": "Den inbjudan har redan accepterats eller dragits tillbaka.",
+        "stepUpFailed": "Din passkey bekräftades inte, så inget har ändrats."
+      }
+    }
+  },
+  "calendar": {
+    "agendaEmpty": "Inget bokat än. När en tur planeras in för dig dyker den upp här.",
+    "bookedElsewhere": "Bokad av en annan avdelning",
+    "cancelledOn": "Inställd",
+    "card": {
+      "findingPilot": "Söker pilot",
+      "rideFrom": "Tur från {place}",
+      "rideTo": "Tur till {destination}"
+    },
+    "models": {
+      "event": "Evenemangstur",
+      "functional": "Nyttotur",
+      "pleasure": "Nöjestur"
+    },
+    "nextWeek": "Nästa vecka",
+    "noRiders": "Inga passagerare än",
+    "noTrishaw": "Ingen rickshaw än",
+    "noTrishaws": "Inga rickshaws inlagda än.",
+    "pickupCareHome": "Vårdboende",
+    "pickupLabel": "Upphämtning: {place}",
+    "pilotNeeded": "Pilot behövs",
+    "previousWeek": "Föregående vecka",
+    "riders": "{count, plural, one {# passagerare} other {# passagerare}}",
+    "roles": {
+      "pilot": "Pilot"
+    },
+    "staffing": "{assigned}/{required, plural, one {# pilot} other {# piloter}}",
+    "statuses": {
+      "cancelled": "Inställd",
+      "completed": "Genomförd",
+      "scheduled": "Planerad"
+    },
+    "thisWeek": "Den här veckan",
+    "today": "I dag",
+    "trishaw": "Rickshaw",
+    "trishawStatuses": {
+      "active": "Redo",
+      "maintenance": "På service",
+      "retired": "Tagen ur drift"
+    },
+    "upcoming": "Kommande",
+    "via": "till",
+    "weekEmpty": "Inga turer den här veckan.",
+    "weekOf": "Veckan från {date}"
+  },
+  "chat": {
+    "composer": {
+      "cancelReply": "Avbryt svar",
+      "notSent": "Inte skickat",
+      "placeholder": "Skriv ett meddelande",
+      "reply": "Svara",
+      "replyingTo": "Svarar {name}",
+      "retry": "Försök igen",
+      "send": "Skicka"
+    },
+    "deletedAccount": "Raderat konto",
+    "errors": {
+      "announcementOnly": "Bara den som startade gruppen skriver här.",
+      "frozen": "Den här chatten är avslutad. Ta upp den igen för att skriva.",
+      "generic": "Det gick inte. Försök igen.",
+      "notMember": "Den här konversationen kan du inte öppna.",
+      "rateLimited": "Vänta en liten stund och skicka sedan igen.",
+      "tooLong": "Det är längre än 4 000 tecken."
+    },
+    "list": {
+      "empty": {
+        "body": "Skriv till kaptenen som godkände dig, eller till piloten du åkte med i lördags. Alla i din avdelning är bara ett tryck bort.",
+        "cta": "Starta en chatt",
+        "title": "Inga meddelanden än"
+      },
+      "mutedLabel": "Tystad",
+      "newChat": "Ny",
+      "noResults": "Inget namn och ingen grupp matchar det.",
+      "pane": {
+        "body": "Dina chattar finns till vänster. Öppna en, eller starta en ny chatt med någon i din avdelning.",
+        "title": "Välj en konversation"
+      },
+      "rideBadge": "Tur",
+      "search": "Sök namn och grupper",
+      "title": "Chatt",
+      "unreads": "Olästa",
+      "you": "Du"
+    },
+    "newChat": {
+      "addPeople": "Lägg till personer",
+      "admin": "Admin",
+      "announcementBody": "Alla andra läser med och får varje meddelande.",
+      "announcementHint": "Över 100 personer kan bara du skriva. Alla andra läser med.",
+      "announcementLabel": "Bara jag skriver",
+      "change": "Ändra",
+      "chapter": "Avdelning",
+      "createGroup": "Skapa grupp",
+      "everyone": "Alla",
+      "filterPlaceholder": "Filtrera på namn",
+      "generic": "Det gick inte. Försök igen.",
+      "group": "Grupp",
+      "groupTitle": "Gruppnamn",
+      "groupTitlePlaceholder": "Lördagsgänget",
+      "noMatches": "Ingen här med det namnet.",
+      "notAllowed": "Här kan bara piloter och admins starta grupper.",
+      "notFound": "Ingen här med den e-postadressen eller det numret.",
+      "notReachable": "Ni har ingen gemensam avdelning än, så den här dörren förblir stängd.",
+      "passenger": "Passagerare",
+      "people": "{count} i den här gruppen",
+      "person": "Person",
+      "pilot": "Pilot",
+      "quickAdd": "Lägg till alla på en gång",
+      "roleAdmin": "Admins",
+      "rolePassenger": "Passagerare",
+      "rolePilot": "Piloter",
+      "rosterEmpty": "Ingen annan i den här avdelningen än.",
+      "rosterFailed": "Avdelningens lista laddades inte. Du kan fortfarande söka på namn.",
+      "searching": "Söker…",
+      "searchLabel": "Namn, e-post eller telefonnummer",
+      "searchPlaceholder": "Anna",
+      "self": "Det där är du själv.",
+      "startChat": "Starta chatt",
+      "title": "Ny chatt",
+      "titleMissing": "Ge gruppen ett namn.",
+      "tooFew": "Lägg till minst en annan person.",
+      "tooMany": "En grupp rymmer högst 1 000 personer."
+    },
+    "system": {
+      "announcementOff": "{name} öppnade gruppen för alla igen",
+      "announcementOn": "{name} gjorde det här till en meddelandekanal",
+      "continued": "{name} tog upp konversationen igen",
+      "departed": "{name} är inte längre med",
+      "joined": "{name} gick med",
+      "left": "{name} lämnade gruppen"
+    },
+    "thread": {
+      "announcementLocked": "Bara den som startade gruppen skriver här. Du får fortfarande alla meddelanden.",
+      "announcementLockedAdmins": "Bara avdelningens admins skriver här.",
+      "back": "Alla chattar",
+      "deleted": "Meddelandet är raderat",
+      "edited": "redigerat",
+      "frozen": {
+        "body": "Den stängdes när turen genomfördes. Alla som är med kan ta upp den igen.",
+        "cancelled": "Den stängdes när evenemanget ställdes in. Bara avdelningens admins kan öppna den igen.",
+        "continued": "Chatten är öppen igen.",
+        "keepChatting": "Fortsätt chatta",
+        "title": "Den här chatten är avslutad"
+      },
+      "jumpToLatest": "Hoppa till det senaste",
+      "loadOlder": "Läs in äldre meddelanden",
+      "offline": "Offline",
+      "online": "Online",
+      "reconnecting": "Återansluter…",
+      "seen": "Sett",
+      "seenBy": "Sett av {count}",
+      "today": "I dag",
+      "typingMany": "{first} och {count} andra skriver…",
+      "typingOne": "{name} skriver…",
+      "typingTwo": "{first} och {second} skriver…",
+      "yesterday": "I går"
+    }
+  },
+  "common": {
+    "address": {
+      "label": "Adress",
+      "placeholder": "Gata, byggnad eller ort",
+      "noResults": "Inget hittades. Prova med gatan eller orten.",
+      "searching": "Söker"
+    },
+    "back": "Tillbaka",
+    "continue": "Fortsätt",
+    "errors": {
+      "generic": "Något gick fel. Försök igen.",
+      "trishawReserved": "Den rickshawn är redan bokad för en tur som överlappar.",
+      "trishawUnavailable": "Den rickshawn är inte redo att köras.",
+      "trishawNotInChapter": "Den här avdelningen kan inte använda den rickshawn."
+    },
+    "field": {
+      "edit": "Redigera",
+      "saved": "Sparat.",
+      "undo": "Ångra",
+      "undone": "Återställt.",
+      "invalid": "Det där ser inte rätt ut.",
+      "saving": "Sparar",
+      "savedAt": "Sparat {when}"
+    },
+    "gallery": {
+      "add": "Lägg till foton",
+      "close": "Stäng",
+      "cover": "Omslag",
+      "failed": "{name} kunde inte laddas upp.",
+      "full": "Det är max {max} foton.",
+      "hint": "JPEG, PNG eller WebP, upp till 10 MB styck. Släpp filer här.",
+      "next": "Nästa foto",
+      "open": "Öppna foto {index} av {count}",
+      "position": "{index} / {count}",
+      "previous": "Föregående foto",
+      "remove": "Ta bort foto",
+      "upload": "Ladda upp foton"
+    },
+    "language": "Byt språk",
+    "markdown": {
+      "bold": "Fet",
+      "code": "Kod",
+      "italic": "Kursiv",
+      "link": "Länk",
+      "list": "Lista",
+      "quote": "Citat",
+      "strike": "Genomstruken"
+    },
+    "next": "Nästa",
+    "signOut": "Logga ut",
+    "skip": "Hoppa över för nu",
+    "stepProgress": "Steg {current} av {total}",
+    "theme": {
+      "dark": "Mörkt",
+      "label": "Byt utseende",
+      "light": "Ljust",
+      "system": "System"
+    },
+    "route": {
+      "to": "{from} till {to}",
+      "toAndBack": "{from} till {to} och tillbaka"
+    },
+    "dateTime": "{date} kl. {time}"
+  },
+  "consent": {
+    "notice": "Genom att fortsätta bekräftar du att du har läst vår {privacy}. Vi mejlar dig viktiga uppdateringar om dina turer (ändra det under Inställningar). Se även {imprint}.",
+    "error": "Vi kunde inte spara det. Försök igen.",
+    "imprint": "Utgivare",
+    "joining": "Du går med i {chapter}.",
+    "privacy": "Integritetspolicy",
+    "safety": "Jag vet att turerna körs av utbildade volontärer, och jag följer avdelningens säkerhetsregler.",
+    "setUpBy": "{name} har skapat det här kontot åt dig. Kolla uppgifterna och godkänn för att fortsätta.",
+    "title": "{count, plural, =0 {Innan du börjar} one {1 snabbt samtycke} other {# snabba samtycken}}",
+    "health": "Frivilligt: avdelningens piloter och admins får se mina hälsouppgifter inför turer, till exempel rullstol eller nedsatt hörsel. Jag kan återkalla det här när som helst.",
+    "terms": "Jag godkänner {terms}.",
+    "termsOfUse": "användarvillkoren"
+  },
+  "termsStep": {
+    "first": {
+      "title": "Våra användarvillkor",
+      "description": "Innan du fortsätter: läs och godkänn villkoren som gäller för alla som använder appen."
+    },
+    "updated": {
+      "title": "Vi har uppdaterat våra användarvillkor",
+      "description": "Läs den nya versionen och godkänn den för att fortsätta använda appen."
+    },
+    "read": "Läs {terms}",
+    "accept": "Jag godkänner {terms}.",
+    "notice": "Genom att fortsätta bekräftar du också att du har läst vår {privacy}.",
+    "required": "Kryssa i rutan för att fortsätta."
+  },
+  "fleet": {
+    "allocation": {
+      "booked": "Bokad för en tur som överlappar",
+      "groundedOnRide": "{names} inte redo att köras",
+      "kept": "Inte redo längre — byt den mot en annan rickshaw om du kan.",
+      "noMatch": "Ingen rickshaw matchar ”{query}”.",
+      "nothingSelected": "Ingen rickshaw vald — turen går ut utan.",
+      "search": "Sök på namn, modell eller plats",
+      "selected": "{count, plural, one {1 rickshaw vald} other {# rickshaws valda}}"
+    },
+    "common": {
+      "damage": {
+        "clear": "Avsluta",
+        "cleared": "Skadan är avslutad.",
+        "clearedBy": "Avslutad av {name}: {note}",
+        "clearNote": "Vad hände?",
+        "clearPlaceholder": "Lagad, nytt däck monterat · Obefogad",
+        "clearSubmit": "Avsluta skada",
+        "clearTitle": "Avsluta den här skadan",
+        "description": "Vad är fel?",
+        "descriptionPlaceholder": "Punktering bak, vänster broms gnisslar …",
+        "ground": "Ta den här rickshawn ur bruk",
+        "groundHint": "Den kan inte bokas förrän en admin avslutar skadan. Använd det här när det vore osäkert att köra den.",
+        "open": "{count, plural, one {1 öppen skada} other {# öppna skador}}",
+        "photo": "Foto",
+        "report": "Anmäl skada",
+        "reportedBy": "Anmäld av {name}",
+        "sent": "Tack — avdelningens admins har fått besked.",
+        "submit": "Skicka anmälan",
+        "submitting": "Skickar…",
+        "unknownPerson": "Någon"
+      },
+      "damaged": "Skada anmäld",
+      "errors": {
+        "alreadyCleared": "Den här skadan är redan avslutad.",
+        "alreadyDecided": "Någon har redan svarat på den här förfrågan.",
+        "alreadyMember": "Din avdelning använder redan den här poolen.",
+        "defaultLocation": "En avdelnings standardplats kan inte tas bort.",
+        "frameNumberLocked": "Ramnumret kan inte ändras när det väl är angivet.",
+        "frameNumberTaken": "En annan rickshaw har redan det här ramnumret.",
+        "invalidFile": "Den filen kan inte användas här.",
+        "locationNotEmpty": "Flytta rickshaws härifrån till en annan plats först.",
+        "poolInUse": "Din avdelning har fortfarande kommande turer med rickshaws från den här poolen. Fördela om eller ställ in dem först.",
+        "rateLimited": "För många försök. Försök igen om några minuter.",
+        "trishawBooked": "En annan avdelning har fortfarande kommande turer med den här rickshawn och skulle förlora den på den nya platsen. Ta bort den från de turerna först.",
+        "trishawGrounded": "Den här rickshawn har en öppen skada som tagit den ur bruk. Markera skadan som åtgärdad för att ta den i bruk igen.",
+        "typeInUse": "Det finns rickshaws som fortfarande använder den här modellen. Arkivera den i stället.",
+        "typeNameTaken": "Det finns redan en modell med det här namnet här.",
+        "unknownPool": "Det finns ingen pool med den här koden för din avdelning.",
+        "uploadRejected": "Filen kunde inte laddas upp."
+      },
+      "grounded": "Tagen ur bruk",
+      "kinds": {
+        "chapter": "Avdelningens plats",
+        "pool": "Pool"
+      },
+      "location": "Plats",
+      "locations": "Platser",
+      "manual": {
+        "add": "Ladda upp PDF",
+        "failed": "Manualen kunde inte laddas upp. Använd en PDF under 20 MB.",
+        "hint": "En PDF, upp till 20 MB. Släpp den här.",
+        "name": "Bruksanvisning (PDF)",
+        "open": "Öppna manualen",
+        "remove": "Ta bort",
+        "uploading": "Laddar upp…"
+      },
+      "markdownHint": "Stöder Markdown: **fetstil**, listor, länkar.",
+      "pool": "Pool",
+      "scopes": {
+        "chapter": "Avdelning",
+        "country": "Land",
+        "global": "Global"
+      },
+      "seats": "{count, plural, one {1 sittplats} other {# sittplatser}}",
+      "statuses": {
+        "active": "Redo",
+        "maintenance": "På verkstad",
+        "retired": "Utrangerad"
+      },
+      "trishaw": "Rickshaw",
+      "trishaws": "Rickshaws",
+      "type": "Modell",
+      "types": "Modeller",
+      "wheelchair": "Rullstol"
+    },
+    "finish": {
+      "accessCode": "Åtkomstkod",
+      "accessNotes": "Så kommer du in",
+      "beforeYouLeave": "Innan du går",
+      "done": "Klar",
+      "entrance": "Ingång",
+      "entrancePhoto": "Ingången till {location}",
+      "homeCard": {
+        "body": "Lämna tillbaka rickshawn och berätta för oss om något gick sönder."
+      },
+      "intro": "Tack för att du cyklade! Så här lämnar du tillbaka allt.",
+      "noLocation": "Ingen återlämningsplats är angiven för den här rickshawn. Fråga din avdelning var den ska stå.",
+      "noTrishaws": "Ingen rickshaw var tilldelad den här turen, så det finns inget att lämna tillbaka.",
+      "openInMaps": "Öppna i Kartor",
+      "reportBody": "Avdelningens admins får din rapport direkt.",
+      "reported": "Du rapporterade",
+      "reportTitle": "Rapportera skada på {name}",
+      "returnInstructions": "Så parkerar du den",
+      "returnTitle": "Hit ska den tillbaka",
+      "ride": "Din tur",
+      "thanks": "Tack för att du cyklade!",
+      "title": "Avsluta din tur"
+    },
+    "locations": {
+      "actions": {
+        "join": "Gå med i en pool",
+        "newLocation": "Ny plats",
+        "newPool": "Ny pool"
+      },
+      "address": {
+        "hint": "Välj ett resultat för att sätta ut nålen; dra i nålen för att finjustera."
+      },
+      "back": "Platser",
+      "cancel": "Avbryt",
+      "code": {
+        "copied": "Kopierad",
+        "copy": "Kopiera",
+        "hint": "Avdelningar i samma land går med via den här koden. Du godkänner fortfarande varje förfrågan.",
+        "label": "Poolkod",
+        "regenerate": "Ny kod",
+        "regenerated": "Den nya koden är {code}. Den gamla fungerar inte längre."
+      },
+      "create": {
+        "accessCode": "Åtkomstkod",
+        "accessCodeHint": "Kod till dörren eller nyckelskåpet. Bara admins och piloter ser den.",
+        "accessNotes": "Anvisningar för tillträde",
+        "accessNotesPlaceholder": "Nyckeln ligger i nyckelskåpet, strömbrytaren sitter till höger …",
+        "chapter": "Avdelning",
+        "country": "Land",
+        "created": "{name} är klar att använda.",
+        "entrance": "Så hittar man ingången",
+        "entrancePhoto": "Foto på ingången",
+        "entrancePlaceholder": "Grå dörr till vänster om lastrampen",
+        "locationBody": "En plats där din avdelning förvarar rickshaws.",
+        "locationTitle": "Ny plats",
+        "name": "Namn",
+        "namePlaceholder": "Garaget bakom vårdboendet",
+        "nameRequired": "Ge platsen ett namn.",
+        "poolBody": "En depå som delas av flera avdelningar i ett land. Du får en kod att dela ut.",
+        "poolTitle": "Ny pool",
+        "returnInstructions": "Vid återlämning",
+        "returnInstructionsPlaceholder": "Sätt i laddaren, lås bakhjulet, stäng grinden …",
+        "submit": "Lägg till plats",
+        "submitPool": "Starta pool"
+      },
+      "decision": {
+        "approve": "Godkänn",
+        "approveBody": "Avdelningens admins ser då anvisningarna för tillträde och kan boka poolens rickshaws.",
+        "approved": "{name} får nu använda poolen.",
+        "approveTitle": "Låta {name} använda den här poolen?",
+        "noteLabel": "Ett meddelande till {name} (valfritt)",
+        "notePlaceholder": "Välkommen ombord — nyckeln finns hos vaktmästaren.",
+        "reject": "Avböj",
+        "rejectBody": "Avdelningens admins får besked. De kan fråga igen senare.",
+        "rejected": "{name} fick avslag.",
+        "rejectTitle": "Avböja {name}?"
+      },
+      "detail": {
+        "access": "Tillträde",
+        "accessCode": "Åtkomstkod",
+        "accessCodePlaceholder": "Ingen kod",
+        "accessNotes": "Anvisningar för tillträde",
+        "accessNotesPlaceholder": "Inget skrivet än. Hur kommer piloterna in?",
+        "archive": {
+          "body": "Den försvinner från listorna. Rickshaws måste flyttas någon annanstans först.",
+          "done": "{name} är arkiverad.",
+          "open": "Arkivera plats",
+          "submit": "Arkivera",
+          "title": "Arkivera {name}?"
+        },
+        "defaultHint": "Avdelningens standardplats kan inte tas bort.",
+        "deletePool": {
+          "body": "Alla medlemsavdelningar förlorar åtkomsten och koden slutar fungera. Rickshaws måste flyttas någon annanstans först.",
+          "done": "{name} är raderad.",
+          "label": "Skriv {word} för att bekräfta",
+          "open": "Radera pool",
+          "submit": "Radera pool",
+          "title": "Radera {name}?",
+          "word": "DELETE"
+        },
+        "entrance": "Ingång",
+        "entrancePhoto": "Foto på ingången",
+        "entrancePlaceholder": "Beskriv hur man hittar dörren",
+        "kind": "Typ",
+        "name": "Namn",
+        "noEntrancePhoto": "Inget foto än.",
+        "noTrishaws": "Inga rickshaws förvaras här än.",
+        "owner": "Tillhör",
+        "place": "Läge",
+        "properties": "Egenskaper",
+        "readOnly": "Bara de admins som sköter den här platsen kan ändra den.",
+        "returnInstructions": "Vid återlämning",
+        "returnInstructionsPlaceholder": "Inget skrivet än. Vad ska piloterna göra efter turen?",
+        "trishaws": "Rickshaws här"
+      },
+      "empty": {
+        "own": "Inga platser än.",
+        "used": "Din avdelning använder ingen pool än. Har du en kod? Gå med i en."
+      },
+      "field": {
+        "edit": "Redigera",
+        "invalid": "Det där ser inte rätt ut.",
+        "saved": "Sparat.",
+        "undo": "Ångra",
+        "undone": "Återställt."
+      },
+      "forChapter": "för {chapter}",
+      "isDefault": "Standard",
+      "join": {
+        "approved": "Din avdelning använder redan den här poolen.",
+        "body": "Be landsadmin om poolens kod. Din förfrågan måste godkännas innan ni kan boka poolens rickshaws.",
+        "chapter": "För avdelning",
+        "code": "Poolkod",
+        "codePlaceholder": "DE-ABCD-23",
+        "sent": "Förfrågan skickad. Du får besked när den har besvarats.",
+        "submit": "Skicka förfrågan",
+        "title": "Gå med i en pool"
+      },
+      "leave": {
+        "body": "{chapter} kan inte längre boka rickshaws från den här poolen. Med koden kan du be om att få gå med igen.",
+        "done": "{chapter} har lämnat {name}.",
+        "open": "Lämna",
+        "submit": "Lämna poolen",
+        "title": "Lämna {name}?"
+      },
+      "map": {
+        "label": "Karta över platsen",
+        "unavailable": "Kartan är inte tillgänglig just nu."
+      },
+      "memberCount": "{count, plural, one {1 avdelning} other {# avdelningar}}",
+      "members": "Medlemsavdelningar",
+      "membersMayManage": {
+        "hint": "Admins i medlemsavdelningarna får lägga till, redigera och flytta rickshaws i den här poolen.",
+        "label": "Medlemmar får hantera rickshaws"
+      },
+      "noAddress": "Ingen adress än",
+      "noMembers": "Ingen avdelning använder den här poolen än.",
+      "noPending": "Inga öppna förfrågningar.",
+      "open": "Öppna",
+      "openInGoogleMaps": "Öppna i Google Maps",
+      "pending": "Väntar på dig",
+      "pendingBody": "De här avdelningarna har bett om att få använda poolen. De kan inte boka poolens rickshaws förrän du har svarat.",
+      "pools": {
+        "body": "Delade depåer för avdelningarna i ditt land. Dela ut koden; du bestämmer vem som släpps in.",
+        "columns": {
+          "address": "Adress",
+          "code": "Kod",
+          "country": "Land",
+          "members": "Avdelningar",
+          "name": "Namn",
+          "trishaws": "Rickshaws",
+          "waiting": "Väntar"
+        },
+        "empty": "Inga pooler än. Starta en när flera avdelningar delar på en depå.",
+        "title": "Pooler",
+        "waiting": "{count, plural, one {1 förfrågan} other {# förfrågningar}}"
+      },
+      "remove": {
+        "body": "Avdelningen kan inte längre boka rickshaws från den här poolen.",
+        "done": "{chapter} har tagits bort från {name}.",
+        "open": "Ta bort",
+        "submit": "Ta bort avdelning",
+        "title": "Ta bort {chapter} från {name}?"
+      },
+      "requestStatus": {
+        "approved": "Godkänd",
+        "pending": "Väntar på svar",
+        "rejected": "Avböjd"
+      },
+      "sections": {
+        "own": "Dina platser",
+        "ownBody": "Där avdelningens rickshaws sover.",
+        "requests": "Förfrågningar",
+        "requestsBody": "Pooler som din avdelning har bett om att få gå med i.",
+        "used": "Pooler du använder",
+        "usedBody": "Delade depåer som din avdelning får cykla från."
+      },
+      "status": {
+        "saved": "Sparat {when}",
+        "saving": "Sparar"
+      },
+      "tabs": {
+        "label": "Vyer för platser",
+        "locations": "Platser",
+        "pools": "Pooler"
+      },
+      "title": "Förvaringsplatser",
+      "trishawCount": "{count, plural, =0 {Inga rickshaws} one {1 rickshaw} other {# rickshaws}}"
+    },
+    "trishaws": {
+      "clear": {
+        "cancel": "Avbryt"
+      },
+      "columns": {
+        "damage": "Skada",
+        "location": "Plats",
+        "model": "Modell",
+        "status": "Status",
+        "trishaw": "Rickshaw",
+        "wheelchair": "Rullstol"
+      },
+      "composer": {
+        "added": "Kommentaren har lagts till.",
+        "label": "Kommentar",
+        "placeholder": "Lägg till en kommentar i historiken — t.ex. nytt batteri monterat",
+        "submit": "Kommentera"
+      },
+      "create": {
+        "body": "Ge den ett namn som piloterna känner igen och ange var den förvaras.",
+        "created": "{name} är nu en del av flottan.",
+        "frameNumber": "Ramnummer",
+        "frameNumberHint": "Instansat i ramen. Det kan inte ändras senare.",
+        "frameNumberPlaceholder": "t.ex. TB-2024-00317",
+        "location": "Plats",
+        "model": "Modell",
+        "name": "Namn",
+        "namePlaceholder": "Frida",
+        "note": "Beskrivning",
+        "notePlaceholder": "Det som utmärker just den här — färg, tillbehör, egenheter",
+        "photo": "Foto",
+        "submit": "Lägg till rickshaw",
+        "title": "Ny rickshaw"
+      },
+      "damageFilter": {
+        "damaged": "Skada rapporterad",
+        "grounded": "Tagen ur bruk",
+        "none": "Ingen öppen skada"
+      },
+      "delete": {
+        "body": "Historiken och skaderapporterna försvinner med den. Turer den var bokad på finns kvar, men utan den.",
+        "cancel": "Avbryt",
+        "done": "{name} har raderats.",
+        "label": "Skriv {word} för att bekräfta",
+        "open": "Radera rickshaw",
+        "submit": "Radera rickshaw",
+        "title": "Radera {name} för gott?",
+        "word": "DELETE"
+      },
+      "detail": {
+        "about": "Om",
+        "back": "Alla rickshaws",
+        "calendar": "Kalender",
+        "calendarHint": "Turer som den här rickshawn är bokad för, vecka för vecka.",
+        "damage": "Skador",
+        "frameNumber": "Ramnummer",
+        "frameNumberPlaceholder": "t.ex. TB-2024-00317",
+        "history": "Historik",
+        "historyEmpty": "Inget har hänt med den här rickshawn än.",
+        "location": "Plats",
+        "manual": "Manual",
+        "manualLabel": "Manual",
+        "model": "Modell",
+        "modelDescription": "Om modellen",
+        "modelInfo": "Om modellen",
+        "name": "Namn",
+        "no": "Nej",
+        "noDamage": "Ingen öppen skada. Redo att rulla, så vitt vi vet.",
+        "note": "Beskrivning",
+        "notePlaceholder": "Färg, tillbehör och egenheter hos just den här rickshawn",
+        "photo": "Foto",
+        "photoHint": "Foton på just den här rickshawn — färg, klistermärken, eventuella märken — så att piloterna känner igen den. Utan egna foton visas modellens foton.",
+        "photos": "Foton",
+        "properties": "Egenskaper",
+        "readOnly": "Din avdelning använder den här rickshawn. Admins på platsen där den förvaras tar hand om den.",
+        "seats": "Sittplatser",
+        "since": "I flottan sedan {date}",
+        "status": "Status",
+        "wheelchair": "Rullstol",
+        "yes": "Ja"
+      },
+      "empty": "Inga rickshaws än. Lägg till den första, så kan den bokas för en tur.",
+      "history": {
+        "cleared": "Åtgärdad",
+        "created": "{actor} lade till den här rickshawn",
+        "damage": "{actor} rapporterade en skada",
+        "moved": "{actor} flyttade den från {from} till {to}",
+        "noPilot": "Ingen pilot tilldelad",
+        "note": "{actor} kommenterade",
+        "open": "Öppen",
+        "pilotedBy": "kördes av",
+        "ride": "Tur",
+        "rideAt": "Tur från {place}",
+        "someone": "Någon",
+        "statusChanged": "{actor} ändrade status från {from} till {to}",
+        "you": "Du"
+      },
+      "new": "Ny rickshaw",
+      "noLocations": "Lägg upp en plats först — varje rickshaw bor någonstans.",
+      "noModel": "Ingen modell",
+      "picker": {
+        "clear": "Rensa",
+        "locationEmpty": "Ingen plats matchar.",
+        "locationPlaceholder": "Välj en plats…",
+        "modelEmpty": "Ingen modell matchar.",
+        "modelPlaceholder": "Sök modeller…"
+      },
+      "report": {
+        "body": "Berätta för de andra adminsen vad som är fel med {name}.",
+        "title": "Rapportera skada"
+      },
+      "tabs": {
+        "label": "Vyer för flottan",
+        "models": "Modeller",
+        "timeline": "Veckoplan",
+        "trishaws": "Rickshaws"
+      },
+      "wheelchairFilter": {
+        "no": "Inte rullstolsanpassad",
+        "yes": "Rullstolsanpassad"
+      }
+    },
+    "types": {
+      "archived": "Arkiverad",
+      "back": "Modeller",
+      "body": "De rickshaws som dina avdelningar cyklar med, beskrivna en gång och delade så brett du vill — med en enda avdelning, hela landet eller alla.",
+      "cancel": "Avbryt",
+      "columns": {
+        "name": "Modell",
+        "scope": "Katalog",
+        "seats": "Sittplatser",
+        "trishaws": "Rickshaws",
+        "wheelchair": "Rullstol"
+      },
+      "create": {
+        "body": "Beskriv den en gång; varje rickshaw av den här sorten hänvisar hit.",
+        "created": "{name} finns nu i katalogen.",
+        "description": "Beskrivning",
+        "descriptionPlaceholder": "Vad som gör den speciell, hur man ställer in sätet, var batteriet sitter …",
+        "manual": "Manual",
+        "name": "Namn",
+        "namePlaceholder": "Christiania Classic, Van Raam O-Pair …",
+        "nameRequired": "Ge modellen ett namn.",
+        "owner": "Katalog",
+        "ownerChapter": "{name} — bara den här avdelningen",
+        "ownerCountry": "{name} — alla avdelningar i landet",
+        "ownerGlobal": "Global — alla avdelningar överallt",
+        "ownerHint": "Vem som ser den. En avdelnings modell kan senare lyftas upp till landet.",
+        "photo": "Foto",
+        "seats": "Sittplatser för passagerare",
+        "submit": "Lägg till modell",
+        "title": "Ny modell",
+        "wheelchair": "Rullstolsanpassad",
+        "wheelchairHint": "En rullstol kan rullas ombord."
+      },
+      "detail": {
+        "archive": "Arkivera",
+        "archivedDone": "{name} är arkiverad.",
+        "archiveHint": "En arkiverad modell kan inte väljas för nya rickshaws. De som redan använder den behåller den.",
+        "catalogue": "Katalog",
+        "deleteBlocked": "Det finns rickshaws som fortfarande använder den här modellen, så den kan bara arkiveras.",
+        "delete": {
+          "body": "Modellen försvinner för gott ur katalogen, tillsammans med sitt foto och sin manual.",
+          "done": "{name} är raderad.",
+          "label": "Skriv {word} för att bekräfta",
+          "open": "Radera modell",
+          "submit": "Radera modell",
+          "title": "Radera {name}?",
+          "word": "DELETE"
+        },
+        "description": "Om den här modellen",
+        "descriptionPlaceholder": "Inget skrivet ännu. Lägg till en beskrivning …",
+        "manual": "Bruksanvisning",
+        "manualHint": "Tillverkarens bruksanvisning som PDF: laddning, bromsar, däcktryck och vad du gör när något går sönder.",
+        "name": "Namn",
+        "noManual": "Ingen bruksanvisning uppladdad ännu.",
+        "photo": "Foto",
+        "photoHint": "Visa modellen från sidan och framifrån, och passagerarsätet. Det första fotot blir omslagsbild i listor.",
+        "photos": "Foton",
+        "promote": {
+          "country": "Lyft till {name}",
+          "done": "{name} tillhör nu en större katalog.",
+          "global": "Gör global",
+          "hint": "Gör den tillgänglig för fler avdelningar. Det går inte att begränsa igen."
+        },
+        "properties": "Egenskaper",
+        "readOnly": "Den här modellen tillhör katalogen {owner}. Bara dess admins kan ändra den.",
+        "restore": "Återställ",
+        "restoredDone": "{name} är tillbaka i katalogen.",
+        "seats": "Sittplatser",
+        "usage": "{count, plural, =0 {Inga rickshaws använder den} one {# rickshaw använder den} other {# rickshaws använder den}}",
+        "wheelchair": "Rullstolsanpassad"
+      },
+      "empty": "Inga modeller ännu. Beskriv den första, så kan varje rickshaw du lägger till hänvisa till den.",
+      "field": {
+        "edit": "Redigera",
+        "invalid": "Det där ser inte rätt ut.",
+        "saved": "Sparat.",
+        "undo": "Ångra",
+        "undone": "Återställt."
+      },
+      "new": "Ny modell",
+      "photoAlt": "Foto av {name}",
+      "showArchived": "Visa arkiverade",
+      "status": {
+        "saved": "Sparat {when}",
+        "saving": "Sparar"
+      },
+      "title": "Modeller",
+      "trishaws": "Rickshaws",
+      "wheelchairNo": "Nej",
+      "wheelchairYes": "Ja"
+    }
+  },
+  "forbidden": {
+    "description": "Du är inloggad, men den här sidan får du inte öppna.",
+    "returnHome": "Till startsidan",
+    "title": "Ingen nyckel till den här dörren"
+  },
+  "home": {
+    "title": "Hej världen"
+  },
+  "join": {
+    "start": {
+      "title": "Var med i den här avdelningen",
+      "body": "Åk med, boka turer åt någon du tar hand om eller trampa själv. Logga in och välj hur du vill vara med.",
+      "cta": "Kom igång"
+    },
+    "app": {
+      "appStore": "Hämta i App Store",
+      "playStore": "Ladda ned på Google Play",
+      "title": "Åk med appen"
+    },
+    "eyebrow": "Cycling Without Age",
+    "member": {
+      "cta": "Öppna Cycling Without Age",
+      "title": "Du är redan med i den här avdelningen"
+    },
+    "passenger": {
+      "body": "En volontär trampar. Du sitter längst fram, i promenadtakt, utan något mellan dig och gatan.",
+      "cta": "Åk med den här avdelningen",
+      "title": "Följ med på en tur"
+    },
+    "pilot": {
+      "body": "Piloter tar med grannar ut en timme i taget. Be om att få gå med, så hör en avdelningsadmin av sig, oftast inom några dagar.",
+      "cta": "Be om att bli pilot här",
+      "pending": "Din förfrågan ligger hos avdelningen.",
+      "title": "Trampa själv"
+    },
+    "poster": {
+      "madeWith": "Bokning från Coding for Change",
+      "or": "eller gå till",
+      "scan": "Skanna och gå med",
+      "slogan": "Rätten till vind i håret"
+    },
+    "ride": {
+      "cta": "Boka en tur",
+      "body": "Be om en tur åt dig själv eller åt någon du tar hand om. Avdelningen bekräftar tiden."
+    }
+  },
+  "legal": {
+    "documents": {
+      "imprint": "Utgivare",
+      "privacy": "Integritetspolicy",
+      "terms": "Användarvillkor"
+    },
+    "help": "Hjälp & support",
+    "draft": "Det här är ett utkast. Den slutliga texten granskas fortfarande.",
+    "edition": "Version {version} · Senast uppdaterad {date}",
+    "label": "Juridiskt",
+    "loadFailed": "Vi kunde inte läsa in sidan. Kontrollera din anslutning och försök igen.",
+    "retry": "Försök igen"
+  },
+  "location": {
+    "distanceAway": "{distance} bort",
+    "errors": {
+      "alreadyPilot": "Du är redan pilot i en av de avdelningarna.",
+      "generic": "Vi kunde inte spara det. Försök igen.",
+      "maxChapters": "Du kan be om att gå med i högst {count} avdelningar åt gången.",
+      "unknownChapter": "Den avdelningen finns inte längre. Välj en annan."
+    },
+    "home": {
+      "confirm": "Det här är min adress",
+      "duration": "Ungefär {duration} bort med rickshaw",
+      "hint": "Börja skriva och välj sedan din adress i listan.",
+      "joinAnyway": "Gå med i {chapter} ändå",
+      "label": "Din adress",
+      "nearest": "Din närmaste avdelning",
+      "noResults": "Ingen adress matchar det.",
+      "outOfRangeBody": "{chapter} ligger {distance} bort — längre än de {radius} som avdelningen kör. Du kan ändå följa med: ta dig till avdelningen själv eller be någon skjutsa dig dit, så tar en pilot över vid dörren.",
+      "outOfRangeTitle": "Vi når inte fram till dig ännu",
+      "placeholder": "Gata och nummer",
+      "searching": "Söker…"
+    },
+    "locating": "Letar efter avdelningar nära dig…",
+    "mapLabel": "Karta över avdelningar i Cycling Without Age",
+    "mapUnavailable": "Kartan är inte tillgänglig just nu. Listan fungerar fortfarande.",
+    "next": "Nästa",
+    "noResults": "Ingen avdelning matchar det.",
+    "moreHint": "{count, plural, one {# avdelning till} other {# avdelningar till}}: sök på namn eller ort för att hitta dem.",
+    "pending": "Ett ögonblick…",
+    "permissionDenied": "Utan din position kan vi inte sortera efter avstånd — här är alla avdelningar i stället.",
+    "request": "Be om att gå med",
+    "requestCount": "Be om att gå med i {count} avdelningar",
+    "searchLabel": "Sök efter en avdelning",
+    "searchPlaceholder": "Avdelning eller ort",
+    "selectPrompt": "Välj en avdelning för att fortsätta.",
+    "subtitleAll": "Alla avdelningar i bokstavsordning.",
+    "subtitleNearby": "Avdelningarna närmast dig.",
+    "tabs": {
+      "careHome": "Vårdboende",
+      "home": "Min egen adress"
+    },
+    "title": "Var vill du åka?",
+    "titlePassenger": "Var ska vi hämta dig?",
+    "titleCaretaker": "Vilken avdelning ska de åka med?"
+  },
+  "member": {
+    "action": {
+      "passenger": "Boka en tur",
+      "pilot": "Hitta lediga turer"
+    },
+    "calendar": {
+      "dayItems": "{count, plural, one {# aktivitet} other {# aktiviteter}}",
+      "emptyDay": "Inget planerat den här dagen.",
+      "next": "Nästa månad",
+      "nextUp": "Nästa: {date}",
+      "previous": "Föregående månad",
+      "today": "I dag"
+    },
+    "guest": {
+      "greeting": "Välkommen",
+      "hero": "Skapa ditt konto",
+      "heroHint": "För att boka en tur behövs en e-postadress eller ett telefonnummer. Inget mer.",
+      "signIn": "Logga in",
+      "subtitle": "Du tittar runt",
+      "tagline": "Titta runt först — avdelningen du valde finns just här."
+    },
+    "guestLocked": {
+      "calendar": "Dina turer och de evenemang du kan vara med på, dag för dag.",
+      "chat": "Prata med dina piloter och din avdelning.",
+      "cta": "Skapa ditt konto",
+      "rides": "Dina bokade turer och förfrågningar visas här.",
+      "title": "Tillgängligt när du har ett konto"
+    },
+    "home": {
+      "greeting": {
+        "default": "Hej {name}",
+        "morning": "God morgon, {name}",
+        "afternoon": "God eftermiddag, {name}",
+        "evening": "God kväll, {name}",
+        "night": "Fortfarande vaken, {name}?"
+      },
+      "hero": {
+        "bookBody": "{who, select, one {En pilot hämtar {name} vid dörren och trampar. Allt {name} behöver göra är att njuta av vinden i håret.} self {En pilot hämtar dig vid dörren och trampar. Allt du behöver göra är att njuta av vinden i håret.} other {En pilot hämtar alla vid dörren och trampar. Kvar blir bara vinden i håret.}}",
+        "bookTitle": "{who, select, one {Vart ska vi ta {name}?} self {Vart ska vi åka?} other {Vart ska vi åka härnäst?}}",
+        "eyebrow": "{who, select, one {Tur för {name} med {pilot}} self {Din tur med {pilot}} other {Nästa tur med {pilot}}}",
+        "eyebrowNoPilot": "{who, select, one {Nästa tur för {name}} self {Din nästa tur} other {Nästa tur}}",
+        "more": "{count, plural, one {+# tur till} other {+# turer till}}",
+        "when": "{weekday} {date} · {time}"
+      },
+      "passenger": {
+        "chooseChapter": "Välj en avdelning"
+      },
+      "soon": {
+        "date": "{weekday} {date}",
+        "title": "Händer snart"
+      }
+    },
+    "nav": {
+      "calendar": "Kalender",
+      "chat": "Chatt",
+      "home": "Hem",
+      "rides": "Mina turer",
+      "training": "Utbildning",
+      "profile": "Profil"
+    },
+    "navLabel": "Avsnitt",
+    "pages": {
+      "rides": {
+        "pilot": {
+          "body": "Din första tur finns inte på listan ännu. När din avdelning lägger ut lediga turer dyker de som behöver en pilot upp här — välj en, så är rickshawn din hela eftermiddagen."
+        },
+        "title": "Mina turer"
+      }
+    },
+    "perspective": {
+      "chapters": "{count} avdelningar",
+      "label": "Perspektiv",
+      "noChapter": "Ingen avdelning ännu",
+      "switchLabel": "Byt perspektiv"
+    },
+    "rides": {
+      "countdown": {
+        "days": "{count, plural, one {dag} other {dagar}}",
+        "in": "Om",
+        "today": "I dag",
+        "tomorrow": "I morgon"
+      },
+      "map": {
+        "appleMaps": "Apple Kartor",
+        "copied": "Adressen kopierad",
+        "copyAddress": "Kopiera adress",
+        "copyFailed": "Det gick inte att kopiera adressen",
+        "googleMaps": "Google Maps",
+        "open": "Öppna {place} i en kartapp",
+        "title": "Öppna i"
+      },
+      "upcoming": {
+        "requested": "Efterfrågad · väntar på bekräftelse"
+      }
+    },
+    "tabBarLabel": "Huvudmeny",
+    "topBar": {
+      "passenger": {
+        "account": "Ditt konto",
+        "switchHint": "Dubbeltryck för att byta perspektiv"
+      },
+      "pilot": {
+        "account": "Ditt konto",
+        "switchHint": "Dubbeltryck för att byta perspektiv"
+      }
+    },
+    "user": {
+      "passenger": {
+        "account": "Konto",
+        "menuLabel": "Ditt konto"
+      },
+      "pilot": {
+        "account": "Konto",
+        "menuLabel": "Ditt konto"
+      }
+    }
+  },
+  "notFound": {
+    "description": "Sidan du letar efter finns inte.",
+    "returnHome": "Till startsidan",
+    "title": "Sidan hittades inte"
+  },
+  "notifications": {
+    "bell": "Aviseringar",
+    "bellWithCount": "Aviseringar, {count} nya",
+    "categories": {
+      "application": "Ansökan",
+      "fleet": "Rickshaws",
+      "invitation": "Inbjudan",
+      "membership": "Medlemskap",
+      "ride": "Tur",
+      "welcome": "Välkommen",
+      "request": "Turförfrågan"
+    },
+    "empty": {
+      "body": "Så fort något händer — en avdelning svarar, en tur bokas — hamnar det just här.",
+      "title": "Lugnt just nu"
+    },
+    "title": "Aviseringar",
+    "unread": "Olästa"
+  },
+  "offline": {
+    "description": "Den här sidan är inte sparad på enheten ännu. Så fort du är online igen fortsätter vi där du slutade.",
+    "goBack": "Tillbaka",
+    "retry": "Försök igen",
+    "title": "Ingen anslutning just nu"
+  },
+  "passenger": {
+    "browsing": "Du tittar på {chapter}",
+    "noChapter": "Ingen avdelning vald ännu",
+    "rides": {
+      "detail": {
+        "call": "Ring {name}",
+        "cancelled": "Den här turen är inställd",
+        "cancelledHint": "Vi är ledsna att det inte blir av den här gången. Din avdelning hjälper dig gärna att planera nästa.",
+        "completed": "Den här turen har ägt rum. Vi hoppas att du njöt av vinden i håret.",
+        "contact": "Frågor om den här turen? {chapter} hjälper gärna till.",
+        "message": "Skriv till alla på den här turen",
+        "openInMaps": "Öppna i kartor",
+        "pilot": "{count, plural, one {Din pilot} other {Dina piloter}}",
+        "pilotPendingHint": "Din avdelning letar efter rätt pilot för den här turen.",
+        "placeTbd": "Din avdelning meddelar dig var turen börjar.",
+        "riders": "Vilka åker med",
+        "subject": "Vår tur den {date}",
+        "state": {
+          "cancelled": "Inställd",
+          "completed": "Genomförd"
+        },
+        "yourPilot": "Din pilot är {name}",
+        "yourPilots": "Dina piloter",
+        "findingPilot": "Vi letar efter din pilot",
+        "chat": "Chatt",
+        "callShort": "Ring",
+        "day": "Din dag",
+        "pickupAt": "Upphämtning kl. {time}",
+        "arriveAt": "Ankomst: {destination}",
+        "mapOf": "Karta över {place}",
+        "trishaw": "Du åker i {name}",
+        "trishawHint": "En rickshaw från {chapter}",
+        "changeTime": "Ändra tid",
+        "cancelRide": {
+          "label": "Ställ in turen",
+          "title": "Ställa in den här turen?",
+          "body": "Din avdelning får veta direkt och kan erbjuda rickshawn till någon annan.",
+          "confirm": "Ställ in turen",
+          "cancel": "Behåll turen",
+          "done": "Turen är inställd. Din avdelning vet om det."
+        },
+        "help": "Behöver du hjälp?",
+        "returnAt": "Hemresa kl. {time}",
+        "wayThereAt": "Ditresa kl. {time}"
+      },
+      "events": {
+        "bar": {
+          "spotsLeft": "{count, plural, =0 {Fullbokat} one {# plats kvar} other {# platser kvar}}",
+          "open": "Lediga platser",
+          "book": "Boka en plats",
+          "going": "Du är med",
+          "add": "Lägg till någon",
+          "pickTitle": "Vilka följer med?",
+          "cancel": {
+            "label": "Avboka",
+            "aria": "Avboka din bokning",
+            "title": "Avboka din bokning?",
+            "body": "Dina platser går tillbaka till avdelningen så att någon annan kan följa med.",
+            "confirm": "Avboka",
+            "cancel": "Behåll min plats",
+            "done": "Bokningen är avbokad. Avdelningen vet om det."
+          }
+        },
+        "book": {
+          "done": "{count, plural, one {Platsen är bokad} other {# platser bokade}}. Vi ser fram emot att åka med dig!",
+          "hint": "Välj vilka du vill ta med. Avdelningen tar hand om resten.",
+          "pick": "Välj vilka som följer med",
+          "submit": "{count, plural, one {Boka # plats} other {Boka # platser}}",
+          "title": "Boka en plats",
+          "tooMany": "{count, plural, one {Bara # plats kvar, välj en person} other {Bara # platser kvar, välj högst #}}"
+        },
+        "errors": {
+          "rateLimited": "Det blev mycket på en gång. Vänta en stund och försök igen.",
+          "rideClosed": "Det här evenemanget tar inte emot bokningar längre.",
+          "rideFull": "Det här evenemanget hann bli fullt under tiden. Vi beklagar.",
+          "riderBooked": "Den här passageraren är redan bokad på en tur vid den tiden.",
+          "riderNotInChapter": "Den här passageraren åker med en annan avdelning.",
+          "unknownPassenger": "Den passageraren bokar du inte åt.",
+          "unknownRide": "Det här evenemanget är inte tillgängligt längre."
+        },
+        "going": "{count, plural, =0 {Bli först med att boka} one {# passagerare följer med} other {# passagerare följer med}}",
+        "groupChat": "Gruppchatt",
+        "groupChatLabel": "Skriv till alla som ska till det här evenemanget",
+        "guestBook": "Logga in för att boka en plats",
+        "open": "Lediga platser",
+        "seatsLeft": "{count, plural, =0 {Fullbokat} one {# plats kvar} other {# platser kvar}}",
+        "whoComing": "Vilka kommer"
+      },
+      "reasons": {
+        "equipment": "Rickshawn behöver lite omsorg innan den kan ge sig ut igen.",
+        "facility": "Vårdboendet kunde tyvärr inte få ihop den här dagen.",
+        "noRiders": "För få passagerare var bokade, så turen ställdes in.",
+        "other": "Något kom emellan, så turen kan inte bli av.",
+        "rider": "Turen ställdes in från passagerarens sida.",
+        "volunteers": "Vi kunde inte hitta någon pilot till den här turen, och det är vi ledsna för.",
+        "weather": "Vädret är inte på vår sida den här gången, och vi ser hellre att du håller dig varm och torr."
+      },
+      "seat": {
+        "cancel": {
+          "aria": "Avboka platsen för {name}",
+          "body": "Avdelningen kan erbjuda platsen till någon annan.",
+          "cancel": "Behåll platsen",
+          "confirm": "Lämna platsen",
+          "done": "Platsen är lämnad. Avdelningen vet om det.",
+          "label": "Avboka platsen",
+          "title": "Lämna platsen för {name}?"
+        },
+        "errors": {
+          "pleasureLimit": "Den här turen är full igen. Din avdelning hjälper gärna till.",
+          "rateLimited": "Det blev mycket på en gång. Vänta en stund och försök igen.",
+          "rideClosed": "Platsen går inte att ändra längre: turen har börjat eller ställts in.",
+          "rideFull": "Den här turen är full igen. Din avdelning hjälper gärna till.",
+          "riderNotInChapter": "Den här passageraren åker med en annan avdelning.",
+          "unknownPassenger": "Den passageraren bokar du inte åt.",
+          "unknownRide": "Den här turen är inte tillgänglig längre."
+        },
+        "states": {
+          "booked": "Bokad",
+          "cancelled": "Platsen lämnad",
+          "checkedIn": "Incheckad",
+          "completed": "Åkte med",
+          "noShow": "Åkte inte med"
+        }
+      },
+      "write": "Skriv ett mejl",
+      "list": {
+        "requested": "Efterfrågad",
+        "declined": "Inte möjligt",
+        "showPast": "{count, plural, one {Visa # tidigare tur} other {Visa # tidigare turer}}",
+        "hidePast": "Dölj tidigare turer",
+        "emptyTitle": "Inga turer ännu",
+        "emptyBody": "Vart ska vi åka? Be din avdelning om en tur, det tar bara en minut."
+      }
+    },
+    "riderNeeds": {
+      "title": "Behov under turen",
+      "wheelchair": {
+        "label": "Behöver en rullstolscykel",
+        "hint": "Avdelningen planerar in en rickshaw som tar en rullstol."
+      },
+      "note": {
+        "label": "Anteckning till piloterna",
+        "hint": "Allt som underlättar under turen.",
+        "placeholder": "Hör dåligt, älskar rutten längs hamnen …"
+      }
+    },
+    "request": {
+      "title": "Boka en tur",
+      "back": "Tillbaka",
+      "next": "Fortsätt",
+      "send": "Skicka förfrågan",
+      "sending": "Skickar…",
+      "sent": "Förfrågan skickad till {chapter}",
+      "join": {
+        "title": "Gå med i {chapter} först",
+        "body": "Turförfrågningar går till de avdelningar du är med i. Gå med som passagerare, så kan du be om din första tur direkt efteråt."
+      },
+      "notMember": {
+        "title": "Du kan inte boka just nu",
+        "body": "{count, plural, one {{names} åker med en avdelning som du inte längre är medlem i, så du kan inte be om turer åt personen just nu. Be avdelningen att lämna över personen till någon annan, eller gå med igen.} other {{names} åker med en avdelning som du inte längre är medlem i, så du kan inte be om turer åt dem just nu. Be avdelningen att lämna över dem till någon annan, eller gå med igen.}}",
+        "cta": "Till startsidan"
+      },
+      "empty": {
+        "title": "Vem vill du boka åt?",
+        "body": "Lägg till den som ska åka — dig själv eller någon du tar hand om — och kom sedan tillbaka och be om en tur.",
+        "cta": "Lägg till en passagerare"
+      },
+      "steps": {
+        "who": {
+          "title": "Vem ska åka?",
+          "body": "{count, plural, one {En passagerare får plats i en rickshaw.} other {Upp till # passagerare får plats i en rickshaw.}}"
+        },
+        "where": {
+          "title": "Vart ska turen gå?",
+          "body": "En tur ut i friska luften, eller en resa till ett särskilt ställe."
+        },
+        "when": {
+          "title": "När passar det dig?",
+          "body": "Välj en dag och ett tidsfönster. {chapter} bekräftar den exakta tiden."
+        },
+        "note": {
+          "title": "Något mer?",
+          "body": "En rollator som ska med, en dörrklocka som krånglar — allt som hjälper {chapter} att planera."
+        },
+        "review": {
+          "title": "Redo att skicka?",
+          "body": "Kontrollera uppgifterna. Inget är bokat förrän {chapter} bekräftar.",
+          "bodyAuto": "Kontrollera uppgifterna. Om en rickshaw är ledig då bokas turen direkt."
+        }
+      },
+      "who": {
+        "stranded": "Du kan inte be om turer för {names} just nu: du är inte längre medlem i deras avdelning."
+      },
+      "models": {
+        "pleasure": "En tur ut",
+        "functional": "Ta sig någonstans"
+      },
+      "where": {
+        "kind": "Vilken sorts tur?",
+        "pleasureBody": "En runda i promenadtakt med vinden i håret, tillbaka dit du startade.",
+        "functionalBody": "Till läkaren, ett kafé eller en vän — och hem igen om du vill.",
+        "from": "Startar vid",
+        "pickup": "Hämtas vid",
+        "to": "Ska till",
+        "home": "Hemma",
+        "careHome": "Från {name}",
+        "change": "Ändra",
+        "elsewhere": "Någon annanstans",
+        "elsewhereBody": "Sök efter en adress",
+        "searchLabel": "Adress",
+        "searchHint": "Gata, plats eller byggnad",
+        "searchFailed": "Den adressen gick inte att hitta. Prova en annan.",
+        "previous": "Varit där förut",
+        "roundTrip": "Och tillbaka igen",
+        "roundTripHint": "Avdelningen kör hem alla efter besöket.",
+        "routeMap": "Vägen från {from} till {to} på en karta",
+        "routeSummary": "{distance} · ungefär {duration} med rickshaw",
+        "mapUnavailable": "Kartan är inte tillgänglig just nu."
+      },
+      "when": {
+        "parts": {
+          "morning": "Förmiddag",
+          "afternoon": "Eftermiddag",
+          "evening": "Kväll"
+        },
+        "windows": "Tider den {date}",
+        "confirm": "Det här är tidsfönster, inte bokade tider — avdelningen bekräftar den exakta tiden.",
+        "pickDay": "Välj en dag för att se tiderna.",
+        "dayLabel": "Dag",
+        "closedDate": "{chapter} kör inte den {date} — välj en annan dag.",
+        "closedWeekday": "{chapter} kör inte på {weekday, select, 1 {måndagar} 2 {tisdagar} 3 {onsdagar} 4 {torsdagar} 5 {fredagar} 6 {lördagar} other {söndagar}} — välj en annan dag.",
+        "noTimesLeft": "Det finns inga tider kvar den {date} — välj en annan dag.",
+        "outsideRange": "Förfrågningar är öppna från {first} till {last} — välj en dag däremellan.",
+        "none": "Inga dagar är öppna för förfrågningar just nu. Fråga avdelningen direkt."
+      },
+      "note": {
+        "label": "Meddelande till avdelningen (valfritt)",
+        "placeholder": "En rollator ska med, dörrklockan krånglar, …"
+      },
+      "review": {
+        "riders": "Passagerare",
+        "ride": "Tur",
+        "when": "När",
+        "note": "Meddelande",
+        "noNote": "Inget meddelande",
+        "change": "Ändra",
+        "waiting": "Inget är bokat än. {chapter} tittar på din förfrågan och bekräftar den exakta tiden — du får besked oavsett.",
+        "waitingAuto": "Om en rickshaw är ledig den tiden bokar {chapter} turen direkt och du får en bekräftelse. Annars tittar {chapter} på din förfrågan och hör av sig."
+      },
+      "page": {
+        "title": "Turförfrågan",
+        "asked": "Skickad den {date}",
+        "statuses": {
+          "pending": "Väntar på {chapter}",
+          "scheduled": "Bokad",
+          "declined": "Inte den här gången",
+          "withdrawn": "Återkallad",
+          "lapsed": "Inget svar i tid",
+          "closed": "Stängd"
+        },
+        "bodies": {
+          "pending": "{chapter} har din förfrågan och bekräftar den exakta tiden. Du får ett meddelande.",
+          "scheduled": "{chapter} har bokat turen. Du hittar den bland dina turer.",
+          "scheduledGone": "{chapter} bokade en tur för den här förfrågan, men den har sedan ställts in. Fråga avdelningen om en annan dag.",
+          "declined": "{chapter} kan tyvärr inte ordna den här turen. Du får gärna be om en annan dag.",
+          "withdrawn": "Du har återkallat den här förfrågan.",
+          "lapsed": "{chapter} hann inte svara på din förfrågan före den tid du bad om. Du får gärna fråga igen.",
+          "closed": "Den här förfrågan stängdes eftersom en passagerare den gällde inte längre finns på din lista. Du får gärna fråga igen."
+        },
+        "decisionNote": "Ett meddelande från {chapter}",
+        "riders": "Passagerare",
+        "ride": "Tur",
+        "when": "Önskad tid",
+        "note": "Ditt meddelande",
+        "seeRide": "Visa turen",
+        "change": "Ändra förfrågan",
+        "askAgain": "Be om en annan tur",
+        "pickupBetween": "Upphämtning mellan {from} och {to}",
+        "wayBack": "Hemresa",
+        "wayBackHint": "{chapter} bestämmer tiden när turen bekräftas.",
+        "cancel": {
+          "label": "Återkalla förfrågan",
+          "title": "Återkalla den här förfrågan?",
+          "body": "Avdelningen slutar planera den. Du kan alltid fråga igen.",
+          "confirm": "Återkalla förfrågan",
+          "cancel": "Behåll den",
+          "done": "Förfrågan återkallad"
+        }
+      },
+      "errors": {
+        "beyondHorizon": "Så långt fram tar avdelningen inte emot förfrågningar. Välj en tidigare dag.",
+        "closedDate": "Avdelningen har stängt den dagen. Välj en annan.",
+        "leadTime": "Det är för kort varsel för att avdelningen ska hinna planera. Välj en senare tid.",
+        "outsideHours": "Avdelningen kör inte då. Välj en av tiderna som visas.",
+        "notChapterMember": "Du är inte längre medlem i den här avdelningen.",
+        "riderNotInChapter": "De här passagerarna åker med olika avdelningar. Skicka en förfrågan för var och en.",
+        "tooManyRiders": "Det är fler passagerare än vad som får plats i en rickshaw.",
+        "unknownChapter": "Den avdelningen är inte tillgänglig.",
+        "unknownPassenger": "En av passagerarna finns inte längre på din lista. Ladda om och försök igen.",
+        "unknownRequest": "Den här förfrågan finns inte längre.",
+        "requestNotPending": "Avdelningen har redan tagit ställning till den här förfrågan.",
+        "rateLimited": "Det var många förfrågningar i rad. Vänta lite och försök igen.",
+        "alreadyRequested": "Det finns redan en förfrågan som väntar för den här passageraren vid den tiden. Vänta på avdelningens svar, eller återkalla den förfrågan först.",
+        "riderBooked": "Den här passageraren är redan bokad på en tur vid den tiden.",
+        "tooManyRequests": "Du har redan flera förfrågningar som väntar. När avdelningen har svarat på dem kan du fråga igen."
+      },
+      "booked": "Bokad hos {chapter}",
+      "noDays": {
+        "title": "Inga dagar öppna för förfrågningar",
+        "body": "{chapter} tar inte emot turförfrågningar för de kommande veckorna just nu. Skriv till dem, så hittar de en lösning.",
+        "subject": "En tur med Cycling Without Age"
+      },
+      "reschedule": {
+        "eyebrow": "Du ändrar din tur den {date}",
+        "done": "Din nya tid ligger hos {chapter}. Den gamla turen är inställd.",
+        "doneKept": "Din nya tid ligger hos {chapter}. Ställ in den gamla turen på dess sida.",
+        "errors": {
+          "rideClosed": "Den här turen går inte längre att ändra.",
+          "unknownRide": "Den här turen är inte längre tillgänglig."
+        }
+      },
+      "change": {
+        "eyebrow": "Du ändrar din förfrågan för {date}",
+        "done": "Din ändrade förfrågan ligger hos {chapter}. Den gamla är återkallad.",
+        "doneKept": "Din ändrade förfrågan ligger hos {chapter}, men den gamla är fortfarande öppen. Återkalla den på dess sida.",
+        "errors": {
+          "requestNotPending": "Den här förfrågan går inte längre att ändra."
+        }
+      }
+    }
+  },
+  "passkey": {
+    "admin": {
+      "body": "Din enhet blir din nyckel till översikten — ett fingeravtryck, ett ansikte, en PIN-kod. Skapa en för att öppna den.",
+      "failed": "Det fungerade inte — försök igen. Du kan också skapa din passkey i en webbläsare.",
+      "title": "Administratörer loggar in med en passkey"
+    },
+    "body": "Din enhet känner igen dig — inget lösenord att hålla reda på.",
+    "create": "Skapa passkey",
+    "failed": "Det fungerade inte. Du kan lägga till en passkey senare under Konto.",
+    "nameLabel": "Ge din passkey ett namn (valfritt)",
+    "namePlaceholder": "Jobbdator",
+    "skip": "Inte nu",
+    "title": "Skapa din passkey"
+  },
+  "pilot": {
+    "home": {
+      "celebration": {
+        "body": "{chapter} hälsar dig välkommen. Titta på utbildningsfilmerna och träffa sedan en kapten för din första tur.",
+        "bodyInPerson": "{chapter} hälsar dig välkommen. Träffa en kapten för din första tur.",
+        "dismiss": "Uppfattat",
+        "title": "Du är med."
+      },
+      "today": {
+        "upcoming": "I dag · {time}",
+        "now": "På tur nu · till {time}",
+        "ended": "Avslutades {when}",
+        "riders": "{count, plural, =0 {Inga passagerare bokade än} one {# passagerare} other {# passagerare}}",
+        "navigate": "Navigera",
+        "finish": "Avsluta turen",
+        "details": "Öppna turen"
+      },
+      "next": {
+        "eyebrow": "Din nästa tur"
+      },
+      "open": {
+        "title": "Turer som behöver en pilot",
+        "seeAll": "Visa alla",
+        "empty": "Ingen tur behöver en pilot just nu. Vi hör av oss så fort någon gör det."
+      }
+    },
+    "rides": {
+      "detail": {
+        "about": "Om den här turen",
+        "call": "Ring {name}",
+        "cantMake": {
+          "body": "Hoppa av medan det fortfarande finns tid, så att din avdelning kan hitta någon annan.",
+          "subject": "Kan inte köra turen den {date}",
+          "title": "Kan du inte?",
+          "write": "Skriv till {chapter}"
+        },
+        "cancelled": "Den här turen är inställd.",
+        "cancelledBody": "Den står kvar på din lista så att du vet att den inte blir av.",
+        "chat": "Turchatt",
+        "chatHint": "Alla som är med på turen, och din avdelning.",
+        "completed": "Den här turen har genomförts. Tack för att du körde den.",
+        "crew": "Med dig på turen",
+        "day": "Din tur",
+        "noPlace": "Ingen plats bestämd än.",
+        "noRiders": "Ingen är bokad än.",
+        "note": "Meddelande till piloterna",
+        "noTrishaws": "Ingen rickshaw reserverad än.",
+        "pickup": {
+          "hint": "Var rickshawn står och hur du kommer in.",
+          "title": "Hämta rickshawn"
+        },
+        "riders": "Passagerare",
+        "solo": "Bara du den här gången.",
+        "trishaws": "Rickshaws",
+        "via": "via {name}",
+        "withdraw": {
+          "body": "Din avdelning får besked och kan leta efter någon annan.",
+          "bodyBoth": "Du hoppar av båda sträckorna på tur- och returresan, så långt det fortfarande finns tid. Din avdelning får besked och kan leta efter någon annan.",
+          "cancel": "Jag stannar kvar",
+          "confirm": "Hoppa av",
+          "done": "Du har hoppat av. Din avdelning vet om det.",
+          "label": "Hoppa av den här turen",
+          "title": "Hoppa av den här turen?"
+        },
+        "withdrawClosed": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar hoppar du av per telefon: ring {chapter}."
+      },
+      "errors": {
+        "notAssigned": "Du är inte längre med på den här turen.",
+        "notPilot": "Bara piloter i den här avdelningen kan anmäla sig.",
+        "pilotBooked": "Du är redan med på en annan tur vid den tiden.",
+        "pilotNotReady": "Gör klart din utbildning först, sedan kan du anmäla dig.",
+        "rateLimited": "Det var mycket på en gång. Vänta en stund och försök igen.",
+        "rideClosed": "Den här turen är inte längre öppen.",
+        "rideFullyStaffed": "Någon hann före: turen har alla sina piloter nu.",
+        "selfSignUpOff": "Din avdelning fördelar sina piloter själv. Hör av dig till dem.",
+        "tooLateToWithdraw": "Det är för nära turen för att hoppa av här. Ring din avdelning.",
+        "unknownRide": "Den här turen finns inte längre."
+      },
+      "open": {
+        "hint": "De här turerna behöver fortfarande en pilot. Ta dem som passar dig.",
+        "needsMore": "{count, plural, one {Behöver # pilot till} other {Behöver # piloter till}}",
+        "riders": "{count, plural, =0 {Inga passagerare bokade än} one {# passagerare} other {# passagerare}}",
+        "title": "Öppna turer i {chapter}",
+        "titleAny": "Öppna turer",
+        "goneTitle": "Här behövs ingen pilot längre",
+        "goneBody": "Någon annan kan ha tagit den, eller så har turen flyttats eller ställts in. Din avdelnings andra öppna turer finns under Mina turer.",
+        "goneCta": "Visa öppna turer",
+        "staffed": "Det här evenemanget har redan alla piloter det behöver. Du kan ändå titta på vad som är planerat."
+      },
+      "signUp": {
+        "alsoWayBack": "Del av en tur- och returresa: du kör även hemresan, {time}, om den fortfarande behöver en pilot.",
+        "alsoWayThere": "Del av en tur- och returresa: du kör även ditresan, {time}, om den fortfarande behöver en pilot.",
+        "cta": "Anmäl dig till turen",
+        "done": "Du är med på turen. Tack!",
+        "intro": "{chapter} söker en pilot. När du har anmält dig ser du vilka du åker med, hur du når dem och en chatt med alla på turen.",
+        "to": "till {destination}",
+        "late": "Turen är om mindre än {hours, plural, one {# timme} other {# timmar}}, så när du väl har anmält dig hoppar du av genom att ringa {chapter}.",
+        "notReady": "Du har inte gjort klart den utbildning du behöver för att köra med {chapter} än. När du är klar kan du anmäla dig här.",
+        "notReadyCta": "Fortsätt utbildningen"
+      },
+      "upcomingEmpty": "Inget på gång just nu. När din avdelning sätter upp dig på en tur hamnar den här.",
+      "list": {
+        "showPast": "{count, plural, one {Visa # tidigare tur} other {Visa # tidigare turer}}",
+        "hidePast": "Dölj tidigare turer",
+        "emptyTitle": "Inga turer än"
+      }
+    },
+    "status": {
+      "appliedOn": "Skickad den {date}",
+      "applyElsewhere": "Hitta en annan avdelning",
+      "note": "Deras meddelande",
+      "pendingHint": "Avdelningar brukar svara inom några dagar. Du behöver inte göra något.",
+      "pendingTitle": "Din ansökan ligger hos {chapter}",
+      "rejectedBody": "Sådant händer — rickshaws, kaptener och utbildningsdatum måste alla gå ihop. En annan avdelning i närheten kan mycket väl ha plats.",
+      "rejectedTitle": "{chapter} sa nej den här gången",
+      "reviewers": "Läses av",
+      "reviewersNone": "Avdelningen har inte utsett någon admin än. Vi påminner dem.",
+      "steps": {
+        "1": "Ansökt",
+        "2": "Granskas",
+        "3": "Välkommen"
+      }
+    },
+    "training": {
+      "title": "Utbildning",
+      "intro": "Några korta filmer, sedan ett quiz. Pausa när du vill, vi kommer ihåg var du var på alla enheter.",
+      "ring": {
+        "label": "{percent} % av din utbildning klar",
+        "done": "Klar"
+      },
+      "sections": {
+        "courses": "Kurser",
+        "required": "Obligatoriskt",
+        "inPerson": "På plats",
+        "optional": "Valfritt"
+      },
+      "readiness": {
+        "title": "Gör klart din utbildning för att köra",
+        "steps": "{done} av {total} steg klara",
+        "readyTitle": "Du är redo att köra",
+        "readyBody": "Alla kurser är klara och din avdelning har bekräftat din utbildning på plats. Vi ses på vägen.",
+        "applicant": "Din ansökan granskas fortfarande, och du kan redan börja med utbildningen.",
+        "next": "Härnäst: {title}",
+        "nextInPerson": "Härnäst: din utbildning på plats",
+        "chapterReady": "Redo att köra",
+        "chapterNotReady": "Inte redo än"
+      },
+      "inPerson": {
+        "title": "Utbildning på plats",
+        "confirmed": "Bekräftad av din avdelning · {date}",
+        "waiting": "Väntar på bekräftelse från din avdelning",
+        "hint": "Din avdelning visar dig rickshawn och åker med dig på en runda. När du har varit där bekräftar de det här."
+      },
+      "emptyTitle": "Ingen kurs här än",
+      "empty": "Din avdelning har inte publicerat någon kurs än. Så fort det händer dyker den upp just här.",
+      "card": {
+        "lessons": "{count, plural, one {# lektion} other {# lektioner}}",
+        "progress": "{done} av {total} steg",
+        "passed": "Godkänd",
+        "notStarted": "Inte påbörjad",
+        "quizReady": "Quizet är upplåst",
+        "exempt": "Undantagen",
+        "exemptHint": "Behövs inte för dig"
+      },
+      "course": {
+        "start": "Starta kursen",
+        "resume": "Fortsätt",
+        "takeQuiz": "Gör quizet",
+        "watchAgain": "Titta igen",
+        "outline": "Lektioner",
+        "quiz": "Slutquiz",
+        "quizHint": "{count, plural, one {# fråga} other {# frågor}} · alla svar måste vara rätt",
+        "quizLocked": "Låses upp när allt före är klart",
+        "passedOn": "Godkänd den {date}",
+        "done": "Klar",
+        "upNext": "Härnäst",
+        "reading": "Läsning",
+        "lessonNumber": "Lektion {index}",
+        "lockedHint": "Klara quizet före först"
+      },
+      "lesson": {
+        "of": "Steg {index} av {total}",
+        "next": "Nästa lektion",
+        "toQuiz": "Gå till quizet",
+        "keepWatching": "Titta vidare för att fortsätta",
+        "markRead": "Jag har läst det här",
+        "outline": "Lektioner",
+        "resume": "Fortsätt från {time}",
+        "startOver": "Börja om",
+        "completed": "Lektionen klar",
+        "attachment": "Utdelat material (PDF)",
+        "attachmentHint": "Öppnas i en ny flik",
+        "previous": "Föregående lektion",
+        "nextHint": "Tryck N för nästa lektion",
+        "lockedTitle": "Klara quizet först",
+        "lockedBody": "Den här delen öppnas när du har klarat quizet före den.",
+        "finish": "Avsluta kursen"
+      },
+      "quiz": {
+        "title": "Slutquiz",
+        "introTitle": "Redo för quizet?",
+        "introBody": "{count, plural, one {# fråga} other {# frågor}}. Alla svar måste vara rätt, och du kan försöka hur många gånger du vill.",
+        "start": "Starta quizet",
+        "lockedTitle": "Gör klart lektionerna först",
+        "lockedBody": "Quizet öppnas när allt före det är klart.",
+        "toLesson": "Gå till nästa lektion",
+        "questionOf": "Fråga {index} av {total}",
+        "pickOne": "Välj ett svar",
+        "pickAll": "Välj alla som stämmer",
+        "keys": "Tips: tryck 1–{max} för att välja",
+        "next": "Nästa",
+        "back": "Tillbaka",
+        "review": "Granska svaren",
+        "reviewTitle": "Kolla dina svar",
+        "reviewBody": "Tryck på en fråga för att ändra den.",
+        "unanswered": "Inte besvarad än",
+        "submit": "Skicka in svaren",
+        "checking": "Vi kollar dina svar…",
+        "score": "{correct} av {total}",
+        "passTitle": "Du klarade det!",
+        "passBody": "Alla svar var rätt. Härnäst: den praktiska utbildningen med din avdelning.",
+        "passNext": "Tillbaka till utbildningen",
+        "failTitle": "Nästan där",
+        "failBody": "{correct} av {total} rätt. Titta på de här en gång till:",
+        "yourAnswer": "Ditt svar",
+        "rightAnswer": "Rätt svar",
+        "noAnswer": "Inget svar",
+        "tryAgain": "Försök igen",
+        "alreadyPassed": "Du klarade det här quizet {date}. Du kan göra det igen när du vill.",
+        "error": "Vi kunde inte kolla dina svar. Kontrollera din anslutning och försök igen.",
+        "preview": "Förhandsvisning",
+        "previewBody": "Så här ser piloterna quizet. Inget du svarar här sparas.",
+        "progress": "Framsteg i quizet",
+        "exit": "Lämna quizet",
+        "outOf": "av {total}",
+        "checkpointBody": "Alla svar var rätt. Vidare till nästa del.",
+        "continue": "Fortsätt"
+      }
+    }
+  },
+  "profile": {
+    "birthDate": "Födelsedag",
+    "body": "Din avdelning behöver det här för att planera en tur. Inget mer, just nu.",
+    "errors": {
+      "birthDate": "Födelsedagen ser inte rätt ut. Kontrollera året.",
+      "generic": "Vi kunde inte spara det. Försök igen.",
+      "incomplete": "Fyll i alla fält för att fortsätta."
+    },
+    "firstName": "Förnamn",
+    "gender": "Kön",
+    "genders": {
+      "female": "Kvinna",
+      "male": "Man",
+      "other": "Annat"
+    },
+    "lastName": "Efternamn",
+    "title": "Lite om dig",
+    "titlePilot": "Lite om dig"
+  },
+  "riders": {
+    "title": "Vem ska åka?",
+    "body": "Lägg till alla du bokar turer åt. Du kan fylla i deras profiler senare.",
+    "you": "Om dig",
+    "rider": "Person {number}",
+    "remove": "Ta bort",
+    "add": "Lägg till en person till",
+    "pickup": {
+      "label": "Var ska vi hämta dem?",
+      "careHome": "Vårdboende",
+      "home": "Egen adress",
+      "change": "Ändra"
+    },
+    "address": {
+      "label": "Adress",
+      "placeholder": "Gata och nummer",
+      "hint": "Börja skriva och välj sedan adressen i listan.",
+      "searching": "Söker…",
+      "noResults": "Ingen adress matchar."
+    },
+    "submit": "{count, plural, one {Fortsätt med 1 person} other {Fortsätt med # personer}}",
+    "added": "{name} har lagts till.",
+    "errors": {
+      "birthDate": "Födelsedagen ser inte rätt ut. Kontrollera året.",
+      "generic": "Vi kunde inte spara det. Försök igen.",
+      "incomplete": "Fyll i alla fält för att fortsätta.",
+      "passengerChapterMismatch": "Alla du bokar åt åker med samma avdelning.",
+      "tooManyRiders": "Du kan ta hand om upp till 10 personer.",
+      "notChapterMember": "Gå först med i en avdelning som passagerare."
+    },
+    "relationship": {
+      "label": "Din relation till personen",
+      "options": {
+        "carer": "Stödperson",
+        "child": "Son eller dotter",
+        "friend": "Vän",
+        "other": "Annat",
+        "partner": "Partner",
+        "relative": "Annan anhörig"
+      }
+    },
+    "drawerBody": "De åker med samma avdelning som du. Du kan fylla i profilen efteråt.",
+    "save": "Lägg till person",
+    "edit": "Redigera",
+    "done": "Klar",
+    "addFirst": "Lägg till en person som ska åka",
+    "bornOn": "Född {date}"
+  },
+  "rides": {
+    "cancel": {
+      "body": "Den står kvar i kalendern, överstruken, och dess rickshaws är lediga för andra turer igen.",
+      "done": "Turen är inställd.",
+      "doneBoth": "Båda sträckorna är inställda.",
+      "keep": "Behåll turen",
+      "note": "Anteckning",
+      "notePlaceholder": "Vad hände – t.ex. kraftigt regn i prognosen",
+      "reason": "Varför ställs den in?",
+      "returnLeg": "Ställ även in vägen tillbaka",
+      "returnLegHint": "Vägen tillbaka börjar {when}.",
+      "submit": "Ställ in turen",
+      "title": "Ställa in den här turen?",
+      "unchanged": "Turen var redan inställd. Inget ändrades."
+    },
+    "delete": {
+      "blockedWayBack": "Vägen tillbaka {when} blir fortfarande av. Ställ in den först för att radera den här turen.",
+      "blockedWayThere": "Vägen dit {when} blir fortfarande av. Ställ in den först för att radera den här turen.",
+      "body": "Den försvinner från kalendern och från alla rapporter. Passagerare, piloter och rickshaws finns kvar.",
+      "cancel": "Avbryt",
+      "done": "Turen {name} har raderats.",
+      "label": "Skriv {word} för att bekräfta",
+      "submit": "Radera turen",
+      "title": "Radera turen {name} för gott?",
+      "wayBack": "vägen tillbaka {when}, också inställd",
+      "wayThere": "vägen dit {when}, också inställd",
+      "word": "DELETE"
+    },
+    "detail": {
+      "addPilot": "Sätt in en pilot",
+      "addPilotEmpty": "Ingen annan pilot i den här avdelningen.",
+      "addRider": "Boka en passagerare",
+      "addRiderEmpty": "Inga fler passagerare i avdelningen att boka.",
+      "addRiderFirst": "Lägg till en passagerare",
+      "addRiderHere": "Lägg till passagerare här",
+      "addTrishaw": "Lägg till rickshaw",
+      "addTrishawEmpty": "Ingen ledig rickshaw den här tiden",
+      "added": "{name} är med på turen.",
+      "announce": {
+        "hint": "Avdelningens passagerare ser den på sin startsida och bokar själva en plats tills den är full.",
+        "label": "Visa för avdelningens passagerare",
+        "title": "Passagerare kan boka"
+      },
+      "back": "Alla turer",
+      "cancelledBy": "Inställd av {name}",
+      "capacityPlaceholder": "Ingen gräns",
+      "changePlace": "Byt plats",
+      "description": "Beskrivning",
+      "descriptionPlaceholder": "Berätta om turen – rutten, stoppen, vem den är till för.",
+      "destination": "Mål",
+      "dragRider": "Dra för att flytta {name}",
+      "duration": "Längd",
+      "emptyPilots": "Ingen pilot på turen än.",
+      "emptyRiders": "Inga passagerare än",
+      "eta": "~{duration} med rickshaw · {distance}",
+      "history": "Historik",
+      "historyEmpty": "Inget har hänt med den här turen än.",
+      "makeEvent": {
+        "heading": "Gör den till en evenemangstur",
+        "hint": "En evenemangstur behöver en titel och hur många passagerare som kan följa med.",
+        "title": "Titel",
+        "capacity": "Platser för passagerare",
+        "confirm": "Gör till evenemangstur",
+        "saving": "Sparar…",
+        "cancel": "Avbryt"
+      },
+      "makeFunctional": {
+        "heading": "Gör den till en nyttotur",
+        "hint": "En nyttotur går någonstans. Välj vart.",
+        "cancel": "Avbryt"
+      },
+      "model": "Turtyp",
+      "modelLocked": "Ena sträckan av en tur och retur, så den förblir en nyttotur.",
+      "movedWithReturn": "Turen flyttades, vägen tillbaka också.",
+      "noLongerPilot": "Inte längre pilot",
+      "noPlace": "Ingen plats än",
+      "noRiders": "Ingen är bokad än.",
+      "noTrishaws": "Ingen rickshaw än.",
+      "notReady": "Inte redo",
+      "noteForPilots": "Meddelande till piloterna",
+      "noteForPilotsHint": "Piloterna läser det här innan de ger sig av.",
+      "notePlaceholder": "Allt piloterna bör veta – t.ex. ring på vid sidodörren",
+      "onePilot": "En nöjestur har en pilot.",
+      "oneTrishaw": "En nöjestur tar en rickshaw.",
+      "photos": "Foton",
+      "pickup": "Upphämtning",
+      "pilotsCount": "{required, plural, one {{assigned} av # pilot} other {{assigned} av # piloter}}",
+      "pilotsNeeded": "Piloter som behövs",
+      "place": {
+        "hint": "Välj ett resultat för att flytta turen dit."
+      },
+      "placesTaken": "{count} av {max} platser tagna",
+      "properties": "Egenskaper",
+      "readOnlyCancelled": "Inställda turer behåller sin tid i kalendern. Bara historiken tar fortfarande emot kommentarer.",
+      "reason": "Orsak",
+      "remove": "Ta bort {name} från turen",
+      "removed": "{name} är inte längre med på turen.",
+      "riderAdded": "{name} är bokad.",
+      "riders": "Passagerare",
+      "ridersCount": "{count, plural, =0 {Ingen bokad än} one {# passagerare, i den här ordningen} other {# passagerare, i den här ordningen}}",
+      "setPlace": "Välj en plats",
+      "start": "Start",
+      "status": "Status",
+      "title": "{model} · {date}",
+      "trishawCount": "{count, plural, one {# rickshaw} other {# rickshaws}}",
+      "trishaws": "Rickshaws",
+      "unchanged": "Redan gjort, inget ändrades.",
+      "unstaffed": "Obemannad",
+      "wayBack": "Vägen tillbaka",
+      "wayThere": "Vägen dit",
+      "where": "Var",
+      "zoneHint": "Tider i {zone}"
+    },
+    "errors": {
+      "capacityBelowRoster": "Fler passagerare än så är redan bokade. Ta bort några först.",
+      "capacityRequired": "Ange hur många passagerare som kan följa med.",
+      "destinationRequired": "Välj vart turen går.",
+      "eventsOnly": "Bara en evenemangstur kan visas för passagerare.",
+      "invalidFile": "Det fotot kan inte användas här. Ladda upp det igen.",
+      "legsOverlap": "Vägen dit skulle krocka med vägen tillbaka. Flytta den andra sträckan först.",
+      "notPilot": "Bara en pilot i den här avdelningen kan sättas in på turen.",
+      "otherLegScheduled": "Den andra halvan av den här tur och retur-resan blir fortfarande av. Ställ in den först, eller behåll den här turen.",
+      "partOfRoundTrip": "Turen är ena sträckan av en tur och retur, så den förblir en nyttotur.",
+      "photosEventOnly": "Bara evenemangsturer har foton.",
+      "pilotBooked": "Piloten är redan på en tur vid den tiden.",
+      "pilotsFull": "Turen har alla piloter den behöver.",
+      "pleasureLimit": "En nöjestur tar högst 2 passagerare, 1 rickshaw och 1 pilot.",
+      "rateLimited": "För många förfrågningar. Vänta en stund och försök igen.",
+      "rideClosed": "Turen blir inte längre av, så den kan inte ändras.",
+      "rideFull": "Turen är full.",
+      "rideNotCancelled": "Ställ in turen innan du raderar den.",
+      "riderBooked": "Passageraren är redan på en tur vid den tiden.",
+      "riderNotInChapter": "Passageraren tillhör en annan avdelning.",
+      "rosterChanged": "Någon annan ändrade passagerarna under tiden. Ladda om och försök igen.",
+      "titleRequired": "Ge evenemangsturen en titel.",
+      "tooManyPilots": "Fler piloter än så är redan på turen. Ta bort några först.",
+      "unknownChapter": "Den avdelningen är inte tillgänglig.",
+      "unknownPassenger": "Den passageraren finns inte längre.",
+      "unknownRide": "Turen finns inte längre.",
+      "unknownTrishaw": "Den rickshawn finns inte längre.",
+      "uploadRejected": "Filen godkändes inte. Använd JPEG, PNG eller WebP på högst 10 MB.",
+      "pilotNotReady": "Piloten har inte slutfört sin utbildning än."
+    },
+    "history": {
+      "bookingClosed": "{who, select, you {Du} other {{actor}}} stängde bokningen för passagerare",
+      "bookingOpened": "{who, select, you {Du} other {{actor}}} öppnade bokningen för passagerare",
+      "cancelled": "{who, select, you {Du} other {{actor}}} ställde in turen",
+      "checkInUndone": "{who, select, you {Du} other {{actor}}} ångrade incheckningen av {name}",
+      "checkedIn": "{who, select, you {Du} other {{actor}}} checkade in {name}",
+      "completed": "{who, select, you {Du} other {{actor}}} avslutade turen",
+      "completedTally": "{riders, plural, one {# passagerare} other {# passagerare}} åkte med, {noShows, plural, =0 {ingen uteblev} one {# uteblev} other {# uteblev}}",
+      "composer": {
+        "added": "Kommentaren har lagts till.",
+        "label": "Kommentar",
+        "placeholder": "Lägg till en kommentar i historiken – t.ex. passageraren bad om en filt",
+        "submit": "Kommentera"
+      },
+      "debriefed": "{who, select, you {Du} other {{actor}}} skrev en uppföljning",
+      "edited": "{who, select, you {Du} other {{actor}}} ändrade {fields}",
+      "fields": {
+        "announced": "om passagerare kan boka",
+        "capacity": "kapaciteten",
+        "destination": "målet",
+        "location": "upphämtningen",
+        "model": "turtypen",
+        "note": "meddelandet till piloterna",
+        "photos": "fotona",
+        "requiredPilots": "antalet piloter som behövs",
+        "title": "titeln"
+      },
+      "formerMember": "en tidigare medlem",
+      "formerRider": "en tidigare passagerare",
+      "note": "{who, select, you {Du} other {{actor}}} kommenterade",
+      "pilotAssigned": "{who, select, you {Du} other {{actor}}} satte in {name} som pilot",
+      "pilotNoShow": "{who, select, you {Du} other {{actor}}} markerade {name} som utebliven",
+      "pilotShowed": "{who, select, you {Du} other {{actor}}} markerade att {name} körde",
+      "pilotSignedUp": "{name} anmälde sig som pilot",
+      "pilotSteppedBack": "{name} drog sig ur som pilot",
+      "pilotUnassigned": "{who, select, you {Du} other {{actor}}} tog bort {name} som pilot",
+      "reopened": "{who, select, you {Du} other {{actor}}} öppnade turen igen",
+      "rescheduled": "{who, select, you {Du} other {{actor}}} flyttade turen",
+      "rescheduledWithLeg": "{who, select, you {Du} other {{actor}}} flyttade turen tillsammans med vägen dit",
+      "riderBooked": "{who, select, you {Du} other {{actor}}} bokade {name}",
+      "riderRemoved": "{who, select, you {Du} other {{actor}}} tog bort {name} från turen",
+      "rosterReordered": "{who, select, you {Du} other {{actor}}} ändrade passagerarnas ordning",
+      "scheduled": "{who, select, you {Du} other {{actor}}} planerade turen",
+      "scheduledReturn": "{who, select, you {Du} other {{actor}}} planerade turen som vägen tillbaka",
+      "seatCancelled": "{who, select, you {Du} other {{actor}}} avbokade platsen för {name}",
+      "seatConfirmed": "{who, select, you {Du} other {{actor}}} bekräftade platsen för {name}",
+      "trishawsAdded": "Tillagda: {names}",
+      "trishawsChanged": "{who, select, you {Du} other {{actor}}} bytte rickshaws",
+      "trishawsRemoved": "Borttagna: {names}",
+      "walkUpAdded": "{who, select, you {Du} other {{actor}}} lade till {name} på plats",
+      "walkUpRemoved": "{who, select, you {Du} other {{actor}}} tog bort någon som lagts till på plats"
+    },
+    "reasons": {
+      "equipment": "Problem med rickshawn",
+      "facility": "Vårdboende eller verksamhet",
+      "noRiders": "Inga passagerare",
+      "other": "Något annat",
+      "rider": "Passageraren ställde in",
+      "volunteers": "Ingen pilot tillgänglig",
+      "weather": "Väder"
+    },
+    "schedule": {
+      "addNote": "Meddelande till piloterna",
+      "addTrishaws": "Lägg till rickshaws",
+      "announce": "Passagerare kan boka",
+      "announceHint": "Visa den för avdelningens passagerare så att de själva kan boka en plats.",
+      "capacity": "Kapacitet",
+      "capacityPlaceholder": "Antal platser",
+      "chapter": "Avdelning",
+      "chapterLocation": "Avdelningens plats",
+      "chapterPick": "Avdelning: {chapter}",
+      "clearPlace": "Ta bort {place}",
+      "description": "Beskrivning",
+      "descriptionPlaceholder": "Vad som är planerat, var ni ses, vad man ska ta med…",
+      "destination": "Vart den går",
+      "destinationPlaceholder": "Läkare, butik, adress eller plats",
+      "eventTitle": "Evenemangets titel",
+      "fewerPilots": "En pilot färre",
+      "mapLabel": "Karta över turen",
+      "mapUnavailable": "Kartan är inte tillgänglig just nu.",
+      "model": "Turtyp",
+      "modelHints": {
+        "event": "En utflykt för en grupp, ofta med flera rickshaws samtidigt.",
+        "functional": "Från A till B: läkaren, frisören, ett besök.",
+        "pleasure": "En tur för glädjens skull — vind i håret och tillbaka där den började."
+      },
+      "morePilots": "En pilot till",
+      "newRide": "Ny tur",
+      "note": "Meddelande till piloterna",
+      "notePlaceholder": "Allt de bör veta: ingången, en passagerares behov, vad de ska ta med.",
+      "origin": "Var den börjar",
+      "originPlaceholder": "Vårdboende, adress eller plats",
+      "pilotsNeeded": "Piloter som behövs",
+      "placeHint": "Välj ett resultat för att ange platsen.",
+      "retry": "Försök igen",
+      "returnAt": "Vägen tillbaka börjar kl. {time}.",
+      "roundTrip": "Tur och retur",
+      "roundTripHint": "Vägen tillbaka blir en egen tur, lika lång som vägen dit.",
+      "routeEta": "Ungefär {duration} med rickshaw · {distance}",
+      "routeFailed": "Ingen rutt hittades mellan de här platserna.",
+      "routeLoading": "Räknar ut rutten…",
+      "scheduled": "Turen är planerad.",
+      "scheduledRoundTrip": "Turen är planerad, vägen tillbaka också.",
+      "shortcut": "⌘↵",
+      "stay": "Tid vid målet",
+      "submit": "Planera turen",
+      "submitting": "Planerar…",
+      "title": "Planera en tur",
+      "trishaws": "Rickshaws",
+      "trishawsFailed": "Det gick inte att kolla vilka rickshaws som är lediga. Dina val finns kvar.",
+      "trishawsHint": "Bara rickshaws som är lediga under hela turen kan väljas.",
+      "trishawsLoading": "Kollar vilka rickshaws som är lediga…",
+      "trishawsNone": "Avdelningen har inga rickshaws än. Planera turen ändå och lägg till en senare.",
+      "trishawsPleasure": "En nöjestur använder en rickshaw."
+    },
+    "week": {
+      "cancelledHint": "Inställd — radera den för att frigöra tiden",
+      "open": "Öppna turen",
+      "toolbar": "Verktygsfält för turer",
+      "view": "Vy",
+      "views": {
+        "calendar": "Kalender",
+        "list": "Lista"
+      },
+      "previousDay": "Föregående dag",
+      "nextDay": "Nästa dag",
+      "resize": "Dra för att ändra när turen slutar",
+      "moved": "Turen flyttades",
+      "movedBack": "Turen flyttades tillbaka"
+    },
+    "when": {
+      "label": "När",
+      "date": "Datum",
+      "start": "Börjar",
+      "end": "Slutar",
+      "search": "Skriv en tid"
+    },
+    "people": {
+      "busy": "Redan på en tur den här tiden",
+      "count": "{count} / {max}",
+      "full": "Fler än så tar inte turen ({max}).",
+      "search": "Sök på namn",
+      "empty": "Ingen hittades.",
+      "passengers": {
+        "label": "Passagerare",
+        "placeholder": "Lägg till passagerare"
+      },
+      "pilots": {
+        "label": "Piloter",
+        "placeholder": "Lägg till piloter"
+      }
+    },
+    "list": {
+      "label": "Turer per dag",
+      "now": "Nu",
+      "today": "I dag",
+      "tomorrow": "I morgon",
+      "yesterday": "I går",
+      "count": "{count, plural, one {# tur} other {# turer}}",
+      "empty": "Inget bokat än. Planera en tur så dyker den upp här, dag för dag.",
+      "loadingMore": "Läser in fler turer",
+      "failed": "Nästa turer kunde inte läsas in.",
+      "retry": "Försök igen",
+      "end": "Det är allt som är bokat hittills.",
+      "ridersOf": "{count} av {capacity} platser tagna"
+    },
+    "execution": {
+      "addWalkUp": "Lägg till någon på plats",
+      "attendance": {
+        "booked": "Bokad",
+        "cancelled": "Avstod platsen",
+        "checkedIn": "Incheckad",
+        "completed": "Åkte med",
+        "noShow": "Uteblev"
+      },
+      "checkIn": "Incheckning",
+      "checkInHint": "Tryck på varje passagerare när de kommer. Den som inte är incheckad när turen avslutas räknas som utebliven.",
+      "checkInLabel": "Checka in {name}",
+      "checkedIn": "{name} är incheckad",
+      "checkedInCount": "{count} av {total} incheckade",
+      "complete": {
+        "body": "Det här stänger passagerarlistan och turen räknas: {tally}. Passagerare som inte är incheckade räknas som uteblivna, och turens chatt avslutas.",
+        "cancel": "Inte än",
+        "confirm": "Avsluta turen",
+        "done": "Turen är avslutad. Tack!",
+        "label": "Avsluta turen",
+        "title": "Avsluta turen?"
+      },
+      "completedBy": "Avslutad av {name}",
+      "debrief": {
+        "autosaves": "Sparas av sig självt medan du skriver.",
+        "by": "Uppföljning från {name}",
+        "distance": "Cyklad sträcka",
+        "distanceHint": "I kilometer, som uppmätt längs vägen.",
+        "hint": "Några rader till avdelningen. Du kan komma tillbaka och ändra dem.",
+        "invalidNumber": "Ange ett tal, till exempel 12,5.",
+        "kilometres": "{km} km",
+        "none": "Ingen uppföljning än.",
+        "note": "Hur gick det?",
+        "notePlaceholder": "Något som avdelningen bör veta?",
+        "savedStatus": "Sparat",
+        "saving": "Sparar…",
+        "someone": "en tidigare pilot",
+        "title": "Uppföljning",
+        "titleMany": "Uppföljningar",
+        "unit": "km",
+        "unset": "Inte angivet"
+      },
+      "errors": {
+        "checkInClosed": "Incheckningen är öppen från två timmar före turen till ett dygn efter den.",
+        "notAssigned": "Den piloten är inte med på den här turen.",
+        "pleasureLimit": "Den här turen är full.",
+        "rateLimited": "Det blev mycket på en gång. Vänta en stund och försök igen.",
+        "rideClosed": "Den här turen är stängd.",
+        "rideFull": "Den här turen är full.",
+        "rideNotCompleted": "Den här turen är inte avslutad.",
+        "rideNotStarted": "Turen har inte börjat än.",
+        "unknownPassenger": "Den passageraren är inte längre med på turen.",
+        "unknownRide": "Den här turen finns inte längre."
+      },
+      "noRiders": "Ingen på passagerarlistan än. Lägg till dem som dyker upp på plats.",
+      "onTheDay": "På dagen",
+      "onTheDayHint": "Vem som kom, vem som var pilot och att stänga passagerarlistan.",
+      "pilotAttendance": {
+        "completed": "Var pilot",
+        "noShow": "Uteblev",
+        "signedUp": "Anmäld"
+      },
+      "pilotNoShow": "Kom inte",
+      "pilotNoShowLabel": "{name} kom inte",
+      "pilotNoShowMarked": "{name} är markerad som utebliven",
+      "pilotNoShowCleared": "{name} var pilot trots allt",
+      "pilots": "Piloter",
+      "removeWalkUp": "Ta bort {name}",
+      "reopen": {
+        "body": "Passagerarlistan öppnas igen så att du kan rätta vem som åkte med. Turen räknas inte förrän den avslutas igen.",
+        "cancel": "Låt den vara avslutad",
+        "confirm": "Öppna igen",
+        "done": "Turen är öppnad igen",
+        "label": "Öppna turen igen",
+        "title": "Öppna den här turen igen?"
+      },
+      "riders": "Passagerare",
+      "tally": "{riders, plural, one {# passagerare incheckad} other {# passagerare incheckade}}, {trishaws, plural, =0 {ingen rickshaw} one {# rickshaw} other {# rickshaws}}, {duration}",
+      "undo": "Ångra",
+      "undone": "Incheckningen ångrad",
+      "walkUp": {
+        "added": "{name} är med på turen",
+        "body": "Skriv in någon som dök upp utan bokning. Personen checkas in direkt.",
+        "badge": "På plats",
+        "firstName": "Förnamn",
+        "lastName": "Efternamn",
+        "removed": "{name} är inte längre med på turen",
+        "submit": "Lägg till och checka in",
+        "submitting": "Lägger till…",
+        "title": "Någon på plats",
+        "removeTitle": "Ta bort {name} från turen?",
+        "removeBody": "Bara för någon som lagts till av misstag. Den som åkte med står kvar på passagerarlistan.",
+        "removeConfirm": "Ta bort",
+        "keep": "Behåll"
+      },
+      "completedNotice": "Den här turen är avslutad och räknas i statistiken.",
+      "finishHint": "Checka in alla som åkte med och avsluta sedan turen. Passagerare som inte är incheckade räknas som uteblivna.",
+      "danger": "Riskzon",
+      "givenUp": "Avstod sin plats",
+      "nobodyRode": "Ingen stod på passagerarlistan.",
+      "completedByFormer": "Avslutad av en tidigare medlem"
+    }
+  },
+  "signIn": {
+    "code": {
+      "change": "Använd en annan e-postadress eller ett annat nummer",
+      "errors": {
+        "generic": "Något gick fel. Försök igen.",
+        "invalid": "Koden stämmer inte. Kontrollera den och försök igen.",
+        "rateLimited": "För många försök. Försök igen om en minut."
+      },
+      "label": "6-siffrig kod",
+      "resend": "Skicka en ny kod",
+      "resendWait": "Du kan be om en ny kod om en liten stund.",
+      "resent": "Ny kod skickad.",
+      "sentToEmail": "Vi har mejlat en 6-siffrig kod till {identifier}.",
+      "sentToPhone": "Vi har sms:at en 6-siffrig kod till {identifier}.",
+      "title": "Ange din kod"
+    },
+    "country": {
+      "noResults": "Inget land matchar det.",
+      "searchLabel": "Sök efter ett land",
+      "searchPlaceholder": "Landets namn",
+      "selected": "{country}, {dialCode}",
+      "title": "Varifrån är ditt telefonnummer?"
+    },
+    "identifier": {
+      "apple": "Fortsätt med Apple",
+      "appleFailed": "Det gick inte att logga in med Apple. Försök igen eller använd din e-postadress.",
+      "changeCountry": "Byt landskod",
+      "errors": {
+        "empty": "Ange en e-postadress eller ett telefonnummer.",
+        "generic": "Något gick fel. Försök igen.",
+        "invalidEmail": "E-postadressen ser inte rätt ut. Kolla om något är felstavat.",
+        "invalidPhone": "Numret ser inte komplett ut för {country}. Kontrollera siffrorna.",
+        "rateLimited": "För många försök. Försök igen om en minut."
+      },
+      "google": "Fortsätt med Google",
+      "label": "E-post eller telefonnummer",
+      "passkey": "Använd en passkey",
+      "placeholder": "du@exempel.se",
+      "separator": "eller",
+      "title": "Vad är din e-postadress eller ditt telefonnummer?"
+    },
+    "role": {
+      "passenger": {
+        "body": "Du sitter längst fram och njuter av vinden i håret.",
+        "title": "Jag vill bli passagerare"
+      },
+      "pilot": {
+        "body": "Du trampar och tar med passagerare ut på en tur.",
+        "title": "Jag vill bli pilot"
+      },
+      "title": "Hur vill du vara med?",
+      "caretaker": {
+        "title": "Jag bokar åt någon annan",
+        "body": "Någon du bryr dig om åker med — du planerar turerna åt dem."
+      }
+    }
+  },
+  "welcome": {
+    "carouselLabel": "Vad Cycling Without Age är",
+    "explore": "Utforska utan att logga in",
+    "progressLabel": "Steg {current} av {total}",
+    "signIn": "Logga in",
+    "slides": {
+      "1": {
+        "body": "Det började i Köpenhamn 2012, med en rickshaw och en god idé.",
+        "headline": "Alla har rätt till vind i håret."
+      },
+      "2": {
+        "body": "Avdelningar i Europa, Nordamerika, Australien och Japan — med stor sannolikhet en nära dig.",
+        "headline": "Hitta din avdelning."
+      }
+    },
+    "subtitle": "Logga in för att boka en tur eller börja trampa. Eller se dig omkring först.",
+    "title": "Häng med på en tur.",
+    "unmute": "Slå på ljudet",
+    "mute": "Stäng av ljudet"
+  },
+  "personProfile": {
+    "title": "Profil",
+    "yourProfile": "Din profil",
+    "viewProfile": "Visa profil",
+    "back": "Tillbaka",
+    "age": "{age, plural, one {# år} other {# år}}",
+    "showAge": "Visa ålder",
+    "showAgeHint": "Bara åldern visas, aldrig födelsedagen.",
+    "visibility": "Avdelningens piloter och administratörer ser den här profilen. Andra passagerare ser den aldrig.",
+    "onBehalf": "Du fyller i det här åt {name}. Skriv det så som {name} själv skulle säga det.",
+    "nothingYet": "{name} har inte delat något än.",
+    "bio": {
+      "label": "Om mig",
+      "placeholder": "Några ord om dig: vad du älskar, var du växte upp, vad som får dig att le"
+    },
+    "interests": {
+      "label": "Älskar",
+      "hint": "Välj upp till åtta.",
+      "custom": "Lägg till ett eget",
+      "customPlaceholder": "t.ex. jazz",
+      "add": "Lägg till",
+      "remove": "Ta bort {interest}",
+      "options": {
+        "nature": "Natur",
+        "gardening": "Trädgård",
+        "birds": "Fåglar",
+        "animals": "Djur",
+        "music": "Musik",
+        "singing": "Sång",
+        "dancing": "Dans",
+        "reading": "Läsning",
+        "history": "Historia",
+        "art": "Konst",
+        "crafts": "Hantverk",
+        "photography": "Fotografi",
+        "cooking": "Matlagning",
+        "baking": "Bakning",
+        "travel": "Resor",
+        "sports": "Sport",
+        "football": "Fotboll",
+        "cycling": "Cykling",
+        "theatre": "Teater",
+        "films": "Film",
+        "games": "Spel och pussel",
+        "family": "Familj",
+        "faith": "Tro",
+        "technology": "Teknik"
+      }
+    },
+    "prompts": {
+      "label": "Samtalsöppnare",
+      "hint": "Något att fråga om under turen.",
+      "add": "Lägg till en samtalsöppnare",
+      "remove": "Ta bort",
+      "answerPlaceholder": "Svar",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "options": {
+        "grewUp": "Där jag växte upp",
+        "favouritePlace": "Min favoritplats i stan",
+        "askMeAbout": "Fråga mig om…",
+        "firstJob": "Mitt första jobb",
+        "favouriteSong": "En låt jag älskar",
+        "dreamRide": "Dit jag gärna skulle åka"
+      }
+    },
+    "accessibility": {
+      "label": "Bra att veta inför turen",
+      "hint": "Hjälper piloten att ta hand om passageraren.",
+      "none": "Inga särskilda behov",
+      "groups": {
+        "mobility": "Att ta sig fram",
+        "senses": "Syn och hörsel",
+        "comfort": "Bekvämlighet",
+        "communication": "Tal och minne"
+      },
+      "tags": {
+        "wheelchair": "Rullstol",
+        "walkingAid": "Gånghjälpmedel",
+        "helpBoarding": "Hjälp att kliva i och ur",
+        "hearing": "Hör dåligt",
+        "vision": "Ser dåligt",
+        "getsCold": "Fryser lätt",
+        "bumpSensitive": "Känslig för gupp",
+        "shortRides": "Föredrar korta turer",
+        "speech": "Talar långsamt",
+        "memory": "Glömsk",
+        "companion": "Vill gärna ha sällskap"
+      },
+      "consentTitle": "Hälsouppgifter kräver ett ja först",
+      "consentBody": "De här uppgifterna säger något om hälsan. Bara avdelningens piloter och administratörer ser dem, och bara för att kunna hjälpa till på turerna. Om samtycket återkallas raderas de.",
+      "consentAgree": "Jag samtycker",
+      "attest": "{name} (eller en juridisk företrädare) samtycker till att dela de här uppgifterna.",
+      "withdraw": "Återkalla samtycke",
+      "withdrawn": "Samtycket är återkallat. Uppgifterna är raderade."
+    },
+    "photo": {
+      "add": "Lägg till foto",
+      "change": "Byt foto",
+      "remove": "Ta bort foto",
+      "removed": "Fotot är borttaget.",
+      "saved": "Fotot är sparat.",
+      "uploading": "Laddar upp…",
+      "riderAgrees": "{name} samtycker till att det här fotot visas för avdelningens piloter.",
+      "confirm": "Använd det här fotot",
+      "cancel": "Avbryt",
+      "zoom": "Zooma",
+      "agreeTitle": "Innan du lägger till ett foto på {name}",
+      "agreeAction": "{name} samtycker, välj foto"
+    },
+    "managed": {
+      "title": "Personer du tar hand om",
+      "open": "Öppna profil",
+      "details": "Personens uppgifter",
+      "pickup": "Upphämtning",
+      "remove": {
+        "open": "Ta bort {name}",
+        "title": "Ta bort {name}?",
+        "body": "Profilen och kommande bokningar försvinner också. Turer som personen redan har åkt finns kvar i historiken, men utan personen.",
+        "label": "Skriv {word} för att bekräfta",
+        "word": "REMOVE",
+        "submit": "Ta bort",
+        "done": "{name} har tagits bort.",
+        "errors": {
+          "generic": "Det gick inte. Försök igen."
+        }
+      },
+      "body": "Alla som du bokar turer åt. Öppna en person för att fylla i profilen eller ändra uppgifterna.",
+      "count": "{count, plural, one {# person} other {# personer}}"
+    },
+    "errors": {
+      "generic": "Det gick inte. Försök igen.",
+      "invalid": "Det där ser inte rätt ut.",
+      "rateLimited": "Ta det lite lugnare och försök igen om en minut.",
+      "consentRequired": "Samtyck först till att dela hälsouppgifter.",
+      "uploadRejected": "Det fotot fungerade inte. Prova en JPG, PNG eller WebP under 10 MB."
+    }
+  },
+  "setupChecklist": {
+    "title": "Kom igång",
+    "progress": "{done} av {total} klara",
+    "dismiss": "Dölj",
+    "dismissed": "Dold. Din profil är alltid bara ett tryck bort.",
+    "confirmed": "Bekräftat av avdelningen",
+    "waiting": "Väntar på bekräftelse från din avdelning",
+    "enable": "Slå på",
+    "denied": "Din telefon blockerar aviseringar. Tillåt dem i Inställningar och försök sedan igen.",
+    "steps": {
+      "photo": "Lägg till ett profilfoto",
+      "bio": "Skriv några ord om dig själv",
+      "interests": "Välj det du älskar",
+      "prompt": "Lägg till en samtalsöppnare",
+      "accessibility": "Anteckna vad som hjälper på en tur",
+      "managedRiders": "{count, plural, one {Fyll i profilen för {name}} other {Fyll i profilerna för # passagerare}}",
+      "passkey": "Skapa en passkey",
+      "push": "Slå på aviseringar",
+      "training": "Gör klart dina utbildningskurser",
+      "inPersonTraining": "Delta i utbildningen på plats",
+      "firstRide": "Cykla med en kapten första gången"
+    },
+    "aboutYou": "Om dig, så att piloterna vet vem som bokar.",
+    "hints": {
+      "training": "Korta filmer och ett quiz, direkt i appen.",
+      "inPersonTraining": "Din avdelning bekräftar den när du har varit med.",
+      "firstRide": "En kapten följer med första gången.",
+      "push": "Vi hör av oss när en tur bekräftas eller ändras."
+    },
+    "row": {
+      "next": "Nästa: {step}",
+      "watch": "Titta på ”{title}”",
+      "resume": "Fortsätt med ”{title}”",
+      "heroTitle": "Gör dig redo att cykla",
+      "continue": "Fortsätt",
+      "sections": {
+        "training": "Utbildning",
+        "setup": "Dina inställningar"
+      },
+      "status": {
+        "notStarted": "Inte påbörjad",
+        "inProgress": "{ratio, number, percent} klart",
+        "passed": "Godkänd",
+        "exempt": "Undantagen"
+      }
+    }
+  },
+  "care": {
+    "title": "Ta hand om {rider}?",
+    "body": "{requester} från {chapter} vill att du bokar turer åt {rider}. Ingenting ändras förrän du svarar.",
+    "accept": "Ja, jag tar hand om {rider}",
+    "decline": "Nej tack",
+    "acceptedTitle": "Du tar nu hand om {rider}",
+    "acceptedBody": "Nu kan du boka turer åt {rider} och fylla i profilen.",
+    "declinedTitle": "Du tackade nej",
+    "declinedBody": "{rider} lades inte till. Avdelningen vet om det och kan hitta någon annan.",
+    "open": "Öppna personer du tar hand om",
+    "errors": {
+      "passengerChapterMismatch": "Du tar redan hand om personer i en annan avdelning, så {rider} kan inte läggas till här.",
+      "tooManyRiders": "Du kan ta hand om upp till 10 personer.",
+      "generic": "Det gick inte. Försök igen."
+    }
+  },
+  "training": {
+    "player": {
+      "label": "Videospelare",
+      "play": "Spela upp",
+      "pause": "Pausa",
+      "replay": "Spela igen",
+      "mute": "Ljud av",
+      "unmute": "Ljud på",
+      "fullscreenEnter": "Helskärm",
+      "fullscreenExit": "Avsluta helskärm",
+      "pipEnter": "Bild i bild",
+      "pipExit": "Avsluta bild i bild",
+      "seekForward": "Framåt {seconds} sekunder",
+      "seekBackward": "Bakåt {seconds} sekunder",
+      "seek": "Spola",
+      "settings": "Inställningar",
+      "speed": "Hastighet",
+      "quality": "Kvalitet",
+      "auto": "Auto",
+      "errorTitle": "Filmen går inte att spela just nu",
+      "errorNetwork": "Filmen kunde inte läsas in. Kontrollera din anslutning och försök igen.",
+      "errorSource": "Filmen är inte tillgänglig just nu.",
+      "errorUnexpected": "Något gick fel när filmen spelades upp.",
+      "close": "Stäng",
+      "watchFirst": "Titta fram hit först",
+      "loading": "Läser in film"
+    }
+  },
+  "adminInvite": {
+    "superadmin": {
+      "title": "Hjälp till att driva Cycling Without Age",
+      "body": "{inviter} har bjudit in dig att bli superadmin: alla länder, alla avdelningar, alla inställningar."
+    },
+    "countryAdmin": {
+      "title": "Ta hand om {country}",
+      "body": "{inviter} har bjudit in dig att bli landsadmin för {country}. Alla avdelningar där är dina att stötta."
+    },
+    "accept": "Tacka ja till inbjudan",
+    "accepted": {
+      "title": "Du är med",
+      "body": "Din nya roll är aktiv. Översikten väntar.",
+      "open": "Öppna översikten"
+    },
+    "expired": {
+      "title": "Den här inbjudan har gått ut",
+      "body": "Inbjudningar gäller i 7 dagar. Be {inviter} skicka en ny."
+    },
+    "revoked": {
+      "title": "Den här inbjudan har dragits tillbaka",
+      "body": "Här finns inget att göra. Om det förvånar dig, fråga {inviter}."
+    },
+    "passkeyTitle": "Först en passkey",
+    "passkeyBody": "Administratörer loggar in med en passkey: fingeravtryck, ansikte eller PIN-kod på den här enheten. Skapa en och tacka sedan ja till inbjudan.",
+    "errors": {
+      "generic": "Det gick inte. Försök igen.",
+      "notFound": "Den här inbjudan gäller inte kontot du är inloggad med.",
+      "passkeyRequired": "Skapa en passkey först och tacka sedan ja.",
+      "inviteClosed": "Den här inbjudan har redan accepterats eller dragits tillbaka.",
+      "inviteExpired": "Den här inbjudan har gått ut. Be om en ny."
+    }
+  }
+}

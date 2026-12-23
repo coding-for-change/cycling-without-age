@@ -37,6 +37,7 @@ import { authEventKind } from "@/lib/auth-events";
 import { isBlockedOverHttp } from "@/lib/auth-blocked-paths";
 import { expireAccess, expirePasskeys } from "@/lib/cache-tags";
 import { logDomainEvent } from "@/lib/observability/logger";
+import { authLog } from "@/lib/observability/auth-log";
 import { web } from "@/lib/observability/metrics";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
@@ -104,6 +105,7 @@ const appleWithRawNonce = (credentials: AppleCredentials) => {
 
 export const auth = betterAuth({
   appName: ORG_NAME,
+  logger: { log: authLog },
   database: prismaAdapter(prisma, { provider: "mysql" }),
   // Apple returns from its sign-in page with a POST from its own origin.
   trustedOrigins: [

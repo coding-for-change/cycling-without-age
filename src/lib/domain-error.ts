@@ -1,6 +1,6 @@
 import { unstable_rethrow } from "next/navigation";
 import * as Sentry from "@sentry/nextjs";
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import { serializeError } from "@/lib/observability/errors";
 import { logger } from "@/lib/observability/logger";
 

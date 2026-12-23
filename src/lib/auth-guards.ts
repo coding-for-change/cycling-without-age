@@ -19,6 +19,7 @@ import {
   resolveAdminScope,
 } from "@/lib/access";
 import { ADMIN_SCOPES_TAG, passkeysTag } from "@/lib/cache-tags";
+import { isTranslatorMode } from "@/lib/i18n/translator-mode";
 import { HOME_BY_ROLE, NEXT_COOKIE, safeNextPath } from "@/lib/redirects";
 import type { MemberPerspective } from "@/lib/redirects";
 import type {
@@ -90,6 +91,7 @@ async function adminScopeRows() {
 }
 
 const ensureAdminPasskey = cache(async (userId: string) => {
+  if (isTranslatorMode()) return;
   if ((await passkeyCount(userId)) > 0) return;
 
   const from = (await currentPath()) ?? "/admin";
@@ -106,6 +108,7 @@ export async function requireSuperAdmin() {
 export const STEP_UP_WINDOW_MS = 5 * 60 * 1000;
 
 export async function hasFreshPasskey(session: Session) {
+  if (isTranslatorMode()) return true;
   const verifiedAt = await profile.sessionPasskeyVerifiedAt(session.session.id);
   return (
     verifiedAt !== null &&

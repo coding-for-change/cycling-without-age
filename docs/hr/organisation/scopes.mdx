@@ -1,0 +1,47 @@
+---
+title: "Prebacuj se između ogranaka"
+description: "Gledaj sve svoje ogranke, jednu državu ili jedan po jedan ogranak."
+audience: ["country-admin", "superadmin"]
+public: true
+mode: "wide"
+---
+
+Opseg određuje koje ogranke prikazuje svaka administratorska stranica. Administratori država i superadministratori mogu ga promijeniti u bilo kojem trenutku.
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl border border-gray-200 dark:border-gray-800" src="/videos/super-scope-switch.mp4" />
+
+## Što je opseg
+
+- **Svi ogranci**: svaki ogranak do kojeg imaš pristup. Za superadministratora to su svi ogranci svugdje.
+- **Svi ogranci –** i naziv države: samo ogranci te države.
+- Jedan ogranak, po nazivu: samo taj ogranak.
+
+Navigacijska putanja na vrhu uvijek prikazuje trenutačni opseg, na primjer „Svi ogranci – Deutschland › Članovi“.
+
+## Promijeni opseg
+
+1. Klikni gumb na vrhu bočne trake. Prikazuje tvoj trenutačni opseg i tvoju ulogu.
+2. Pod **Opseg** odaberi **Svi ogranci**, državu ili ogranak.
+
+Stranica na kojoj se nalaziš ostaje otvorena i prikazuje samo odabrane ogranke. Članovi, Vožnje, Rikše, Izvješća i sve ostale administratorske stranice prate isti opseg. CWA GO ga pamti za tvoj sljedeći posjet.
+
+Možeš i pritisnuti **⌘K** (Ctrl+K na Windowsima) i upisati naziv ogranka ili države. Grupa **Opseg** sadrži iste stavke kao bočna traka.
+
+<Tip>
+Poveznica koja završava s `?chapter=` i web-adresom ogranka otvara stranicu izravno u tom ogranku, na primjer `/admin/rides?chapter=augsburg`. Praktično za dijeljenje s kolegom.
+</Tip>
+
+## Neki gumbi trebaju jedan ogranak
+
+Sve što pripada pojedinom ogranku pojavljuje se samo kad je odabran jedan ogranak:
+
+- **Pozovi nekoga** na stranici Članovi
+- **Dodaj putnika** na stranici Putnici
+- Postavke ogranka na stranici **Postavke**
+
+Ako ti nedostaje neki gumb, najprije odaberi ogranak u bočnoj traci.
+
+## Dobro je znati
+
+- Administrator države vidi samo svoje države i ogranke tih država.
+- Imaš i ulogu pilota ili putnika? Tada isti izbornik bočne trake prikazuje **Perspektiva**. Odaberi **Pilot** ili **Putnik** da otvoriš aplikaciju onako kako je oni vide, a **Administrator** da se vratiš. U ⌘K to su **Prikaži kao pilot** i **Prikaži kao putnik**.

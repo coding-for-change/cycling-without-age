@@ -7,7 +7,10 @@ npm run db:seed
 ```
 
 The seed is idempotent — run it as often as you like — and refuses to run when
-`NODE_ENV=production`.
+`NODE_ENV=production`. The one exception is the translate sandbox (`TRANSLATION.md` →
+Translator mode), which runs the same seed on every start with `SEED_SANDBOX=1` and a
+`SENTRY_ENVIRONMENT` other than `production` (`prisma/seed-guard.ts`). The accounts below exist
+there too; their codes arrive in the sandbox's Mailpit inbox.
 
 ## Signing in
 

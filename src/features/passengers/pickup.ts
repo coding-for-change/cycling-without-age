@@ -1,4 +1,4 @@
-import type { $Enums } from "@/generated/prisma";
+import type { $Enums } from "@/generated/prisma/client";
 
 export type PickupColumns = {
   residence: $Enums.Residence | null;

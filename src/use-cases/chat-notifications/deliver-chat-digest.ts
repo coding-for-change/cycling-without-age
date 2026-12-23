@@ -23,6 +23,9 @@ const TIME_ZONE: Record<NotationLocale, string> = {
   "en-GB": "Europe/London",
   "de-DE": "Europe/Berlin",
   "da-DK": "Europe/Copenhagen",
+  "sv-SE": "Europe/Stockholm",
+  "nl-NL": "Europe/Amsterdam",
+  "hr-HR": "Europe/Zagreb",
 };
 
 export type ChatDigestJob = {

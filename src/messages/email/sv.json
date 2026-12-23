@@ -1,0 +1,526 @@
+{
+  "applicationApproved": {
+    "cta": "Öppna Cycling Without Age",
+    "footer": "Du får det här mejlet eftersom du har bett om att få bli pilot i en avdelning inom Cycling Without Age.",
+    "heading": "Välkommen ombord",
+    "intro": "{chapter} har godkänt dig som pilot. Nästa steg: utbildningsfilmerna, en workshop med en av kaptenerna — och sedan din första tur.",
+    "introInPerson": "{chapter} har godkänt dig som pilot. Nästa steg: en workshop med en av kaptenerna — och sedan din första tur.",
+    "noteHeading": "Från din avdelning",
+    "preview": "Din avdelning sa ja",
+    "subject": "Du är pilot i {chapter}"
+  },
+  "applicationRejected": {
+    "cta": "Hitta en annan avdelning",
+    "footer": "Du får det här mejlet eftersom du har bett om att få bli pilot i en avdelning inom Cycling Without Age.",
+    "heading": "Inte den här gången",
+    "intro": "{chapter} kan inte ta emot dig som pilot just nu. Rickshaws, kaptener och utbildningsdatum måste gå ihop — en annan avdelning i närheten kan mycket väl ha plats.",
+    "noteHeading": "Från din avdelning",
+    "preview": "Ett svar från din avdelning",
+    "subject": "Om din pilotförfrågan i {chapter}"
+  },
+  "applicationSubmitted": {
+    "anonymous": "Någon",
+    "cta": "Granska förfrågan",
+    "footer": "Du får det här mejlet eftersom du hjälper till att driva en avdelning inom Cycling Without Age.",
+    "heading": "En ny pilotförfrågan",
+    "intro": "{name} har bett om att få bli pilot i {chapter}. Ta en titt och svara ja, eller inte den här gången.",
+    "preview": "En ny pilotförfrågan",
+    "subject": "{name} vill bli pilot i {chapter}"
+  },
+  "calendarFeed": {
+    "cancelled": "Inställd: {title}",
+    "description": "Dina turer med Cycling Without Age. Håller sig uppdaterad av sig själv.",
+    "descriptionCaretaker": "Turerna för de personer du tar hand om, och dina egna, med Cycling Without Age. Håller sig uppdaterad av sig själv.",
+    "destination": "Till {place}",
+    "forRiders": "{title} · {names}",
+    "details": "Detaljer i appen: {url}",
+    "models": {
+      "event": "Evenemangstur",
+      "functional": "Nyttotur",
+      "pleasure": "Nöjestur"
+    },
+    "name": "Cycling Without Age",
+    "pilot": "Pilot · {model}",
+    "riders": "{count, plural, one {Passagerare} other {Passagerare}}: {names}",
+    "trishaws": "Rickshaw: {names}"
+  },
+  "chatDigest": {
+    "cta": "Öppna konversationen",
+    "footer": "Du får det här mejlet eftersom pushaviseringar inte når dig.",
+    "heading": "Medan du var borta",
+    "intro": "{count, plural, one {# oläst meddelande i {title}.} other {# olästa meddelanden i {title}.}}",
+    "more": "och {count} till",
+    "preview": "Meddelandena som väntar på dig",
+    "someone": "Någon",
+    "subjectDirect": "{name} har skrivit till dig",
+    "subjectGroup": "{count, plural, one {# nytt meddelande i {title}} other {# nya meddelanden i {title}}}"
+  },
+  "countryAdminAppointed": {
+    "cta": "Öppna översikten",
+    "footer": "Du får det här mejlet eftersom din roll i Cycling Without Age har ändrats.",
+    "heading": "Du tar hand om {country}",
+    "intro": "{actor} har gjort dig till landsadmin för {country}. Från och med nu är det du som stöttar alla avdelningar där.",
+    "preview": "Ett land att ta hand om",
+    "subject": "Nu tar du hand om {country}"
+  },
+  "countryAdminRemoved": {
+    "cta": "Öppna Cycling Without Age",
+    "footer": "Du får det här mejlet eftersom din roll i Cycling Without Age har ändrats.",
+    "heading": "Inte längre landsadmin",
+    "intro": "{actor} har avslutat din roll som landsadmin för {country}. Det du gör i dina egna avdelningar påverkas inte.",
+    "preview": "En ändring av din roll",
+    "subject": "Din roll som landsadmin för {country} har avslutats"
+  },
+  "damageReported": {
+    "affected": "{count, plural, one {Den är fortfarande tilldelad 1 kommande tur.} other {Den är fortfarande tilldelad # kommande turer.}}",
+    "anonymous": "En pilot",
+    "cta": "Titta på rickshawn",
+    "footer": "Du får det här mejlet eftersom du hjälper till att driva en avdelning inom Cycling Without Age som använder den här rickshawn.",
+    "heading": "Skada anmäld på {trishaw}",
+    "headingGrounded": "{trishaw} är tagen ur bruk",
+    "intro": "{name} har anmält ett problem med {trishaw}.",
+    "introGrounded": "{name} har anmält ett problem med {trishaw} och tagit den ur bruk, så den kan inte bokas förrän en admin har klarmarkerat skadan.",
+    "preview": "En rickshaw behöver ses över",
+    "subject": "Skada anmäld på {trishaw}",
+    "subjectGrounded": "{trishaw} är tagen ur bruk",
+    "unnamed": "rickshawn"
+  },
+  "invite": {
+    "cta": "Tacka ja till inbjudan",
+    "footer": "Du får det här mejlet eftersom en avdelningsadmin inom Cycling Without Age har bjudit in din adress.",
+    "heading": "Du är inbjuden",
+    "how": "Logga in med den här e-postadressen så skickar vi en kod — du behöver inte hitta på något lösenord.",
+    "intro": "{inviter} har bjudit in dig till {chapter} som {role}.",
+    "preview": "En avdelning väntar på dig",
+    "subject": "Du är inbjuden till {chapter}"
+  },
+  "memberJoined": {
+    "anonymous": "Någon",
+    "cta": "Öppna medlemmen",
+    "footer": "Du får det här mejlet eftersom du hjälper till att driva en avdelning inom Cycling Without Age.",
+    "heading": "En ny passagerare",
+    "intro": "{name} är nu passagerare i {chapter}.",
+    "preview": "En ny passagerare",
+    "subject": "{name} har gått med i {chapter}"
+  },
+  "memberRemoved": {
+    "cta": "Hitta en avdelning",
+    "footer": "Du får det här mejlet eftersom ditt medlemskap i en avdelning inom Cycling Without Age har ändrats.",
+    "heading": "Du har lämnat {chapter}",
+    "intro": "{actor} har tagit bort dig från {chapter}. Ditt konto är fortfarande ditt, och vilken avdelning som helst får ta emot dig igen.",
+    "preview": "En ändring av ditt medlemskap",
+    "subject": "Du har lämnat {chapter}"
+  },
+  "otp": {
+    "expiry": "Koden går ut om 10 minuter.",
+    "footer": "Du får det här mejlet eftersom någon har begärt en inloggningskod till din adress.",
+    "heading": "Din inloggningskod",
+    "ignore": "Var det inte du? Då kan du lugnt strunta i det här mejlet.",
+    "intro": "Ange den här koden för att slutföra inloggningen.",
+    "preview": "Din inloggningskod till Cycling Without Age",
+    "subject": "{otp} är din kod till Cycling Without Age"
+  },
+  "poolAccessDecided": {
+    "cta": "Öppna platser",
+    "footer": "Du får det här mejlet eftersom du hjälper till att driva en avdelning inom Cycling Without Age.",
+    "headingApproved": "Välkommen till {pool}",
+    "headingRejected": "Inte den här gången",
+    "introApproved": "Din avdelning kan nu tilldela rickshaws från {pool} till sina turer.",
+    "introRejected": "Förfrågan från {chapter} om att använda {pool} avslogs.",
+    "note": "Kommentar: {note}",
+    "preview": "Ett svar på din poolförfrågan",
+    "subjectApproved": "{chapter} kan nu använda {pool}",
+    "subjectRejected": "Din förfrågan om att använda {pool} avslogs",
+    "unnamed": "poolen"
+  },
+  "poolAccessRequested": {
+    "cta": "Granska förfrågan",
+    "footer": "Du får det här mejlet eftersom du är landsadmin i Cycling Without Age.",
+    "heading": "En förfrågan om pooltillgång",
+    "intro": "{chapter} har bett om att få använda rickshaws från {pool}. Godkänn eller avslå förfrågan.",
+    "preview": "En förfrågan om pooltillgång",
+    "subject": "{chapter} vill använda {pool}",
+    "unnamed": "poolen"
+  },
+  "rideAnnounced": {
+    "cta": "Visa evenemanget",
+    "footer": "Du får det här mejlet eftersom du tar hand om en passagerare i en avdelning inom Cycling Without Age. Du kan stänga av de här mejlen i dina aviseringsinställningar.",
+    "heading": "Ett nytt evenemang att åka med på",
+    "intro": "{chapter} bjuder in dig till {ride} {date}, {time}, vid {place}. Antalet platser är begränsat, och du kan boka en i appen.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride} {date}"
+  },
+  "rideAnnouncedPilot": {
+    "cta": "Visa evenemanget",
+    "footer": "Du får det här mejlet eftersom du är pilot i en avdelning inom Cycling Without Age. Du kan stänga av de här mejlen i dina aviseringsinställningar.",
+    "heading": "Ett nytt evenemang i din avdelning",
+    "intro": "{chapter} ordnar {ride} {date}, {time}, vid {place}. Detaljerna finns i appen.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride} {date}"
+  },
+  "rideBookingCancelled": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du hjälper till att driva en avdelning inom Cycling Without Age.",
+    "heading": "En plats har blivit ledig",
+    "headingEmpty": "Ingen åker med längre",
+    "intro": "{rider} är inte längre med på turen {date}, {time}, vid {place}. Nu kan det finnas plats för någon annan, eller så åker ingen med längre.",
+    "introBoth": "{rider} är inte längre med på turen tur och retur {date}, ditresan {time} från {place}. Nu kan det finnas plats för någon annan, eller så åker ingen med längre.",
+    "introEmpty": "{rider} har lämnat den sista platsen på turen {date}, {time}, vid {place}. Ingen åker med längre — du kanske vill ställa in turen, så att piloterna och rickshawn blir lediga igen.",
+    "introEmptyBoth": "{rider} har lämnat den sista platsen på turen tur och retur {date}, ditresan {time} från {place}. Ingen åker med åt något håll längre — du kanske vill ställa in turen, så att piloterna och rickshawn blir lediga igen.",
+    "introEmptyRemoved": "{rider} har tagits bort från turen {date}, {time}, vid {place}, och ingen åker med längre. Du kanske vill ställa in turen, så att piloterna och rickshawn blir lediga igen.",
+    "preview": "{ride} · {time}",
+    "someone": "En passagerare",
+    "subject": "{rider} är inte längre med på turen {date}",
+    "subjectEmpty": "Ingen åker med på turen {date} längre"
+  },
+  "rideBookingConfirmed": {
+    "cta": "Visa turen",
+    "footer": "Du får det här mejlet eftersom du tar hand om en passagerare i en avdelning inom Cycling Without Age.",
+    "heading": "En plats är bokad",
+    "intro": "{rider} är bokad på en tur {date}, {time}, med start vid {place}. Appen visar vem som är pilot så snart en pilot har utsetts.",
+    "introBoth": "{rider} är bokad tur och retur {date}: turen avgår {time} från {place}. Appen visar vem som är pilot så snart en pilot har utsetts.",
+    "preview": "{ride} · {time}",
+    "someone": "Din passagerare",
+    "subject": "{rider} är bokad {date}"
+  },
+  "rideCancelled": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du är med på den här turen i en avdelning inom Cycling Without Age.",
+    "heading": "Den här turen är inställd",
+    "intro": "Turen {date}, {time}, med start vid {place}, blir inte av. Orsak: {reason}.",
+    "introBoth": "Turen {date}, {time}, med start vid {place}, och returresan blir inte av. Orsak: {reason}.",
+    "preview": "{time} · {place}",
+    "subject": "Inställd: tur {date}"
+  },
+  "rideCommon": {
+    "aRide": "En tur",
+    "byTheChapter": "din avdelning",
+    "meetingPoint": "den vanliga mötesplatsen",
+    "models": {
+      "event": "Evenemangstur",
+      "functional": "Nyttotur",
+      "pleasure": "Nöjestur"
+    },
+    "reasons": {
+      "equipment": "ett problem med rickshawn",
+      "facility": "en ändring på vårdboendet eller anläggningen",
+      "noRiders": "ingen var bokad på turen",
+      "other": "något kom emellan",
+      "rider": "passageraren lämnade återbud",
+      "volunteers": "ingen pilot var tillgänglig",
+      "weather": "vädret"
+    },
+    "soon": "datum kommer senare",
+    "theChapter": "din avdelning",
+    "theDestination": "resmålet",
+    "timeToFollow": "tid kommer senare"
+  },
+  "rideOpened": {
+    "cta": "Visa turen",
+    "footer": "Du får det här mejlet eftersom du är pilot i en avdelning inom Cycling Without Age. Du kan stänga av de här mejlen i dina aviseringsinställningar.",
+    "heading": "En tur behöver en pilot",
+    "intro": "{chapter} söker en pilot {date}, {time}, med start vid {place} ({ride}). Om du kan, anmäl dig i appen.",
+    "introBoth": "{chapter} söker en pilot till en tur och retur {date}: ditresan {time}, med start vid {place} ({ride}), och sedan returresan. Om du kan, anmäl dig i appen.",
+    "preview": "{ride} · {time}",
+    "subject": "En tur {date} behöver en pilot"
+  },
+  "ridePilotAssigned": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du är pilot i en avdelning inom Cycling Without Age.",
+    "heading": "Du är med på en tur",
+    "intro": "{actor} har satt upp dig på en tur {date}, {time}, med start vid {place} ({ride}). Passagerarna, rickshawn och anteckningen till piloterna finns i appen.",
+    "introBoth": "{actor} har satt upp dig på en tur och retur {date}: ditresan {time}, med start vid {place} ({ride}), och sedan returresan. Passagerarna, rickshawn och anteckningen till piloterna finns i appen.",
+    "preview": "{ride} · {time}",
+    "subject": "Du är pilot {date}"
+  },
+  "ridePilotFound": {
+    "cta": "Visa turen",
+    "footer": "Du får det här mejlet eftersom du tar hand om en passagerare i en avdelning inom Cycling Without Age.",
+    "heading": "Din tur har en pilot",
+    "intro": "{pilot} är pilot på turen {date}, {time}, med start vid {place} ({ride}). Pilotens telefonnummer finns vid turen i appen, och där finns också en chatt med alla som är med.",
+    "introBoth": "{pilot} är pilot på turen tur och retur {date}: ditresan {time}, med start vid {place} ({ride}), och sedan returresan. Pilotens telefonnummer finns vid turen i appen, och där finns också en chatt med alla som är med.",
+    "preview": "{ride} · {time}",
+    "someone": "En pilot",
+    "subject": "{pilot} är pilot på din tur {date}"
+  },
+  "ridePilotWithdrew": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du hjälper till att driva en avdelning inom Cycling Without Age. Du kan stänga av de här mejlen i dina aviseringsinställningar.",
+    "heading": "En pilot har dragit sig ur",
+    "intro": "{pilot} är inte längre pilot på turen {date}, {time}, vid {place} ({ride}). Den kan behöva någon annan nu.",
+    "introBoth": "{pilot} är inte längre pilot på turen tur och retur {date}: ditresan {time}, vid {place} ({ride}), och returresan. Båda sträckorna kan behöva någon annan nu.",
+    "preview": "{ride} · {time}",
+    "someone": "En pilot",
+    "subject": "{pilot} har dragit sig ur turen {date}"
+  },
+  "rideRescheduled": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du är med på den här turen i en avdelning inom Cycling Without Age.",
+    "heading": "Den här turen har ändrats",
+    "introDestination": "Turen {date}, {time}, går nu till {destination}.",
+    "introPlace": "Turen {date}, {time}, startar nu vid {place}.",
+    "introTime": "Turen blir nu av {date}, {time}, med start vid {place}.",
+    "introTimeBoth": "Turen och returresan har flyttats. Turen avgår nu {date}, {time}, från {place}.",
+    "preview": "Nu {time} · {place}",
+    "subject": "Ändrad: tur {date}"
+  },
+  "rideSignedUp": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du är pilot i en avdelning inom Cycling Without Age.",
+    "heading": "Du är anmäld",
+    "intro": "Du är pilot {date}, {time}, med start vid {place} ({ride}). Passagerarna, hur du når dem och turens chatt finns i appen.",
+    "introBoth": "Du är pilot på en tur och retur {date}: ditresan {time}, med start vid {place} ({ride}), och sedan returresan. Passagerarna, hur du når dem och turens chatt finns i appen.",
+    "preview": "{ride} · {time}",
+    "subject": "Du är pilot {date}"
+  },
+  "rideUnderstaffed": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du hjälper till att driva en avdelning inom Cycling Without Age.",
+    "heading": "En tur saknar fortfarande piloter",
+    "intro": "Turen {date}, {time}, vid {place} ({ride}) har {assigned} av {required, plural, one {# pilot} other {# piloter}}. Hitta någon snart, eller hör av dig till passagerarna i god tid.",
+    "introBoth": "Turen tur och retur {date} saknar fortfarande piloter åt båda hållen: ditresan {time}, från {place} ({ride}), har {assigned} av {required, plural, one {# pilot} other {# piloter}}. Hitta någon snart, eller hör av dig till passagerarna i god tid.",
+    "preview": "{ride} · {time}",
+    "subject": "Turen {date} saknar piloter"
+  },
+  "roleDemoted": {
+    "cta": "Öppna Cycling Without Age",
+    "footer": "Du får det här mejlet eftersom din roll i en avdelning inom Cycling Without Age har ändrats.",
+    "heading": "Inte längre admin",
+    "intro": "{actor} har avslutat din adminroll i {chapter}. Allt annat är som förut — du fortsätter cykla med avdelningen.",
+    "preview": "En ändring av din roll",
+    "subject": "Din adminroll i {chapter} har avslutats"
+  },
+  "rolePromoted": {
+    "cta": "Öppna avdelningen",
+    "footer": "Du får det här mejlet eftersom din roll i en avdelning inom Cycling Without Age har ändrats.",
+    "heading": "Du är avdelningsadmin",
+    "intro": "{actor} har gjort dig till admin för {chapter}. Du kan bjuda in personer, svara på pilotförfrågningar och hålla ordning på avdelningens uppgifter.",
+    "preview": "Nytt ansvar i din avdelning",
+    "subject": "Du är avdelningsadmin i {chapter}"
+  },
+  "roles": {
+    "admin": "avdelningsadmin",
+    "passenger": "passagerare",
+    "pilot": "pilot"
+  },
+  "welcomeCaretaker": {
+    "cta": "Boka deras första tur",
+    "footer": "Du får det här mejlet eftersom ett konto har skapats för din adress.",
+    "heading": "Vind i håret, när de vill",
+    "how": {
+      "1": "Be om en tur i appen — välj en dag och en tid som passar dem.",
+      "2": "En volontärpilot tar turen och möter din passagerare vid dörren.",
+      "3": "Din passagerare sitter längst fram. Bara vinden mellan passageraren och gatan."
+    },
+    "howHeading": "Så går en tur till",
+    "intro": "Ditt konto är klart. Nu kan du boka turer åt de personer du tar hand om, och i {chapter} står en pilot redo att trampa.",
+    "noteHeading": "En hälsning från {chapter}",
+    "preview": "En plats längst fram väntar på dem",
+    "subject": "Välkommen till Cycling Without Age",
+    "title": "Välkommen till {chapter}"
+  },
+  "welcomePassenger": {
+    "cta": "Be om din första tur",
+    "footer": "Du får det här mejlet eftersom ett konto har skapats för din adress.",
+    "heading": "Vind i håret, när du vill",
+    "how": {
+      "1": "Be om en tur i appen — välj en dag och en tid som passar dig.",
+      "2": "En frivillig pilot tar turen och möter dig vid dörren.",
+      "3": "Du sitter längst fram. Inget mellan dig och gatan utom vinden."
+    },
+    "howHeading": "Så går en tur till",
+    "intro": "Ditt konto är klart. {chapter} har dina uppgifter, och en pilot väntar på att få trampa i väg.",
+    "noteHeading": "En hälsning från {chapter}",
+    "preview": "Din plats längst fram är klar",
+    "subject": "Välkommen till Cycling Without Age",
+    "title": "Välkommen till {chapter}"
+  },
+  "welcomePilot": {
+    "cta": "Öppna Cycling Without Age",
+    "footer": "Du får det här mejlet eftersom du har bett om att bli pilot i en Cycling Without Age-avdelning.",
+    "heading": "Välkommen ombord",
+    "how": {
+      "1": "Titta på utbildningsfilmerna — ungefär 20 minuter, direkt i appen.",
+      "2": "Var med på en praktisk workshop med en av kaptenerna.",
+      "3": "Ta din första tur — en kapten följer med första gången."
+    },
+    "howHeading": "Så blir du pilot",
+    "intro": "Din förfrågan om att bli pilot i {chapter} har kommit in. En avdelningsadmin tittar på den — oftast inom några dagar.",
+    "noteHeading": "En hälsning från {chapter}",
+    "preview": "Din pilotförfrågan ligger hos avdelningen",
+    "subject": "Välkommen ombord — tre steg till din första tur",
+    "subjectInPerson": "Välkommen ombord — två steg till din första tur",
+    "title": "Välkommen till {chapter}"
+  },
+  "careRequested": {
+    "subject": "{requester} ber dig ta hand om {rider}",
+    "preview": "Boka turer åt {rider} hos {chapter}",
+    "heading": "Ta hand om {rider}?",
+    "intro": "{requester} från {chapter} vill gärna att du bokar turer åt {rider}. Öppna förfrågan och svara ja eller nej – inget ändras förrän du har svarat.",
+    "cta": "Öppna förfrågan",
+    "footer": "Du får det här mejlet eftersom en admin i en Cycling Without Age-avdelning har angett din adress som någon som hjälper en passagerare.",
+    "someone": "någon"
+  },
+  "careDecided": {
+    "subjectAccepted": "{caretaker} tar nu hand om {rider}",
+    "subjectDeclined": "{caretaker} tackade nej till att ta hand om {rider}",
+    "headingAccepted": "{rider} är med",
+    "headingDeclined": "Ingen stödperson för {rider} ännu",
+    "introAccepted": "{caretaker} tackade ja. {rider} är nu passagerare, och {caretaker} kan boka turer.",
+    "introDeclined": "{caretaker} tackade nej, så {rider} lades inte till. Lägg till {rider} igen med någon annan som hjälper till.",
+    "cta": "Öppna passagerare",
+    "footer": "Du får det här mejlet eftersom du har bett någon att ta hand om en passagerare.",
+    "someone": "någon"
+  },
+  "careLinked": {
+    "subject": "{caretaker} hjälper dig nu med dina turer",
+    "preview": "{caretaker} kan boka turer åt dig hos {chapter}",
+    "heading": "{caretaker} hjälper dig nu med dina turer",
+    "intro": "{chapter} frågade {caretaker}, och {caretaker} tackade ja till att ta hand om dig. Från och med nu kan {caretaker} boka turer åt dig, och du kan fortfarande boka och se dina egna turer. Om det här inte stämmer, säg till din avdelning.",
+    "cta": "Öppna dina turer",
+    "footer": "Du får det här mejlet eftersom någon nu bokar turer åt dig hos en Cycling Without Age-avdelning.",
+    "someone": "någon"
+  },
+  "careInvited": {
+    "subject": "Boka turer åt {rider} hos {chapter}",
+    "preview": "Ett konto väntar på dig",
+    "heading": "Du har fått en inbjudan",
+    "intro": "{inviter} från {chapter} har skapat ett konto åt dig, så att du kan boka turer åt {rider}.",
+    "how": "Logga in med den här e-postadressen så skickar vi en kod – inget lösenord att hitta på.",
+    "cta": "Logga in",
+    "footer": "Du får det här mejlet eftersom en admin i en Cycling Without Age-avdelning har angett din adress som någon som hjälper en passagerare.",
+    "someone": "någon"
+  },
+  "legal": {
+    "imprint": "Utgivare",
+    "privacy": "Integritetspolicy",
+    "terms": "Användarvillkor",
+    "help": "Hjälp & support"
+  },
+  "rideRequestCommon": {
+    "someone": "en passagerare",
+    "someoneAsking": "Någon"
+  },
+  "rideRequestSubmitted": {
+    "subject": "Turförfrågan för {riders} {date}",
+    "preview": "{date} · {time}",
+    "heading": "En ny turförfrågan",
+    "intro": "{requester} ber {chapter} om en tur för {riders} {date}, {time}, från {place}. Planera in den, eller hör av dig om det inte går.",
+    "introThere": "{requester} ber {chapter} att köra {riders} från {place} till {destination} {date}, {time}. Planera in turen, eller hör av dig om det inte går.",
+    "introThereAndBack": "{requester} ber {chapter} att köra {riders} från {place} till {destination} och tillbaka igen {date}, {time}. Planera in turen, eller hör av dig om det inte går.",
+    "cta": "Öppna förfrågan",
+    "footer": "Du får det här mejlet eftersom du är med och driver en Cycling Without Age-avdelning."
+  },
+  "rideRequestWithdrawn": {
+    "subject": "{requester} drog tillbaka förfrågan för {date}",
+    "preview": "{date} · {time}",
+    "heading": "En turförfrågan har dragits tillbaka",
+    "intro": "{requester} behöver inte längre turen för {riders} {date}, {time}. Det finns inget mer att göra.",
+    "cta": "Öppna förfrågan",
+    "footer": "Du får det här mejlet eftersom du är med och driver en Cycling Without Age-avdelning.",
+    "subjectClosed": "Turförfrågan för {date} har stängts",
+    "headingClosed": "En turförfrågan har stängts",
+    "introClosed": "Förfrågan för {riders} {date}, {time}, stängdes eftersom en passagerare eller den som bad om turen inte längre är med. Det finns inget mer att göra."
+  },
+  "rideRequestDeclined": {
+    "subject": "{chapter} kan inte erbjuda turen {date}",
+    "preview": "{date} · {time}",
+    "heading": "Inte den här gången",
+    "intro": "{chapter} har tittat på din förfrågan för {riders} {date}, {time}, och kan tyvärr inte ordna den turen. Du får gärna be om en annan dag.",
+    "noteHeading": "En hälsning från {chapter}",
+    "cta": "Visa din förfrågan",
+    "footer": "Du får det här mejlet eftersom du har bett en Cycling Without Age-avdelning om en tur."
+  },
+  "rideRequestScheduled": {
+    "subject": "Din tur {date} är bokad",
+    "preview": "{ride} · {time}",
+    "heading": "Din tur är bokad",
+    "intro": "{chapter} har bokat turen för {riders}: {date}, {time}, från {place}. Appen visar vem som är pilot så snart en pilot är utsedd.",
+    "introBoth": "{chapter} har bokat turen dit och tillbaka för {riders} {date}: dit {time} från {place}, tillbaka {back}. Appen visar vem som är pilot så snart en pilot är utsedd.",
+    "calendarHeading": "I din kalender",
+    "calendarText": "Öppna den bifogade kalenderfilen för att lägga in turen i din kalender.",
+    "calendarSummary": "{ride} med {chapter}",
+    "calendarFile": "tur.ics",
+    "cta": "Visa turen",
+    "footer": "Du får det här mejlet eftersom du har bett en Cycling Without Age-avdelning om en tur."
+  },
+  "riderHandedOver": {
+    "subject": "Nu bokar du turer åt {rider}",
+    "preview": "{chapter} har lämnat över {rider} till dig",
+    "heading": "Du tar nu hand om {rider}",
+    "intro": "{chapter} har lämnat över {rider} till dig. Från och med nu är det du som ber om turer åt {rider}, och alla bekräftelser kommer till dig.",
+    "cta": "Visa dina passagerare",
+    "footer": "Du får det här mejlet eftersom en Cycling Without Age-avdelning har ändrat vem som bokar turer åt en passagerare."
+  },
+  "riderHandedAway": {
+    "subject": "{chapter} har lämnat över {rider}",
+    "preview": "Ny kontaktperson för {rider}",
+    "heading": "Ny kontaktperson för {rider}",
+    "intro": "{chapter} har lämnat över {rider} till någon annan. Du bokar inte längre turer åt {rider}, och nyheter om förfrågningar och turer för {rider} kommer inte längre till dig.",
+    "cta": "Öppna appen",
+    "footer": "Du får det här mejlet eftersom en Cycling Without Age-avdelning har ändrat vem som bokar turer åt en passagerare."
+  },
+  "rideReminder": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du bokar turer hos en Cycling Without Age-avdelning.",
+    "heading": "Snart dags för din tur",
+    "intro": "Din tur {date}, {time}, startar vid {place} ({ride}). Om du inte kan komma, avboka i appen så att avdelningen kan erbjuda platsen till någon annan.",
+    "introBoth": "Din tur dit och tillbaka {date}: dit {time}, med start vid {place} ({ride}), och sedan tillbaka igen. Om du inte kan komma, avboka i appen så att avdelningen kan erbjuda platsen till någon annan.",
+    "preview": "{ride} · {time}",
+    "subject": "Din tur {date}"
+  },
+  "pilotReminder": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du är pilot i en Cycling Without Age-avdelning.",
+    "heading": "Din tur blir av",
+    "intro": "Inget har ändrats: du är pilot {date}, {time}, med start vid {place} ({ride}). Passagerarna, hur du når dem, åtkomstkoden och turens chatt finns i appen.",
+    "introBoth": "Inget har ändrats: du är pilot dit och tillbaka {date}, dit {time}, med start vid {place} ({ride}). Passagerarna, hur du når dem, åtkomstkoden och turens chatt finns i appen.",
+    "pickupAsk": "{trishaw} — fråga avdelningen var den står",
+    "pickupAt": "{trishaw} står vid {place}",
+    "pickupHeading": "Hämta rickshawn",
+    "preview": "{ride} · {time}",
+    "subject": "Påminnelse: du är pilot {date}"
+  },
+  "rideNoDemand": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du är med och driver en Cycling Without Age-avdelning.",
+    "heading": "Ingen är bokad ännu",
+    "intro": "Turen {date}, {time}, vid {place} ({ride}) har fortfarande ingen på passagerarlistan. Boka passagerare snart, eller ställ in den med orsaken ”Inga passagerare” så att piloterna och rickshawn blir lediga igen.",
+    "introBoth": "Turen dit och tillbaka {date} har fortfarande ingen på passagerarlistan åt något håll: dit {time} från {place} ({ride}). Boka passagerare snart, eller ställ in den med orsaken ”Inga passagerare” så att piloterna och rickshawn blir lediga igen.",
+    "preview": "{ride} · {time}",
+    "subject": "Ingen är bokad {date}"
+  },
+  "rideRosterRefilled": {
+    "cta": "Öppna turen",
+    "footer": "Du får det här mejlet eftersom du är med och driver en Cycling Without Age-avdelning.",
+    "heading": "En passagerare är med igen",
+    "intro": "{rider} har tagit tillbaka platsen på turen {date}, {time}, vid {place}. Turen har någon som åker med igen.",
+    "preview": "{ride} · {time}",
+    "someone": "En passagerare",
+    "subject": "{rider} åker med {date} trots allt"
+  },
+  "adminInvite": {
+    "superadmin": {
+      "subject": "Du är inbjuden att vara med och driva Cycling Without Age",
+      "heading": "Var med och driv Cycling Without Age",
+      "intro": "{inviter} har bjudit in dig att bli superadmin. Superadmins tar hand om alla länder, alla avdelningar och alla inställningar."
+    },
+    "countryAdmin": {
+      "subject": "Du är inbjuden att ta hand om {country}",
+      "heading": "Ta hand om {country}",
+      "intro": "{inviter} har bjudit in dig att bli landsadmin för {country}. Då är det du som stöttar alla avdelningar där."
+    },
+    "how": "Logga in med den här e-postadressen och tacka ja till inbjudan. Du behöver en passkey för det, och vi hjälper dig att skapa en. Inbjudan gäller i 7 dagar.",
+    "cta": "Öppna inbjudan",
+    "preview": "En inbjudan att vara med och driva",
+    "footer": "Du får det här mejlet eftersom en superadmin i Cycling Without Age har bjudit in din adress."
+  },
+  "superadminRemoved": {
+    "subject": "Du är inte längre superadmin",
+    "preview": "Din roll har ändrats",
+    "heading": "Du är inte längre superadmin",
+    "intro": "{actor} har tagit bort din roll som superadmin. Ditt konto är kvar som det är. Tack för allt du har gjort för rörelsen.",
+    "cta": "Öppna Cycling Without Age",
+    "footer": "Du får det här mejlet eftersom din roll i Cycling Without Age har ändrats."
+  }
+}

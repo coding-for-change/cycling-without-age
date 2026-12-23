@@ -139,7 +139,7 @@ Build order is by dependency and by what the review is most likely to send back 
 | `FIREBASE_SERVICE_ACCOUNT`, `GOOGLE_CLIENT_*`, `APPLE_SERVICES_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`, `GATEWAYAPI_SENDER`, `PASSKEY_ANDROID_ORIGINS`, `ANDROID_CERT_SHA256_FINGERPRINTS` in infra-v2 (role `cycling_without_age`) | all passed by infra-v2; `PASSKEY_ANDROID_ORIGINS` and `ANDROID_CERT_SHA256_FINGERPRINTS` are still empty lists in its `vars.yml`, to fill once the Android release keystore exists |
 | Resend sending domain verified for `EMAIL_FROM` | check after the mailer fix ships |
 | `init: true` on `app` and `worker` in the compose template of infra-v2 (role `cycling_without_age`) | open; stops zombie `node` children |
-| Empty-state SVGs under `public/illustrations/chat/` | open; `EmptyState`'s `illustration` prop is wired, pass `illustrations` on `ChatLayout` |
+| Empty-state SVGs under `public/illustrations/chat/` | done; `oversight-empty.svg` still open |
 | `service-account.json` out of the repo root or in `.gitignore` | open |
 
 ## Attachments — not scheduled

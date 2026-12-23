@@ -1,0 +1,4254 @@
+{
+  "account": {
+    "appearance": {
+      "body": "De donkere modus is 's avonds rustiger voor je ogen. Systeem volgt je apparaat.",
+      "title": "Weergave"
+    },
+    "calendar": {
+      "addTo": "Toevoegen aan",
+      "apps": {
+        "apple": "Apple Agenda",
+        "google": "Google Agenda",
+        "outlook": "Outlook.com",
+        "outlookWork": "Outlook voor werk of school"
+      },
+      "body": "Je ritten, in de agenda die je al gebruikt. Abonneer je één keer en hij houdt zichzelf bij: nieuwe ritten verschijnen, verplaatste schuiven mee en geannuleerde staan als geannuleerd vermeld.",
+      "cadence": "Agenda's kijken in hun eigen tempo of er iets is veranderd — meestal binnen een paar uur, bij Google soms pas na een dag.",
+      "cancel": "Behouden",
+      "checked": "Voor het laatst opgehaald door een agenda {when}.",
+      "copied": "Gekopieerd",
+      "copy": "Link kopiëren",
+      "disable": {
+        "body": "De link werkt niet meer en agenda's die hem gebruiken worden niet meer bijgewerkt. Je kunt altijd een nieuwe maken.",
+        "confirm": "Uitzetten",
+        "done": "Agendalink uitgezet.",
+        "open": "Uitzetten",
+        "title": "Je agendalink uitzetten?"
+      },
+      "enable": "Mijn agendalink maken",
+      "enabled": "Je agendalink staat klaar.",
+      "errors": {
+        "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+        "rateLimited": "Wacht even en probeer het dan opnieuw."
+      },
+      "googleOnPhone": "Gebruik je Google Agenda? Google voegt een agenda via een link alleen toe op een computer: kopieer de link, open daar calendar.google.com en kies Andere agenda's → Via URL.",
+      "link": "Je agendalink",
+      "otherApps": "Een andere app? Kopieer de link en zoek naar “Abonneren op agenda” of “Toevoegen via URL”.",
+      "private": "Iedereen met deze link kan zien wanneer en waar je ritten zijn. Houd hem voor jezelf, en maak een nieuwe als hij toch ergens terechtkomt.",
+      "reset": {
+        "body": "De huidige link werkt meteen niet meer. Agenda's die hem gebruiken worden niet meer bijgewerkt totdat je de nieuwe toevoegt.",
+        "confirm": "Nieuwe link maken",
+        "done": "Nieuwe link staat klaar. Voeg hem opnieuw toe aan je agenda.",
+        "open": "Nieuwe link",
+        "title": "Een nieuwe link maken?"
+      },
+      "title": "Agenda",
+      "waiting": "Nog geen agenda heeft de link opgehaald."
+    },
+    "danger": {
+      "body": "Als je uitlogt, blijft alles bewaard. Als je verwijdert, gaan je account, je afdelingen en je geschiedenis mee — ritten die al gereden zijn, blijven geregistreerd.",
+      "delete": {
+        "blocked": "Je leidt nog een afdeling of een land. Draag dat eerst over aan iemand anders — daarna is deze knop van jou.",
+        "body": "Je account, rollen, aanvragen en geschiedenis gaan mee. Ritten die al gereden zijn, blijven geregistreerd.",
+        "done": "Je account is weg. Bedankt voor de wind in onze haren.",
+        "errors": {
+          "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+          "handOverAdmin": "Draag eerst je beheerdersrol over.",
+          "rateLimited": "Wacht even en probeer het dan opnieuw.",
+          "managesRiders": "Je zorgt inmiddels voor iemand die hier niet bij staat. Laad opnieuw en controleer het nog eens."
+        },
+        "label": "Typ {word} om te bevestigen",
+        "open": "Account verwijderen",
+        "riders": "{count, plural, one {De persoon voor wie je zorgt} other {De mensen voor wie je zorgt}}: {names}, met al hun boekingen",
+        "submit": "Account verwijderen",
+        "title": "Je account voorgoed verwijderen?",
+        "word": "DELETE",
+        "bodyWithRiders": "Je account, rollen, aanvragen en geschiedenis gaan mee. Ritten die al gereden zijn, blijven geregistreerd. Wil je dat de mensen voor wie je zorgt kunnen blijven meerijden, vraag hun afdeling dan om hen aan iemand anders over te dragen voordat je je account verwijdert."
+      },
+      "title": "Uitloggen of verwijderen"
+    },
+    "description": "Je gegevens, je taal, hoe we je bereiken en hoe je inlogt.",
+    "field": {
+      "edit": "Bewerken",
+      "errors": {
+        "generic": "Dat is niet gelukt. Probeer het opnieuw."
+      },
+      "invalid": "Dat lijkt niet te kloppen.",
+      "saved": "Opgeslagen.",
+      "undo": "Ongedaan maken",
+      "undone": "Teruggezet."
+    },
+    "language": {
+      "body": "E-mails en meldingen komen ook in deze taal.",
+      "title": "Taal"
+    },
+    "legal": {
+      "title": "Juridisch"
+    },
+    "notifications": {
+      "body": "Het belangrijkste — een bevestigde rit, een antwoord van een afdeling — bereikt je altijd. Dit zijn de extra's.",
+      "chat": {
+        "email": {
+          "hint": "Alleen als je telefoon niet bereikbaar is: één mail met wat je hebt gemist.",
+          "label": "Berichten per e-mail"
+        },
+        "push": {
+          "hint": "Een trilling als iemand schrijft — tenzij je die chat al open hebt.",
+          "label": "Berichten"
+        }
+      },
+      "email": {
+        "hint": "Hetzelfde nieuws, in je inbox.",
+        "label": "E-mail"
+      },
+      "permissionDenied": "Je telefoon blokkeert meldingen. Sta ze toe in Instellingen en probeer het dan opnieuw.",
+      "push": {
+        "hint": "Een tikje op je telefoon als er iets gebeurt.",
+        "label": "Push"
+      },
+      "title": "Meldingen"
+    },
+    "passkeys": {
+      "add": "Passkey toevoegen",
+      "added": "Passkey toegevoegd.",
+      "back": "Terug",
+      "body": "Met een passkey logt je eigen apparaat je in — een vingerafdruk, een gezicht, een pincode. Niets te onthouden, niets te typen.",
+      "empty": "Nog geen passkeys. Voeg er een toe en dit apparaat herkent je.",
+      "failed": "Dat is niet gelukt. Probeer het opnieuw.",
+      "nameLabel": "Geef deze passkey een naam (optioneel)",
+      "namePlaceholder": "Naam (optioneel)",
+      "remove": "Verwijderen",
+      "removeBody": "Om op dat apparaat in te loggen heb je dan een andere passkey nodig, of een code per e-mail of sms.",
+      "removeConfirm": "{name} verwijderen?",
+      "signInAgain": "Het is even geleden. Log opnieuw in voordat je een passkey toevoegt.",
+      "signInAgainAction": "Opnieuw inloggen",
+      "synced": "Gesynchroniseerd",
+      "thisDevice": "Dit apparaat",
+      "title": "Passkeys",
+      "unnamed": "Passkey"
+    },
+    "perspective": {
+      "title": "Je bekijkt als"
+    },
+    "profile": {
+      "birthDate": "Verjaardag",
+      "birthDatePlaceholder": "Voeg je verjaardag toe",
+      "gender": "Geslacht",
+      "genderPlaceholder": "Niet ingesteld",
+      "genders": {
+        "female": "Vrouw",
+        "male": "Man",
+        "other": "Anders"
+      },
+      "invalidBirthDate": "Die verjaardag lijkt niet te kloppen. Controleer het jaar.",
+      "name": "Naam",
+      "namePlaceholder": "Je naam",
+      "title": "Profiel"
+    },
+    "status": {
+      "saved": "Opgeslagen {when}",
+      "saving": "Opslaan"
+    },
+    "support": {
+      "body": "Vertel ons wat er gebeurde en wij gaan op zoek. Schermafbeeldingen zijn niet nodig — de technische details komen vanzelf mee.",
+      "drawer": {
+        "cancel": "Annuleren",
+        "description": "Een zin of twee is genoeg. Het gaat rechtstreeks naar de mensen die het kunnen oplossen.",
+        "done": "Dank je wel. Dat helpt meer dan je denkt.",
+        "failed": "Dat is niet verstuurd. Probeer het zo nog eens.",
+        "placeholder": "Ik tikte op Opslaan in mijn profiel en het scherm werd leeg.",
+        "submit": "Versturen",
+        "title": "Vertel ons wat er gebeurde",
+        "tooShort": "Nog een paar woorden graag — minstens tien tekens."
+      },
+      "guides": "Handleidingen",
+      "open": "Probleem melden",
+      "title": "Werkt er iets niet?"
+    },
+    "title": "Account"
+  },
+  "admin": {
+    "chapters": {
+      "cancel": "Annuleren",
+      "create": {
+        "addCountry": "{country} toevoegen",
+        "address": {
+          "hint": "Typ een adres of de naam van het zorgcentrum.",
+          "label": "Zoek het adres",
+          "noResults": "Niets gevonden. Probeer de straat of de plaats.",
+          "placeholder": "Straat, zorgcentrum of plaats",
+          "searching": "Zoeken"
+        },
+        "changeAddress": "Opnieuw zoeken",
+        "counter": "{count} / {max}",
+        "countryAdded": "{country} hoort nu bij de beweging.",
+        "countryDetected": "Herkend aan het adres.",
+        "countryMissing": "{country} staat nog niet in het systeem.",
+        "done": {
+          "another": "Nog een starten",
+          "body": "Print de poster voor de muur van het zorgcentrum, of open de afdeling om haar mensen toe te voegen.",
+          "open": "Afdeling openen",
+          "title": "{name} staat op de kaart."
+        },
+        "dragHint": "Versleep de speld om het precies goed te zetten. Het adres volgt.",
+        "intro": "Een naam en een adres zijn genoeg. Al het andere kan later.",
+        "logoPreview": "Zo komt het eruit te zien",
+        "needCountryAdmin": "Vraag een superadmin om eerst {country} toe te voegen.",
+        "optional": "Optioneel",
+        "overlap": "Overlapt met {name}, op {distance} afstand.",
+        "pending": "Aanmaken",
+        "radius": "Hoe ver ze rijdt",
+        "radiusValue": "{distance} rond de speld",
+        "shortcut": "⌘↵",
+        "slugChecking": "Controleren",
+        "slugDone": "Klaar",
+        "slugEdit": "Bewerken",
+        "slugFree": "Vrij",
+        "slugTaken": "Bezet",
+        "submit": "Afdeling aanmaken",
+        "webAddress": "Webadres"
+      },
+      "created": "{name} staat op de kaart.",
+      "detail": {
+        "about": "Over de afdeling",
+        "back": "Terug naar afdelingen",
+        "country": "Land",
+        "createdLabel": "Gestart",
+        "delete": {
+          "body": "Alles wat bij de afdeling hoort, gaat mee. Dit kan niet ongedaan worden gemaakt.",
+          "done": "{name} is weg.",
+          "label": "Typ {word} om te bevestigen",
+          "open": "Afdeling verwijderen",
+          "submit": "Afdeling verwijderen",
+          "title": "{name} voorgoed verwijderen?",
+          "word": "DELETE"
+        },
+        "edit": "Bewerken",
+        "history": "Geschiedenis",
+        "historyEmpty": "Nog niets te vertellen. Elke wijziging aan de afdeling komt hier terecht.",
+        "invalidUrl": "Dat is geen webadres.",
+        "joinLink": "Aanmeldlink",
+        "location": "Locatie",
+        "members": "Leden",
+        "passengers": "Passagiers",
+        "pending": "Wacht op goedkeuring",
+        "people": "Mensen",
+        "placeholders": {
+          "careHome": "Voeg het zorgcentrum toe",
+          "description": "Vertel waar de afdeling om draait",
+          "logo": "Plak het webadres van een logo"
+        },
+        "properties": "Eigenschappen",
+        "radius": "Hoe ver ze rijdt",
+        "saved": "Opgeslagen {when}",
+        "saving": "Opslaan",
+        "sections": {
+          "booking": "Boeken & rijtijden",
+          "notifications": "Meldingen & herinneringen"
+        },
+        "slug": "Webadres",
+        "started": "Gestart op {date}",
+        "timeZone": "Tijdzone",
+        "timeZoneHint": "Rittijden worden in deze zone getoond. Ze volgt de speld, tenzij je haar hier instelt.",
+        "undo": "Ongedaan maken",
+        "undone": "Teruggezet."
+      },
+      "edit": "Afdeling bewerken",
+      "empty": "Nog geen afdelingen. Start de eerste.",
+      "errors": {
+        "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+        "slugTaken": "Dat webadres is al bezet. Kies een ander."
+      },
+      "fields": {
+        "address": "Adres",
+        "careHomeName": "Zorgcentrum",
+        "city": "Plaats",
+        "country": "Land",
+        "description": "Beschrijving",
+        "latitude": "Breedtegraad",
+        "location": "Locatie",
+        "logo": "Webadres van het logo",
+        "longitude": "Lengtegraad",
+        "name": "Naam van de afdeling",
+        "serviceRadiusKm": "Hoe ver ze rijdt (km)",
+        "slug": "Webadres"
+      },
+      "mapLabel": "Kaart van afdelingen",
+      "mapUnavailable": "De kaart heeft een Mapbox-token nodig. Stel NEXT_PUBLIC_MAPBOX_TOKEN in om hem te zien.",
+      "new": "Nieuwe afdeling",
+      "open": "Afdeling openen",
+      "save": "Afdeling opslaan",
+      "saved": "Opgeslagen.",
+      "views": {
+        "list": "Lijst",
+        "map": "Kaart"
+      }
+    },
+    "commands": {
+      "chapterMap": "Afdelingen op de kaart tonen",
+      "dialogDescription": "Spring naar een pagina, wissel van perspectief of voer een actie uit met het toetsenbord.",
+      "dialogTitle": "Opdrachtbalk",
+      "empty": "Niets gevonden met die naam.",
+      "groups": {
+        "account": "Account",
+        "create": "Aanmaken",
+        "navigate": "Ga naar",
+        "perspective": "Perspectief",
+        "scope": "Bereik"
+      },
+      "hint": "voor alles",
+      "joinPool": "Aansluiten bij een riksjapool",
+      "language": "Taal: {name}",
+      "newChapter": "Een nieuwe afdeling starten",
+      "newCountry": "Een nieuw land toevoegen",
+      "newLocation": "Een stallingslocatie toevoegen",
+      "newPool": "Een riksjapool aanmaken",
+      "newRide": "Een rit plannen",
+      "newTrishaw": "Een riksja toevoegen",
+      "newTrishawType": "Een riksjamodel toevoegen",
+      "open": "De opdrachtbalk openen",
+      "placeholder": "Zoek een pagina of een actie",
+      "ridesList": "Ritten als lijst",
+      "signOut": "Uitloggen",
+      "theme": "Weergave: {name}",
+      "toggleSidebar": "Zijbalk tonen of verbergen",
+      "viewAsAdmin": "Bekijken als beheerder",
+      "viewAsPassenger": "Bekijken als passagier",
+      "viewAsPilot": "Bekijken als piloot",
+      "newCourse": "Een trainingscursus aanmaken",
+      "inviteSuperadmin": "Een superadmin uitnodigen"
+    },
+    "countries": {
+      "admins": "Landbeheerders",
+      "appoint": "Een landbeheerder toevoegen",
+      "appointBody": "We mailen een uitnodiging en maken een account aan als dat er nog niet is. Deze persoon wordt landbeheerder zodra de uitnodiging met een passkey is geaccepteerd.",
+      "appointed": "Uitnodiging verstuurd naar {email}.",
+      "appointLabel": "E-mailadres",
+      "appointNameLabel": "Naam",
+      "appointNamePlaceholder": "Voor- en achternaam",
+      "appointPlaceholder": "naam@voorbeeld.nl",
+      "appointShort": "Beheerder toevoegen",
+      "cancel": "Annuleren",
+      "confirmRemoveAdmin": "{name} verwijderen als landbeheerder?",
+      "confirmRevokeInvite": "De uitnodiging voor {name} intrekken?",
+      "created": "{name} hoort nu bij de beweging.",
+      "delete": {
+        "body": "Elke afdeling in dit land gaat mee, met alles wat erbij hoort. Dit kan niet ongedaan worden gemaakt.",
+        "done": "{name} is weg.",
+        "label": "Typ {word} om te bevestigen",
+        "open": "Land verwijderen",
+        "submit": "Land verwijderen",
+        "title": "{name} voorgoed verwijderen?",
+        "word": "DELETE"
+      },
+      "edit": "Land bewerken",
+      "empty": "Nog geen landen.",
+      "errors": {
+        "alreadyAdmin": "Deze persoon beheert dit land al.",
+        "codeTaken": "Die landcode is al bezet.",
+        "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+        "inviteClosed": "Die uitnodiging is al geaccepteerd of ingetrokken."
+      },
+      "fields": {
+        "code": "Landcode",
+        "name": "Naam van het land"
+      },
+      "nameHint": "Zo staat het in de zijbalk en op de pagina's van afdelingen.",
+      "new": "Nieuw land",
+      "pendingInvite": "{name} · uitgenodigd",
+      "pick": {
+        "empty": "Geen land met die naam.",
+        "label": "Land",
+        "placeholder": "Typ een land"
+      },
+      "removeAdmin": "{name} verwijderen",
+      "revoked": "Uitnodiging ingetrokken.",
+      "revokeInvite": "De uitnodiging voor {name} intrekken",
+      "save": "Land opslaan",
+      "saved": "Opgeslagen."
+    },
+    "deletion": {
+      "chapters": "{count, plural, one {1 afdeling} other {# afdelingen}}",
+      "consequences": "Dit wordt ook verwijderd, voorgoed:",
+      "damages": "{count, plural, one {1 schademelding} other {# schademeldingen}}",
+      "history": "{count, plural, one {1 item in de geschiedenis} other {# items in de geschiedenis}}",
+      "lookedAfter": "{count, plural, one {1 passagier voor wie ze zorgen} other {# passagiers voor wie ze zorgen}}",
+      "locations": "{count, plural, one {1 stallingslocatie} other {# stallingslocaties}}",
+      "members": "{count, plural, one {1 lidmaatschap (het account blijft)} other {# lidmaatschappen (de accounts blijven)}}",
+      "models": "{count, plural, one {1 riksjamodel} other {# riksjamodellen}}",
+      "passengers": "{count, plural, one {1 passagier} other {# passagiers}}",
+      "pending": "{count, plural, one {1 openstaande aanmelding} other {# openstaande aanmeldingen}}",
+      "pilots": "{count, plural, one {1 toewijzing van een piloot} other {# toewijzingen van piloten}}",
+      "riders": "{count, plural, one {1 passagiersboeking} other {# passagiersboekingen}}",
+      "rides": "{count, plural, one {1 rit, ook eerdere} other {# ritten, ook eerdere}}",
+      "roles": "{count, plural, one {1 lidmaatschap van een afdeling} other {# lidmaatschappen van afdelingen}}",
+      "trishaws": "{count, plural, one {1 riksja} other {# riksja's}}",
+      "lessons": "{count, plural, one {1 les} other {# lessen}}",
+      "questions": "{count, plural, one {1 quizvraag} other {# quizvragen}}",
+      "enrollments": "{count, plural, one {de voortgang van 1 piloot} other {de voortgang van # piloten}}",
+      "completions": "{count, plural, one {1 behaalde cursus} other {# behaalde cursussen}}"
+    },
+    "history": {
+      "accountClaimed": "Deze persoon heeft het account overgenomen",
+      "accountCreated": "{actor} heeft dit account aangemaakt",
+      "applicationApproved": "{actor} heeft de aanmelding goedgekeurd",
+      "applicationRejected": "{actor} heeft de aanmelding afgewezen",
+      "applicationSubmitted": "{actor} heeft gevraagd om hier piloot te worden",
+      "change": "{from} → {to}",
+      "chapterCreated": "{actor} heeft de afdeling op de kaart gezet",
+      "chapterDeleted": "{actor} heeft de afdeling {name} verwijderd",
+      "chapterUpdated": "{actor} wijzigde {field}",
+      "countryAdminAppointed": "{actor} heeft deze persoon landbeheerder gemaakt",
+      "countryAdminRemoved": "{actor} heeft deze persoon als landbeheerder verwijderd",
+      "superadminGranted": "{actor} heeft deze persoon superadmin gemaakt",
+      "superadminRemoved": "{actor} heeft deze persoon als superadmin verwijderd",
+      "countryDeleted": "{actor} heeft het land {name} verwijderd",
+      "emailSent": "Er is een e-mail verstuurd — {template}",
+      "fields": {
+        "careHomeName": "het zorgcentrum",
+        "city": "de plaats",
+        "description": "de beschrijving",
+        "location": "de locatie",
+        "logo": "het logo",
+        "name": "de naam",
+        "serviceRadiusKm": "het bereik"
+      },
+      "invited": "{actor} heeft een uitnodiging verstuurd",
+      "memberRemoved": "{actor} heeft deze persoon uit de afdeling verwijderd",
+      "nothing": "niets",
+      "roleGranted": "{actor} heeft een nieuwe rol toegekend",
+      "roleRevoked": "{actor} heeft een rol ingetrokken",
+      "showMore": "Meer tonen",
+      "someone": "Iemand",
+      "templates": {
+        "applicationSubmitted": "Nieuwe aanmelding",
+        "approval": "Goedgekeurd",
+        "countryAdminAppointed": "Landbeheerder",
+        "countryAdminRemoved": "Landbeheerder gestopt",
+        "damageReported": "Schade gemeld",
+        "invite": "Uitnodiging",
+        "memberJoined": "Nieuw lid",
+        "poolAccessDecided": "Antwoord op poolverzoek",
+        "poolAccessRequested": "Poolverzoek",
+        "rejection": "Afgewezen",
+        "rideAnnounced": "Evenement aangekondigd",
+        "rideAssigned": "Piloot toegewezen",
+        "rideBooked": "Plaats geboekt",
+        "rideBookingCancelled": "Plaats vrijgegeven",
+        "rideCancelled": "Rit geannuleerd",
+        "rideChanged": "Rit gewijzigd",
+        "rideOpened": "Open rit",
+        "ridePilotFound": "Piloot gevonden",
+        "ridePilotWithdrew": "Piloot afgemeld",
+        "rideSignedUp": "Aangemeld",
+        "rideUnderstaffed": "Rit zonder bezetting",
+        "roleChanged": "Rolwijziging",
+        "welcome": "Welkom",
+        "careRequested": "Begeleidingsverzoek",
+        "careDecided": "Antwoord op begeleidingsverzoek",
+        "careLinked": "Begeleider gekoppeld",
+        "careInvited": "Uitnodiging voor begeleider",
+        "rideRequestSubmitted": "Nieuwe ritaanvraag",
+        "rideRequestWithdrawn": "Ritaanvraag ingetrokken",
+        "rideRequestDeclined": "Ritaanvraag afgewezen",
+        "rideRequestScheduled": "Ritaanvraag ingepland",
+        "riderHandedOver": "Passagier overgenomen",
+        "riderHandedAway": "Passagier overgedragen",
+        "rideReminder": "Herinnering voor passagier",
+        "pilotReminder": "Herinnering voor piloot",
+        "rideNoDemand": "Niemand geboekt",
+        "rideRosterRefilled": "Passagier doet weer mee",
+        "adminInvite": "Uitnodiging voor beheerder",
+        "superadminRemoved": "Superadmin gestopt"
+      },
+      "you": "Jij",
+      "riderHandedOver": "{direction, select, in {{self, select, yes {Je hebt} other {{actor} heeft}} {riderGone, select, yes {een voormalige passagier} other {{rider}}} van {previousGone, select, yes {een voormalig lid} other {{previous}}} aan dit account overgedragen} other {{self, select, yes {Je hebt} other {{actor} heeft}} {riderGone, select, yes {een voormalige passagier} other {{rider}}} overgedragen aan {nextGone, select, yes {een voormalig lid} other {{next}}}}}",
+      "trainingPassed": "{actor} heeft de cursus {name} gehaald",
+      "trainingExemptionGranted": "{actor} heeft deze persoon vrijgesteld van {scope, select, all {alle cursussen} other {de cursus {name}}}",
+      "trainingExemptionRevoked": "{actor} heeft de vrijstelling van {scope, select, all {alle cursussen} other {de cursus {name}}} ingetrokken",
+      "inPersonTrainingConfirmed": "{actor} heeft de praktijktraining bevestigd"
+    },
+    "members": {
+      "actions": "Acties voor {name}",
+      "caretaker": "Begeleider · {count}",
+      "columns": {
+        "joined": "Lid sinds",
+        "person": "Persoon",
+        "phone": "Telefoon",
+        "role": "Rol"
+      },
+      "demote": "Beheerdersrechten intrekken",
+      "demoteBody": "Deze persoon blijft in de afdeling — maar beslist er niet meer over.",
+      "demoted": "{name} is geen beheerder meer.",
+      "demoteTitle": "Beheerdersrechten van {name} intrekken?",
+      "empty": "Nog geen leden. Keur een pilootaanmelding goed en de eerste naam verschijnt hier.",
+      "errors": {
+        "alreadyDecided": "Iemand heeft hier al over beslist.",
+        "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+        "lastAdmin": "Een afdeling kan haar laatste beheerder niet kwijtraken. Voeg er eerst een toe.",
+        "self": "Je kunt je eigen rol niet wijzigen. Vraag het een andere beheerder."
+      },
+      "history": "Geschiedenis",
+      "invite": {
+        "cancel": "Annuleren",
+        "description": "Deze persoon krijgt een e-mail met een link om lid te worden van {chapter}.",
+        "email": "E-mailadres",
+        "emailPlaceholder": "anna@voorbeeld.nl",
+        "errors": {
+          "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+          "invalid": "Controleer de naam en het e-mailadres."
+        },
+        "name": "Naam van de persoon",
+        "namePlaceholder": "Anna de Vries",
+        "open": "Iemand uitnodigen",
+        "role": {
+          "admin": "Afdelingsbeheerder",
+          "pilot": "Piloot"
+        },
+        "roleHint": {
+          "admin": "Leidt de afdeling, keurt nieuwe piloten goed en nodigt mensen uit.",
+          "pilot": "Trapt en neemt passagiers mee op een rit."
+        },
+        "sending": "Versturen…",
+        "sent": "Uitnodiging verstuurd naar {name}.",
+        "submit": "Uitnodiging versturen",
+        "title": "Iemand uitnodigen",
+        "skipTraining": "Training overslaan (ervaren piloot)",
+        "skipTrainingHint": "Deze persoon kan meteen rijden: elke cursus telt als afgerond en deze uitnodiging bevestigt de praktijktraining."
+      },
+      "promote": "Afdelingsbeheerder maken",
+      "promoteBody": "Deze persoon kan piloten goedkeuren, ritten boeken en ieders gegevens zien.",
+      "promoted": "{name} is afdelingsbeheerder.",
+      "promoteTitle": "{name} afdelingsbeheerder maken?",
+      "remove": "Uit de afdeling verwijderen",
+      "removeBody": "De toegang tot de afdeling vervalt. De ritten die al gereden zijn, blijven bewaard.",
+      "removed": "{name} heeft de afdeling verlaten.",
+      "removeTitle": "{name} uit de afdeling verwijderen?",
+      "title": "Iedereen in de afdeling",
+      "training": {
+        "title": "Training",
+        "description": "De cursussen die deze piloot moet halen en de praktijktraining die een beheerder bevestigt.",
+        "descriptionInPerson": "De praktijktraining die een beheerder bevestigt voordat deze piloot gaat rijden.",
+        "ready": "Klaar om te rijden",
+        "notReady": "Nog niet klaar",
+        "inPerson": "Praktijktraining",
+        "inPersonBy": "Bevestigd door {name} · {date}",
+        "inPersonSystem": "Systeem (migratie) · {date}",
+        "inPersonWaiting": "Wacht op bevestiging door een beheerder",
+        "confirm": "Bevestigen",
+        "revoke": "Intrekken",
+        "confirmed": "Praktijktraining bevestigd.",
+        "revoked": "Praktijktraining ingetrokken.",
+        "experienced": "Ervaren piloot — training overslaan",
+        "experiencedHint": "Elke cursus telt als afgerond. De praktijktraining moet nog wel bevestigd worden.",
+        "experiencedOn": "Vrijgesteld van alle cursussen.",
+        "experiencedOff": "Vrijstelling van de training ingetrokken.",
+        "exempt": "Vrijstellen",
+        "revokeExemption": "Vrijstelling intrekken",
+        "exempted": "{course}: vrijgesteld.",
+        "exemptionRevoked": "{course}: vrijstelling ingetrokken.",
+        "grantedBy": "{reason} · toegekend door {name} · {date}",
+        "grantedBySystem": "{reason} · Systeem (migratie) · {date}",
+        "reasons": {
+          "experienced": "Ervaren piloot",
+          "manual": "Vrijgesteld",
+          "migration": "Reed al voordat de training bestond"
+        },
+        "coveredByBlanket": "Valt onder de vrijstelling voor ervaren piloten",
+        "currentLesson": "Nu bij {lesson}",
+        "attempts": "{count, plural, =0 {Nog geen quizpoging} one {# quizpoging} other {# quizpogingen}}",
+        "passedOn": "Gehaald op {date}",
+        "startedOn": "Gestart op {date}",
+        "noCourses": "Er is nog geen cursus verplicht. De praktijktraining is alles wat nodig is.",
+        "inPersonConfirmed": "Bevestigd",
+        "inPersonOpen": "Niet bevestigd",
+        "details": "Details van {name}",
+        "formerAdmin": "een voormalige beheerder"
+      }
+    },
+    "nav": {
+      "admins": "Beheerders",
+      "bikes": "Riksja's",
+      "chapters": "Afdelingen",
+      "chat": "Berichten",
+      "countries": "Landen",
+      "help": "Hulp krijgen",
+      "locations": "Stallingslocaties",
+      "members": "Leden",
+      "overview": "Overzicht",
+      "passengers": "Passagiers",
+      "reports": "Rapporten",
+      "rides": "Ritten",
+      "myChapter": "Mijn afdeling",
+      "training": "Training"
+    },
+    "navGroups": {
+      "footer": "Account",
+      "main": "Werk in de afdeling",
+      "organisation": "Organisatie"
+    },
+    "navLabel": "Beheeronderdelen",
+    "newRide": "Rit plannen",
+    "openMenu": "Menu openen",
+    "overview": {
+      "activity": {
+        "empty": "Hier is nog niets gebeurd. Elke wijziging in je afdelingen komt hier terecht.",
+        "title": "Recente activiteit"
+      },
+      "attention": {
+        "application": {
+          "action": "Beoordelen",
+          "text": "{name} wil piloot worden in {chapter}"
+        },
+        "damage": {
+          "action": "Bekijken",
+          "grounded": "Buiten gebruik",
+          "text": "{trishaw}: {description}"
+        },
+        "empty": {
+          "body": "Er wacht nu niets op je. Nieuwe aanvragen en losse eindjes verschijnen hier.",
+          "title": "Helemaal bij"
+        },
+        "finish": {
+          "action": "Afsluiten",
+          "text": "{ride} is voorbij en moet nog worden afgesloten"
+        },
+        "more": "{count, plural, one {nog #} other {nog #}}",
+        "notReady": {
+          "action": "Openen",
+          "coursesDone": "{name} heeft de cursussen afgerond en heeft alleen de praktijktraining nog nodig",
+          "someone": "Een piloot",
+          "text": "{name} is nog niet klaar om te rijden"
+        },
+        "request": {
+          "action": "Beoordelen",
+          "someone": "Iemand",
+          "text": "{name} heeft een rit aangevraagd op {date}"
+        },
+        "title": "Vraagt je aandacht",
+        "unstaffed": {
+          "action": "Bezetten",
+          "text": "{ride} heeft nog {missing, plural, one {# piloot} other {# piloten}} nodig"
+        }
+      },
+      "showAll": "Alles tonen · nog {count}",
+      "showLess": "Minder tonen",
+      "week": {
+        "empty": "Geen ritten in de komende zeven dagen.",
+        "open": "Kalender openen",
+        "title": "Deze week"
+      }
+    },
+    "pages": {
+      "admins": {
+        "title": "Beheerders",
+        "body": "Wie het platform beheert en wie voor elk land zorgt. Alleen een superadmin ziet dit."
+      },
+      "bikes": {
+        "body": "Elke riksja waar je afdeling voor zorgt, wie er het laatst mee op pad was en wanneer de volgende onderhoudsbeurt nodig is.",
+        "title": "Riksja's"
+      },
+      "chapters": {
+        "body": "De afdelingen waar je voor zorgt en de afdelingen die je kunt starten. Een afdeling is een plek, een zorgcentrum en de vrijwilligers eromheen.",
+        "title": "Afdelingen"
+      },
+      "countries": {
+        "body": "Elk land in de beweging en de beheerders die het leiden. Alleen een superadmin ziet dit.",
+        "title": "Landen"
+      },
+      "help": {
+        "body": "Handleidingen voor afdelingsbeheerders, en een manier om iemand te bereiken als een handleiding niet genoeg is.",
+        "title": "Hulp krijgen"
+      },
+      "locations": {
+        "body": "Waar jullie riksja's staan, hoe je binnenkomt en welke pools je afdeling deelt.",
+        "title": "Locaties"
+      },
+      "members": {
+        "body": "Piloten, afdelingsbeheerders en de mensen die op goedkeuring wachten. Goedkeuren doe je hier.",
+        "title": "Leden"
+      },
+      "overview": {
+        "body": "Zodra er ritten geboekt zijn, vind je hier de komende week — de ritten van vandaag, de piloten die ze rijden en alles wat nog op jou wacht.",
+        "title": "Overzicht"
+      },
+      "passengers": {
+        "body": "De mensen met wie je afdeling rijdt — ook degenen voor wie een familielid of begeleider boekt.",
+        "title": "Passagiers"
+      },
+      "reports": {
+        "body": "Gereden ritten, vrijwilligersuren, afgelegde kilometers — de cijfers die een afdeling nodig heeft als iemand vraagt wat ze doet.",
+        "title": "Rapporten"
+      },
+      "rides": {
+        "body": "Elke rit die je afdeling heeft geboekt, van de aanvraag tot het uitzwaaien bij de deur. Nog niets geboekt.",
+        "title": "Ritten"
+      },
+      "myChapter": {
+        "title": "Mijn afdeling",
+        "body": "Kies de afdeling waar je voor zorgt. Op de pagina ervan staan de aanmeldlink, de rijtijden, de boekingsregels en al het andere waar ze op draait."
+      },
+      "training": {
+        "title": "Training",
+        "body": "Cursussen en video's waarmee nieuwe piloten klaar zijn om te rijden."
+      }
+    },
+    "passengers": {
+      "add": {
+        "added": "{name} staat op de lijst.",
+        "pickupMissing": "Kies het adres uit de lijst of kies zorgcentrum.",
+        "another": "Hierna meteen nog iemand toevoegen",
+        "anotherHint": "Houdt het formulier open voor de volgende bewoner.",
+        "body": "Voor iemand die zich aan de deur aanmeldt in plaats van op een telefoon. Het account kan later worden overgenomen met hetzelfde e-mailadres of nummer.",
+        "contact": "E-mailadres of telefoonnummer",
+        "errors": {
+          "exists": "Voor dat e-mailadres of nummer bestaat al een account.",
+          "tooMany": "Iemand kan voor maximaal 10 mensen zorgen.",
+          "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+          "invalid": "Controleer de gegevens — er klopt iets niet helemaal."
+        },
+        "helper": "Iemand helpt deze persoon",
+        "helperContact": "E-mailadres of telefoonnummer van de begeleider",
+        "helperName": "Naam van de begeleider",
+        "helperRelationship": "Relatie",
+        "open": "Passagier toevoegen",
+        "submit": "Passagier toevoegen",
+        "title": "Passagier toevoegen",
+        "helperNext": {
+          "title": "Wat er daarna gebeurt",
+          "existing": "Als {helper} de app al gebruikt, komt er een verzoek om voor {passenger} te zorgen, dat geaccepteerd of geweigerd kan worden. {passenger} wordt toegevoegd na acceptatie.",
+          "fresh": "{channel, select, phone {Zo niet, dan maken we een account aan voor {helper} waar {passenger} al in staat. We kunnen geen sms sturen, dus laat weten dat inloggen met dit nummer gaat.} other {Zo niet, dan maken we een account aan voor {helper} waar {passenger} al in staat en mailen we een uitnodiging om in te loggen.}}",
+          "someone": "deze persoon"
+        },
+        "sent": "{channel, select, phone {Opgeslagen. Vraag {helper} om in te loggen met het eigen nummer om voor {name} te zorgen.} other {Verzoek verstuurd naar {helper} om voor {name} te zorgen.}}"
+      },
+      "columns": {
+        "born": "Geboren",
+        "caretaker": "Begeleider",
+        "chapter": "Afdeling",
+        "joined": "Erbij sinds",
+        "name": "Naam",
+        "pickup": "Ophalen",
+        "via": "via {name}"
+      },
+      "empty": "Nog geen passagiers. Voeg de eerste toe of wacht tot iemand zich aanmeldt via de pagina van de afdeling.",
+      "pickChapter": "Kies één afdeling om er een passagier aan toe te voegen.",
+      "detail": {
+        "back": "Passagiers",
+        "managedBy": "Begeleid door {name}",
+        "chapter": "Afdeling",
+        "born": "Geboren",
+        "profile": "Profiel",
+        "properties": "Details",
+        "gender": "Geslacht",
+        "pickup": "Ophalen",
+        "delete": {
+          "open": "Uit de afdeling verwijderen",
+          "title": "{name} uit de afdeling verwijderen?",
+          "body": "Profiel en foto verdwijnen mee, en deze persoon vervalt bij elke rit waarvoor een plaats geboekt was. De ritten zelf blijven staan. De begeleider kan hier niet meer voor deze persoon boeken.",
+          "label": "Typ {word} om te bevestigen",
+          "word": "REMOVE",
+          "submit": "Uit de afdeling verwijderen",
+          "done": "{name} is uit de afdeling verwijderd.",
+          "errors": {
+            "generic": "Dat is niet gelukt. Probeer het opnieuw."
+          }
+        },
+        "history": "Geschiedenis",
+        "historyEmpty": "Nog niets. Een overdracht aan iemand anders verschijnt hier.",
+        "handedOver": "{self, select, yes {Je hebt} other {{actor} heeft}} {riderGone, select, yes {een voormalige passagier} other {{rider}}} van {previousGone, select, yes {een voormalig lid} other {{previous}}} overgedragen aan {nextGone, select, yes {een voormalig lid} other {{next}}}"
+      },
+      "waiting": {
+        "title": "Wacht op antwoord",
+        "row": "Gevraagd aan {caretaker} · {date}"
+      },
+      "handOver": {
+        "open": "Overdragen…",
+        "title": "{rider} overdragen",
+        "body": "Kies wie vanaf nu ritten boekt voor {rider}. Boekingen, profiel en geschiedenis blijven zoals ze zijn.",
+        "modeLabel": "Wie neemt het over",
+        "member": "Iemand uit de afdeling",
+        "invite": "Iemand nieuw",
+        "picker": {
+          "label": "Lid",
+          "placeholder": "Kies een lid",
+          "search": "Leden zoeken",
+          "empty": "Geen lid gevonden",
+          "count": "{count} van {max}",
+          "full": "Eén persoon tegelijk"
+        },
+        "noMembers": "Niemand anders in {chapter} kan het nu overnemen. Nodig iemand nieuw uit.",
+        "name": "Naam",
+        "contact": "E-mailadres of mobiel nummer",
+        "contactHint": "Deze persoon krijgt een uitnodiging en logt hiermee in.",
+        "invalid": "Vul een naam en een geldig e-mailadres of mobiel nummer in.",
+        "submit": "Overdragen",
+        "done": "{name} zorgt nu voor {rider}",
+        "invited": "{name} is uitgenodigd en zorgt nu voor {rider}",
+        "errors": {
+          "notChapterMember": "Die persoon is geen lid van de afdeling van de passagier. Eerst lid worden is nodig.",
+          "sameManager": "Die persoon zorgt al voor deze passagier.",
+          "passengerChapterMismatch": "Die persoon zorgt al voor passagiers van een andere afdeling.",
+          "tooManyRiders": "Die persoon zorgt al voor zoveel passagiers als één account aankan.",
+          "unknownPassenger": "Deze passagier kan niet meer worden overgedragen. Laad de pagina opnieuw.",
+          "rateLimited": "Dat zijn veel overdrachten achter elkaar. Wacht even en probeer het opnieuw."
+        }
+      }
+    },
+    "person": {
+      "back": "Terug naar leden",
+      "contact": "Contact",
+      "delete": {
+        "body": "Account, rollen, aanvragen en geschiedenis verdwijnen mee. Ritten die al gereden zijn, blijven bewaard.",
+        "done": "{name} is verwijderd.",
+        "errors": {
+          "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+          "self": "Je kunt je eigen account niet verwijderen.",
+          "managesRiders": "Dit account zorgt inmiddels voor passagiers die niet in de lijst stonden. Laad opnieuw en controleer het nog eens."
+        },
+        "label": "Typ {word} om te bevestigen",
+        "open": "Gebruiker verwijderen",
+        "submit": "Gebruiker verwijderen",
+        "title": "{name} definitief verwijderen?",
+        "word": "DELETE"
+      },
+      "history": "Geschiedenis",
+      "historyEmpty": "Nog niets te vertellen. Elke goedkeuring, rolwijziging en e-mail komt hier terecht.",
+      "joined": "Lid sinds {date}",
+      "noEmail": "Geen e-mailadres",
+      "noPhone": "Geen telefoonnummer",
+      "noRoles": "Nog geen rol",
+      "roles": "Rollen",
+      "overview": {
+        "label": "Overzicht",
+        "training": "Training",
+        "ready": "Klaar",
+        "notReady": "Niet klaar",
+        "readyIn": "Klaar in {ready} van {total}",
+        "percentDone": "{percent} van de training gedaan",
+        "rides": "Ritten",
+        "upcoming": "{count, plural, =0 {Geen gepland} one {# gepland} other {# gepland}}",
+        "lastRide": "Laatste rit",
+        "noRide": "Nog geen rit",
+        "attention": "Vraagt aandacht",
+        "allGood": "Alles in orde",
+        "more": "{count, plural, one {+# meer} other {+# meer}}",
+        "items": {
+          "inPerson": "Training op locatie niet bevestigd",
+          "notStarted": "{course} niet gestart",
+          "inProgress": "{course} niet afgerond"
+        }
+      },
+      "profile": "Profiel",
+      "caretaker": {
+        "title": "Zorgt voor",
+        "relationship": "Relatie: {relationship}",
+        "handOverHint": "Als je dit account verwijdert, worden ook de passagiers hier zonder eigen account verwijderd. Draag ze eerst vanaf hun eigen pagina over aan iemand anders, zodat ze kunnen blijven meerijden."
+      },
+      "carer": {
+        "title": "Begeleider",
+        "none": "Boekt de eigen ritten zelf.",
+        "open": "Begeleider koppelen…",
+        "drawerTitle": "Begeleider koppelen aan {rider}",
+        "drawerBody": "Kies iemand in {chapter} die ritten boekt voor {rider}. Die persoon krijgt een verzoek, en er verandert niets tot die ja zegt. {rider} houdt het eigen account en ziet de eigen ritten nog steeds.",
+        "noMembers": "Er is nog niemand anders in {chapter} die je kunt koppelen. De begeleider moet eerst lid worden van de afdeling.",
+        "submit": "Verzoek versturen",
+        "done": "{name} heeft een verzoek gekregen om voor {rider} te zorgen",
+        "pending": "Wacht op antwoord van {name}",
+        "errors": {
+          "unknownPassenger": "{rider} heeft al een begeleider. Laad de pagina opnieuw.",
+          "sameManager": "{rider} kan niet de eigen begeleider zijn."
+        }
+      }
+    },
+    "perspectives": {
+      "admin": "Beheerder",
+      "passenger": "Passagier",
+      "pilot": "Piloot"
+    },
+    "reports": {
+      "filters": {
+        "label": "Rapportfilters",
+        "timeframe": "Periode",
+        "presets": {
+          "7d": "7D",
+          "30d": "30D",
+          "90d": "90D",
+          "ytd": "Dit jaar",
+          "12m": "12M",
+          "all": "Alles"
+        },
+        "presetNames": {
+          "7d": "Laatste 7 dagen",
+          "30d": "Laatste 30 dagen",
+          "90d": "Laatste 90 dagen",
+          "ytd": "Dit jaar tot nu toe",
+          "12m": "Laatste 12 maanden",
+          "all": "Hele periode"
+        },
+        "custom": "Aangepast",
+        "customTitle": "Kies een periode",
+        "apply": "Toepassen",
+        "cancel": "Annuleren",
+        "scope": "Bereik",
+        "open": "Filters",
+        "sheetTitle": "Filters",
+        "period": "{from} – {to}",
+        "comparing": "Vergeleken met {from} – {to}",
+        "updated": "Bijgewerkt {time}"
+      },
+      "kpis": {
+        "label": "Kerncijfers",
+        "rides": "Ritten",
+        "trips": "Tochten",
+        "riders": "Passagiers",
+        "hours": "Uren",
+        "cancellations": "Annuleringen",
+        "ridesHint": "Eén rit per passagier op een tocht",
+        "new": "Nieuw",
+        "previous": "{value} in de vorige periode",
+        "rate": "{rate} van de tochten",
+        "select": "{metric} in de grafiek tonen"
+      },
+      "trend": {
+        "title": "Activiteit in de tijd",
+        "previous": "Vorige periode",
+        "total": "Totaal",
+        "models": {
+          "event": "Evenement",
+          "pleasure": "Plezier",
+          "functional": "Functioneel"
+        },
+        "weekOf": "Week van {date}",
+        "zoom": "Klik op een staaf om in te zoomen",
+        "zoomTo": "Inzoomen op {period}",
+        "label": "{metric} per {grain, select, day {dag} week {week} other {maand}}"
+      },
+      "empty": {
+        "title": "Nog niets gereden",
+        "body": "Geen ritten tussen {from} en {to}. Een langere periode vertelt misschien meer.",
+        "showYear": "12 maanden tonen"
+      },
+      "overview": {
+        "title": "Laatste 30 dagen",
+        "subtitle": "Vergeleken met de 30 dagen ervoor",
+        "open": "Rapporten openen"
+      },
+      "map": {
+        "title": "Waar er gereden is",
+        "label": "Kaart van afdelingen, grootte naar aantal ritten",
+        "hint": "De grootte van de bel toont het aantal ritten. Zoom met Ctrl/⌘ + scrollen of met twee vingers, kies een afdeling om die te openen.",
+        "unavailable": "De kaart heeft een Mapbox-token nodig. De ranglijst toont nog steeds elke afdeling."
+      },
+      "rankings": {
+        "title": "Ranglijst",
+        "tabsLabel": "Wat er gerangschikt wordt",
+        "metricLabel": "Rangschikken op",
+        "tabs": {
+          "chapters": "Afdelingen",
+          "countries": "Landen",
+          "pilots": "Piloten",
+          "riders": "Passagiers"
+        },
+        "metrics": {
+          "rides": "Ritten",
+          "hours": "Uren",
+          "perPilot": "Per piloot"
+        },
+        "values": {
+          "rides": "{value}",
+          "hours": "{value} u",
+          "perPilot": "{value} per piloot"
+        },
+        "seeAll": "Alles bekijken",
+        "open": "{name} openen",
+        "up": "{count, plural, one {# plaats} other {# plaatsen}} gestegen",
+        "down": "{count, plural, one {# plaats} other {# plaatsen}} gezakt",
+        "same": "Zelfde plaats als vorige periode",
+        "new": "Nieuw",
+        "newAria": "Nieuw in de ranglijst deze periode",
+        "empty": {
+          "title": "Nog niets te rangschikken",
+          "body": "De ranglijst vult zich zodra er in deze periode ritten zijn afgerond."
+        },
+        "drawer": {
+          "chapters": "Alle afdelingen",
+          "countries": "Alle landen",
+          "pilots": "Alle piloten",
+          "riders": "Alle passagiers",
+          "description": "{period}, vergeleken met de periode ervoor. Sorteer op elke kolom."
+        },
+        "columns": {
+          "rank": "#",
+          "name": "Naam",
+          "rides": "Ritten",
+          "trips": "Tochten",
+          "hours": "Uren",
+          "activePilots": "Actieve piloten",
+          "perPilot": "Ritten per piloot",
+          "change": "Verandering"
+        }
+      },
+      "cancellations": {
+        "title": "Annuleringen",
+        "rate": "Annuleringspercentage",
+        "count": "{count, plural, one {# geannuleerde tocht} other {# geannuleerde tochten}}",
+        "points": "{points} pp",
+        "byCategory": "Waarom tochten zijn geannuleerd",
+        "share": "{share} van de annuleringen",
+        "categories": {
+          "weather": "Weer",
+          "rider": "Passagier",
+          "facility": "Zorgcentrum",
+          "volunteers": "Geen piloot beschikbaar",
+          "equipment": "Probleem met de riksja",
+          "noRiders": "Geen passagiers",
+          "other": "Anders",
+          "uncategorised": "Geen reden opgegeven"
+        },
+        "empty": {
+          "title": "Geen annuleringen",
+          "body": "Elke geplande tocht in deze periode is doorgegaan. Wind in de haren, elke keer weer."
+        }
+      },
+      "models": {
+        "title": "Soorten ritten",
+        "share": "{share} van de ritten",
+        "hours": "{value} u onderweg",
+        "names": {
+          "event": "Evenement",
+          "pleasure": "Plezier",
+          "functional": "Functioneel"
+        },
+        "empty": {
+          "title": "Nog geen ritten",
+          "body": "Zodra er in deze periode ritten zijn afgerond, zie je hoe ze verdeeld zijn over evenementritten, plezierritten en functionele ritten."
+        }
+      },
+      "people": {
+        "title": "Mensen",
+        "window": "Laatste 12 maanden",
+        "windowHint": "Actief betekent minstens één rit in de laatste 12 maanden, welke periode hierboven ook gekozen is.",
+        "pilots": "Piloten",
+        "riders": "Passagiers",
+        "active": "{count, plural, one {# actief} other {# actief}}",
+        "inactive": "{count, plural, one {# inactief} other {# inactief}}",
+        "activeShare": "{share} actief",
+        "newRiders": "Nieuwe passagiers",
+        "newRidersHint": "Allereerste rit in de gekozen periode",
+        "empty": {
+          "title": "Nog geen piloten of passagiers",
+          "body": "Piloten en passagiers verschijnen hier zodra ze lid worden van een afdeling binnen dit bereik."
+        }
+      },
+      "delta": {
+        "up": "{value} hoger dan de vorige periode",
+        "down": "{value} lager dan de vorige periode",
+        "flat": "Gelijk aan de vorige periode",
+        "none": "Niets om mee te vergelijken"
+      }
+    },
+    "requests": {
+      "approve": "Goedkeuren",
+      "approveBody": "Deze persoon krijgt een e-mail met de drie stappen naar de eerste rit.",
+      "approved": "{name} is aan boord.",
+      "approveTitle": "{name} aan boord verwelkomen?",
+      "body": "Iedereen hier heeft gevraagd om piloot te worden bij jouw afdeling. Lees, beslis, en ze horen nog dezelfde minuut van ons.",
+      "columns": {
+        "applied": "Gevraagd",
+        "chapter": "Afdeling",
+        "person": "Persoon"
+      },
+      "count": "{count} in afwachting",
+      "empty": "Er wacht niemand. De volgende die vraagt om piloot te worden, komt precies hier terecht.",
+      "noteLabel": "Een berichtje voor {name} (optioneel)",
+      "notePlaceholder": "Een trainingsdatum, een telefoonnummer, een vriendelijk woord.",
+      "reject": "Afwijzen",
+      "rejectBody": "Deze persoon krijgt een e-mail en kan het bij een andere afdeling vragen.",
+      "rejected": "{name} is op de hoogte gebracht.",
+      "rejectTitle": "{name} afwijzen?",
+      "title": "Wachten op goedkeuring"
+    },
+    "roles": {
+      "chapterAdmin": "Afdelingsbeheerder",
+      "countryAdmin": "Landbeheerder",
+      "passenger": "Passagier",
+      "pilot": "Piloot",
+      "superadmin": "Superadmin"
+    },
+    "scope": {
+      "all": "Alle afdelingen",
+      "allInCountry": "Alle afdelingen in {country}",
+      "label": "Bereik",
+      "perspective": "Perspectief",
+      "switchLabel": "Van perspectief of afdeling wisselen"
+    },
+    "settings": {
+      "joinLink": {
+        "body": "Iedereen die deze link opent, komt op de pagina van jouw afdeling en kan zich daar aansluiten. Print de poster voor aan de muur van het zorgcentrum.",
+        "copied": "Link gekopieerd.",
+        "copy": "Link kopiëren",
+        "downloadPng": "QR-code opslaan als PNG",
+        "poster": "Poster printen"
+      },
+      "notifications": {
+        "applicationPush": {
+          "hint": "Zet het uit en de kaart wacht nog steeds in de inbox — met twee minuten later een e-mail, tenzij iemand hem al in de app heeft gelezen.",
+          "label": "Pilootaanmeldingen laten je telefoon trillen"
+        },
+        "body": "Wie het hoort als er een nieuw gezicht is, en wat er in de mail van jouw afdeling staat als die binnenkomt.",
+        "damagePush": {
+          "hint": "Een piloot meldt een piepende rem of een lekke band. Schade waardoor de riksja buiten gebruik gaat, bereikt altijd alle beheerders, wat hier ook staat.",
+          "label": "Kleine schade bereikt jou ook"
+        },
+        "field": {
+          "edit": "Bewerken",
+          "errors": {
+            "generic": "Dat is niet gelukt. Probeer het opnieuw."
+          },
+          "invalid": "Dat ziet er niet goed uit.",
+          "saved": "Opgeslagen.",
+          "undo": "Ongedaan maken",
+          "undone": "Teruggezet."
+        },
+        "memberJoined": {
+          "hint": "Er wacht een kaart in de beheerdersinbox telkens als een nieuwe passagier zich aansluit.",
+          "label": "Iemand sluit zich aan bij de afdeling"
+        },
+        "replyTo": {
+          "hint": "Klik op beantwoorden in een mail van de afdeling en het antwoord komt hier terecht.",
+          "invalid": "Dat is geen e-mailadres.",
+          "label": "Antwoordadres",
+          "placeholder": "hallo@voorbeeld.nl"
+        },
+        "title": "Meldingen",
+        "welcomeNote": {
+          "hint": "Een paar regels van jou, uitgelicht in de welkomstmail die elke nieuwe piloot en passagier krijgt.",
+          "label": "Een woord van welkom",
+          "placeholder": "We rijden op dinsdag om twee uur, en er is altijd taart."
+        },
+        "requestPush": {
+          "label": "Ritaanvragen laten je telefoon trillen",
+          "hint": "Zet het uit en nieuwe aanvragen wachten nog steeds in de inbox — met twee minuten later een e-mail, tenzij iemand ze al in de app heeft gelezen."
+        }
+      },
+      "postRide": {
+        "body": "Wat piloten zien als ze een rit afronden: waar de riksja terug moet, wat ze controleren, wie ze bellen.",
+        "hint": "Markdown werkt: **vet**, lijsten, links.",
+        "label": "Instructies na de rit",
+        "placeholder": "Sluit de lader aan, veeg de zitting af en leg de sleutel terug in de kluis.",
+        "title": "Na de rit"
+      },
+      "reminders": {
+        "body": "Wanneer passagiers en piloten een herinnering krijgen voor een komende rit, en wanneer een rit waarvoor niemand geboekt is wordt gemeld.",
+        "demand": {
+          "hint": "Beheerders horen het als een rit een lege passagierslijst heeft, zodat die op tijd geannuleerd kan worden.",
+          "label": "Waarschuwen bij lege ritten"
+        },
+        "hours": "{count, plural, one {# uur vooraf} other {# uur vooraf}}",
+        "minutes": "{count, plural, one {# minuut vooraf} other {# minuten vooraf}}",
+        "days": "{count, plural, one {# dag vooraf} other {# dagen vooraf}}",
+        "rider": {
+          "hint": "Passagiers, of wie voor hen boekt, horen dat de rit eraan komt en kunnen annuleren als de plannen veranderd zijn.",
+          "label": "Passagiers herinneren"
+        },
+        "title": "Herinneringen",
+        "volunteer": {
+          "hint": "Piloten krijgen de rit nog een keer, met waar ze de riksja ophalen.",
+          "label": "Piloten herinneren"
+        }
+      },
+      "staffing": {
+        "body": "Hoe piloten ritten vinden, en wanneer je hoort over een rit die nog piloten tekortkomt.",
+        "lead": {
+          "days": "{count, plural, one {# dag vooraf} other {# dagen vooraf}}",
+          "hint": "Zo lang voor een rit die nog piloten nodig heeft, krijgen beheerders bericht. Vanaf dan kunnen piloten zich niet meer in de app afmelden en bellen ze je in plaats daarvan.",
+          "hours": "{count, plural, one {# uur vooraf} other {# uur vooraf}}",
+          "label": "Waarschuwen bij onbezette ritten"
+        },
+        "requiredPilots": {
+          "hint": "Waar een nieuwe rit om vraagt. Je kunt het per rit aanpassen.",
+          "label": "Piloten per rit",
+          "option": "{count, plural, one {# piloot} other {# piloten}}"
+        },
+        "selfAssign": {
+          "hint": "Piloten zien de ritten waar nog een piloot ontbreekt en nemen een plek zonder het te vragen.",
+          "label": "Piloten melden zichzelf aan"
+        },
+        "title": "Bezetting"
+      },
+      "hours": {
+        "title": "Rijtijden",
+        "body": "Wanneer jouw afdeling rijdt. De weekweergave maakt de rest grijs, en de planning waarschuwt als een rit erbuiten valt.",
+        "unset": "Nog geen tijden, dus elk uur telt als open.",
+        "closed": "Gesloten",
+        "addWindow": "Tijden toevoegen",
+        "from": "Van",
+        "to": "Tot",
+        "add": "Toevoegen",
+        "cancel": "Annuleren",
+        "remove": "{range} verwijderen",
+        "copyMonday": "Maandag kopiëren naar werkdagen",
+        "invalid": "Die tijden overlappen, eindigen voordat ze beginnen of zijn korter dan 30 minuten.",
+        "closures": {
+          "title": "Gesloten dagen",
+          "body": "Feestdagen en vrije dagen. De weekweergave maakt ze grijs en de planning waarschuwt.",
+          "date": "Datum",
+          "reason": "Reden",
+          "reasonPlaceholder": "Kerstavond",
+          "add": "Gesloten dag toevoegen",
+          "empty": "Geen gesloten dagen in het vooruitzicht.",
+          "remove": "{date} verwijderen",
+          "added": "{date} is gemarkeerd als gesloten.",
+          "removed": "{date} is weer open."
+        },
+        "warnings": {
+          "outsideHours": "Buiten de rijtijden ({hours})",
+          "closed": "Afdeling die dag gesloten",
+          "closedReason": "Afdeling die dag gesloten: {reason}",
+          "shortNotice": "Korter vooraf dan jullie boekingsregels ({notice})",
+          "beyondHorizon": "Verder vooruit dan jullie boekingen aannemen ({horizon})"
+        },
+        "shade": "Buiten de rijtijden"
+      },
+      "booking": {
+        "body": "Hoe ver vooruit ritten worden gepland, en waar een nieuwe rit mee begint.",
+        "leadTime": {
+          "label": "Minimale aanmeldtijd",
+          "hint": "Hoe lang voor een rit die geboekt moet zijn. De planning waarschuwt als het korter is."
+        },
+        "horizon": {
+          "label": "Hoe ver vooruit",
+          "hint": "Hoe ver vooruit een rit maximaal geboekt kan worden."
+        },
+        "rideMinutes": {
+          "label": "Gebruikelijke ritduur",
+          "hint": "Waar een nieuwe rit mee begint in de planning."
+        },
+        "stayMinutes": {
+          "label": "Tijd op de bestemming",
+          "hint": "Voor een rit heen en terug: hoe lang passagiers blijven voor de terugweg."
+        },
+        "noNotice": "Geen minimum",
+        "hours": "{count, plural, one {# uur} other {# uur}}",
+        "days": "{count, plural, one {# dag} other {# dagen}}",
+        "method": {
+          "label": "Planningsmethode",
+          "hint": "Wie van een ritaanvraag een rit maakt. Bij “Automatisch” wordt een aanvraag geboekt zodra die binnenkomt, als er op dat moment een riksja vrij is; elke andere aanvraag wacht op een beheerder.",
+          "options": {
+            "scheduler": "Een beheerder beslist",
+            "auto": "Automatisch als er een riksja vrij is"
+          }
+        }
+      }
+    },
+    "table": {
+      "all": "Alle",
+      "ascending": "Oplopend",
+      "clearSearch": "Zoekopdracht wissen",
+      "columns": "Kolommen",
+      "descending": "Aflopend",
+      "filterAria": "Filteren op {column}",
+      "next": "Volgende",
+      "noResults": "Niets gevonden.",
+      "page": "Pagina {page}",
+      "pageInfo": "{from}–{to} van {total}",
+      "previous": "Vorige",
+      "search": "Zoeken…",
+      "sort": "Sorteren",
+      "sortAria": "Sorteren op {column}"
+    },
+    "user": {
+      "account": "Account",
+      "menuLabel": "Jouw account"
+    },
+    "rideRequests": {
+      "title": "Ritaanvragen",
+      "tabs": {
+        "label": "Ritten en ritaanvragen",
+        "rides": "Ritten",
+        "requests": "Ritaanvragen"
+      },
+      "waiting": "{count, plural, one {1 aanvraag wacht} other {# aanvragen wachten}}",
+      "statuses": {
+        "pending": "Wacht",
+        "scheduled": "Ingepland",
+        "declined": "Afgewezen",
+        "withdrawn": "Ingetrokken",
+        "lapsed": "Verlopen",
+        "closed": "Gesloten"
+      },
+      "filter": {
+        "label": "Aanvragen tonen",
+        "all": "Alle"
+      },
+      "empty": {
+        "pending": "Er wachten geen aanvragen. Nieuwe komen hier binnen zodra iemand erom vraagt.",
+        "other": "Geen aanvragen hier."
+      },
+      "columns": {
+        "when": "Aangevraagd voor",
+        "riders": "Passagiers",
+        "model": "Rit",
+        "where": "Waar",
+        "asked": "Aangevraagd",
+        "status": "Status",
+        "chapter": "Afdeling"
+      },
+      "detail": {
+        "back": "Ritaanvragen",
+        "asked": "{name} vroeg dit {when} aan",
+        "someone": "Een voormalig lid",
+        "request": "Aanvraag",
+        "when": "Aangevraagd voor",
+        "from": "Van",
+        "to": "Naar",
+        "model": "Rit",
+        "note": "{name} schreef",
+        "riders": "Passagiers",
+        "requester": "Aangevraagd door",
+        "noPhone": "Geen telefoonnummer bij het account",
+        "history": "Geschiedenis",
+        "lines": {
+          "submitted": "{self, select, yes {Je hebt de rit aangevraagd} other {{name} heeft de rit aangevraagd}}",
+          "scheduled": "{self, select, yes {Je hebt hem ingepland} other {{name} heeft hem ingepland}}",
+          "scheduledAuto": "Automatisch ingepland",
+          "declined": "{self, select, yes {Je hebt hem afgewezen} other {{name} heeft hem afgewezen}}",
+          "withdrawn": "{self, select, yes {Je hebt de aanvraag ingetrokken} other {{name} heeft de aanvraag ingetrokken}}",
+          "closed": "Gesloten omdat een passagier of de aanvrager is vertrokken"
+        },
+        "seeRide": "Rit openen",
+        "rideGone": "De rit is inmiddels verwijderd.",
+        "decision": "Beslissing",
+        "schedule": "Inplannen…",
+        "decline": "Afwijzen…",
+        "pendingHint": "Inplannen opent het ritpaneel met de aanvraag al ingevuld. Er is niets geboekt tot je opslaat.",
+        "decided": {
+          "scheduled": "Ingepland {when}",
+          "declined": "Afgewezen {when}",
+          "withdrawn": "Ingetrokken {when}",
+          "closed": "Gesloten {when}"
+        },
+        "conflicts": "Voordat je beslist",
+        "noConflicts": "Binnen de rittijden, ruim op tijd aangevraagd en verder niets gepland.",
+        "conflict": {
+          "outsideHours": "Buiten de rittijden",
+          "closedDate": "De afdeling is die dag gesloten",
+          "shortNotice": "Op korte termijn: {hours, plural, one {1 uur} other {# uur}} van tevoren",
+          "beyondHorizon": "Verder vooruit dan jullie boekingen aannemen",
+          "ridesThen": "{count, plural, one {1 andere rit} other {# andere ritten}} in dat tijdvak"
+        },
+        "lapsed": "Het gevraagde moment is voorbij. Je kunt de rit nog voor een ander moment inplannen of de aanvraag afwijzen.",
+        "rideCancelled": "De rit is inmiddels geannuleerd."
+      },
+      "decline": {
+        "title": "Aanvraag afwijzen",
+        "body": "{name} krijgt een bericht. Een zin over het waarom helpt bij een nieuwe aanvraag.",
+        "note": "Bericht voor {name}",
+        "placeholder": "Die ochtend is er geen piloot vrij — zou donderdag kunnen?",
+        "submit": "Aanvraag afwijzen",
+        "done": "Aanvraag afgewezen",
+        "bodyNobody": "Niemand krijgt een e-mail: de aanvrager is vertrokken. Er blijft een notitie in de geschiedenis van de aanvraag staan.",
+        "noteNobody": "Notitie voor de geschiedenis"
+      },
+      "schedule": {
+        "fromRequest": "Aanvraag van {name}",
+        "done": "Rit ingepland. {name} krijgt een bevestiging.",
+        "note": "Dit schreef de aanvrager voor de afdeling. Piloten zien alleen wat je in het bericht voor piloten zet.",
+        "stale": "Deze aanvraag wacht niet meer: iemand heeft hem ingetrokken of er is al over beslist. Sluit het paneel om te zien wat er is gebeurd.",
+        "requestedRider": "Gevraagd in de aanvraag"
+      },
+      "errors": {
+        "requestNotPending": "Iemand heeft al over deze aanvraag beslist. Laad opnieuw om te zien wat er is gebeurd.",
+        "unknownRequest": "Deze aanvraag bestaat niet meer."
+      }
+    },
+    "training": {
+      "status": {
+        "uploading": "Wordt geüpload",
+        "queued": "In de wachtrij",
+        "processing": "Wordt verwerkt",
+        "ready": "Klaar",
+        "failed": "Mislukt"
+      },
+      "failure": {
+        "unsupportedFormat": "Dit bestand heeft geen videoformaat dat we kunnen afspelen. Probeer MP4, MOV of WebM.",
+        "noVideoStream": "Het bestand bevat geen beeld, alleen geluid of metadata.",
+        "tooLong": "De video is langer dan de limiet toestaat.",
+        "tooLarge": "De resolutie, framesnelheid of grootte van de video ligt boven de limiet (4K, 60 fps).",
+        "sourceMissing": "Het geüploade bestand is zoekgeraakt. Upload het opnieuw.",
+        "transcodeFailed": "Er ging iets mis bij het voorbereiden van de video. Probeer het opnieuw.",
+        "timeout": "Het voorbereiden van de video duurde te lang. Probeer het opnieuw."
+      },
+      "errors": {
+        "unknownTrainingVideo": "Deze video bestaat niet meer.",
+        "uploadRejected": "De upload is geweigerd. Controleer het bestandstype en de grootte.",
+        "videoNotFailed": "Alleen een mislukte video kan opnieuw worden geprobeerd.",
+        "videoNotReady": "De video is nog niet klaar.",
+        "videoNotUploading": "Deze upload is al voltooid of geannuleerd.",
+        "rateLimited": "Te veel uploads tegelijk. Wacht een paar minuten en probeer het opnieuw.",
+        "generic": "Er ging iets mis. Probeer het opnieuw.",
+        "courseEmpty": "Voeg minstens één les toe voordat je publiceert.",
+        "courseLanguageTaken": "Deze cursus bestaat al in die taal.",
+        "invalidFile": "Dat bestand kan hier niet worden gebruikt. Upload het opnieuw.",
+        "quizInvalid": "Sommige quizvragen zijn nog niet af. Maak ze in orde voordat je publiceert.",
+        "unknownTrainingCourse": "Deze cursus bestaat niet meer.",
+        "unknownTrainingLesson": "Deze les bestaat niet meer.",
+        "unknownTrainingQuestion": "Deze vraag bestaat niet meer.",
+        "videoInUse": "Er zijn nog lessen die deze video gebruiken. Kies daar eerst een andere video voor.",
+        "videoNotAllowed": "Deze video is niet beschikbaar voor deze les.",
+        "familyNotAllowed": "Deze cursus kan hier niet verplicht worden gesteld of worden vrijgesteld.",
+        "unknownTrainingRequirement": "Deze vereiste bestaat niet meer.",
+        "notMember": "Deze persoon is geen piloot of kandidaat in deze afdeling.",
+        "unknownChapter": "Deze afdeling bestaat niet meer.",
+        "elementKindMismatch": "Dat past niet bij dit soort onderdeel.",
+        "courseFull": "Er passen geen onderdelen meer in deze cursus.",
+        "quizFull": "Er passen geen vragen meer in deze quiz.",
+        "scopeAmbiguous": "Kies eerst bovenaan een afdeling of land."
+      },
+      "upload": {
+        "invalid": {
+          "type": "Dit videotype accepteren we niet.",
+          "size": "Groter dan {size}.",
+          "duration": "Langer dan {duration}.",
+          "empty": "Dit bestand is leeg."
+        },
+        "new": "Nieuwe uploaden",
+        "select": "Bestaande kiezen",
+        "hint": "MP4, MOV of WebM · tot {size}",
+        "dropFiles": "Sleep video's hierheen",
+        "dropRelease": "Laat los om te uploaden"
+      },
+      "tray": {
+        "label": "Uploads",
+        "active": "{count, plural, one {# video wordt geüpload} other {# video's worden geüpload}}",
+        "processing": "{count, plural, one {# video wordt voorbereid} other {# video's worden voorbereid}}",
+        "idle": "{count, plural, one {# upload} other {# uploads}}",
+        "collapse": "Uploads inklappen",
+        "expand": "Uploads uitklappen",
+        "progress": "{percent} · {loaded} van {total}",
+        "remaining": "nog {time}",
+        "calculating": "Tijd wordt geschat…",
+        "starting": "Wordt gestart…",
+        "paused": "Gepauzeerd · {percent}",
+        "finishing": "Upload wordt afgerond…",
+        "queued": "Wacht op voorbereiding…",
+        "transcoding": "Video wordt voorbereid · {percent}",
+        "ready": "Klaar voor gebruik",
+        "cancelled": "Geannuleerd",
+        "pause": "Pauzeren",
+        "resume": "Hervatten",
+        "cancel": "Upload annuleren",
+        "retry": "Opnieuw proberen",
+        "dismiss": "Verbergen",
+        "interrupted": "Upload onderbroken",
+        "resumePick": "Kies hetzelfde bestand om verder te gaan",
+        "wrongFile": "Dat is een ander bestand. Kies “{name}” opnieuw.",
+        "leaveWarning": "Er worden nog video's geüpload. Toch weggaan?",
+        "errors": {
+          "network": "De verbinding is weggevallen. Controleer je netwerk en probeer het opnieuw.",
+          "invalid": "Dit bestand kan niet worden geüpload."
+        }
+      },
+      "courses": {
+        "emptyTitle": "Nog geen cursussen",
+        "empty": "Een cursus bestaat uit een paar korte lessen, elk met een video en wat tekst, en een quiz aan het eind. Maak de eerste aan, dan kunnen nieuwe piloten beginnen zodra hij gepubliceerd is."
+      },
+      "library": {
+        "archived": "Gearchiveerd",
+        "owners": {
+          "global": "Wereldwijd — alle afdelingen overal",
+          "country": "{name} — alle afdelingen in het land",
+          "chapter": "{name} — alleen deze afdeling"
+        },
+        "pick": {
+          "title": "Video kiezen",
+          "search": "Video's zoeken",
+          "allLanguages": "Alle talen",
+          "languageFilter": "Taal",
+          "none": "Geen video komt overeen met je zoekopdracht.",
+          "empty": "Nog geen video's. Upload de eerste, dan staat hij hier meteen.",
+          "cancel": "Annuleren",
+          "done": "Klaar",
+          "selected": "Gekozen",
+          "uploading": "Wordt geüpload · {percent}",
+          "preparing": "Wordt voorbereid · {percent}",
+          "queued": "Wacht …",
+          "failed": "Mislukt",
+          "notReady": "Te kiezen zodra hij klaar is"
+        }
+      },
+      "detail": {
+        "back": "Bibliotheek",
+        "title": "Titel",
+        "description": "Over deze video",
+        "descriptionPlaceholder": "Nog niets geschreven. Voeg toe wat piloten hier leren …",
+        "preview": "Voorbeeld",
+        "properties": "Eigenschappen",
+        "status": "Status",
+        "language": "Taal",
+        "owner": "Bibliotheek",
+        "duration": "Lengte",
+        "resolution": "Resolutie",
+        "renditions": "Kwaliteiten",
+        "uploaded": "Toegevoegd",
+        "size": "Origineel bestand",
+        "processingTitle": "Video wordt voorbereid",
+        "processingBody": "We maken van de upload versies voor elk scherm. Je kunt deze pagina verlaten, het gaat gewoon door.",
+        "queuedBody": "Wacht op zijn beurt. Dit duurt meestal maar even.",
+        "uploadingBody": "Het bestand wordt nog geüpload.",
+        "failedTitle": "De video kon niet worden voorbereid",
+        "retry": "Opnieuw proberen",
+        "retryDone": "We proberen het opnieuw. Dit duurt een paar minuten.",
+        "posterFromFrame": "Huidig beeld als omslagbeeld gebruiken",
+        "posterDone": "Het omslagbeeld wordt zo bijgewerkt.",
+        "posterHint": "Pauzeer waar het beeld het meest zegt en gebruik dan dat beeld.",
+        "readOnly": "Deze video hoort bij de bibliotheek {owner}. Alleen de beheerders daarvan kunnen hem wijzigen.",
+        "archive": "Archiveren",
+        "restore": "Terugzetten",
+        "archiveHint": "Een gearchiveerde video blijft in de cursussen die hem gebruiken, maar kan niet meer voor nieuwe lessen worden gekozen.",
+        "archivedDone": "{name} is gearchiveerd.",
+        "restoredDone": "{name} staat weer in de bibliotheek.",
+        "archivedBadge": "Gearchiveerd",
+        "cancel": "Annuleren",
+        "delete": {
+          "open": "Video verwijderen",
+          "title": "{name} verwijderen?",
+          "body": "De video en alle voorbereide versies ervan worden definitief verwijderd.",
+          "label": "Typ {word} om te bevestigen",
+          "word": "DELETE",
+          "submit": "Video verwijderen",
+          "done": "{name} is verwijderd."
+        }
+      },
+      "create": {
+        "open": "Nieuwe cursus",
+        "title": "Nieuwe cursus",
+        "body": "Begin met een titel en een taal. Lessen en de quiz volgen daarna, op de cursuspagina.",
+        "kindLabel": "Wat maak je aan?",
+        "kinds": {
+          "family": "Een nieuwe cursus",
+          "translation": "Een vertaling"
+        },
+        "family": "Vertaling van",
+        "familyHint": "Piloten krijgen de cursus in hun eigen taal. Slagen in welke taal dan ook telt.",
+        "language": "Taal",
+        "languageTaken": "{language} (bestaat al)",
+        "courseTitle": "Titel",
+        "titlePlaceholder": "bijv. Basistraining voor piloten",
+        "owner": "Bibliotheek",
+        "ownerHint": "Wie deze cursus kan gebruiken. De eigenaar bepaalt de lessen en de quiz.",
+        "submit": "Cursus aanmaken",
+        "created": "“{name}” is klaar voor de eerste les.",
+        "titleRequired": "Geef de cursus een titel.",
+        "familyRequired": "Kies de cursus die je wilt vertalen.",
+        "noFreeLanguage": "Deze cursus bestaat al in elke taal."
+      },
+      "course": {
+        "back": "Cursussen",
+        "title": "Titel",
+        "summary": "Samenvatting",
+        "summaryPlaceholder": "Twee zinnen over wat piloten hier leren …",
+        "lessonCount": "{count, plural, =0 {Nog geen lessen} one {1 les} other {# lessen}}",
+        "newLesson": "Nieuwe les",
+        "noVideo": "Leestekst",
+        "orderSaved": "Volgorde opgeslagen.",
+        "properties": "Eigenschappen",
+        "language": "Taal",
+        "languages": "Talen",
+        "owner": "Bibliotheek",
+        "published": "Gepubliceerd",
+        "publishedHint": "Piloten zien de cursus zodra hij gepubliceerd is. Wijzigingen daarna zijn meteen zichtbaar.",
+        "questionCount": "{count, plural, =0 {Nog geen vragen} one {1 vraag} other {# vragen}}",
+        "danger": "Gevarenzone",
+        "dangerHint": "Verwijderen haalt deze taal definitief weg. De andere talen van de cursus blijven staan.",
+        "cancel": "Annuleren",
+        "delete": {
+          "open": "Cursus verwijderen",
+          "title": "{name} verwijderen?",
+          "body": "De cursus in deze taal, de lessen en de quiz worden definitief verwijderd. De video's blijven in de bibliotheek.",
+          "label": "Typ {word} om te bevestigen",
+          "word": "DELETE",
+          "submit": "Cursus verwijderen",
+          "done": "{name} is verwijderd."
+        },
+        "elements": "Lessen en quizzen",
+        "elementsHint": "Piloten doorlopen ze in deze volgorde. Een quiz is een controlepunt: wat erna komt, gaat pas open als de quiz gehaald is.",
+        "addElement": "Onderdeel toevoegen",
+        "addElementHere": "Onderdeel hier toevoegen",
+        "kinds": {
+          "lesson": "Les",
+          "quiz": "Quiz"
+        },
+        "newQuiz": "Nieuwe quiz",
+        "dragElement": "{name} verplaatsen",
+        "noElements": "Hier staat nog niets. Begin met een les en voeg daarna een quiz toe als controlepunt.",
+        "addLanguage": "Taal toevoegen",
+        "managedBy": "Beheerd door {owner}. Alleen de beheerders daarvan kunnen hem wijzigen.",
+        "managedByRequire": "Beheerd door {owner}. Alleen de beheerders daarvan kunnen hem wijzigen, maar je kunt hem in de cursuslijst verplicht stellen voor {scope}.",
+        "consequenceQuizzes": "{count, plural, one {1 quiz} other {# quizzen}}",
+        "progress": {
+          "title": "Voortgang",
+          "description": "{count, plural, =0 {Nog geen piloot in {scope} is begonnen.} one {1 piloot in {scope}} other {# piloten in {scope}}}",
+          "privacy": "Kies een afdeling om afzonderlijke piloten te zien. Over meerdere afdelingen zie je alleen totalen.",
+          "empty": "Hier zijn nog geen piloten.",
+          "statuses": {
+            "passed": "Geslaagd",
+            "exempt": "Vrijgesteld",
+            "inProgress": "Bezig",
+            "notStarted": "Niet begonnen"
+          },
+          "columns": {
+            "pilot": "Piloot",
+            "status": "Status",
+            "progress": "Voortgang",
+            "current": "Nu bij",
+            "attempts": "Quizpogingen",
+            "lastActivity": "Laatste activiteit"
+          },
+          "unnamed": "Piloot zonder naam"
+        }
+      },
+      "lesson": {
+        "title": "Titel",
+        "body": "Lestekst",
+        "bodyPlaceholder": "Wat moeten piloten onthouden? Een paar regels is genoeg …",
+        "video": "Video",
+        "videoNone": "Nog geen video. Kies er een uit de bibliotheek, of laat dit een leesles zijn.",
+        "videoRemove": "Video verwijderen",
+        "videoSet": "Video ingesteld.",
+        "attachment": "Hand-out",
+        "attachmentLabels": {
+          "add": "Pdf toevoegen",
+          "hint": "Sleep hier een pdf naartoe, tot 20 MB",
+          "name": "Hand-out (pdf)",
+          "remove": "Hand-out verwijderen",
+          "open": "Openen in een nieuw tabblad",
+          "uploading": "Wordt geüpload …",
+          "failed": "Die pdf kon niet worden geüpload."
+        },
+        "readOnly": "Deze les is van {owner}. Alleen de beheerders daarvan kunnen hem wijzigen.",
+        "cancel": "Annuleren",
+        "delete": {
+          "open": "Les verwijderen",
+          "title": "{name} verwijderen?",
+          "body": "De les en ieders voortgang erin worden verwijderd. De video blijft in de bibliotheek.",
+          "label": "Typ {word} om te bevestigen",
+          "word": "DELETE",
+          "submit": "Les verwijderen",
+          "done": "{name} is verwijderd."
+        },
+        "titlePlaceholder": "Remmen op een helling",
+        "videoUploading": "Uploaden · {percent}",
+        "videoPreparing": "Voorbereiden · {percent}",
+        "videoPending": "De video komt in de les zodra hij klaar is.",
+        "videoReplace": "Vervangen",
+        "videoRemoved": "Video verwijderd.",
+        "videoArchived": "Gearchiveerd in de bibliotheek"
+      },
+      "quiz": {
+        "body": "Om te slagen moet elk antwoord goed zijn. Piloten mogen het zo vaak opnieuw proberen als ze willen.",
+        "preview": "Bekijken als piloot",
+        "add": "Vraag toevoegen",
+        "emptyTitle": "Nog geen vragen",
+        "empty": "Vraag naar wat er onderweg echt toe doet: remmen, de deken van de passagier, wat je doet als het regent.",
+        "number": "Vraag {number}",
+        "kindLabel": "Antwoordtype",
+        "kinds": {
+          "single": "Eén antwoord",
+          "multiple": "Meerdere antwoorden"
+        },
+        "prompt": "Vraag",
+        "promptPlaceholder": "Wat controleer je voor elke rit?",
+        "options": "Antwoorden",
+        "optionPlaceholder": "Antwoord {number}",
+        "addOption": "Antwoord toevoegen",
+        "removeOption": "Antwoord {number} verwijderen",
+        "markCorrect": "Antwoord {number} als juist markeren",
+        "correct": "Juist",
+        "explanation": "Uitleg",
+        "explanationPlaceholder": "Verschijnt na de poging: waarom is dit het juiste antwoord?",
+        "delete": "Vraag verwijderen",
+        "deleted": "Vraag verwijderd.",
+        "drag": "Vraag {number} verplaatsen",
+        "readOnly": "Alleen de beheerders van {owner} kunnen deze quiz aanpassen.",
+        "issues": {
+          "promptMissing": "Schrijf de vraag.",
+          "tooFewOptions": "Voeg minstens twee antwoorden toe.",
+          "optionTextMissing": "Elk antwoord heeft een tekst nodig.",
+          "noCorrect": "Markeer het juiste antwoord.",
+          "singleNeedsOneCorrect": "Bij één antwoord markeer je er precies één als juist."
+        },
+        "settings": "Instellingen",
+        "shuffle": "Husselen",
+        "shuffleHint": "Vragen en antwoorden staan bij elke poging in een nieuwe volgorde.",
+        "draw": "Per poging",
+        "drawAll": "Alle vragen",
+        "drawCount": "{count, plural, one {1 vraag} other {# vragen}}",
+        "questions": "Vragen",
+        "untitled": "Vraag zonder tekst",
+        "needsWork": "Vraagt aandacht"
+      },
+      "picker": {
+        "trainingIncomplete": "Training niet afgerond",
+        "inPersonMissing": "Training op locatie ontbreekt"
+      },
+      "progress": {
+        "statuses": {
+          "passed": "Geslaagd",
+          "exempt": "Vrijgesteld",
+          "inProgress": "Bezig",
+          "notStarted": "Niet gestart"
+        }
+      },
+      "list": {
+        "columns": {
+          "course": "Cursus",
+          "languages": "Talen",
+          "owner": "Eigenaar",
+          "status": "Status",
+          "required": "Verplicht in",
+          "elements": "Inhoud"
+        },
+        "scopes": {
+          "global": "Wereldwijd",
+          "country": "Land",
+          "chapter": "Afdeling"
+        },
+        "published": "Gepubliceerd",
+        "draft": "Concept",
+        "partly": "{published} van {total} gepubliceerd",
+        "statuses": {
+          "published": "Gepubliceerd",
+          "draft": "Concept"
+        },
+        "requiredTag": "Verplicht",
+        "requiredFilter": {
+          "required": "Verplicht",
+          "optional": "Optioneel"
+        },
+        "inherited": "{name} (overgenomen)",
+        "everywhere": "Overal",
+        "lessonCount": "{count, plural, =0 {Geen lessen} one {1 les} other {# lessen}}",
+        "quizCount": "{count, plural, =0 {geen quiz} one {1 quiz} other {# quizzen}}",
+        "everyone": "alle afdelingen",
+        "menu": {
+          "label": "Acties voor {name}",
+          "open": "Cursus openen",
+          "publish": "Publiceren",
+          "unpublish": "Publicatie intrekken",
+          "publishLanguage": "{language} publiceren",
+          "unpublishLanguage": "{language} intrekken",
+          "require": "Verplicht maken voor {scope}",
+          "unrequire": "Niet verplicht voor {scope}",
+          "inheritedFrom": "Verplicht via {name}"
+        },
+        "confirm": {
+          "title": "{name} verplicht maken?",
+          "body": "Piloten in {scope} moeten de cursus halen voordat ze rijden.",
+          "impact": "{count, plural, one {Daardoor is 1 piloot niet meer klaar om te rijden} other {Daardoor zijn # piloten niet meer klaar om te rijden}}",
+          "impactHint": "Ze mogen weer rijden zodra ze de cursus halen, of zodra je ze vrijstelt op hun ledenpagina.",
+          "submit": "Verplicht maken",
+          "cancel": "Annuleren"
+        },
+        "done": {
+          "published": "{name} is gepubliceerd.",
+          "unpublished": "{name} is weer een concept.",
+          "required": "{name} is nu verplicht voor {scope}.",
+          "notRequired": "{name} is niet meer verplicht voor {scope}."
+        }
+      },
+      "element": {
+        "kinds": {
+          "lesson": "Les",
+          "quiz": "Quiz"
+        },
+        "close": "Sluiten",
+        "trail": "Cursus en onderdeel",
+        "shortcut": "Klaar",
+        "missing": "Dit onderdeel bestaat niet meer.",
+        "deleteQuiz": {
+          "open": "Quiz verwijderen",
+          "title": "{name} verwijderen?",
+          "body": "De quiz, de vragen en alle pogingen worden definitief verwijderd.",
+          "label": "Typ {word} om te bevestigen",
+          "word": "DELETE",
+          "submit": "Quiz verwijderen",
+          "done": "{name} is verwijderd."
+        }
+      }
+    },
+    "admins": {
+      "invite": "Superadmin uitnodigen",
+      "inviteBody": "We mailen een uitnodiging. Iemand wordt pas superadmin na het accepteren van de uitnodiging, ingelogd met een passkey. De uitnodiging verloopt na 7 dagen.",
+      "fields": {
+        "name": "Naam",
+        "email": "E-mailadres"
+      },
+      "namePlaceholder": "Voor- en achternaam",
+      "emailPlaceholder": "naam@voorbeeld.nl",
+      "send": "Uitnodiging versturen",
+      "cancel": "Annuleren",
+      "invited": "Uitnodiging verstuurd naar {email}.",
+      "superadmins": "Superadmins",
+      "superadminsBody": "Ze zien en wijzigen alles, in elk land. Voor het toekennen en intrekken van de rol is je passkey nodig.",
+      "countryAdmins": "Landbeheerders",
+      "countryAdminsBody": "Elke landbeheerder zorgt voor één land. Uitnodigen en verwijderen doe je op de pagina Landen.",
+      "noCountryAdmins": "Nog niemand",
+      "noCountries": "Nog geen landen.",
+      "manage": "Landen openen",
+      "empty": "Geen superadmins. Dat hoort niet te gebeuren.",
+      "columns": {
+        "name": "Naam",
+        "email": "E-mail",
+        "since": "Sinds",
+        "invitedBy": "Uitgenodigd door",
+        "passkey": "Passkey",
+        "status": "Status"
+      },
+      "status": {
+        "active": "Actief",
+        "pending": "Uitgenodigd · tot {date}"
+      },
+      "passkey": {
+        "yes": "Ingesteld",
+        "no": "Ontbreekt"
+      },
+      "unknown": "—",
+      "you": "jij",
+      "invitedBadge": "Uitgenodigd",
+      "revoke": "Intrekken",
+      "revokeLabel": "Uitnodiging voor {name} intrekken",
+      "revokeTitle": "Uitnodiging voor {name} intrekken?",
+      "revokeBody": "De link in de e-mail werkt dan niet meer. Je kunt altijd opnieuw een uitnodiging sturen.",
+      "revoked": "Uitnodiging ingetrokken.",
+      "remove": {
+        "open": "Verwijderen",
+        "title": "{name} verwijderen als superadmin?",
+        "body": "Het account blijft bestaan, maar alle rechten van de rol vervallen. Verstuurde uitnodigingen die nog niemand heeft geaccepteerd, worden ingetrokken.",
+        "label": "Typ {word} om te bevestigen",
+        "word": "REMOVE",
+        "submit": "Superadmin verwijderen",
+        "done": "{name} is geen superadmin meer."
+      },
+      "lastSuperadmin": "Het platform heeft minstens één superadmin nodig.",
+      "errors": {
+        "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+        "alreadyAdmin": "Deze persoon is al superadmin.",
+        "lastSuperadmin": "Het platform heeft minstens één superadmin nodig, dus deze blijft.",
+        "inviteClosed": "Die uitnodiging is al geaccepteerd of ingetrokken.",
+        "stepUpFailed": "Je passkey is niet bevestigd, dus er is niets gewijzigd."
+      }
+    }
+  },
+  "calendar": {
+    "agendaEmpty": "Nog niets geboekt. Zodra er een rit voor je is ingepland, verschijnt die hier.",
+    "bookedElsewhere": "Geboekt door een andere afdeling",
+    "cancelledOn": "Geannuleerd",
+    "card": {
+      "findingPilot": "Piloot wordt gezocht",
+      "rideFrom": "Rit vanaf {place}",
+      "rideTo": "Rit naar {destination}"
+    },
+    "models": {
+      "event": "Evenementrit",
+      "functional": "Functionele rit",
+      "pleasure": "Plezierrit"
+    },
+    "nextWeek": "Volgende week",
+    "noRiders": "Nog geen passagiers",
+    "noTrishaw": "Nog geen riksja",
+    "noTrishaws": "Nog geen riksja's toegevoegd.",
+    "pickupCareHome": "Zorgcentrum",
+    "pickupLabel": "Ophalen: {place}",
+    "pilotNeeded": "Piloot gezocht",
+    "previousWeek": "Vorige week",
+    "riders": "{count, plural, one {# passagier} other {# passagiers}}",
+    "roles": {
+      "pilot": "Piloot"
+    },
+    "staffing": "{assigned}/{required, plural, one {# piloot} other {# piloten}}",
+    "statuses": {
+      "cancelled": "Geannuleerd",
+      "completed": "Afgerond",
+      "scheduled": "Gepland"
+    },
+    "thisWeek": "Deze week",
+    "today": "Vandaag",
+    "trishaw": "Riksja",
+    "trishawStatuses": {
+      "active": "Klaar",
+      "maintenance": "In onderhoud",
+      "retired": "Uit dienst"
+    },
+    "upcoming": "Binnenkort",
+    "via": "naar",
+    "weekEmpty": "Geen ritten deze week.",
+    "weekOf": "Week van {date}"
+  },
+  "chat": {
+    "composer": {
+      "cancelReply": "Antwoord annuleren",
+      "notSent": "Niet verzonden",
+      "placeholder": "Schrijf een bericht",
+      "reply": "Beantwoorden",
+      "replyingTo": "Antwoord aan {name}",
+      "retry": "Opnieuw proberen",
+      "send": "Versturen"
+    },
+    "deletedAccount": "Verwijderd account",
+    "errors": {
+      "announcementOnly": "Alleen wie deze groep is gestart, schrijft hier.",
+      "frozen": "Deze chat is afgesloten. Pak hem weer op om te schrijven.",
+      "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+      "notMember": "Dit gesprek kun jij niet openen.",
+      "rateLimited": "Wacht even en verstuur het dan opnieuw.",
+      "tooLong": "Dat is langer dan 4.000 tekens."
+    },
+    "list": {
+      "empty": {
+        "body": "Schrijf de captain die je heeft goedgekeurd, of de piloot met wie je zaterdag meereed. Iedereen in je afdeling is één tik verwijderd.",
+        "cta": "Start een chat",
+        "title": "Nog geen berichten"
+      },
+      "mutedLabel": "Gedempt",
+      "newChat": "Nieuw",
+      "noResults": "Geen naam of groep die daarbij past.",
+      "pane": {
+        "body": "Je chats staan links. Open er een, of start een nieuwe chat met iemand uit je afdeling.",
+        "title": "Kies een gesprek"
+      },
+      "rideBadge": "Rit",
+      "search": "Zoek op namen en groepen",
+      "title": "Chat",
+      "unreads": "Ongelezen",
+      "you": "Jij"
+    },
+    "newChat": {
+      "addPeople": "Mensen toevoegen",
+      "admin": "Beheerder",
+      "announcementBody": "Alle anderen lezen mee en krijgen elk bericht.",
+      "announcementHint": "Boven de 100 mensen kun alleen jij schrijven. Alle anderen lezen mee.",
+      "announcementLabel": "Alleen ik schrijf",
+      "change": "Wijzigen",
+      "chapter": "Afdeling",
+      "createGroup": "Groep aanmaken",
+      "everyone": "Iedereen",
+      "filterPlaceholder": "Filter op naam",
+      "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+      "group": "Groep",
+      "groupTitle": "Groepsnaam",
+      "groupTitlePlaceholder": "Zaterdagploeg",
+      "noMatches": "Niemand hier met die naam.",
+      "notAllowed": "Alleen piloten en beheerders kunnen hier groepen starten.",
+      "notFound": "Niemand hier met dat e-mailadres of nummer.",
+      "notReachable": "Jullie delen nog geen afdeling, dus deze deur blijft dicht.",
+      "passenger": "Passagier",
+      "people": "{count} in deze groep",
+      "person": "Persoon",
+      "pilot": "Piloot",
+      "quickAdd": "In één keer toevoegen",
+      "roleAdmin": "Beheerders",
+      "rolePassenger": "Passagiers",
+      "rolePilot": "Piloten",
+      "rosterEmpty": "Nog niemand anders in deze afdeling.",
+      "rosterFailed": "De lijst van de afdeling is niet geladen. Je kunt nog steeds op naam zoeken.",
+      "searching": "Zoeken…",
+      "searchLabel": "Naam, e-mailadres of telefoonnummer",
+      "searchPlaceholder": "Anna",
+      "self": "Dat ben je zelf.",
+      "startChat": "Chat starten",
+      "title": "Nieuwe chat",
+      "titleMissing": "Geef de groep een naam.",
+      "tooFew": "Voeg minstens één andere persoon toe.",
+      "tooMany": "In een groep passen hooguit 1.000 mensen."
+    },
+    "system": {
+      "announcementOff": "{name} heeft de groep weer voor iedereen geopend",
+      "announcementOn": "{name} heeft hier een mededelingenkanaal van gemaakt",
+      "continued": "{name} heeft het gesprek weer opgepakt",
+      "departed": "{name} doet niet meer mee",
+      "joined": "{name} doet nu mee",
+      "left": "{name} heeft de groep verlaten"
+    },
+    "thread": {
+      "announcementLocked": "Alleen wie deze groep is gestart, schrijft hier. Je krijgt nog steeds elke mededeling.",
+      "announcementLockedAdmins": "Alleen de beheerders van de afdeling schrijven hier.",
+      "back": "Alle chats",
+      "deleted": "Bericht verwijderd",
+      "edited": "bewerkt",
+      "frozen": {
+        "body": "De chat sloot toen de rit werd afgerond. Iedereen die erin zit, kan hem weer oppakken.",
+        "cancelled": "De chat sloot toen het evenement werd geannuleerd. Alleen de beheerders van de afdeling kunnen hem weer openen.",
+        "continued": "De chat is weer open.",
+        "keepChatting": "Verder chatten",
+        "title": "Deze chat is afgesloten"
+      },
+      "jumpToLatest": "Naar het nieuwste",
+      "loadOlder": "Oudere berichten laden",
+      "offline": "Offline",
+      "online": "Online",
+      "reconnecting": "Opnieuw verbinden…",
+      "seen": "Gezien",
+      "seenBy": "Gezien door {count}",
+      "today": "Vandaag",
+      "typingMany": "{first} en {count} anderen typen…",
+      "typingOne": "{name} typt…",
+      "typingTwo": "{first} en {second} typen…",
+      "yesterday": "Gisteren"
+    }
+  },
+  "common": {
+    "address": {
+      "label": "Adres",
+      "placeholder": "Straat, gebouw of plaats",
+      "noResults": "Niets gevonden. Probeer de straat of de plaats.",
+      "searching": "Zoeken"
+    },
+    "back": "Terug",
+    "continue": "Doorgaan",
+    "errors": {
+      "generic": "Er ging iets mis. Probeer het opnieuw.",
+      "trishawReserved": "Die riksja is al geboekt voor een rit die overlapt.",
+      "trishawUnavailable": "Die riksja is niet klaar om te rijden.",
+      "trishawNotInChapter": "Deze afdeling kan die riksja niet gebruiken."
+    },
+    "field": {
+      "edit": "Bewerken",
+      "saved": "Opgeslagen.",
+      "undo": "Ongedaan maken",
+      "undone": "Teruggezet.",
+      "invalid": "Dat klopt niet helemaal.",
+      "saving": "Opslaan",
+      "savedAt": "Opgeslagen {when}"
+    },
+    "gallery": {
+      "add": "Foto's toevoegen",
+      "close": "Sluiten",
+      "cover": "Omslag",
+      "failed": "{name} kon niet worden geüpload.",
+      "full": "Dat is het maximum van {max} foto's.",
+      "hint": "JPEG, PNG of WebP, elk maximaal 10 MB. Sleep bestanden hierheen.",
+      "next": "Volgende foto",
+      "open": "Foto {index} van {count} openen",
+      "position": "{index} / {count}",
+      "previous": "Vorige foto",
+      "remove": "Foto verwijderen",
+      "upload": "Foto's uploaden"
+    },
+    "language": "Taal wijzigen",
+    "markdown": {
+      "bold": "Vet",
+      "code": "Code",
+      "italic": "Cursief",
+      "link": "Link",
+      "list": "Lijst",
+      "quote": "Citaat",
+      "strike": "Doorgehaald"
+    },
+    "next": "Volgende",
+    "signOut": "Uitloggen",
+    "skip": "Nu overslaan",
+    "stepProgress": "Stap {current} van {total}",
+    "theme": {
+      "dark": "Donker",
+      "label": "Weergave wijzigen",
+      "light": "Licht",
+      "system": "Systeem"
+    },
+    "route": {
+      "to": "{from} naar {to}",
+      "toAndBack": "{from} naar {to} en terug"
+    },
+    "dateTime": "{date}, {time}"
+  },
+  "consent": {
+    "notice": "Door verder te gaan bevestig je dat je onze {privacy} hebt gelezen. We mailen je belangrijke updates over je ritten (dit wijzig je in Instellingen). Zie ook {imprint}.",
+    "error": "Dat konden we niet opslaan. Probeer het opnieuw.",
+    "imprint": "Colofon",
+    "joining": "Je sluit je aan bij {chapter}.",
+    "privacy": "Privacyverklaring",
+    "safety": "Ik weet dat de ritten worden verzorgd door getrainde vrijwilligers, en ik houd me aan de veiligheidsregels van de afdeling.",
+    "setUpBy": "{name} heeft dit account voor je aangemaakt. Controleer de gegevens en ga akkoord om verder te gaan.",
+    "title": "{count, plural, =0 {Voordat je begint} one {1 korte toestemming} other {# korte toestemmingen}}",
+    "health": "Optioneel: de piloten en beheerders van de afdeling mogen mijn gezondheidsgegevens voor ritten zien, zoals een rolstoel of gehoorverlies. Ik kan dit altijd intrekken.",
+    "terms": "Ik ga akkoord met de {terms}.",
+    "termsOfUse": "gebruiksvoorwaarden"
+  },
+  "termsStep": {
+    "first": {
+      "title": "Onze gebruiksvoorwaarden",
+      "description": "Lees en accepteer voordat je verdergaat de voorwaarden die gelden voor iedereen die de app gebruikt."
+    },
+    "updated": {
+      "title": "We hebben onze gebruiksvoorwaarden bijgewerkt",
+      "description": "Lees de nieuwe versie en accepteer die om de app te blijven gebruiken."
+    },
+    "read": "Lees de {terms}",
+    "accept": "Ik ga akkoord met de {terms}.",
+    "notice": "Door verder te gaan bevestig je ook dat je onze {privacy} hebt gelezen.",
+    "required": "Vink het vakje aan om verder te gaan."
+  },
+  "fleet": {
+    "allocation": {
+      "booked": "Geboekt voor een rit die overlapt",
+      "groundedOnRide": "{names} niet klaar om te rijden",
+      "kept": "Niet meer klaar om te rijden — ruil hem als het kan om voor een andere riksja.",
+      "noMatch": "Geen riksja gevonden voor “{query}”.",
+      "nothingSelected": "Geen riksja geselecteerd — de rit gaat zonder de deur uit.",
+      "search": "Zoek op naam, model of locatie",
+      "selected": "{count, plural, one {1 riksja geselecteerd} other {# riksja's geselecteerd}}"
+    },
+    "common": {
+      "damage": {
+        "clear": "Afhandelen",
+        "cleared": "Schade afgehandeld.",
+        "clearedBy": "Afgehandeld door {name}: {note}",
+        "clearNote": "Wat is er gebeurd?",
+        "clearPlaceholder": "Gerepareerd, nieuwe band gemonteerd · Onterecht",
+        "clearSubmit": "Schade afhandelen",
+        "clearTitle": "Deze schade afhandelen",
+        "description": "Wat is er mis?",
+        "descriptionPlaceholder": "Lekke achterband, de linkerrem piept …",
+        "ground": "Deze riksja buiten gebruik stellen",
+        "groundHint": "De riksja kan niet worden geboekt totdat een beheerder de schade afhandelt. Gebruik dit als ermee rijden onveilig zou zijn.",
+        "open": "{count, plural, one {1 open schademelding} other {# open schademeldingen}}",
+        "photo": "Foto",
+        "report": "Schade melden",
+        "reportedBy": "Gemeld door {name}",
+        "sent": "Bedankt — de beheerders van de afdeling zijn op de hoogte.",
+        "submit": "Melding versturen",
+        "submitting": "Versturen…",
+        "unknownPerson": "Iemand"
+      },
+      "damaged": "Schade gemeld",
+      "errors": {
+        "alreadyCleared": "Deze schade is al afgehandeld.",
+        "alreadyDecided": "Iemand heeft dit verzoek al beantwoord.",
+        "alreadyMember": "Je afdeling gebruikt deze pool al.",
+        "defaultLocation": "De standaardlocatie van een afdeling kan niet worden verwijderd.",
+        "frameNumberLocked": "Het framenummer kan niet meer worden gewijzigd nadat het is ingevuld.",
+        "frameNumberTaken": "Een andere riksja heeft dit framenummer al.",
+        "invalidFile": "Dat bestand kan hier niet worden gebruikt.",
+        "locationNotEmpty": "Verplaats eerst de riksja's naar een andere plek.",
+        "poolInUse": "Je afdeling heeft nog geplande ritten met riksja's uit deze pool. Wijs ze eerst opnieuw toe of annuleer ze.",
+        "rateLimited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
+        "trishawBooked": "Een andere afdeling heeft nog geplande ritten met deze riksja en zou hem op de nieuwe locatie kwijtraken. Haal hem eerst uit die ritten.",
+        "trishawGrounded": "Deze riksja heeft een openstaande schade waardoor hij buiten gebruik is. Handel de schade af om hem weer in te zetten.",
+        "typeInUse": "Er zijn nog riksja's die dit model gebruiken. Archiveer het in plaats daarvan.",
+        "typeNameTaken": "Er bestaat hier al een model met deze naam.",
+        "unknownPool": "Er is voor jouw afdeling geen pool met deze code beschikbaar.",
+        "uploadRejected": "Het bestand kon niet worden geüpload."
+      },
+      "grounded": "Buiten gebruik",
+      "kinds": {
+        "chapter": "Afdelingslocatie",
+        "pool": "Pool"
+      },
+      "location": "Locatie",
+      "locations": "Locaties",
+      "manual": {
+        "add": "Pdf uploaden",
+        "failed": "De handleiding kon niet worden geüpload. Gebruik een pdf kleiner dan 20 MB.",
+        "hint": "Eén pdf, maximaal 20 MB. Sleep hem hierheen.",
+        "name": "Gebruikershandleiding (pdf)",
+        "open": "Handleiding openen",
+        "remove": "Verwijderen",
+        "uploading": "Uploaden…"
+      },
+      "markdownHint": "Ondersteunt Markdown: **vet**, lijsten, links.",
+      "pool": "Pool",
+      "scopes": {
+        "chapter": "Afdeling",
+        "country": "Land",
+        "global": "Wereldwijd"
+      },
+      "seats": "{count, plural, one {1 zitplaats} other {# zitplaatsen}}",
+      "statuses": {
+        "active": "Rijklaar",
+        "maintenance": "In de werkplaats",
+        "retired": "Uit de vloot"
+      },
+      "trishaw": "Riksja",
+      "trishaws": "Riksja's",
+      "type": "Model",
+      "types": "Modellen",
+      "wheelchair": "Rolstoel"
+    },
+    "finish": {
+      "accessCode": "Toegangscode",
+      "accessNotes": "Zo kom je binnen",
+      "beforeYouLeave": "Voordat je weggaat",
+      "done": "Klaar",
+      "entrance": "Ingang",
+      "entrancePhoto": "Ingang van {location}",
+      "homeCard": {
+        "body": "Breng de riksja terug en laat het ons weten als er iets kapot is gegaan."
+      },
+      "intro": "Bedankt voor het rijden! Zo breng je alles terug.",
+      "noLocation": "Voor deze riksja is geen inleverlocatie ingesteld. Vraag je afdeling waar hij moet staan.",
+      "noTrishaws": "Aan deze rit was geen riksja toegewezen, dus je hoeft niets terug te brengen.",
+      "openInMaps": "Open in Kaarten",
+      "reportBody": "De beheerders van de afdeling krijgen je melding meteen.",
+      "reported": "Jouw melding",
+      "reportTitle": "Schade aan {name} melden",
+      "returnInstructions": "Zo parkeer je de riksja",
+      "returnTitle": "Hier moet de riksja terug",
+      "ride": "Jouw rit",
+      "thanks": "Bedankt voor het rijden!",
+      "title": "Rond je rit af"
+    },
+    "locations": {
+      "actions": {
+        "join": "Bij een pool aansluiten",
+        "newLocation": "Nieuwe locatie",
+        "newPool": "Nieuwe pool"
+      },
+      "address": {
+        "hint": "Kies een resultaat om de pin te plaatsen; versleep de pin om hem precies goed te zetten."
+      },
+      "back": "Locaties",
+      "cancel": "Annuleren",
+      "code": {
+        "copied": "Gekopieerd",
+        "copy": "Kopiëren",
+        "hint": "Afdelingen in hetzelfde land sluiten zich aan met deze code. Je keurt nog steeds elke aanvraag zelf goed.",
+        "label": "Poolcode",
+        "regenerate": "Nieuwe code",
+        "regenerated": "De nieuwe code is {code}. De oude werkt niet meer."
+      },
+      "create": {
+        "accessCode": "Toegangscode",
+        "accessCodeHint": "Code van de deur of het sleutelkluisje. Alleen beheerders en piloten zien hem.",
+        "accessNotes": "Toegangsinstructies",
+        "accessNotesPlaceholder": "De sleutel ligt in het kluisje, de lichtschakelaar zit rechts …",
+        "chapter": "Afdeling",
+        "country": "Land",
+        "created": "{name} is klaar voor gebruik.",
+        "entrance": "Zo vind je de ingang",
+        "entrancePhoto": "Foto van de ingang",
+        "entrancePlaceholder": "Grijze deur links van het laadperron",
+        "locationBody": "Een plek waar je afdeling riksja's stalt.",
+        "locationTitle": "Nieuwe locatie",
+        "name": "Naam",
+        "namePlaceholder": "Garage achter het zorgcentrum",
+        "nameRequired": "Geef de locatie een naam.",
+        "poolBody": "Een depot dat door meerdere afdelingen van één land wordt gedeeld. Je krijgt een code om uit te delen.",
+        "poolTitle": "Nieuwe pool",
+        "returnInstructions": "Bij het terugbrengen",
+        "returnInstructionsPlaceholder": "Lader aansluiten, achterwiel op slot, poort dicht …",
+        "submit": "Locatie toevoegen",
+        "submitPool": "Pool starten"
+      },
+      "decision": {
+        "approve": "Goedkeuren",
+        "approveBody": "De beheerders van die afdeling zien dan de toegangsinstructies en kunnen de riksja's van de pool boeken.",
+        "approved": "{name} mag de pool nu gebruiken.",
+        "approveTitle": "{name} deze pool laten gebruiken?",
+        "noteLabel": "Een bericht voor {name} (optioneel)",
+        "notePlaceholder": "Welkom aan boord — de sleutel ligt bij de conciërge.",
+        "reject": "Afwijzen",
+        "rejectBody": "De beheerders van de afdeling krijgen bericht. Ze kunnen het later opnieuw vragen.",
+        "rejected": "{name} is afgewezen.",
+        "rejectTitle": "{name} afwijzen?"
+      },
+      "detail": {
+        "access": "Toegang",
+        "accessCode": "Toegangscode",
+        "accessCodePlaceholder": "Geen code",
+        "accessNotes": "Toegangsinstructies",
+        "accessNotesPlaceholder": "Nog niets ingevuld. Hoe komen piloten binnen?",
+        "archive": {
+          "body": "De locatie verdwijnt uit de lijsten. De riksja's moeten eerst ergens anders heen.",
+          "done": "{name} is gearchiveerd.",
+          "open": "Locatie archiveren",
+          "submit": "Archiveren",
+          "title": "{name} archiveren?"
+        },
+        "defaultHint": "De standaardlocatie van de afdeling kan niet worden verwijderd.",
+        "deletePool": {
+          "body": "Alle aangesloten afdelingen verliezen hun toegang en de code werkt niet meer. De riksja's moeten eerst ergens anders heen.",
+          "done": "{name} is verwijderd.",
+          "label": "Typ {word} om te bevestigen",
+          "open": "Pool verwijderen",
+          "submit": "Pool verwijderen",
+          "title": "{name} verwijderen?",
+          "word": "DELETE"
+        },
+        "entrance": "Ingang",
+        "entrancePhoto": "Foto van de ingang",
+        "entrancePlaceholder": "Beschrijf hoe je de deur vindt",
+        "kind": "Soort",
+        "name": "Naam",
+        "noEntrancePhoto": "Nog geen foto.",
+        "noTrishaws": "Hier staan nog geen riksja's.",
+        "owner": "Hoort bij",
+        "place": "Plek",
+        "properties": "Eigenschappen",
+        "readOnly": "Alleen de beheerders van deze locatie kunnen haar wijzigen.",
+        "returnInstructions": "Bij het terugbrengen",
+        "returnInstructionsPlaceholder": "Nog niets ingevuld. Wat moeten piloten na de rit doen?",
+        "trishaws": "Riksja's hier"
+      },
+      "empty": {
+        "own": "Nog geen locaties.",
+        "used": "Je afdeling gebruikt nog geen pool. Heb je een code? Sluit je aan."
+      },
+      "field": {
+        "edit": "Bewerken",
+        "invalid": "Dat lijkt niet te kloppen.",
+        "saved": "Opgeslagen.",
+        "undo": "Ongedaan maken",
+        "undone": "Teruggezet."
+      },
+      "forChapter": "voor {chapter}",
+      "isDefault": "Standaard",
+      "join": {
+        "approved": "Je afdeling gebruikt deze pool al.",
+        "body": "Vraag de landbeheerder om de code van de pool. Je aanvraag wordt eerst goedgekeurd voordat je de riksja's kunt boeken.",
+        "chapter": "Voor afdeling",
+        "code": "Poolcode",
+        "codePlaceholder": "DE-ABCD-23",
+        "sent": "Aanvraag verstuurd. Je hoort het zodra er een antwoord is.",
+        "submit": "Aanvraag versturen",
+        "title": "Bij een pool aansluiten"
+      },
+      "leave": {
+        "body": "{chapter} kan dan geen riksja's meer boeken uit deze pool. Met de code kun je opnieuw vragen om aan te sluiten.",
+        "done": "{chapter} heeft {name} verlaten.",
+        "open": "Verlaten",
+        "submit": "Pool verlaten",
+        "title": "{name} verlaten?"
+      },
+      "map": {
+        "label": "Kaart van de locatie",
+        "unavailable": "De kaart is op dit moment niet beschikbaar."
+      },
+      "memberCount": "{count, plural, one {1 afdeling} other {# afdelingen}}",
+      "members": "Aangesloten afdelingen",
+      "membersMayManage": {
+        "hint": "Beheerders van aangesloten afdelingen mogen de riksja's in deze pool toevoegen, bewerken en verplaatsen.",
+        "label": "Leden mogen riksja's beheren"
+      },
+      "noAddress": "Nog geen adres",
+      "noMembers": "Nog geen enkele afdeling gebruikt deze pool.",
+      "noPending": "Geen openstaande aanvragen.",
+      "open": "Openen",
+      "openInGoogleMaps": "Openen in Google Maps",
+      "pending": "Wacht op jou",
+      "pendingBody": "Deze afdelingen hebben gevraagd om deze pool te gebruiken. Ze kunnen de riksja's pas boeken als je hebt geantwoord.",
+      "pools": {
+        "body": "Gedeelde depots voor de afdelingen van jouw land. Deel de code uit; jij bepaalt wie erin mag.",
+        "columns": {
+          "address": "Adres",
+          "code": "Code",
+          "country": "Land",
+          "members": "Afdelingen",
+          "name": "Naam",
+          "trishaws": "Riksja's",
+          "waiting": "Wachtend"
+        },
+        "empty": "Nog geen pools. Start er een als meerdere afdelingen een depot delen.",
+        "title": "Pools",
+        "waiting": "{count, plural, one {1 aanvraag} other {# aanvragen}}"
+      },
+      "remove": {
+        "body": "De afdeling kan dan geen riksja's meer boeken uit deze pool.",
+        "done": "{chapter} is verwijderd uit {name}.",
+        "open": "Verwijderen",
+        "submit": "Afdeling verwijderen",
+        "title": "{chapter} verwijderen uit {name}?"
+      },
+      "requestStatus": {
+        "approved": "Goedgekeurd",
+        "pending": "Wacht op antwoord",
+        "rejected": "Afgewezen"
+      },
+      "sections": {
+        "own": "Jouw locaties",
+        "ownBody": "Waar de riksja's van je afdeling slapen.",
+        "requests": "Aanvragen",
+        "requestsBody": "Pools waarbij je afdeling heeft gevraagd te mogen aansluiten.",
+        "used": "Pools die je gebruikt",
+        "usedBody": "Gedeelde depots van waaruit je afdeling mag rijden."
+      },
+      "status": {
+        "saved": "Opgeslagen {when}",
+        "saving": "Opslaan"
+      },
+      "tabs": {
+        "label": "Locatieweergaven",
+        "locations": "Locaties",
+        "pools": "Pools"
+      },
+      "title": "Stallingslocaties",
+      "trishawCount": "{count, plural, =0 {Geen riksja's} one {1 riksja} other {# riksja's}}"
+    },
+    "trishaws": {
+      "clear": {
+        "cancel": "Annuleren"
+      },
+      "columns": {
+        "damage": "Schade",
+        "location": "Locatie",
+        "model": "Model",
+        "status": "Status",
+        "trishaw": "Riksja",
+        "wheelchair": "Rolstoel"
+      },
+      "composer": {
+        "added": "Opmerking toegevoegd.",
+        "label": "Opmerking",
+        "placeholder": "Voeg een opmerking toe aan de geschiedenis — bijv. nieuwe accu geplaatst",
+        "submit": "Plaatsen"
+      },
+      "create": {
+        "body": "Geef hem een naam die de piloten herkennen en geef aan waar hij staat.",
+        "created": "{name} hoort nu bij de vloot.",
+        "frameNumber": "Framenummer",
+        "frameNumberHint": "Staat in het frame geslagen. Het kan later niet meer worden gewijzigd.",
+        "frameNumberPlaceholder": "bijv. TB-2024-00317",
+        "location": "Locatie",
+        "model": "Model",
+        "name": "Naam",
+        "namePlaceholder": "Frieda",
+        "note": "Beschrijving",
+        "notePlaceholder": "Wat deze riksja bijzonder maakt — kleur, accessoires, eigenaardigheden",
+        "photo": "Foto",
+        "submit": "Riksja toevoegen",
+        "title": "Nieuwe riksja"
+      },
+      "damageFilter": {
+        "damaged": "Schade gemeld",
+        "grounded": "Buiten gebruik",
+        "none": "Geen openstaande schade"
+      },
+      "delete": {
+        "body": "De geschiedenis en schademeldingen verdwijnen mee. Ritten waarvoor hij was geboekt, blijven bewaard zonder de riksja.",
+        "cancel": "Annuleren",
+        "done": "{name} is verwijderd.",
+        "label": "Typ {word} om te bevestigen",
+        "open": "Riksja verwijderen",
+        "submit": "Riksja verwijderen",
+        "title": "{name} definitief verwijderen?",
+        "word": "DELETE"
+      },
+      "detail": {
+        "about": "Over",
+        "back": "Alle riksja's",
+        "calendar": "Agenda",
+        "calendarHint": "Ritten waarvoor deze riksja is geboekt, week voor week.",
+        "damage": "Schade",
+        "frameNumber": "Framenummer",
+        "frameNumberPlaceholder": "bijv. TB-2024-00317",
+        "history": "Geschiedenis",
+        "historyEmpty": "Er is nog niets gebeurd met deze riksja.",
+        "location": "Locatie",
+        "manual": "Handleiding",
+        "manualLabel": "Handleiding",
+        "model": "Model",
+        "modelDescription": "Over het model",
+        "modelInfo": "Over het model",
+        "name": "Naam",
+        "no": "Nee",
+        "noDamage": "Geen openstaande schade. Voor zover bekend rijklaar.",
+        "note": "Beschrijving",
+        "notePlaceholder": "Kleur, accessoires en eigenaardigheden van precies deze riksja",
+        "photo": "Foto",
+        "photoHint": "Foto's van precies deze riksja — de kleur, stickers, eventuele krassen — zodat piloten hem herkennen. Zonder eigen foto's worden de foto's van het model getoond.",
+        "photos": "Foto's",
+        "properties": "Eigenschappen",
+        "readOnly": "Je afdeling gebruikt deze riksja. De beheerders van de locatie waar hij staat, zorgen ervoor.",
+        "seats": "Zitplaatsen",
+        "since": "In de vloot sinds {date}",
+        "status": "Status",
+        "wheelchair": "Rolstoel",
+        "yes": "Ja"
+      },
+      "empty": "Nog geen riksja's. Voeg de eerste toe en hij kan meteen voor een rit worden geboekt.",
+      "history": {
+        "cleared": "Afgehandeld",
+        "created": "{actor} voegde deze riksja toe",
+        "damage": "{actor} meldde schade",
+        "moved": "{actor} verplaatste de riksja van {from} naar {to}",
+        "noPilot": "Geen piloot toegewezen",
+        "note": "{actor} plaatste een opmerking",
+        "open": "Open",
+        "pilotedBy": "gereden door",
+        "ride": "Rit",
+        "rideAt": "Rit vanaf {place}",
+        "someone": "Iemand",
+        "statusChanged": "{actor} wijzigde de status van {from} naar {to}",
+        "you": "Jij"
+      },
+      "new": "Nieuwe riksja",
+      "noLocations": "Maak eerst een locatie aan — elke riksja woont ergens.",
+      "noModel": "Geen model",
+      "picker": {
+        "clear": "Wissen",
+        "locationEmpty": "Geen locatie gevonden.",
+        "locationPlaceholder": "Kies een locatie…",
+        "modelEmpty": "Geen model gevonden.",
+        "modelPlaceholder": "Modellen zoeken…"
+      },
+      "report": {
+        "body": "Vertel de andere beheerders wat er mis is met {name}.",
+        "title": "Schade melden"
+      },
+      "tabs": {
+        "label": "Vlootweergaven",
+        "models": "Modellen",
+        "timeline": "Weekplanning",
+        "trishaws": "Riksja's"
+      },
+      "wheelchairFilter": {
+        "no": "Niet rolstoeltoegankelijk",
+        "yes": "Rolstoeltoegankelijk"
+      }
+    },
+    "types": {
+      "archived": "Gearchiveerd",
+      "back": "Modellen",
+      "body": "De riksja's waarmee je afdelingen rijden, één keer beschreven en zo breed gedeeld als je wilt — met één afdeling, het hele land of iedereen.",
+      "cancel": "Annuleren",
+      "columns": {
+        "name": "Model",
+        "scope": "Catalogus",
+        "seats": "Zitplaatsen",
+        "trishaws": "Riksja's",
+        "wheelchair": "Rolstoel"
+      },
+      "create": {
+        "body": "Beschrijf het één keer; elke riksja van dit soort verwijst hiernaar.",
+        "created": "{name} staat in de catalogus.",
+        "description": "Beschrijving",
+        "descriptionPlaceholder": "Wat het bijzonder maakt, hoe je de zitting verstelt, waar de accu zit …",
+        "manual": "Handleiding",
+        "name": "Naam",
+        "namePlaceholder": "Christiania Classic, Van Raam O-Pair …",
+        "nameRequired": "Geef het model een naam.",
+        "owner": "Catalogus",
+        "ownerChapter": "{name} — alleen deze afdeling",
+        "ownerCountry": "{name} — elke afdeling in het land",
+        "ownerGlobal": "Wereldwijd — elke afdeling, overal",
+        "ownerHint": "Wie het ziet. Een model van een afdeling kan later naar het land worden doorgezet.",
+        "photo": "Foto",
+        "seats": "Zitplaatsen voor passagiers",
+        "submit": "Model toevoegen",
+        "title": "Nieuw model",
+        "wheelchair": "Rolstoeltoegankelijk",
+        "wheelchairHint": "Een rolstoel kan aan boord worden gereden."
+      },
+      "detail": {
+        "archive": "Archiveren",
+        "archivedDone": "{name} is gearchiveerd.",
+        "archiveHint": "Een gearchiveerd model kan niet meer worden gekozen voor nieuwe riksja's. Riksja's die het al gebruiken, houden het.",
+        "catalogue": "Catalogus",
+        "deleteBlocked": "Er zijn nog riksja's die dit model gebruiken, dus het kan alleen worden gearchiveerd.",
+        "delete": {
+          "body": "Het model verdwijnt voorgoed uit de catalogus, samen met de foto en de handleiding.",
+          "done": "{name} is verwijderd.",
+          "label": "Typ {word} om te bevestigen",
+          "open": "Model verwijderen",
+          "submit": "Model verwijderen",
+          "title": "{name} verwijderen?",
+          "word": "DELETE"
+        },
+        "description": "Over dit model",
+        "descriptionPlaceholder": "Nog niets geschreven. Voeg een beschrijving toe …",
+        "manual": "Handleiding",
+        "manualHint": "De handleiding van de fabrikant als pdf: opladen, remmen, bandenspanning, wat je doet als er iets stukgaat.",
+        "name": "Naam",
+        "noManual": "Nog geen handleiding geüpload.",
+        "photo": "Foto",
+        "photoHint": "Laat het model van opzij en van voren zien, en de passagiersbank. De eerste foto is de omslagfoto in lijsten.",
+        "photos": "Foto's",
+        "promote": {
+          "country": "Beschikbaar maken voor {name}",
+          "done": "{name} hoort nu bij een bredere catalogus.",
+          "global": "Wereldwijd beschikbaar maken",
+          "hint": "Maakt het beschikbaar voor meer afdelingen. Dit kun je niet meer terugdraaien."
+        },
+        "properties": "Eigenschappen",
+        "readOnly": "Dit model hoort bij de catalogus {owner}. Alleen de beheerders daarvan kunnen het wijzigen.",
+        "restore": "Terugzetten",
+        "restoredDone": "{name} staat weer in de catalogus.",
+        "seats": "Zitplaatsen",
+        "usage": "{count, plural, =0 {Geen enkele riksja gebruikt het} one {# riksja gebruikt het} other {# riksja's gebruiken het}}",
+        "wheelchair": "Rolstoeltoegankelijk"
+      },
+      "empty": "Nog geen modellen. Beschrijf het eerste, dan kan elke riksja die je toevoegt ernaar verwijzen.",
+      "field": {
+        "edit": "Bewerken",
+        "invalid": "Dat klopt niet helemaal.",
+        "saved": "Opgeslagen.",
+        "undo": "Ongedaan maken",
+        "undone": "Teruggezet."
+      },
+      "new": "Nieuw model",
+      "photoAlt": "Foto van {name}",
+      "showArchived": "Gearchiveerde tonen",
+      "status": {
+        "saved": "Opgeslagen {when}",
+        "saving": "Opslaan"
+      },
+      "title": "Modellen",
+      "trishaws": "Riksja's",
+      "wheelchairNo": "Nee",
+      "wheelchairYes": "Ja"
+    }
+  },
+  "forbidden": {
+    "description": "Je bent ingelogd, maar deze pagina mag je niet openen.",
+    "returnHome": "Terug naar home",
+    "title": "Geen sleutel voor deze deur"
+  },
+  "home": {
+    "title": "Hallo wereld"
+  },
+  "join": {
+    "start": {
+      "title": "Doe mee met deze afdeling",
+      "body": "Rijd mee, boek ritten voor iemand voor wie je zorgt, of trap zelf. Log in en kies hoe je wilt meedoen.",
+      "cta": "Aan de slag"
+    },
+    "app": {
+      "appStore": "Download in de App Store",
+      "playStore": "Ontdek het op Google Play",
+      "title": "Rijd mee met de app"
+    },
+    "eyebrow": "Cycling Without Age",
+    "member": {
+      "cta": "Open Cycling Without Age",
+      "title": "Je hoort al bij deze afdeling"
+    },
+    "passenger": {
+      "body": "Een vrijwilliger trapt. Jij zit voorin, op wandeltempo, met niets tussen jou en de straat.",
+      "cta": "Rijd mee met deze afdeling",
+      "title": "Ga mee op een rit"
+    },
+    "pilot": {
+      "body": "Piloten nemen buren een uur mee naar buiten. Vraag aan om mee te doen en een afdelingsbeheerder neemt contact met je op, meestal binnen een paar dagen.",
+      "cta": "Vraag aan om hier piloot te worden",
+      "pending": "Je aanvraag ligt bij de afdeling.",
+      "title": "Trap zelf"
+    },
+    "poster": {
+      "madeWith": "Boeken via Coding for Change",
+      "or": "of ga naar",
+      "scan": "Scan en doe mee",
+      "slogan": "Recht op wind in je haren"
+    },
+    "ride": {
+      "cta": "Boek een rit",
+      "body": "Vraag een rit aan voor jezelf of voor iemand voor wie je zorgt. De afdeling bevestigt de tijd."
+    }
+  },
+  "legal": {
+    "documents": {
+      "imprint": "Colofon",
+      "privacy": "Privacyverklaring",
+      "terms": "Gebruiksvoorwaarden"
+    },
+    "help": "Hulp & ondersteuning",
+    "draft": "Dit is een concept. De definitieve tekst wordt nog nagekeken.",
+    "edition": "Versie {version} · Laatst bijgewerkt op {date}",
+    "label": "Juridisch",
+    "loadFailed": "We konden deze pagina niet laden. Controleer je verbinding en probeer het opnieuw.",
+    "retry": "Opnieuw proberen"
+  },
+  "location": {
+    "distanceAway": "{distance} verderop",
+    "errors": {
+      "alreadyPilot": "Je bent al piloot bij een van die afdelingen.",
+      "generic": "We konden dat niet opslaan. Probeer het opnieuw.",
+      "maxChapters": "Je kunt maximaal {count} afdelingen tegelijk aanvragen.",
+      "unknownChapter": "Die afdeling is niet meer beschikbaar. Kies een andere."
+    },
+    "home": {
+      "confirm": "Dit is mijn adres",
+      "duration": "Ongeveer {duration} verderop met de riksja",
+      "hint": "Begin te typen en kies dan je adres uit de lijst.",
+      "joinAnyway": "Toch meedoen met {chapter}",
+      "label": "Je adres",
+      "nearest": "Je dichtstbijzijnde afdeling",
+      "noResults": "Geen adres gevonden.",
+      "outOfRangeBody": "{chapter} ligt {distance} verderop — verder dan de {radius} die de afdeling rijdt. Je kunt toch mee: kom zelf naar de afdeling of laat je brengen, dan neemt een piloot het bij de deur over.",
+      "outOfRangeTitle": "We kunnen je nog niet bereiken",
+      "placeholder": "Straat en huisnummer",
+      "searching": "Zoeken…"
+    },
+    "locating": "Afdelingen bij jou in de buurt zoeken…",
+    "mapLabel": "Kaart van de afdelingen van Cycling Without Age",
+    "mapUnavailable": "De kaart is nu niet beschikbaar. De lijst werkt nog wel.",
+    "next": "Volgende",
+    "noResults": "Geen afdeling gevonden.",
+    "moreHint": "{count, plural, one {Nog # afdeling} other {Nog # afdelingen}}: zoek op naam of plaats om ze te vinden.",
+    "pending": "Een ogenblik…",
+    "permissionDenied": "Zonder je locatie kunnen we niet op afstand sorteren — hier zijn in plaats daarvan alle afdelingen.",
+    "request": "Deelname aanvragen",
+    "requestCount": "Deelname aanvragen bij {count} afdelingen",
+    "searchLabel": "Zoek een afdeling",
+    "searchPlaceholder": "Afdeling of plaats",
+    "selectPrompt": "Kies een afdeling om verder te gaan.",
+    "subtitleAll": "Alle afdelingen, op alfabetische volgorde.",
+    "subtitleNearby": "De afdelingen het dichtst bij jou.",
+    "tabs": {
+      "careHome": "Zorgcentrum",
+      "home": "Mijn eigen adres"
+    },
+    "title": "Waar wil je rijden?",
+    "titlePassenger": "Waar mogen we je ophalen?",
+    "titleCaretaker": "Met welke afdeling gaan ze rijden?"
+  },
+  "member": {
+    "action": {
+      "passenger": "Boek een rit",
+      "pilot": "Open ritten zoeken"
+    },
+    "calendar": {
+      "dayItems": "{count, plural, one {# afspraak} other {# afspraken}}",
+      "emptyDay": "Niets gepland op deze dag.",
+      "next": "Volgende maand",
+      "nextUp": "Volgende: {date}",
+      "previous": "Vorige maand",
+      "today": "Vandaag"
+    },
+    "guest": {
+      "greeting": "Welkom",
+      "hero": "Maak je account aan",
+      "heroHint": "Voor het boeken van een rit heb je een e-mailadres of telefoonnummer nodig. Meer niet.",
+      "signIn": "Inloggen",
+      "subtitle": "Je kijkt even rond",
+      "tagline": "Kijk eerst rustig rond — de afdeling die je koos staat hier."
+    },
+    "guestLocked": {
+      "calendar": "Je ritten en de evenementen waaraan je kunt meedoen, dag voor dag.",
+      "chat": "Praat met je piloten en je afdeling.",
+      "cta": "Maak je account aan",
+      "rides": "Je geboekte ritten en aanvragen verschijnen hier.",
+      "title": "Beschikbaar zodra je een account hebt"
+    },
+    "home": {
+      "greeting": {
+        "default": "Hoi {name}",
+        "morning": "Goedemorgen, {name}",
+        "afternoon": "Goedemiddag, {name}",
+        "evening": "Goedenavond, {name}",
+        "night": "Nog wakker, {name}?"
+      },
+      "hero": {
+        "bookBody": "{who, select, one {Een piloot haalt {name} op bij de deur en trapt. {name} hoeft alleen maar te genieten van de wind in de haren.} self {Een piloot haalt je op bij de deur en trapt. Jij hoeft alleen maar te genieten van de wind in je haren.} other {Een piloot haalt iedereen op bij de deur en trapt. Wat overblijft is de wind in je haren.}}",
+        "bookTitle": "{who, select, one {Waar gaan we met {name} naartoe?} self {Waar gaan we naartoe?} other {Waar gaat de volgende rit naartoe?}}",
+        "eyebrow": "{who, select, one {Rit van {name} met {pilot}} self {Jouw rit met {pilot}} other {Volgende rit met {pilot}}}",
+        "eyebrowNoPilot": "{who, select, one {Volgende rit van {name}} self {Jouw volgende rit} other {Volgende rit}}",
+        "more": "{count, plural, one {+# rit meer} other {+# ritten meer}}",
+        "when": "{weekday} {date} · {time}"
+      },
+      "passenger": {
+        "chooseChapter": "Kies een afdeling"
+      },
+      "soon": {
+        "date": "{weekday} {date}",
+        "title": "Binnenkort"
+      }
+    },
+    "nav": {
+      "calendar": "Agenda",
+      "chat": "Chat",
+      "home": "Home",
+      "rides": "Mijn ritten",
+      "training": "Training",
+      "profile": "Profiel"
+    },
+    "navLabel": "Onderdelen",
+    "pages": {
+      "rides": {
+        "pilot": {
+          "body": "Je eerste rit staat nog niet op de lijst. Zodra je afdeling open ritten plaatst, verschijnen de ritten die een piloot nodig hebben hier — kies er een, en de riksja is de hele middag van jou."
+        },
+        "title": "Mijn ritten"
+      }
+    },
+    "perspective": {
+      "chapters": "{count} afdelingen",
+      "label": "Perspectief",
+      "noChapter": "Nog geen afdeling",
+      "switchLabel": "Wissel van perspectief"
+    },
+    "rides": {
+      "countdown": {
+        "days": "{count, plural, one {dag} other {dagen}}",
+        "in": "Over",
+        "today": "Vandaag",
+        "tomorrow": "Morgen"
+      },
+      "map": {
+        "appleMaps": "Apple Kaarten",
+        "copied": "Adres gekopieerd",
+        "copyAddress": "Adres kopiëren",
+        "copyFailed": "Het adres kon niet worden gekopieerd",
+        "googleMaps": "Google Maps",
+        "open": "Open {place} in een kaartenapp",
+        "title": "Openen in"
+      },
+      "upcoming": {
+        "requested": "Aangevraagd · wacht op bevestiging"
+      }
+    },
+    "tabBarLabel": "Hoofdmenu",
+    "topBar": {
+      "passenger": {
+        "account": "Je account",
+        "switchHint": "Tik dubbel om van perspectief te wisselen"
+      },
+      "pilot": {
+        "account": "Je account",
+        "switchHint": "Tik dubbel om van perspectief te wisselen"
+      }
+    },
+    "user": {
+      "passenger": {
+        "account": "Account",
+        "menuLabel": "Je account"
+      },
+      "pilot": {
+        "account": "Account",
+        "menuLabel": "Je account"
+      }
+    }
+  },
+  "notFound": {
+    "description": "De pagina die je zoekt bestaat niet.",
+    "returnHome": "Terug naar home",
+    "title": "Pagina niet gevonden"
+  },
+  "notifications": {
+    "bell": "Meldingen",
+    "bellWithCount": "Meldingen, {count} nieuw",
+    "categories": {
+      "application": "Aanmelding",
+      "fleet": "Riksja's",
+      "invitation": "Uitnodiging",
+      "membership": "Lidmaatschap",
+      "ride": "Rit",
+      "welcome": "Welkom",
+      "request": "Ritaanvraag"
+    },
+    "empty": {
+      "body": "Zodra er iets gebeurt — een afdeling reageert, een rit wordt geboekt — komt het hier binnen.",
+      "title": "Even helemaal rustig"
+    },
+    "title": "Meldingen",
+    "unread": "Ongelezen"
+  },
+  "offline": {
+    "description": "Deze pagina is nog niet op dit apparaat opgeslagen. Zodra je weer online bent, gaan we verder waar je was gebleven.",
+    "goBack": "Terug",
+    "retry": "Opnieuw proberen",
+    "title": "Nu even geen verbinding"
+  },
+  "passenger": {
+    "browsing": "Je bekijkt {chapter}",
+    "noChapter": "Nog geen afdeling gekozen",
+    "rides": {
+      "detail": {
+        "call": "Bel {name}",
+        "cancelled": "Deze rit is geannuleerd",
+        "cancelledHint": "Jammer dat het deze keer niet doorgaat. Je afdeling helpt je graag met het plannen van de volgende.",
+        "completed": "Deze rit heeft plaatsgevonden. We hopen dat je hebt genoten van de wind in je haren.",
+        "contact": "Vragen over deze rit? {chapter} helpt je graag.",
+        "message": "Stuur iedereen op deze rit een bericht",
+        "openInMaps": "Openen in kaarten",
+        "pilot": "{count, plural, one {Je piloot} other {Je piloten}}",
+        "pilotPendingHint": "Je afdeling zoekt de juiste piloot voor deze rit.",
+        "placeTbd": "Je afdeling laat je weten waar de rit begint.",
+        "riders": "Wie rijdt er mee",
+        "subject": "Onze rit op {date}",
+        "state": {
+          "cancelled": "Geannuleerd",
+          "completed": "Afgerond"
+        },
+        "yourPilot": "Je piloot is {name}",
+        "yourPilots": "Je piloten",
+        "findingPilot": "We zoeken je piloot",
+        "chat": "Chat",
+        "callShort": "Bellen",
+        "day": "Jouw dag",
+        "pickupAt": "Ophalen om {time}",
+        "arriveAt": "Aankomst: {destination}",
+        "mapOf": "Kaart van {place}",
+        "trishaw": "Je rijdt mee in {name}",
+        "trishawHint": "Een riksja van {chapter}",
+        "changeTime": "Tijd wijzigen",
+        "cancelRide": {
+          "label": "Rit annuleren",
+          "title": "Deze rit annuleren?",
+          "body": "Je afdeling hoort het meteen en kan de riksja aan iemand anders aanbieden.",
+          "confirm": "Rit annuleren",
+          "cancel": "Rit houden",
+          "done": "Rit geannuleerd. Je afdeling weet ervan."
+        },
+        "help": "Hulp nodig?",
+        "returnAt": "Terugrit om {time}",
+        "wayThereAt": "Heenrit om {time}"
+      },
+      "events": {
+        "bar": {
+          "spotsLeft": "{count, plural, =0 {Vol} one {Nog # plaats vrij} other {Nog # plaatsen vrij}}",
+          "open": "Plaatsen vrij",
+          "book": "Boek een plaats",
+          "going": "Je gaat mee",
+          "add": "Iemand toevoegen",
+          "pickTitle": "Wie gaat er mee?",
+          "cancel": {
+            "label": "Annuleren",
+            "aria": "Je boeking annuleren",
+            "title": "Je boeking annuleren?",
+            "body": "Je plaatsen gaan terug naar de afdeling, zodat iemand anders mee kan.",
+            "confirm": "Boeking annuleren",
+            "cancel": "Mijn plaats houden",
+            "done": "Boeking geannuleerd. De afdeling weet ervan."
+          }
+        },
+        "book": {
+          "done": "{count, plural, one {Plaats geboekt} other {# plaatsen geboekt}}. We kijken ernaar uit om met je te rijden!",
+          "hint": "Kies wie je wilt meenemen. De afdeling regelt de rest.",
+          "pick": "Kies wie er meegaat",
+          "submit": "{count, plural, one {Boek # plaats} other {Boek # plaatsen}}",
+          "title": "Boek een plaats",
+          "tooMany": "{count, plural, one {Nog maar # plaats vrij, kies één persoon} other {Nog maar # plaatsen vrij, kies er maximaal #}}"
+        },
+        "errors": {
+          "rateLimited": "Dat was veel tegelijk. Wacht even en probeer het opnieuw.",
+          "rideClosed": "Voor dit evenement kun je niet meer boeken.",
+          "rideFull": "Dit evenement is intussen volgeboekt. Dat spijt ons.",
+          "riderBooked": "Deze passagier is op dat moment al geboekt voor een rit.",
+          "riderNotInChapter": "Deze passagier rijdt mee met een andere afdeling.",
+          "unknownPassenger": "Voor die passagier boek jij niet.",
+          "unknownRide": "Dit evenement is niet meer beschikbaar."
+        },
+        "going": "{count, plural, =0 {Boek als eerste} one {# passagier gaat mee} other {# passagiers gaan mee}}",
+        "groupChat": "Groepschat",
+        "groupChatLabel": "Stuur iedereen die naar dit evenement gaat een bericht",
+        "guestBook": "Log in om een plaats te boeken",
+        "open": "Plaatsen vrij",
+        "seatsLeft": "{count, plural, =0 {Vol} one {Nog # plaats vrij} other {Nog # plaatsen vrij}}",
+        "whoComing": "Wie komt er"
+      },
+      "reasons": {
+        "equipment": "De riksja heeft eerst wat onderhoud nodig voordat hij weer de weg op kan.",
+        "facility": "Het zorgcentrum kreeg deze dag helaas niet rond.",
+        "noRiders": "Er waren te weinig passagiers geboekt, dus de rit is afgelast.",
+        "other": "Er kwam iets tussen, dus de rit kan niet doorgaan.",
+        "rider": "De rit is afgelast op verzoek van de passagier.",
+        "volunteers": "We konden geen piloot vinden voor deze rit, en dat spijt ons.",
+        "weather": "Het weer zit deze keer niet mee, en we houden je liever warm en droog."
+      },
+      "seat": {
+        "cancel": {
+          "aria": "Plaats van {name} annuleren",
+          "body": "De afdeling kan de plaats aan iemand anders aanbieden.",
+          "cancel": "Plaats houden",
+          "confirm": "Plaats vrijgeven",
+          "done": "Plaats vrijgegeven. De afdeling weet ervan.",
+          "label": "Plaats annuleren",
+          "title": "Plaats van {name} vrijgeven?"
+        },
+        "errors": {
+          "pleasureLimit": "Deze rit is weer vol. Je afdeling helpt je graag.",
+          "rateLimited": "Dat was veel tegelijk. Wacht even en probeer het opnieuw.",
+          "rideClosed": "De plaats kan niet meer worden gewijzigd: de rit is begonnen of afgelast.",
+          "rideFull": "Deze rit is weer vol. Je afdeling helpt je graag.",
+          "riderNotInChapter": "Deze passagier rijdt mee met een andere afdeling.",
+          "unknownPassenger": "Voor die passagier boek jij niet.",
+          "unknownRide": "Deze rit is niet meer beschikbaar."
+        },
+        "states": {
+          "booked": "Geboekt",
+          "cancelled": "Plaats vrijgegeven",
+          "checkedIn": "Ingecheckt",
+          "completed": "Meegereden",
+          "noShow": "Niet meegereden"
+        }
+      },
+      "write": "Schrijf een e-mail",
+      "list": {
+        "requested": "Aangevraagd",
+        "declined": "Niet mogelijk",
+        "showPast": "{count, plural, one {Toon # eerdere rit} other {Toon # eerdere ritten}}",
+        "hidePast": "Eerdere ritten verbergen",
+        "emptyTitle": "Nog geen ritten",
+        "emptyBody": "Waar gaan we naartoe? Vraag je afdeling om een rit, het kost maar een minuut."
+      }
+    },
+    "riderNeeds": {
+      "title": "Behoeften tijdens de rit",
+      "wheelchair": {
+        "label": "Heeft een rolstoelfiets nodig",
+        "hint": "De afdeling plant een riksja in waar een rolstoel op kan."
+      },
+      "note": {
+        "label": "Notitie voor piloten",
+        "hint": "Alles wat helpt tijdens de rit.",
+        "placeholder": "Slechthorend, houdt van de route langs de haven …"
+      }
+    },
+    "request": {
+      "title": "Boek een rit",
+      "back": "Terug",
+      "next": "Verder",
+      "send": "Aanvraag versturen",
+      "sending": "Versturen…",
+      "sent": "Aanvraag verstuurd naar {chapter}",
+      "join": {
+        "title": "Word eerst lid van {chapter}",
+        "body": "Ritaanvragen gaan naar de afdelingen waar je bij hoort. Doe mee als passagier en je kunt direct daarna je eerste rit aanvragen."
+      },
+      "notMember": {
+        "title": "Je kunt nu niet boeken",
+        "body": "{count, plural, one {{names} rijdt mee met een afdeling waar je geen lid meer van bent, dus je kunt nu geen ritten voor deze persoon aanvragen. Vraag de afdeling om deze persoon aan iemand anders over te dragen, of word opnieuw lid.} other {{names} rijden mee met een afdeling waar je geen lid meer van bent, dus je kunt nu geen ritten voor hen aanvragen. Vraag de afdeling om hen aan iemand anders over te dragen, of word opnieuw lid.}}",
+        "cta": "Terug naar home"
+      },
+      "empty": {
+        "title": "Voor wie wil je boeken?",
+        "body": "Voeg de persoon toe die meerijdt — jezelf of iemand voor wie je zorgt — en kom terug om een rit aan te vragen.",
+        "cta": "Passagier toevoegen"
+      },
+      "steps": {
+        "who": {
+          "title": "Wie rijdt er mee?",
+          "body": "{count, plural, one {Er past één passagier op een riksja.} other {Er passen maximaal # passagiers op één riksja.}}"
+        },
+        "where": {
+          "title": "Waar gaat de rit heen?",
+          "body": "Een ritje in de frisse lucht, of een rit naar een bepaalde plek."
+        },
+        "when": {
+          "title": "Wanneer komt het je uit?",
+          "body": "Kies een dag en een tijdvak. {chapter} bevestigt het precieze tijdstip."
+        },
+        "note": {
+          "title": "Nog iets?",
+          "body": "Een rollator die meegaat, een deurbel die hapert — alles wat {chapter} helpt bij het plannen."
+        },
+        "review": {
+          "title": "Klaar om te versturen?",
+          "body": "Controleer de gegevens. Er is niets geboekt totdat {chapter} bevestigt.",
+          "bodyAuto": "Controleer de gegevens. Is er dan een riksja vrij, dan wordt de rit meteen geboekt."
+        }
+      },
+      "who": {
+        "stranded": "Je kunt nu geen ritten aanvragen voor {names}: je bent geen lid meer van hun afdeling."
+      },
+      "models": {
+        "pleasure": "Een ritje naar buiten",
+        "functional": "Ergens naartoe"
+      },
+      "where": {
+        "kind": "Wat voor rit?",
+        "pleasureBody": "Een rondje in wandeltempo met de wind in je haren, terug naar waar je begon.",
+        "functionalBody": "Naar de dokter, een café of een vriend — en weer naar huis als je wilt.",
+        "from": "Vertrek vanaf",
+        "pickup": "Ophalen bij",
+        "to": "Bestemming",
+        "home": "Thuis",
+        "careHome": "Vanaf {name}",
+        "change": "Wijzigen",
+        "elsewhere": "Ergens anders",
+        "elsewhereBody": "Zoek een adres",
+        "searchLabel": "Adres",
+        "searchHint": "Straat, plaats of gebouw",
+        "searchFailed": "Dat adres is niet gevonden. Probeer een ander.",
+        "previous": "Eerder geweest",
+        "roundTrip": "En weer terug",
+        "roundTripHint": "De afdeling brengt iedereen na het bezoek weer naar huis.",
+        "routeMap": "De route van {from} naar {to} op een kaart",
+        "routeSummary": "{distance} · ongeveer {duration} met de riksja",
+        "mapUnavailable": "De kaart is nu niet beschikbaar."
+      },
+      "when": {
+        "parts": {
+          "morning": "Ochtend",
+          "afternoon": "Middag",
+          "evening": "Avond"
+        },
+        "windows": "Tijden op {date}",
+        "confirm": "Dit zijn tijdvakken, geen afspraken — de afdeling bevestigt het precieze tijdstip.",
+        "pickDay": "Kies een dag om de tijden te zien.",
+        "dayLabel": "Dag",
+        "closedDate": "{chapter} rijdt niet op {date} — kies een andere dag.",
+        "closedWeekday": "{chapter} rijdt niet op {weekday, select, 1 {maandag} 2 {dinsdag} 3 {woensdag} 4 {donderdag} 5 {vrijdag} 6 {zaterdag} other {zondag}} — kies een andere dag.",
+        "noTimesLeft": "Er zijn geen tijden meer vrij op {date} — kies een andere dag.",
+        "outsideRange": "Aanvragen kan van {first} tot en met {last} — kies een dag daartussen.",
+        "none": "Er zijn nu geen dagen open voor aanvragen. Vraag het de afdeling rechtstreeks."
+      },
+      "note": {
+        "label": "Opmerking voor de afdeling (optioneel)",
+        "placeholder": "Er gaat een rollator mee, de deurbel hapert, …"
+      },
+      "review": {
+        "riders": "Passagiers",
+        "ride": "Rit",
+        "when": "Wanneer",
+        "note": "Opmerking",
+        "noNote": "Geen opmerking",
+        "change": "Wijzigen",
+        "waiting": "Er is nog niets geboekt. {chapter} bekijkt je aanvraag en bevestigt het precieze tijdstip — je krijgt hoe dan ook bericht.",
+        "waitingAuto": "Is er op dat moment een riksja vrij, dan boekt {chapter} de rit meteen en krijg je de bevestiging. Zo niet, dan bekijkt {chapter} je aanvraag en hoor je van hen."
+      },
+      "page": {
+        "title": "Ritaanvraag",
+        "asked": "Aangevraagd op {date}",
+        "statuses": {
+          "pending": "Wacht op {chapter}",
+          "scheduled": "Geboekt",
+          "declined": "Deze keer niet",
+          "withdrawn": "Ingetrokken",
+          "lapsed": "Niet op tijd beantwoord",
+          "closed": "Gesloten"
+        },
+        "bodies": {
+          "pending": "{chapter} heeft je aanvraag en bevestigt het precieze tijdstip. Je krijgt een bericht.",
+          "scheduled": "{chapter} heeft de rit geboekt. Je vindt hem bij je ritten.",
+          "scheduledGone": "{chapter} had voor deze aanvraag een rit geboekt, maar die is inmiddels geannuleerd. Vraag de afdeling naar een andere dag.",
+          "declined": "{chapter} kan deze rit helaas niet laten doorgaan. Je mag gerust een andere dag aanvragen.",
+          "withdrawn": "Je hebt deze aanvraag ingetrokken.",
+          "lapsed": "{chapter} is niet aan je aanvraag toegekomen vóór het tijdstip dat je vroeg. Je mag het gerust opnieuw vragen.",
+          "closed": "Deze aanvraag is gesloten omdat een passagier voor wie hij bedoeld was niet meer op je lijst staat. Je mag het gerust opnieuw vragen."
+        },
+        "decisionNote": "Een bericht van {chapter}",
+        "riders": "Passagiers",
+        "ride": "Rit",
+        "when": "Aangevraagd voor",
+        "note": "Jouw opmerking",
+        "seeRide": "Rit bekijken",
+        "change": "Aanvraag wijzigen",
+        "askAgain": "Nog een rit aanvragen",
+        "pickupBetween": "Ophalen tussen {from} en {to}",
+        "wayBack": "Terugrit",
+        "wayBackHint": "{chapter} bepaalt het tijdstip bij het bevestigen van je rit.",
+        "cancel": {
+          "label": "Aanvraag intrekken",
+          "title": "Deze aanvraag intrekken?",
+          "body": "De afdeling stopt met het plannen ervan. Je kunt altijd opnieuw aanvragen.",
+          "confirm": "Aanvraag intrekken",
+          "cancel": "Behouden",
+          "done": "Aanvraag ingetrokken"
+        }
+      },
+      "errors": {
+        "beyondHorizon": "Zo ver vooruit neemt de afdeling geen aanvragen aan. Kies een eerdere dag.",
+        "closedDate": "De afdeling is die dag gesloten. Kies een andere.",
+        "leadTime": "Dat is te kort dag voor de afdeling om te plannen. Kies een later tijdstip.",
+        "outsideHours": "De afdeling rijdt dan niet. Kies een van de getoonde tijden.",
+        "notChapterMember": "Je bent geen lid meer van deze afdeling.",
+        "riderNotInChapter": "Deze passagiers rijden met verschillende afdelingen. Vraag voor ieder apart een rit aan.",
+        "tooManyRiders": "Dat zijn meer passagiers dan er op één riksja passen.",
+        "unknownChapter": "Die afdeling is niet beschikbaar.",
+        "unknownPassenger": "Een van de passagiers staat niet meer op je lijst. Laad de pagina opnieuw en probeer het nog eens.",
+        "unknownRequest": "Deze aanvraag bestaat niet meer.",
+        "requestNotPending": "De afdeling heeft al over deze aanvraag beslist.",
+        "rateLimited": "Dat zijn veel aanvragen achter elkaar. Wacht even en probeer het opnieuw.",
+        "alreadyRequested": "Er wacht al een aanvraag voor deze passagier op dat tijdstip. Wacht op het antwoord van de afdeling, of trek die aanvraag eerst in.",
+        "riderBooked": "Deze passagier is op dat tijdstip al geboekt voor een rit.",
+        "tooManyRequests": "Je hebt al meerdere aanvragen openstaan. Zodra de afdeling die heeft beantwoord, kun je opnieuw aanvragen."
+      },
+      "booked": "Geboekt bij {chapter}",
+      "noDays": {
+        "title": "Geen dagen open voor aanvragen",
+        "body": "{chapter} neemt op dit moment geen ritaanvragen aan voor de komende weken. Stuur ze een bericht, dan vinden ze een oplossing.",
+        "subject": "Een rit met Cycling Without Age"
+      },
+      "reschedule": {
+        "eyebrow": "Je wijzigt je rit op {date}",
+        "done": "Je nieuwe tijd ligt bij {chapter}. De oude rit is geannuleerd.",
+        "doneKept": "Je nieuwe tijd ligt bij {chapter}. Annuleer de oude rit op de pagina van die rit.",
+        "errors": {
+          "rideClosed": "Deze rit kan niet meer worden gewijzigd.",
+          "unknownRide": "Deze rit is niet meer beschikbaar."
+        }
+      },
+      "change": {
+        "eyebrow": "Je wijzigt je aanvraag voor {date}",
+        "done": "Je gewijzigde aanvraag ligt bij {chapter}. De oude is ingetrokken.",
+        "doneKept": "Je gewijzigde aanvraag ligt bij {chapter}, maar de oude staat nog open. Trek die in op de pagina van die aanvraag.",
+        "errors": {
+          "requestNotPending": "Deze aanvraag kan niet meer worden gewijzigd."
+        }
+      }
+    }
+  },
+  "passkey": {
+    "admin": {
+      "body": "Je apparaat wordt je sleutel tot het overzicht — een vingerafdruk, een gezicht, een pincode. Stel er een in om het te openen.",
+      "failed": "Dat lukte niet — probeer het opnieuw. Je kunt je passkey ook in een browser instellen.",
+      "title": "Beheerders loggen in met een passkey"
+    },
+    "body": "Je apparaat herkent je — geen wachtwoord om te onthouden.",
+    "create": "Passkey maken",
+    "failed": "Dat lukte niet. Je kunt later een passkey toevoegen onder Account.",
+    "nameLabel": "Geef deze passkey een naam (optioneel)",
+    "namePlaceholder": "Werklaptop",
+    "skip": "Niet nu",
+    "title": "Maak je passkey"
+  },
+  "pilot": {
+    "home": {
+      "celebration": {
+        "body": "{chapter} heet je welkom. Bekijk de trainingsvideo's en spreek daarna af met een captain voor je eerste rit.",
+        "bodyInPerson": "{chapter} heet je welkom. Spreek af met een captain voor je eerste rit.",
+        "dismiss": "Begrepen",
+        "title": "Je bent erbij."
+      },
+      "today": {
+        "upcoming": "Vandaag · {time}",
+        "now": "Nu onderweg · tot {time}",
+        "ended": "Afgelopen {when}",
+        "riders": "{count, plural, =0 {Nog geen passagiers geboekt} one {# passagier} other {# passagiers}}",
+        "navigate": "Navigeren",
+        "finish": "Rit afronden",
+        "details": "Rit openen"
+      },
+      "next": {
+        "eyebrow": "Je volgende rit"
+      },
+      "open": {
+        "title": "Ritten die een piloot zoeken",
+        "seeAll": "Alles bekijken",
+        "empty": "Er is nu geen rit die een piloot zoekt. We laten het je weten zodra er een is."
+      }
+    },
+    "rides": {
+      "detail": {
+        "about": "Over deze rit",
+        "call": "{name} bellen",
+        "cantMake": {
+          "body": "Meld je af zolang er nog tijd is, zodat je afdeling iemand anders kan vinden.",
+          "subject": "Ik kan de rit op {date} niet rijden",
+          "title": "Lukt het toch niet?",
+          "write": "Schrijf naar {chapter}"
+        },
+        "cancelled": "Deze rit gaat niet door.",
+        "cancelledBody": "Hij blijft op je lijst staan, zodat je weet dat hij niet doorgaat.",
+        "chat": "Ritchat",
+        "chatHint": "Iedereen die meegaat op deze rit, en je afdeling.",
+        "completed": "Deze rit heeft plaatsgevonden. Bedankt dat je hem hebt gereden.",
+        "crew": "Rijden met je mee",
+        "day": "Jouw rit",
+        "noPlace": "Nog geen plek vastgelegd.",
+        "noRiders": "Er is nog niemand geboekt.",
+        "note": "Opmerking voor piloten",
+        "noTrishaws": "Nog geen riksja gereserveerd.",
+        "pickup": {
+          "hint": "Waar de riksja staat en hoe je binnenkomt.",
+          "title": "De riksja ophalen"
+        },
+        "riders": "Passagiers",
+        "solo": "Deze keer alleen jij.",
+        "trishaws": "Riksja's",
+        "via": "via {name}",
+        "withdraw": {
+          "body": "Je afdeling krijgt bericht en kan iemand anders zoeken.",
+          "bodyBoth": "Je meldt je af voor de heen- en de terugrit, voor zover er nog tijd is. Je afdeling krijgt bericht en kan iemand anders zoeken.",
+          "cancel": "Ik blijf erbij",
+          "confirm": "Afmelden",
+          "done": "Je bent afgemeld. Je afdeling weet ervan.",
+          "label": "Afmelden voor deze rit",
+          "title": "Afmelden voor deze rit?"
+        },
+        "withdrawClosed": "Met minder dan {hours, plural, one {# uur} other {# uur}} te gaan kun je je alleen nog telefonisch afmelden: bel {chapter}."
+      },
+      "errors": {
+        "notAssigned": "Je staat niet meer op deze rit.",
+        "notPilot": "Alleen piloten van deze afdeling kunnen zich aanmelden.",
+        "pilotBooked": "Je staat op dat tijdstip al op een andere rit.",
+        "pilotNotReady": "Rond eerst je training af, daarna kun je je aanmelden.",
+        "rateLimited": "Dat was veel tegelijk. Wacht even en probeer het opnieuw.",
+        "rideClosed": "Deze rit staat niet meer open.",
+        "rideFullyStaffed": "Iemand was je voor: deze rit heeft nu al zijn piloten.",
+        "selfSignUpOff": "Je afdeling deelt haar piloten zelf in. Neem contact met ze op.",
+        "tooLateToWithdraw": "Het is te kort voor de rit om je hier af te melden. Bel je afdeling.",
+        "unknownRide": "Deze rit bestaat niet meer."
+      },
+      "open": {
+        "hint": "Deze ritten zoeken nog een piloot. Neem de ritten die bij je passen.",
+        "needsMore": "{count, plural, one {Nog # piloot nodig} other {Nog # piloten nodig}}",
+        "riders": "{count, plural, =0 {Nog geen passagiers geboekt} one {# passagier} other {# passagiers}}",
+        "title": "Open ritten in {chapter}",
+        "titleAny": "Open ritten",
+        "goneTitle": "Hier is geen piloot meer nodig",
+        "goneBody": "Misschien heeft iemand anders de rit genomen, of is hij verplaatst of geannuleerd. De andere open ritten van je afdeling staan onder Mijn ritten.",
+        "goneCta": "Open ritten bekijken",
+        "staffed": "Dit evenement heeft al alle piloten die het nodig heeft. Je kunt nog wel bekijken wat er gepland is."
+      },
+      "signUp": {
+        "alsoWayBack": "Onderdeel van een retourrit: je rijdt ook de terugrit, {time}, als die nog een piloot zoekt.",
+        "alsoWayThere": "Onderdeel van een retourrit: je rijdt ook de heenrit, {time}, als die nog een piloot zoekt.",
+        "cta": "Aanmelden voor deze rit",
+        "done": "Je rijdt mee. Dankjewel!",
+        "intro": "{chapter} zoekt een piloot. Zodra je je aanmeldt, zie je met wie je rijdt, hoe je ze bereikt en een chat met iedereen op de rit.",
+        "to": "naar {destination}",
+        "late": "De rit is over minder dan {hours, plural, one {# uur} other {# uur}}, dus als je je eenmaal hebt aangemeld, kun je je alleen nog telefonisch afmelden bij {chapter}.",
+        "notReady": "Je hebt de training die je nodig hebt om met {chapter} te rijden nog niet afgerond. Zodra je klaar bent, kun je je hier aanmelden.",
+        "notReadyCta": "Verder met de training"
+      },
+      "upcomingEmpty": "Er staat nu niets gepland. Zodra je afdeling je op een rit zet, verschijnt die hier.",
+      "list": {
+        "showPast": "{count, plural, one {# eerdere rit tonen} other {# eerdere ritten tonen}}",
+        "hidePast": "Eerdere ritten verbergen",
+        "emptyTitle": "Nog geen ritten"
+      }
+    },
+    "status": {
+      "appliedOn": "Aangevraagd op {date}",
+      "applyElsewhere": "Zoek een andere afdeling",
+      "note": "Hun bericht",
+      "pendingHint": "Afdelingen antwoorden meestal binnen een paar dagen. Je hoeft niets te doen.",
+      "pendingTitle": "Je aanvraag ligt bij {chapter}",
+      "rejectedBody": "Dat gebeurt — riksja's, captains en trainingsdata moeten allemaal op elkaar aansluiten. Een andere afdeling in de buurt heeft misschien wel plek.",
+      "rejectedTitle": "{chapter} zei deze keer nee",
+      "reviewers": "Wordt gelezen door",
+      "reviewersNone": "De afdeling heeft nog geen beheerder aangewezen. We herinneren ze eraan.",
+      "steps": {
+        "1": "Aangemeld",
+        "2": "In behandeling",
+        "3": "Welkom"
+      }
+    },
+    "training": {
+      "title": "Training",
+      "intro": "Een paar korte video's en dan een quiz. Pauzeer wanneer je wilt, we onthouden op elk apparaat waar je was.",
+      "ring": {
+        "label": "{percent}% van je training afgerond",
+        "done": "Klaar"
+      },
+      "sections": {
+        "courses": "Cursussen",
+        "required": "Verplicht",
+        "inPerson": "Ter plaatse",
+        "optional": "Optioneel"
+      },
+      "readiness": {
+        "title": "Rond je training af om te rijden",
+        "steps": "{done} van {total} stappen afgerond",
+        "readyTitle": "Je bent klaar om te rijden",
+        "readyBody": "Alle cursussen zijn afgerond en je afdeling heeft je training ter plaatse bevestigd. Tot ziens op de weg.",
+        "applicant": "Je aanmelding wordt nog beoordeeld, en je kunt alvast met je training beginnen.",
+        "next": "Hierna: {title}",
+        "nextInPerson": "Hierna: je training ter plaatse",
+        "chapterReady": "Klaar om te rijden",
+        "chapterNotReady": "Nog niet klaar"
+      },
+      "inPerson": {
+        "title": "Training ter plaatse",
+        "confirmed": "Bevestigd door je afdeling · {date}",
+        "waiting": "Wacht op bevestiging van je afdeling",
+        "hint": "Je afdeling laat je de riksja zien en rijdt een rondje met je mee. Als je geweest bent, bevestigen ze dat hier."
+      },
+      "emptyTitle": "Hier staat nog geen cursus",
+      "empty": "Je afdeling heeft nog geen cursus gepubliceerd. Zodra dat gebeurt, verschijnt hij hier.",
+      "card": {
+        "lessons": "{count, plural, one {# les} other {# lessen}}",
+        "progress": "{done} van {total} stappen",
+        "passed": "Geslaagd",
+        "notStarted": "Niet begonnen",
+        "quizReady": "Quiz ontgrendeld",
+        "exempt": "Vrijgesteld",
+        "exemptHint": "Voor jou niet nodig"
+      },
+      "course": {
+        "start": "Cursus starten",
+        "resume": "Verdergaan",
+        "takeQuiz": "Quiz maken",
+        "watchAgain": "Opnieuw bekijken",
+        "outline": "Lessen",
+        "quiz": "Eindquiz",
+        "quizHint": "{count, plural, one {# vraag} other {# vragen}} · elk antwoord moet goed zijn",
+        "quizLocked": "Wordt ontgrendeld zodra alles ervoor is afgerond",
+        "passedOn": "Geslaagd op {date}",
+        "done": "Klaar",
+        "upNext": "Hierna",
+        "reading": "Leestekst",
+        "lessonNumber": "Les {index}",
+        "lockedHint": "Haal eerst de quiz ervoor"
+      },
+      "lesson": {
+        "of": "Stap {index} van {total}",
+        "next": "Volgende les",
+        "toQuiz": "Naar de quiz",
+        "keepWatching": "Kijk verder om door te gaan",
+        "markRead": "Ik heb dit gelezen",
+        "outline": "Lessen",
+        "resume": "Verder vanaf {time}",
+        "startOver": "Opnieuw beginnen",
+        "completed": "Les afgerond",
+        "attachment": "Hand-out (pdf)",
+        "attachmentHint": "Opent in een nieuw tabblad",
+        "previous": "Vorige les",
+        "nextHint": "Druk op N voor de volgende les",
+        "lockedTitle": "Haal eerst de quiz",
+        "lockedBody": "Dit onderdeel gaat open zodra je de quiz ervoor hebt gehaald.",
+        "finish": "Cursus afronden"
+      },
+      "quiz": {
+        "title": "Eindquiz",
+        "introTitle": "Klaar voor de quiz?",
+        "introBody": "{count, plural, one {# vraag} other {# vragen}}. Alle antwoorden moeten goed zijn, en je mag het zo vaak proberen als je wilt.",
+        "start": "Quiz starten",
+        "lockedTitle": "Rond eerst de lessen af",
+        "lockedBody": "De quiz gaat open zodra alles ervoor is afgerond.",
+        "toLesson": "Ga naar de volgende les",
+        "questionOf": "Vraag {index} van {total}",
+        "pickOne": "Kies één antwoord",
+        "pickAll": "Selecteer alles wat klopt",
+        "keys": "Tip: druk op 1–{max} om te kiezen",
+        "next": "Volgende",
+        "back": "Terug",
+        "review": "Antwoorden nakijken",
+        "reviewTitle": "Controleer je antwoorden",
+        "reviewBody": "Tik op een vraag om die aan te passen.",
+        "unanswered": "Nog niet beantwoord",
+        "submit": "Antwoorden insturen",
+        "checking": "We kijken je antwoorden na…",
+        "score": "{correct} van {total}",
+        "passTitle": "Je bent geslaagd!",
+        "passBody": "Alle antwoorden waren goed. Hierna: de praktijktraining met je afdeling.",
+        "passNext": "Terug naar de training",
+        "failTitle": "Bijna",
+        "failBody": "{correct} van {total} goed. Bekijk deze nog eens:",
+        "yourAnswer": "Jouw antwoord",
+        "rightAnswer": "Juiste antwoord",
+        "noAnswer": "Geen antwoord",
+        "tryAgain": "Opnieuw proberen",
+        "alreadyPassed": "Je hebt deze quiz op {date} gehaald. Je kunt hem altijd opnieuw doen.",
+        "error": "We konden je antwoorden niet nakijken. Controleer je verbinding en probeer het opnieuw.",
+        "preview": "Voorbeeld",
+        "previewBody": "Dit is wat piloten zien. Niets wat je hier antwoordt wordt opgeslagen.",
+        "progress": "Voortgang van de quiz",
+        "exit": "Quiz verlaten",
+        "outOf": "van {total}",
+        "checkpointBody": "Alle antwoorden waren goed. Door naar het volgende deel.",
+        "continue": "Doorgaan"
+      }
+    }
+  },
+  "profile": {
+    "birthDate": "Geboortedatum",
+    "body": "Je afdeling heeft dit nodig om een rit te plannen. Verder niets, voor nu.",
+    "errors": {
+      "birthDate": "Die geboortedatum lijkt niet te kloppen. Controleer het jaar.",
+      "generic": "Dat konden we niet opslaan. Probeer het opnieuw.",
+      "incomplete": "Vul alle velden in om door te gaan."
+    },
+    "firstName": "Voornaam",
+    "gender": "Geslacht",
+    "genders": {
+      "female": "Vrouw",
+      "male": "Man",
+      "other": "Anders"
+    },
+    "lastName": "Achternaam",
+    "title": "Iets over jou",
+    "titlePilot": "Iets over jou"
+  },
+  "riders": {
+    "title": "Wie rijdt er mee?",
+    "body": "Voeg iedereen toe voor wie je ritten boekt. Hun profielen kun je later invullen.",
+    "you": "Over jou",
+    "rider": "Persoon {number}",
+    "remove": "Verwijderen",
+    "add": "Nog iemand toevoegen",
+    "pickup": {
+      "label": "Waar halen we hen op?",
+      "careHome": "Zorgcentrum",
+      "home": "Eigen adres",
+      "change": "Wijzigen"
+    },
+    "address": {
+      "label": "Adres",
+      "placeholder": "Straat en huisnummer",
+      "hint": "Begin met typen en kies dan het adres uit de lijst.",
+      "searching": "Zoeken…",
+      "noResults": "Geen adres gevonden."
+    },
+    "submit": "{count, plural, one {Doorgaan met 1 persoon} other {Doorgaan met # personen}}",
+    "added": "{name} is toegevoegd.",
+    "errors": {
+      "birthDate": "Die geboortedatum lijkt niet te kloppen. Controleer het jaar.",
+      "generic": "Dat konden we niet opslaan. Probeer het opnieuw.",
+      "incomplete": "Vul alle velden in om door te gaan.",
+      "passengerChapterMismatch": "Iedereen voor wie je boekt rijdt met dezelfde afdeling.",
+      "tooManyRiders": "Je kunt voor maximaal 10 personen zorgen.",
+      "notChapterMember": "Sluit je eerst als passagier aan bij een afdeling."
+    },
+    "relationship": {
+      "label": "Jouw relatie tot deze persoon",
+      "options": {
+        "carer": "Begeleider",
+        "child": "Zoon of dochter",
+        "friend": "Vriend of vriendin",
+        "other": "Anders",
+        "partner": "Partner",
+        "relative": "Ander familielid"
+      }
+    },
+    "drawerBody": "Deze persoon rijdt met dezelfde afdeling als jij. Het profiel kun je daarna invullen.",
+    "save": "Persoon toevoegen",
+    "edit": "Bewerken",
+    "done": "Klaar",
+    "addFirst": "Voeg iemand toe die meerijdt",
+    "bornOn": "Geboren op {date}"
+  },
+  "rides": {
+    "cancel": {
+      "body": "De rit blijft doorgestreept in de agenda staan en de riksja's zijn weer vrij voor andere ritten.",
+      "done": "Rit afgelast.",
+      "doneBoth": "Heen- en terugweg afgelast.",
+      "keep": "Rit behouden",
+      "note": "Notitie",
+      "notePlaceholder": "Wat er gebeurde – bijv. zware regen voorspeld",
+      "reason": "Waarom gaat de rit niet door?",
+      "returnLeg": "Ook de terugweg afgelasten",
+      "returnLegHint": "De terugweg begint {when}.",
+      "submit": "Rit afgelasten",
+      "title": "Deze rit afgelasten?",
+      "unchanged": "Deze rit was al afgelast. Er is niets gewijzigd."
+    },
+    "delete": {
+      "blockedWayBack": "De terugweg op {when} gaat nog door. Gelast die eerst af om deze rit te verwijderen.",
+      "blockedWayThere": "De heenweg op {when} gaat nog door. Gelast die eerst af om deze rit te verwijderen.",
+      "body": "De rit verdwijnt uit de agenda en uit alle rapporten. Passagiers, piloten en riksja's blijven bestaan.",
+      "cancel": "Annuleren",
+      "done": "De rit op {name} is verwijderd.",
+      "label": "Typ {word} om te bevestigen",
+      "submit": "Rit verwijderen",
+      "title": "De rit op {name} definitief verwijderen?",
+      "wayBack": "de terugweg op {when}, ook afgelast",
+      "wayThere": "de heenweg op {when}, ook afgelast",
+      "word": "DELETE"
+    },
+    "detail": {
+      "addPilot": "Piloot inzetten",
+      "addPilotEmpty": "Geen andere piloot in deze afdeling.",
+      "addRider": "Passagier boeken",
+      "addRiderEmpty": "Geen passagier van deze afdeling meer om te boeken.",
+      "addRiderFirst": "Passagier toevoegen",
+      "addRiderHere": "Passagier hier toevoegen",
+      "addTrishaw": "Riksja toevoegen",
+      "addTrishawEmpty": "Geen vrije riksja op dit tijdstip",
+      "added": "{name} rijdt mee.",
+      "announce": {
+        "hint": "Passagiers van de afdeling zien de rit op hun startscherm en boeken zelf een plek tot hij vol is.",
+        "label": "Tonen aan de passagiers van de afdeling",
+        "title": "Passagiers kunnen boeken"
+      },
+      "back": "Alle ritten",
+      "cancelledBy": "Afgelast door {name}",
+      "capacityPlaceholder": "Geen limiet",
+      "changePlace": "Plaats wijzigen",
+      "description": "Beschrijving",
+      "descriptionPlaceholder": "Vertel erover – de route, de stops, voor wie het is.",
+      "destination": "Bestemming",
+      "dragRider": "Sleep om {name} te verplaatsen",
+      "duration": "Duur",
+      "emptyPilots": "Nog geen piloot op deze rit.",
+      "emptyRiders": "Nog geen passagiers",
+      "eta": "~{duration} per riksja · {distance}",
+      "history": "Geschiedenis",
+      "historyEmpty": "Er is nog niets gebeurd met deze rit.",
+      "makeEvent": {
+        "heading": "Maak er een evenementrit van",
+        "hint": "Een evenementrit heeft een titel nodig en het aantal passagiers dat mee kan.",
+        "title": "Titel",
+        "capacity": "Plekken voor passagiers",
+        "confirm": "Evenementrit maken",
+        "saving": "Opslaan…",
+        "cancel": "Annuleren"
+      },
+      "makeFunctional": {
+        "heading": "Maak er een functionele rit van",
+        "hint": "Een functionele rit gaat ergens naartoe. Kies waarheen.",
+        "cancel": "Annuleren"
+      },
+      "model": "Type rit",
+      "modelLocked": "Eén deel van een rit heen en terug, dus het blijft een functionele rit.",
+      "movedWithReturn": "Rit verplaatst, de terugweg ook.",
+      "noLongerPilot": "Geen piloot meer",
+      "noPlace": "Nog geen plaats",
+      "noRiders": "Er is nog niemand geboekt.",
+      "noTrishaws": "Nog geen riksja.",
+      "notReady": "Niet klaar",
+      "noteForPilots": "Notitie voor piloten",
+      "noteForPilotsHint": "Piloten lezen dit voordat ze vertrekken.",
+      "notePlaceholder": "Alles wat de piloten moeten weten – bijv. aanbellen bij de zijdeur",
+      "onePilot": "Een plezierrit heeft één piloot.",
+      "oneTrishaw": "Een plezierrit gebruikt één riksja.",
+      "photos": "Foto's",
+      "pickup": "Ophaalplek",
+      "pilotsCount": "{required, plural, one {{assigned} van # piloot} other {{assigned} van # piloten}}",
+      "pilotsNeeded": "Piloten nodig",
+      "place": {
+        "hint": "Kies een resultaat om de rit daarheen te verplaatsen."
+      },
+      "placesTaken": "{count} van {max} plekken bezet",
+      "properties": "Eigenschappen",
+      "readOnlyCancelled": "Afgelaste ritten houden hun plek in de agenda. Alleen bij de geschiedenis kun je nog reageren.",
+      "reason": "Reden",
+      "remove": "{name} van de rit halen",
+      "removed": "{name} rijdt niet meer mee.",
+      "riderAdded": "{name} is geboekt.",
+      "riders": "Passagiers",
+      "ridersCount": "{count, plural, =0 {Nog niemand geboekt} one {# passagier, in deze volgorde} other {# passagiers, in deze volgorde}}",
+      "setPlace": "Plaats kiezen",
+      "start": "Start",
+      "status": "Status",
+      "title": "{model} · {date}",
+      "trishawCount": "{count, plural, one {# riksja} other {# riksja's}}",
+      "trishaws": "Riksja's",
+      "unchanged": "Al gedaan, er is niets gewijzigd.",
+      "unstaffed": "Onbemand",
+      "wayBack": "Terugweg",
+      "wayThere": "Heenweg",
+      "where": "Waar",
+      "zoneHint": "Tijden in {zone}"
+    },
+    "errors": {
+      "capacityBelowRoster": "Er zijn al meer passagiers geboekt dan dat. Haal er eerst een paar af.",
+      "capacityRequired": "Geef aan hoeveel passagiers er mee kunnen.",
+      "destinationRequired": "Kies waar de rit naartoe gaat.",
+      "eventsOnly": "Alleen een evenementrit kan aan passagiers worden getoond.",
+      "invalidFile": "Die foto kan hier niet worden gebruikt. Upload hem opnieuw.",
+      "legsOverlap": "De heenweg zou overlappen met de terugweg. Verplaats eerst het andere deel.",
+      "notPilot": "Alleen een piloot van deze afdeling kan op de rit worden ingezet.",
+      "otherLegScheduled": "De andere helft van deze rit heen en terug gaat nog door. Gelast die eerst af, of behoud deze rit.",
+      "partOfRoundTrip": "Deze rit is één deel van een rit heen en terug, dus het blijft een functionele rit.",
+      "photosEventOnly": "Alleen evenementritten hebben foto's.",
+      "pilotBooked": "Deze piloot zit op dat tijdstip al op een rit.",
+      "pilotsFull": "Deze rit heeft alle piloten die nodig zijn.",
+      "pleasureLimit": "Een plezierrit heeft maximaal 2 passagiers, 1 riksja en 1 piloot.",
+      "rateLimited": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
+      "rideClosed": "Deze rit gaat niet meer door en kan dus niet worden gewijzigd.",
+      "rideFull": "Deze rit is vol.",
+      "rideNotCancelled": "Gelast de rit af voordat je hem verwijdert.",
+      "riderBooked": "Deze passagier zit op dat tijdstip al op een rit.",
+      "riderNotInChapter": "Deze passagier hoort bij een andere afdeling.",
+      "rosterChanged": "Iemand anders heeft de passagiers intussen gewijzigd. Laad opnieuw en probeer het nog eens.",
+      "titleRequired": "Geef de evenementrit een titel.",
+      "tooManyPilots": "Er zitten al meer piloten op de rit dan dat. Haal er eerst een paar af.",
+      "unknownChapter": "Die afdeling is niet beschikbaar.",
+      "unknownPassenger": "Die passagier bestaat niet meer.",
+      "unknownRide": "Deze rit bestaat niet meer.",
+      "unknownTrishaw": "Die riksja bestaat niet meer.",
+      "uploadRejected": "Dat bestand is niet geaccepteerd. Gebruik een JPEG, PNG of WebP van maximaal 10 MB.",
+      "pilotNotReady": "Deze piloot heeft de training nog niet afgerond."
+    },
+    "history": {
+      "bookingClosed": "{who, select, you {Je hebt} other {{actor} heeft}} het boeken voor passagiers gesloten",
+      "bookingOpened": "{who, select, you {Je hebt} other {{actor} heeft}} het boeken voor passagiers geopend",
+      "cancelled": "{who, select, you {Je hebt} other {{actor} heeft}} de rit afgelast",
+      "checkInUndone": "{who, select, you {Je hebt} other {{actor} heeft}} de check-in van {name} ongedaan gemaakt",
+      "checkedIn": "{who, select, you {Je hebt} other {{actor} heeft}} {name} ingecheckt",
+      "completed": "{who, select, you {Je hebt} other {{actor} heeft}} de rit afgerond",
+      "completedTally": "{riders, plural, one {# passagier reed mee} other {# passagiers reden mee}}, {noShows, plural, =0 {niemand afwezig} one {# niet gekomen} other {# niet gekomen}}",
+      "composer": {
+        "added": "Reactie toegevoegd.",
+        "label": "Reactie",
+        "placeholder": "Voeg een reactie toe aan de geschiedenis – bijv. passagier vroeg om een deken",
+        "submit": "Reageren"
+      },
+      "debriefed": "{who, select, you {Je hebt} other {{actor} heeft}} een nabespreking geschreven",
+      "edited": "{who, select, you {Je hebt} other {{actor} heeft}} {fields} gewijzigd",
+      "fields": {
+        "announced": "of passagiers kunnen boeken",
+        "capacity": "de capaciteit",
+        "destination": "de bestemming",
+        "location": "de ophaalplek",
+        "model": "het type rit",
+        "note": "de notitie voor piloten",
+        "photos": "de foto's",
+        "requiredPilots": "het aantal benodigde piloten",
+        "title": "de titel"
+      },
+      "formerMember": "een voormalig lid",
+      "formerRider": "een voormalige passagier",
+      "note": "{who, select, you {Je hebt} other {{actor} heeft}} gereageerd",
+      "pilotAssigned": "{who, select, you {Je hebt} other {{actor} heeft}} {name} als piloot ingezet",
+      "pilotNoShow": "{who, select, you {Je hebt} other {{actor} heeft}} {name} als niet gekomen gemarkeerd",
+      "pilotShowed": "{who, select, you {Je hebt} other {{actor} heeft}} gemarkeerd dat {name} heeft gereden",
+      "pilotSignedUp": "{name} heeft zich aangemeld als piloot",
+      "pilotSteppedBack": "{name} heeft zich teruggetrokken als piloot",
+      "pilotUnassigned": "{who, select, you {Je hebt} other {{actor} heeft}} {name} als piloot van de rit gehaald",
+      "reopened": "{who, select, you {Je hebt} other {{actor} heeft}} de rit heropend",
+      "rescheduled": "{who, select, you {Je hebt} other {{actor} heeft}} de rit verplaatst",
+      "rescheduledWithLeg": "{who, select, you {Je hebt} other {{actor} heeft}} de rit samen met de heenweg verplaatst",
+      "riderBooked": "{who, select, you {Je hebt} other {{actor} heeft}} {name} geboekt",
+      "riderRemoved": "{who, select, you {Je hebt} other {{actor} heeft}} {name} van de rit gehaald",
+      "rosterReordered": "{who, select, you {Je hebt} other {{actor} heeft}} de volgorde van de passagiers gewijzigd",
+      "scheduled": "{who, select, you {Je hebt} other {{actor} heeft}} de rit ingepland",
+      "scheduledReturn": "{who, select, you {Je hebt} other {{actor} heeft}} de rit ingepland als terugweg",
+      "seatCancelled": "{who, select, you {Je hebt} other {{actor} heeft}} de plek van {name} opgegeven",
+      "seatConfirmed": "{who, select, you {Je hebt} other {{actor} heeft}} de plek van {name} bevestigd",
+      "trishawsAdded": "Toegevoegd: {names}",
+      "trishawsChanged": "{who, select, you {Je hebt} other {{actor} heeft}} de riksja's gewijzigd",
+      "trishawsRemoved": "Verwijderd: {names}",
+      "walkUpAdded": "{who, select, you {Je hebt} other {{actor} heeft}} {name} ter plekke toegevoegd",
+      "walkUpRemoved": "{who, select, you {Je hebt} other {{actor} heeft}} iemand die ter plekke was toegevoegd weer verwijderd"
+    },
+    "reasons": {
+      "equipment": "Probleem met de riksja",
+      "facility": "Zorgcentrum of instelling",
+      "noRiders": "Geen passagiers",
+      "other": "Iets anders",
+      "rider": "Passagier heeft afgezegd",
+      "volunteers": "Geen piloot beschikbaar",
+      "weather": "Weer"
+    },
+    "schedule": {
+      "addNote": "Notitie voor piloten",
+      "addTrishaws": "Riksja's toevoegen",
+      "announce": "Passagiers kunnen boeken",
+      "announceHint": "Toon de rit aan de passagiers van de afdeling, zodat ze zelf een plek boeken.",
+      "capacity": "Capaciteit",
+      "capacityPlaceholder": "Aantal plekken",
+      "chapter": "Afdeling",
+      "chapterLocation": "Locatie van de afdeling",
+      "chapterPick": "Afdeling: {chapter}",
+      "clearPlace": "{place} verwijderen",
+      "description": "Beschrijving",
+      "descriptionPlaceholder": "Wat er gepland is, waar jullie afspreken, wat je meeneemt…",
+      "destination": "Waar de rit naartoe gaat",
+      "destinationPlaceholder": "Dokter, winkel, adres of plaats",
+      "eventTitle": "Titel van het evenement",
+      "fewerPilots": "Eén piloot minder",
+      "mapLabel": "Kaart van de rit",
+      "mapUnavailable": "De kaart is nu niet beschikbaar.",
+      "model": "Type rit",
+      "modelHints": {
+        "event": "Een uitje voor een groep, vaak met meerdere riksja's tegelijk.",
+        "functional": "Van A naar B: de dokter, de kapper, een bezoek.",
+        "pleasure": "Een rit voor het plezier — wind in de haren en terug naar waar hij begon."
+      },
+      "morePilots": "Eén piloot meer",
+      "newRide": "Nieuwe rit",
+      "note": "Notitie voor de piloten",
+      "notePlaceholder": "Alles wat ze moeten weten: de ingang, wat een passagier nodig heeft, wat ze meenemen.",
+      "origin": "Waar de rit begint",
+      "originPlaceholder": "Zorgcentrum, adres of plaats",
+      "pilotsNeeded": "Piloten nodig",
+      "placeHint": "Kies een resultaat om de plaats in te stellen.",
+      "retry": "Opnieuw proberen",
+      "returnAt": "De terugweg begint om {time}.",
+      "roundTrip": "Heen en terug",
+      "roundTripHint": "De terugweg wordt een eigen rit, even lang als de heenweg.",
+      "routeEta": "Ongeveer {duration} per riksja · {distance}",
+      "routeFailed": "Geen route gevonden tussen deze plaatsen.",
+      "routeLoading": "Route berekenen…",
+      "scheduled": "Rit ingepland.",
+      "scheduledRoundTrip": "Rit ingepland, de terugweg ook.",
+      "shortcut": "⌘↵",
+      "stay": "Tijd op de bestemming",
+      "submit": "Rit inplannen",
+      "submitting": "Inplannen…",
+      "title": "Een rit inplannen",
+      "trishaws": "Riksja's",
+      "trishawsFailed": "We konden niet nagaan welke riksja's vrij zijn. Je keuzes blijven bewaard.",
+      "trishawsHint": "Je kunt alleen riksja's kiezen die de hele rit vrij zijn.",
+      "trishawsLoading": "Nagaan welke riksja's vrij zijn…",
+      "trishawsNone": "Deze afdeling heeft nog geen riksja's. Plan de rit toch in en voeg er later een toe.",
+      "trishawsPleasure": "Een plezierrit gebruikt één riksja."
+    },
+    "week": {
+      "cancelledHint": "Afgelast — verwijder de rit om het tijdslot vrij te maken",
+      "open": "Rit openen",
+      "toolbar": "Werkbalk ritten",
+      "view": "Weergave",
+      "views": {
+        "calendar": "Agenda",
+        "list": "Lijst"
+      },
+      "previousDay": "Vorige dag",
+      "nextDay": "Volgende dag",
+      "resize": "Sleep om te wijzigen wanneer de rit eindigt",
+      "moved": "Rit verplaatst",
+      "movedBack": "Rit teruggezet"
+    },
+    "when": {
+      "label": "Wanneer",
+      "date": "Datum",
+      "start": "Begint",
+      "end": "Eindigt",
+      "search": "Typ een tijd"
+    },
+    "people": {
+      "busy": "Zit op dit tijdstip al op een rit",
+      "count": "{count} / {max}",
+      "full": "Meer kan er niet mee op deze rit ({max}).",
+      "search": "Zoek op naam",
+      "empty": "Niemand gevonden.",
+      "passengers": {
+        "label": "Passagiers",
+        "placeholder": "Passagiers toevoegen"
+      },
+      "pilots": {
+        "label": "Piloten",
+        "placeholder": "Piloten toevoegen"
+      }
+    },
+    "list": {
+      "label": "Ritten per dag",
+      "now": "Nu",
+      "today": "Vandaag",
+      "tomorrow": "Morgen",
+      "yesterday": "Gisteren",
+      "count": "{count, plural, one {# rit} other {# ritten}}",
+      "empty": "Nog niets geboekt. Plan een rit en hij verschijnt hier, dag voor dag.",
+      "loadingMore": "Meer ritten laden",
+      "failed": "De volgende ritten zijn niet geladen.",
+      "retry": "Opnieuw proberen",
+      "end": "Dat is alles wat tot nu toe geboekt is.",
+      "ridersOf": "{count} van {capacity} plaatsen bezet"
+    },
+    "execution": {
+      "addWalkUp": "Iemand ter plekke toevoegen",
+      "attendance": {
+        "booked": "Geboekt",
+        "cancelled": "Plaats afgestaan",
+        "checkedIn": "Ingecheckt",
+        "completed": "Meegereden",
+        "noShow": "Niet verschenen"
+      },
+      "checkIn": "Inchecken",
+      "checkInHint": "Tik op elke passagier zodra die er is. Wie niet is ingecheckt wanneer de rit wordt afgerond, telt als niet verschenen.",
+      "checkInLabel": "{name} inchecken",
+      "checkedIn": "{name} is ingecheckt",
+      "checkedInCount": "{count} van {total} ingecheckt",
+      "complete": {
+        "body": "Hiermee sluit je de passagierslijst en telt de rit mee: {tally}. Passagiers die niet zijn ingecheckt, tellen als niet verschenen, en de chat van de rit wordt afgesloten.",
+        "cancel": "Nog niet",
+        "confirm": "Rit afronden",
+        "done": "Rit afgerond. Dank je wel!",
+        "label": "Rit afronden",
+        "title": "De rit afronden?"
+      },
+      "completedBy": "Afgerond door {name}",
+      "debrief": {
+        "autosaves": "Wordt vanzelf opgeslagen terwijl je schrijft.",
+        "by": "Nabespreking van {name}",
+        "distance": "Gereden afstand",
+        "distanceHint": "In kilometers, zoals onderweg gemeten.",
+        "hint": "Een paar regels voor de afdeling. Je kunt ze later nog aanpassen.",
+        "invalidNumber": "Vul een getal in, bijvoorbeeld 12,5.",
+        "kilometres": "{km} km",
+        "none": "Nog geen nabespreking.",
+        "note": "Hoe ging het?",
+        "notePlaceholder": "Iets wat de afdeling moet weten?",
+        "savedStatus": "Opgeslagen",
+        "saving": "Opslaan…",
+        "someone": "een voormalige piloot",
+        "title": "Nabespreking",
+        "titleMany": "Nabesprekingen",
+        "unit": "km",
+        "unset": "Niet opgegeven"
+      },
+      "errors": {
+        "checkInClosed": "Inchecken kan vanaf twee uur voor de rit tot een dag erna.",
+        "notAssigned": "Die piloot rijdt niet mee op deze rit.",
+        "pleasureLimit": "Deze rit is vol.",
+        "rateLimited": "Dat was veel tegelijk. Wacht even en probeer het opnieuw.",
+        "rideClosed": "Deze rit is gesloten.",
+        "rideFull": "Deze rit is vol.",
+        "rideNotCompleted": "Deze rit is niet afgerond.",
+        "rideNotStarted": "De rit is nog niet begonnen.",
+        "unknownPassenger": "Die passagier rijdt niet meer mee op deze rit.",
+        "unknownRide": "Deze rit is niet meer beschikbaar."
+      },
+      "noRiders": "Nog niemand op de passagierslijst. Voeg toe wie er ter plekke bij komt.",
+      "onTheDay": "Op de dag zelf",
+      "onTheDayHint": "Wie er was, wie er reed, en het sluiten van de passagierslijst.",
+      "pilotAttendance": {
+        "completed": "Gereden",
+        "noShow": "Niet verschenen",
+        "signedUp": "Aangemeld"
+      },
+      "pilotNoShow": "Niet gekomen",
+      "pilotNoShowLabel": "{name} is niet gekomen",
+      "pilotNoShowMarked": "{name} staat genoteerd als niet verschenen",
+      "pilotNoShowCleared": "{name} heeft toch gereden",
+      "pilots": "Piloten",
+      "removeWalkUp": "{name} verwijderen",
+      "reopen": {
+        "body": "De passagierslijst gaat weer open, zodat je kunt corrigeren wie er meereed. De rit telt niet mee tot hij opnieuw is afgerond.",
+        "cancel": "Afgerond laten",
+        "confirm": "Heropenen",
+        "done": "Rit heropend",
+        "label": "Rit heropenen",
+        "title": "Deze rit heropenen?"
+      },
+      "riders": "Passagiers",
+      "tally": "{riders, plural, one {# passagier ingecheckt} other {# passagiers ingecheckt}}, {trishaws, plural, =0 {geen riksja} one {# riksja} other {# riksja's}}, {duration}",
+      "undo": "Ongedaan maken",
+      "undone": "Inchecken ongedaan gemaakt",
+      "walkUp": {
+        "added": "{name} rijdt mee",
+        "body": "Schrijf iemand in die zonder boeking is gekomen. Diegene is meteen ingecheckt.",
+        "badge": "Ter plekke",
+        "firstName": "Voornaam",
+        "lastName": "Achternaam",
+        "removed": "{name} rijdt niet meer mee",
+        "submit": "Toevoegen en inchecken",
+        "submitting": "Toevoegen…",
+        "title": "Iemand ter plekke",
+        "removeTitle": "{name} van de rit verwijderen?",
+        "removeBody": "Alleen voor iemand die per ongeluk is toegevoegd. Wie heeft meegereden, blijft op de passagierslijst staan.",
+        "removeConfirm": "Verwijderen",
+        "keep": "Behouden"
+      },
+      "completedNotice": "Deze rit is afgerond en telt mee in de statistieken.",
+      "finishHint": "Check iedereen in die heeft meegereden en rond dan de rit af. Passagiers die niet zijn ingecheckt, tellen als niet verschenen.",
+      "danger": "Gevarenzone",
+      "givenUp": "Plaats afgestaan",
+      "nobodyRode": "Er stond niemand op de passagierslijst.",
+      "completedByFormer": "Afgerond door een voormalig lid"
+    }
+  },
+  "signIn": {
+    "code": {
+      "change": "Een ander e-mailadres of nummer gebruiken",
+      "errors": {
+        "generic": "Er ging iets mis. Probeer het opnieuw.",
+        "invalid": "Die code klopt niet. Controleer hem en probeer het opnieuw.",
+        "rateLimited": "Te veel pogingen. Probeer het over een minuut opnieuw."
+      },
+      "label": "6-cijferige code",
+      "resend": "Nieuwe code sturen",
+      "resendWait": "Je kunt zo meteen een nieuwe code aanvragen.",
+      "resent": "Nieuwe code verstuurd.",
+      "sentToEmail": "We hebben een 6-cijferige code gemaild naar {identifier}.",
+      "sentToPhone": "We hebben een 6-cijferige code ge-sms't naar {identifier}.",
+      "title": "Vul je code in"
+    },
+    "country": {
+      "noResults": "Geen land gevonden.",
+      "searchLabel": "Zoek een land",
+      "searchPlaceholder": "Naam van het land",
+      "selected": "{country}, {dialCode}",
+      "title": "Uit welk land komt je telefoonnummer?"
+    },
+    "identifier": {
+      "apple": "Ga verder met Apple",
+      "appleFailed": "Inloggen met Apple is niet gelukt. Probeer het opnieuw of gebruik je e-mailadres.",
+      "changeCountry": "Landcode wijzigen",
+      "errors": {
+        "empty": "Vul een e-mailadres of een telefoonnummer in.",
+        "generic": "Er ging iets mis. Probeer het opnieuw.",
+        "invalidEmail": "Dat e-mailadres lijkt niet te kloppen. Kijk of er een typfout in staat.",
+        "invalidPhone": "Dat nummer lijkt niet compleet voor {country}. Controleer de cijfers.",
+        "rateLimited": "Te veel pogingen. Probeer het over een minuut opnieuw."
+      },
+      "google": "Ga verder met Google",
+      "label": "E-mailadres of telefoonnummer",
+      "passkey": "Een passkey gebruiken",
+      "placeholder": "jij@voorbeeld.nl",
+      "separator": "of",
+      "title": "Wat is je e-mailadres of telefoonnummer?"
+    },
+    "role": {
+      "passenger": {
+        "body": "Je zit voorin en geniet van de wind in je haren.",
+        "title": "Ik wil passagier worden"
+      },
+      "pilot": {
+        "body": "Jij trapt en neemt passagiers mee op een rit.",
+        "title": "Ik wil piloot worden"
+      },
+      "title": "Hoe wil je meedoen?",
+      "caretaker": {
+        "title": "Ik boek voor iemand anders",
+        "body": "Iemand om wie je geeft rijdt mee — jij plant de ritten voor diegene."
+      }
+    }
+  },
+  "welcome": {
+    "carouselLabel": "Wat Cycling Without Age is",
+    "explore": "Rondkijken zonder in te loggen",
+    "progressLabel": "Stap {current} van {total}",
+    "signIn": "Inloggen",
+    "slides": {
+      "1": {
+        "body": "Het begon in 2012 in Kopenhagen, met één riksja en één goed idee.",
+        "headline": "Iedereen heeft recht op wind in de haren."
+      },
+      "2": {
+        "body": "Afdelingen in Europa, Noord-Amerika, Australië en Japan — heel waarschijnlijk ook bij jou in de buurt.",
+        "headline": "Vind jouw afdeling."
+      }
+    },
+    "subtitle": "Log in om een rit te boeken of zelf te gaan trappen. Of kijk eerst even rond.",
+    "title": "Rijd met ons mee.",
+    "unmute": "Geluid aanzetten",
+    "mute": "Geluid uitzetten"
+  },
+  "personProfile": {
+    "title": "Profiel",
+    "yourProfile": "Jouw profiel",
+    "viewProfile": "Profiel bekijken",
+    "back": "Terug",
+    "age": "{age, plural, one {# jaar} other {# jaar}}",
+    "showAge": "Leeftijd tonen",
+    "showAgeHint": "Alleen de leeftijd is te zien, nooit de geboortedatum.",
+    "visibility": "Piloten en beheerders van de afdeling zien dit profiel. Andere passagiers nooit.",
+    "onBehalf": "Je vult dit in voor {name}. Schrijf het zoals {name} het zelf zou zeggen.",
+    "nothingYet": "{name} heeft nog niets gedeeld.",
+    "bio": {
+      "label": "Over mij",
+      "placeholder": "Een paar woorden over jezelf: waar je van houdt, waar je bent opgegroeid, waar je van gaat glimlachen"
+    },
+    "interests": {
+      "label": "Houdt van",
+      "hint": "Kies er maximaal acht.",
+      "custom": "Zelf iets toevoegen",
+      "customPlaceholder": "bijv. jazz",
+      "add": "Toevoegen",
+      "remove": "{interest} verwijderen",
+      "options": {
+        "nature": "Natuur",
+        "gardening": "Tuinieren",
+        "birds": "Vogels",
+        "animals": "Dieren",
+        "music": "Muziek",
+        "singing": "Zingen",
+        "dancing": "Dansen",
+        "reading": "Lezen",
+        "history": "Geschiedenis",
+        "art": "Kunst",
+        "crafts": "Handwerken",
+        "photography": "Fotografie",
+        "cooking": "Koken",
+        "baking": "Bakken",
+        "travel": "Reizen",
+        "sports": "Sport",
+        "football": "Voetbal",
+        "cycling": "Fietsen",
+        "theatre": "Theater",
+        "films": "Films",
+        "games": "Spelletjes en puzzels",
+        "family": "Familie",
+        "faith": "Geloof",
+        "technology": "Techniek"
+      }
+    },
+    "prompts": {
+      "label": "Gespreksopeners",
+      "hint": "Iets om onderweg naar te vragen.",
+      "add": "Gespreksopener toevoegen",
+      "remove": "Verwijderen",
+      "answerPlaceholder": "Antwoord",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "options": {
+        "grewUp": "Waar ik ben opgegroeid",
+        "favouritePlace": "Mijn lievelingsplek in de stad",
+        "askMeAbout": "Vraag me naar…",
+        "firstJob": "Mijn eerste baan",
+        "favouriteSong": "Een liedje waar ik van houd",
+        "dreamRide": "Waar ik graag naartoe zou rijden"
+      }
+    },
+    "accessibility": {
+      "label": "Goed om te weten voor de rit",
+      "hint": "Helpt de piloot om goed voor de passagier te zorgen.",
+      "none": "Niets bijzonders nodig",
+      "groups": {
+        "mobility": "Bewegen",
+        "senses": "Zien en horen",
+        "comfort": "Comfort",
+        "communication": "Praten en onthouden"
+      },
+      "tags": {
+        "wheelchair": "Rolstoel",
+        "walkingAid": "Loophulpmiddel",
+        "helpBoarding": "Hulp bij in- en uitstappen",
+        "hearing": "Slechthorend",
+        "vision": "Slechtziend",
+        "getsCold": "Heeft het snel koud",
+        "bumpSensitive": "Gevoelig voor hobbels",
+        "shortRides": "Liever korte ritten",
+        "speech": "Praat langzaam",
+        "memory": "Vergeetachtig",
+        "companion": "Heeft graag iemand mee"
+      },
+      "consentTitle": "Voor gezondheidsgegevens is eerst een ja nodig",
+      "consentBody": "Deze gegevens zeggen iets over de gezondheid. Alleen de piloten en beheerders van de afdeling zien ze, en alleen om te helpen bij ritten. Als de toestemming wordt ingetrokken, worden ze verwijderd.",
+      "consentAgree": "Ik ga akkoord",
+      "attest": "{name} (of de wettelijke vertegenwoordiger) geeft toestemming om deze gegevens te delen.",
+      "withdraw": "Toestemming intrekken",
+      "withdrawn": "Toestemming ingetrokken. De gegevens zijn verwijderd."
+    },
+    "photo": {
+      "add": "Foto toevoegen",
+      "change": "Foto wijzigen",
+      "remove": "Foto verwijderen",
+      "removed": "Foto verwijderd.",
+      "saved": "Foto opgeslagen.",
+      "uploading": "Uploaden…",
+      "riderAgrees": "{name} geeft toestemming om deze foto aan de piloten van de afdeling te tonen.",
+      "confirm": "Deze foto gebruiken",
+      "cancel": "Annuleren",
+      "zoom": "Zoomen",
+      "agreeTitle": "Voordat je een foto van {name} toevoegt",
+      "agreeAction": "{name} geeft toestemming, foto kiezen"
+    },
+    "managed": {
+      "title": "Mensen voor wie je zorgt",
+      "open": "Profiel openen",
+      "details": "Gegevens",
+      "pickup": "Ophalen",
+      "remove": {
+        "open": "{name} verwijderen",
+        "title": "{name} verwijderen?",
+        "body": "Het profiel en de komende boekingen verdwijnen ook. Ritten die al gereden zijn, blijven bewaard, maar zonder deze persoon.",
+        "label": "Typ {word} om te bevestigen",
+        "word": "REMOVE",
+        "submit": "Verwijderen",
+        "done": "{name} is verwijderd.",
+        "errors": {
+          "generic": "Dat is niet gelukt. Probeer het opnieuw."
+        }
+      },
+      "body": "Iedereen voor wie je ritten boekt. Open iemand om het profiel in te vullen of de gegevens te wijzigen.",
+      "count": "{count, plural, one {# persoon} other {# personen}}"
+    },
+    "errors": {
+      "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+      "invalid": "Dat lijkt niet te kloppen.",
+      "rateLimited": "Doe het even rustig aan en probeer het over een minuut opnieuw.",
+      "consentRequired": "Geef eerst toestemming om gezondheidsgegevens te delen.",
+      "uploadRejected": "Die foto is niet gelukt. Probeer een JPG, PNG of WebP kleiner dan 10 MB."
+    }
+  },
+  "setupChecklist": {
+    "title": "Aan de slag",
+    "progress": "{done} van {total} klaar",
+    "dismiss": "Verbergen",
+    "dismissed": "Verborgen. Je profiel is altijd maar één tik verwijderd.",
+    "confirmed": "Bevestigd door de afdeling",
+    "waiting": "Wacht op bevestiging van je afdeling",
+    "enable": "Aanzetten",
+    "denied": "Je telefoon blokkeert meldingen. Sta ze toe in Instellingen en probeer het dan opnieuw.",
+    "steps": {
+      "photo": "Voeg een profielfoto toe",
+      "bio": "Schrijf een paar woorden over jezelf",
+      "interests": "Kies waar je van houdt",
+      "prompt": "Voeg een gespreksopener toe",
+      "accessibility": "Noteer wat helpt tijdens een rit",
+      "managedRiders": "{count, plural, one {Vul het profiel van {name} in} other {Vul de profielen van # passagiers in}}",
+      "passkey": "Stel een passkey in",
+      "push": "Zet meldingen aan",
+      "training": "Rond je trainingscursussen af",
+      "inPersonTraining": "Doe mee aan de training op locatie",
+      "firstRide": "Rijd de eerste keer met een captain"
+    },
+    "aboutYou": "Over jou, zodat piloten weten wie er boekt.",
+    "hints": {
+      "training": "Korte video's en een quiz, gewoon in deze app.",
+      "inPersonTraining": "Je afdeling bevestigt het zodra je bent geweest.",
+      "firstRide": "De eerste keer rijdt er een captain mee.",
+      "push": "We laten het je weten als een rit is bevestigd of verandert."
+    },
+    "row": {
+      "next": "Volgende: {step}",
+      "watch": "Bekijk “{title}”",
+      "resume": "Ga verder met “{title}”",
+      "heroTitle": "Maak je klaar om te rijden",
+      "continue": "Verder",
+      "sections": {
+        "training": "Training",
+        "setup": "Jouw instellingen"
+      },
+      "status": {
+        "notStarted": "Niet begonnen",
+        "inProgress": "{ratio, number, percent} klaar",
+        "passed": "Geslaagd",
+        "exempt": "Vrijgesteld"
+      }
+    }
+  },
+  "care": {
+    "title": "Voor {rider} zorgen?",
+    "body": "{requester} van {chapter} wil graag dat jij ritten boekt voor {rider}. Er verandert niets tot je antwoordt.",
+    "accept": "Ja, ik zorg voor {rider}",
+    "decline": "Nee, bedankt",
+    "acceptedTitle": "Jij zorgt nu voor {rider}",
+    "acceptedBody": "Je kunt nu ritten boeken voor {rider} en het profiel invullen.",
+    "declinedTitle": "Je hebt nee gezegd",
+    "declinedBody": "{rider} is niet toegevoegd. De afdeling weet ervan en kan iemand anders zoeken.",
+    "open": "Open mensen voor wie je zorgt",
+    "errors": {
+      "passengerChapterMismatch": "Je zorgt al voor mensen in een andere afdeling, dus {rider} kan hier niet worden toegevoegd.",
+      "tooManyRiders": "Je kunt voor maximaal 10 mensen zorgen.",
+      "generic": "Dat is niet gelukt. Probeer het opnieuw."
+    }
+  },
+  "training": {
+    "player": {
+      "label": "Videospeler",
+      "play": "Afspelen",
+      "pause": "Pauzeren",
+      "replay": "Opnieuw afspelen",
+      "mute": "Geluid uit",
+      "unmute": "Geluid aan",
+      "fullscreenEnter": "Volledig scherm",
+      "fullscreenExit": "Volledig scherm sluiten",
+      "pipEnter": "Beeld-in-beeld",
+      "pipExit": "Beeld-in-beeld sluiten",
+      "seekForward": "{seconds} seconden vooruit",
+      "seekBackward": "{seconds} seconden terug",
+      "seek": "Spoelen",
+      "settings": "Instellingen",
+      "speed": "Snelheid",
+      "quality": "Kwaliteit",
+      "auto": "Automatisch",
+      "errorTitle": "Deze video kan nu niet worden afgespeeld",
+      "errorNetwork": "De video kon niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
+      "errorSource": "Deze video is op dit moment niet beschikbaar.",
+      "errorUnexpected": "Er ging iets mis bij het afspelen van de video.",
+      "close": "Sluiten",
+      "watchFirst": "Kijk eerst tot hier",
+      "loading": "Video laden"
+    }
+  },
+  "adminInvite": {
+    "superadmin": {
+      "title": "Help Cycling Without Age draaiende te houden",
+      "body": "{inviter} heeft je uitgenodigd om superadmin te worden: elk land, elke afdeling, elke instelling."
+    },
+    "countryAdmin": {
+      "title": "Zorg voor {country}",
+      "body": "{inviter} heeft je uitgenodigd om landbeheerder voor {country} te worden. Je mag elke afdeling daar ondersteunen."
+    },
+    "accept": "Uitnodiging accepteren",
+    "accepted": {
+      "title": "Je doet mee",
+      "body": "Je nieuwe rol is actief. Het overzicht staat klaar.",
+      "open": "Open het overzicht"
+    },
+    "expired": {
+      "title": "Deze uitnodiging is verlopen",
+      "body": "Uitnodigingen zijn 7 dagen geldig. Vraag {inviter} om een nieuwe."
+    },
+    "revoked": {
+      "title": "Deze uitnodiging is ingetrokken",
+      "body": "Je hoeft hier niets te doen. Verrast het je? Vraag het dan aan {inviter}."
+    },
+    "passkeyTitle": "Eerst een passkey",
+    "passkeyBody": "Beheerders loggen in met een passkey: een vingerafdruk, een gezicht of een pincode op dit apparaat. Maak er een aan en accepteer daarna de uitnodiging.",
+    "errors": {
+      "generic": "Dat is niet gelukt. Probeer het opnieuw.",
+      "notFound": "Deze uitnodiging is niet bedoeld voor het account waarmee je bent ingelogd.",
+      "passkeyRequired": "Maak eerst een passkey aan en accepteer daarna.",
+      "inviteClosed": "Deze uitnodiging is al geaccepteerd of ingetrokken.",
+      "inviteExpired": "Deze uitnodiging is verlopen. Vraag om een nieuwe."
+    }
+  }
+}
