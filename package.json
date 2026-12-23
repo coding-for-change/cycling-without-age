@@ -136,7 +136,7 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-boundaries": "^7.4.4",
     "husky": "^9.1.7",
-    "jest": "^30.5.0",
+    "jest": "^30.5.2",
     "jiti": "^2.7.0",
     "lint-staged": "^16.4.0",
     "prettier": "^3.8.1",
