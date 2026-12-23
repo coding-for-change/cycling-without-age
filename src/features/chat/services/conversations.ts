@@ -85,7 +85,12 @@ export const insertConversation = (
     dek: Uint8Array;
     keyVersion: number;
     announcementOnly?: boolean;
-    members: { userId: string; role: ConversationMemberRole }[];
+    followsRole?: string | null;
+    members: {
+      userId: string;
+      role: ConversationMemberRole;
+      viaRole?: boolean;
+    }[];
   },
   db: Prisma.TransactionClient = prisma,
 ) =>
@@ -96,6 +101,37 @@ export const insertConversation = (
       members: { create: members },
     },
     include: withCounts,
+  });
+
+export const stampTitle = (
+  id: string,
+  title: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversation.update({
+    where: { id },
+    data: { title },
+    select: { id: true },
+  });
+
+export const stampFollowsRole = (
+  id: string,
+  followsRole: string | null,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversation.update({
+    where: { id },
+    data: { followsRole },
+    select: { id: true },
+  });
+
+export const findRoleGroupsOfChapter = (
+  chapterId: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.conversation.findMany({
+    where: { chapterId, kind: "group", followsRole: { not: null } },
+    select: { id: true, followsRole: true },
   });
 
 export const lockConversation = async (
@@ -132,6 +168,11 @@ export const stampFrozenAt = (
     data: { frozenAt },
     select: { id: true },
   });
+
+export const deleteConversationById = (
+  id: string,
+  db: Prisma.TransactionClient = prisma,
+) => db.conversation.deleteMany({ where: { id } });
 
 export const deleteEmptyConversations = (
   db: Prisma.TransactionClient = prisma,

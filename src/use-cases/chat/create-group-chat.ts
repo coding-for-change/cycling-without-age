@@ -1,14 +1,10 @@
 import { chapters } from "@/features/chapters";
-import { chat } from "@/features/chat";
+import { GROUP_MAX_MEMBERS, chat } from "@/features/chat";
 import { membership } from "@/features/membership";
-import {
-  isChapterAdmin,
-  mayRunChatGroups,
-  parseRoles,
-  runsChatGroups,
-} from "@/lib/access";
+import { isChapterAdmin, parseRoles } from "@/lib/access";
 import type { Access, ChapterRole } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
+import { mayRunGroups } from "./group-scope";
 
 export type CreateGroupChatInput = {
   viewerUserId: string;
@@ -16,8 +12,18 @@ export type CreateGroupChatInput = {
   title: string;
   chapterId: string;
   memberUserIds: string[];
+  followsRole?: ChapterRole | null;
   announcementOnly?: boolean;
 };
+
+const countryOf = async (chapterId: string) => {
+  const countryId = await chapters.getChapterCountryId(chapterId);
+  if (countryId === null) throw new DomainError("unknownChapter");
+  return countryId;
+};
+
+const runsGroupsIn = async (chapterId: string, userId: string) =>
+  (await mayRunGroups([chapterId], [userId])).has(userId);
 
 export async function createGroupChat({
   viewerUserId,
@@ -25,28 +31,46 @@ export async function createGroupChat({
   title,
   chapterId,
   memberUserIds,
+  followsRole = null,
   announcementOnly = false,
 }: CreateGroupChatInput): Promise<{ conversationId: string }> {
-  const countryId = await chapters.getChapterCountryId(chapterId);
-  if (countryId === null) throw new DomainError("unknownChapter");
+  const countryId = await countryOf(chapterId);
+  if (!(await runsGroupsIn(chapterId, viewerUserId)))
+    throw new DomainError("notOwner");
+  if (
+    followsRole !== null &&
+    !isChapterAdmin(viewerAccess, chapterId, countryId)
+  )
+    throw new DomainError("notChapterMember");
 
   const roster = await membership.listMembersOfChapters([chapterId]);
   const inChapter = new Set(roster.map((m) => m.userId));
-  const admin = isChapterAdmin(viewerAccess, chapterId, countryId);
-
-  const own = roster.find((m) => m.userId === viewerUserId);
-  if (!own && !admin) throw new DomainError("notMember");
-  if (!admin && !runsChatGroups(parseRoles(own?.role)))
-    throw new DomainError("notOwner");
 
   if (memberUserIds.some((userId) => !inChapter.has(userId)))
     throw new DomainError("notReachable");
+
+  const roleMemberUserIds =
+    followsRole === null
+      ? []
+      : roster
+          .filter((m) => parseRoles(m.role).includes(followsRole))
+          .map((m) => m.userId);
+  const members = [
+    ...new Set([
+      ...roleMemberUserIds.filter((userId) => userId !== viewerUserId),
+      ...memberUserIds,
+    ]),
+  ];
+  if (members.length > GROUP_MAX_MEMBERS)
+    throw new DomainError("tooManyMembers");
 
   const conversation = await chat.createGroup({
     title,
     chapterId,
     createdByUserId: viewerUserId,
-    memberUserIds,
+    memberUserIds: members,
+    followsRole,
+    roleMemberUserIds,
     announcementOnly,
   });
   return { conversationId: conversation.id };
@@ -66,17 +90,13 @@ export async function listGroupCandidates({
 }: Pick<
   CreateGroupChatInput,
   "viewerUserId" | "viewerAccess" | "chapterId"
->): Promise<GroupCandidate[]> {
-  const countryId = await chapters.getChapterCountryId(chapterId);
-  if (countryId === null) throw new DomainError("unknownChapter");
-  const roles =
-    viewerAccess.memberships.find((m) => m.chapterId === chapterId)?.roles ??
-    [];
-  if (!mayRunChatGroups(viewerAccess, { chapterId, countryId, roles }))
+>): Promise<{ people: GroupCandidate[]; tiesRoles: boolean }> {
+  const countryId = await countryOf(chapterId);
+  if (!(await runsGroupsIn(chapterId, viewerUserId)))
     throw new DomainError("notMember");
 
   const members = await membership.listMembersOfChapters([chapterId]);
-  return members
+  const people = members
     .filter((m) => m.userId !== viewerUserId)
     .map((m) => ({
       userId: m.userId,
@@ -85,4 +105,8 @@ export async function listGroupCandidates({
       roles: parseRoles(m.role),
     }))
     .sort((a, b) => a.name.localeCompare(b.name));
+  return {
+    people,
+    tiesRoles: isChapterAdmin(viewerAccess, chapterId, countryId),
+  };
 }

@@ -7,3 +7,4 @@ export type ChatSystemStrings = ChatStrings["system"];
 export type ChatComposerStrings = ChatStrings["composer"];
 export type ChatNewChatStrings = ChatStrings["newChat"];
 export type ChatErrorStrings = ChatStrings["errors"];
+export type ChatInfoStrings = ChatStrings["info"];

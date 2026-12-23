@@ -8,7 +8,8 @@ import {
   type ComponentProps,
 } from "react";
 import Link from "next/link";
-import { ArrowDown, ChevronLeft, Megaphone } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowDown, ChevronLeft, Info, Megaphone } from "lucide-react";
 import type { MarkdownToolLabels } from "@/components/markdown-editor";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
 import {
@@ -28,6 +29,8 @@ import { loadMessagesAction, markReadAction } from "../actions";
 import type { ChatMessageView } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { ChatComposer } from "./chat-composer";
+import { followsLabels } from "./group-picks";
+import { ConversationInfo, useInfoParam } from "./conversation-info";
 import { RelativeTime } from "./local-time";
 import { formatMessageDay, messageDayKey } from "./message-day";
 import {
@@ -41,6 +44,7 @@ import {
   useIsOnline,
   useMessages,
   useReads,
+  useRosterVersion,
   useTypingUsers,
 } from "./chat-store";
 import { KeepChattingButton } from "./keep-chatting-button";
@@ -76,6 +80,8 @@ function FailedRow({
   );
 }
 
+const ROSTER_REFRESH_MS = 300;
+
 export function ConversationThread({
   view,
   home,
@@ -94,8 +100,19 @@ export function ConversationThread({
   const conversationId = view.conversation.id;
   const viewerId = view.viewerId;
   const timeZone = useViewerTimeZone();
+  const infoPanel = useInfoParam();
+  const router = useRouter();
+  const rosterVersion = useRosterVersion(conversationId);
+  const seenRoster = useRef(rosterVersion);
 
   useEffect(() => lockWebViewScroll(), []);
+
+  useEffect(() => {
+    if (rosterVersion === seenRoster.current) return;
+    seenRoster.current = rosterVersion;
+    const timer = setTimeout(() => router.refresh(), ROSTER_REFRESH_MS);
+    return () => clearTimeout(timer);
+  }, [rosterVersion, router]);
 
   const initialReads = useMemo(
     () =>
@@ -227,21 +244,55 @@ export function ConversationThread({
 
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-sm font-semibold text-ink">
-            {view.display.name || strings.deletedAccount}
+            {(conversation.kind === "group" ? conversation.title : null) ||
+              view.display.name ||
+              strings.deletedAccount}
           </span>
           <span className="truncate text-xs text-ink-soft">
             {conversation.kind === "direct"
               ? peerOnline
                 ? strings.thread.online
                 : strings.thread.offline
-              : formatMessage(
-                  strings.newChat.people,
-                  { count: conversation.memberCount },
-                  language,
-                )}
+              : [
+                  formatMessage(
+                    strings.newChat.people,
+                    { count: conversation.memberCount },
+                    language,
+                  ),
+                  conversation.followsRole
+                    ? followsLabels(strings.newChat)[conversation.followsRole]
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
           </span>
         </div>
+
+        {conversation.kind === "group" ? (
+          <Link
+            href={infoPanel.openHref}
+            scroll={false}
+            replace
+            aria-label={strings.info.open}
+            title={strings.info.open}
+            className="-mr-2 grid size-9 place-items-center rounded-full text-ink-soft hover:bg-canvas-deep hover:text-ink"
+          >
+            <Info className="size-5" />
+          </Link>
+        ) : null}
       </header>
+
+      {conversation.kind === "group" ? (
+        <ConversationInfo
+          conversation={conversation}
+          members={view.members}
+          management={view.management}
+          viewerId={viewerId}
+          home={home}
+          strings={strings}
+          language={language}
+        />
+      ) : null}
 
       {!connected ? (
         <Marker className="shrink-0 bg-canvas-deep px-4 py-1.5 text-2sm">

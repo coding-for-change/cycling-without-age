@@ -65,6 +65,7 @@ const conversation = (chapterId: string | null) => ({
   lastMessageAt: "2026-09-17T10:00:00.000Z",
   otherUserId: null,
   memberCount: 3,
+  followsRole: null,
   lastMessage: null,
 });
 
@@ -114,6 +115,40 @@ describe("readConversationAsAdmin", () => {
     await expect(
       readConversationAsAdmin(scope(), all, "conv-1"),
     ).resolves.toEqual(expect.objectContaining({ members: [], messages: [] }));
+  });
+
+  it("shows an admin who is in the conversation, never who muted it", async () => {
+    readAsAdmin.mockResolvedValue({
+      conversation: conversation(MUENCHEN.id),
+      members: [
+        {
+          userId: "user-anna",
+          role: "member",
+          lastReadSeq: 2,
+          joinedAt: "2026-09-01T10:00:00.000Z",
+          viaRole: false,
+          mutedUntil: "9999-12-31T00:00:00.000Z",
+        },
+      ],
+      messages: [],
+    });
+    getProfiles.mockResolvedValue([
+      { id: "user-anna", name: "Anna", email: "anna@example.org" },
+    ]);
+
+    const thread = await readConversationAsAdmin(scope(), all, "conv-1");
+
+    expect(thread?.members).toEqual([
+      {
+        userId: "user-anna",
+        role: "member",
+        lastReadSeq: 2,
+        joinedAt: "2026-09-01T10:00:00.000Z",
+        viaRole: false,
+        name: "Anna",
+        avatarSvg: "<svg>anna@example.org</svg>",
+      },
+    ]);
   });
 
   it("refuses a conversation of another chapter", async () => {

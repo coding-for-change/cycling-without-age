@@ -50,6 +50,19 @@ Build order is by dependency and by what the review is most likely to send back 
 
 ### 2.2 Conversation info sheet: members, mute, leave, announcement
 
+> **Built (2026-11-30)** as `components/conversation-info.tsx`, an `AppDrawer` opened by `?info=1`
+> from the info button in a group's header. Beyond the plan it lets the owner of a hand-made group
+> rename it (`renameGroupAction`, system line `renamed`), add and remove people
+> (`addGroupMembersAction`, `removeGroupMemberAction` via `use-cases/chat/manage-group-chat`) and
+> tie it to a chapter role or untie it (`setGroupRoleAction`, system line `roleChanged`).
+> Up to `GROUP_MAX_MANAGERS` (5) people manage a hand-made group: they are its `owner` members,
+> all with the same rights (`setGroupManagerAction`, system lines `madeManager`/`unmadeManager`,
+> realtime `member.role`). The last manager can only leave by naming a successor
+> (`leaveGroupAction({ successorUserId })`, error `lastManager`). An opt-out only stops the
+> automatic role sync; anything a manager does on purpose (choosing the role, "Add them all
+> back", adding by hand) brings people back.
+> Strings live under `chat.info.*`. The text below is the original plan.
+
 - **Where**: new `components/conversation-info.tsx`, opened from the thread header (tap on
   mobile, an info button on desktop); vaul sheet below `md`, `SidePanel`-style column above.
 - **Members**: avatars with presence dots, roles, capped at 200 rows plus a "+n" line
@@ -106,14 +119,13 @@ Build order is by dependency and by what the review is most likely to send back 
 
 - **`toggleReactionAction` emoji constraint** and **group title normalisation** are done and
   tested; the picker in 2.1 must only ever emit what `isSingleEmoji` accepts.
-- **`MemberView.mutedUntil`**: adding it lets `notify-chat-message` filter muted recipients in
-  memory instead of one `getConversation` read per recipient. Worth doing before the first
-  chapter-wide announcement group.
+- ~~**`MemberView.mutedUntil`**~~ done (2026-12-04): `notify-chat-message` reads each
+  recipient's mute from the member list and skips muted ones before loading their profile.
 - **`countUnreadConversations` runs twice per member page** (tab bar and sidebar are separate
   Suspense boundaries). Cheap query; wrap in a request-scoped cache in the shell if it shows up.
-- **Leaving a group keeps the `conv:<id>` channel** until the stream reopens. Publishing
-  `member.left` on the conversation channel and dropping the subscription in the SSE handler
-  closes it properly; a contract change to `lib/realtime`.
+- ~~**Leaving a group keeps the `conv:<id>` channel**~~ done (2026-12-04): `member.left` now
+  reaches the one who left, and the SSE handler drops their subscription to the focused
+  conversation and reloads their contacts for presence.
 - **Redis-backed `withinRateLimit`** the moment a second `app` instance exists; today the
   limiter is per process.
 - **Search inside message text** is impossible by design (encrypted bodies). If it is ever

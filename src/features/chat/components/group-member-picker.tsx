@@ -13,12 +13,16 @@ import {
   type PersonSuggestion,
 } from "../actions";
 import { ChatAvatar } from "./chat-avatar";
+import { RoleModeToggle } from "./role-mode-toggle";
 import {
   ROLE_ORDER,
   allPicked,
+  followsHints,
+  holdersOf,
   matchingName,
   pickGroup,
   pickOne,
+  roleGroupLabels,
   rolePresets,
 } from "./group-picks";
 import { PeopleSearch } from "./people-search";
@@ -26,7 +30,7 @@ import type { ChatNewChatStrings } from "./strings";
 
 export type GroupRoster =
   | { state: "loading" }
-  | { state: "ready"; people: GroupCandidateView[] }
+  | { state: "ready"; people: GroupCandidateView[]; tiesRoles: boolean }
   | { state: "search"; failed: boolean; chapterId: string };
 
 type Loaded = { chapterId: string; roster: GroupRoster };
@@ -47,7 +51,11 @@ export function useGroupRoster(
       (result) =>
         settle(
           result.ok
-            ? { state: "ready", people: result.people }
+            ? {
+                state: "ready",
+                people: result.people,
+                tiesRoles: result.tiesRoles,
+              }
             : {
                 state: "search",
                 failed: result.error !== "notAllowed",
@@ -64,9 +72,20 @@ export function useGroupRoster(
   return loaded?.chapterId === chapterId ? loaded.roster : { state: "loading" };
 }
 
+export const roleHolders = (
+  roster: GroupRoster,
+  role: ChapterRole | null,
+): GroupCandidateView[] =>
+  role === null || roster.state !== "ready"
+    ? []
+    : holdersOf(roster.people, role);
+
 export function GroupMemberPicker({
   id,
   roster,
+  followsRole = null,
+  onFollowsRoleChange,
+  lockedUserIds = [],
   members,
   onChange,
   strings,
@@ -74,6 +93,9 @@ export function GroupMemberPicker({
 }: {
   id: string;
   roster: GroupRoster;
+  followsRole?: ChapterRole | null;
+  onFollowsRoleChange?: (role: ChapterRole | null) => void;
+  lockedUserIds?: string[];
   members: PersonSuggestion[];
   onChange: (next: PersonSuggestion[]) => void;
   strings: ChatNewChatStrings;
@@ -87,6 +109,7 @@ export function GroupMemberPicker({
         id={id}
         failed={roster.failed}
         chapterId={roster.chapterId}
+        lockedUserIds={lockedUserIds}
         members={members}
         onChange={onChange}
         strings={strings}
@@ -98,6 +121,9 @@ export function GroupMemberPicker({
     <RosterPicker
       id={id}
       people={roster.people}
+      followsRole={followsRole}
+      onFollowsRoleChange={onFollowsRoleChange}
+      lockedUserIds={lockedUserIds}
       members={members}
       onChange={onChange}
       strings={strings}
@@ -108,12 +134,18 @@ export function GroupMemberPicker({
 function RosterPicker({
   id,
   people,
+  followsRole,
+  onFollowsRoleChange,
+  lockedUserIds,
   members,
   onChange,
   strings,
 }: {
   id: string;
   people: GroupCandidateView[];
+  followsRole: ChapterRole | null;
+  onFollowsRoleChange?: (role: ChapterRole | null) => void;
+  lockedUserIds: string[];
   members: PersonSuggestion[];
   onChange: (next: PersonSuggestion[]) => void;
   strings: ChatNewChatStrings;
@@ -129,12 +161,18 @@ function RosterPicker({
     admin: strings.admin,
     passenger: strings.passenger,
   };
-  const groupLabel: Record<ChapterRole, string> = {
-    pilot: strings.rolePilot,
-    admin: strings.roleAdmin,
-    passenger: strings.rolePassenger,
-  };
+  const groupLabel = roleGroupLabels(strings);
+  const followsHint = followsHints(strings);
 
+  const locked = new Set([
+    ...lockedUserIds,
+    ...(followsRole ? holdersOf(people, followsRole) : []).map(
+      (person) => person.userId,
+    ),
+  ]);
+
+  const open = (group: GroupCandidateView[]) =>
+    group.filter((person) => !locked.has(person.userId));
   const presets = rolePresets(people).map(({ key, group }) => ({
     key,
     group,
@@ -144,46 +182,67 @@ function RosterPicker({
 
   return (
     <div className="flex flex-col gap-3">
+      {onFollowsRoleChange ? (
+        <div className="flex flex-col gap-1.5">
+          <span className="text-2sm text-ink-soft">{strings.membersMode}</span>
+          <RoleModeToggle
+            value={followsRole}
+            onChange={onFollowsRoleChange}
+            label={strings.membersMode}
+            strings={strings}
+          />
+          {followsRole ? (
+            <p className="rounded-lg bg-mint-tint px-3 py-2 text-2sm text-ink">
+              {followsHint[followsRole]}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
       {people.length === 0 ? (
         <p className="rounded-lg border border-line px-3 py-3 text-2sm text-ink-soft">
           {strings.rosterEmpty}
         </p>
       ) : (
         <>
-          <div className="flex flex-col gap-1.5">
-            <span className="text-2sm text-ink-soft">{strings.quickAdd}</span>
-            <div className="flex flex-wrap gap-2">
-              {presets.map(({ key, label, group }) => {
-                const pressed = allPicked(members, group);
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={pressed}
-                    onClick={() =>
-                      onChange(pickGroup(members, group, !pressed))
-                    }
-                    className={cn(
-                      "flex h-8 items-center gap-1.5 rounded-full border px-3 text-2sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                      pressed
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-line bg-canvas text-ink hover:bg-canvas-deep",
-                    )}
-                  >
-                    {label}
-                    <span
+          {followsRole ? (
+            <span className="text-2sm text-ink-soft">{strings.alsoAdd}</span>
+          ) : (
+            <div className="flex flex-col gap-1.5">
+              <span className="text-2sm text-ink-soft">{strings.quickAdd}</span>
+              <div className="flex flex-wrap gap-2">
+                {presets.map(({ key, label, group }) => {
+                  const pressed = allPicked(members, open(group));
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      aria-pressed={pressed}
+                      onClick={() =>
+                        onChange(pickGroup(members, open(group), !pressed))
+                      }
                       className={cn(
-                        "tabular-nums",
-                        pressed ? "opacity-80" : "text-ink-soft",
+                        "flex h-8 items-center gap-1.5 rounded-full border px-3 text-2sm font-medium transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                        pressed
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-line bg-canvas text-ink hover:bg-canvas-deep",
                       )}
                     >
-                      {group.length}
-                    </span>
-                  </button>
-                );
-              })}
+                      {label}
+                      <span
+                        className={cn(
+                          "tabular-nums",
+                          pressed ? "opacity-80" : "text-ink-soft",
+                        )}
+                      >
+                        {group.length}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="overflow-hidden rounded-lg border border-line bg-canvas">
             <div className="flex items-center gap-2 border-b border-line px-3">
@@ -208,12 +267,21 @@ function RosterPicker({
             ) : (
               <ul className="max-h-64 overflow-y-auto overscroll-contain py-1">
                 {visible.map((person) => {
-                  const checked = chosen.has(person.userId);
+                  const fixed = locked.has(person.userId);
+                  const checked = fixed || chosen.has(person.userId);
                   return (
                     <li key={person.userId}>
-                      <label className="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-canvas-deep">
+                      <label
+                        className={cn(
+                          "flex items-center gap-3 px-3 py-2",
+                          fixed
+                            ? "cursor-default"
+                            : "cursor-pointer hover:bg-canvas-deep",
+                        )}
+                      >
                         <Checkbox
                           checked={checked}
+                          disabled={fixed}
                           onCheckedChange={(next) =>
                             onChange(pickOne(members, person, next === true))
                           }
@@ -249,6 +317,7 @@ function SearchFallback({
   id,
   failed,
   chapterId,
+  lockedUserIds,
   members,
   onChange,
   strings,
@@ -257,6 +326,7 @@ function SearchFallback({
   id: string;
   failed: boolean;
   chapterId: string;
+  lockedUserIds: string[];
   members: PersonSuggestion[];
   onChange: (next: PersonSuggestion[]) => void;
   strings: ChatNewChatStrings;
@@ -279,7 +349,10 @@ function SearchFallback({
         chapterId={chapterId}
         placeholder={strings.searchPlaceholder}
         strings={{ searching: strings.searching, noMatches: strings.noMatches }}
-        excludeUserIds={members.map((entry) => entry.userId)}
+        excludeUserIds={[
+          ...lockedUserIds,
+          ...members.map((entry) => entry.userId),
+        ]}
         onPick={add}
         onError={onSearchError}
       />

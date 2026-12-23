@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDrawerParam } from "@/hooks/use-drawer-param";
+import type { ChapterRole } from "@/lib/access";
 import { haptics } from "@/lib/native/haptics";
 import { formatMessage } from "@/lib/i18n/format";
 import {
@@ -28,9 +29,13 @@ import {
   type PersonSuggestion,
   type StartDirectChatError,
 } from "../actions";
-import { GROUP_ANNOUNCEMENT_THRESHOLD } from "../schemas";
+import { GROUP_ANNOUNCEMENT_THRESHOLD, GROUP_TITLE_MAX } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
-import { GroupMemberPicker, useGroupRoster } from "./group-member-picker";
+import {
+  GroupMemberPicker,
+  roleHolders,
+  useGroupRoster,
+} from "./group-member-picker";
 import { PeopleSearch } from "./people-search";
 import type { ChatErrorStrings, ChatNewChatStrings } from "./strings";
 
@@ -56,8 +61,12 @@ export function NewChatDrawer({
   const [title, setTitle] = useState("");
   const [members, setMembers] = useState<PersonSuggestion[]>([]);
   const [tab, setTab] = useState("person");
+  const [followsRole, setFollowsRole] = useState<ChapterRole | null>(null);
   const [announcementOnly, setAnnouncementOnly] = useState(false);
   const roster = useGroupRoster(chapterId, creating && tab === "group");
+  const viaRole = roleHolders(roster, followsRole);
+  const viaRoleIds = new Set(viaRole.map((person) => person.userId));
+  const extras = members.filter((entry) => !viaRoleIds.has(entry.userId));
 
   const startMessage = (error: StartDirectChatError) =>
     error === "notFound"
@@ -75,13 +84,15 @@ export function NewChatDrawer({
       ? strings.notReachable
       : error === "notAllowed"
         ? strings.notAllowed
-        : error === "tooFew"
-          ? strings.tooFew
-          : error === "tooMany"
-            ? strings.tooMany
-            : error === "rateLimited"
-              ? errors.rateLimited
-              : strings.generic;
+        : error === "rolesAdminOnly"
+          ? strings.rolesAdminOnly
+          : error === "tooFew"
+            ? strings.tooFew
+            : error === "tooMany"
+              ? strings.tooMany
+              : error === "rateLimited"
+                ? errors.rateLimited
+                : strings.generic;
 
   const onSearchError = useCallback(
     (error: PeopleSearchError) =>
@@ -95,6 +106,7 @@ export function NewChatDrawer({
     setSelected(null);
     setMembers([]);
     setTitle("");
+    setFollowsRole(null);
     setAnnouncementOnly(false);
   };
 
@@ -107,6 +119,7 @@ export function NewChatDrawer({
   const changeChapter = (next: string) => {
     setChapterId(next);
     setMembers([]);
+    setFollowsRole(null);
   };
 
   const startDirect = (event: FormEvent<HTMLFormElement>) => {
@@ -132,7 +145,8 @@ export function NewChatDrawer({
       const result = await createGroupChatAction({
         title: title.trim(),
         chapterId,
-        memberUserIds: members.map((entry) => entry.userId),
+        memberUserIds: extras.map((entry) => entry.userId),
+        followsRole,
         announcementOnly: announcementOnly || crowded,
       });
       if (!result.ok) {
@@ -147,12 +161,12 @@ export function NewChatDrawer({
     });
   };
 
-  const headcount = members.length + 1;
+  const headcount = viaRole.length + extras.length + 1;
   const crowded = headcount > GROUP_ANNOUNCEMENT_THRESHOLD;
   const missing =
     title.trim().length === 0
       ? strings.titleMissing
-      : members.length === 0
+      : followsRole === null && extras.length === 0
         ? strings.tooFew
         : null;
   const searchStrings = {
@@ -272,7 +286,7 @@ export function NewChatDrawer({
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder={strings.groupTitlePlaceholder}
-                maxLength={120}
+                maxLength={GROUP_TITLE_MAX}
               />
             </div>
 
@@ -281,7 +295,13 @@ export function NewChatDrawer({
               <GroupMemberPicker
                 id="chat-group-member"
                 roster={roster}
-                members={members}
+                followsRole={followsRole}
+                onFollowsRoleChange={
+                  roster.state === "ready" && roster.tiesRoles
+                    ? setFollowsRole
+                    : undefined
+                }
+                members={extras}
                 onChange={setMembers}
                 strings={strings}
                 onSearchError={onSearchError}

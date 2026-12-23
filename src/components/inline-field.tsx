@@ -23,8 +23,8 @@ import {
 export type InlineFieldLabels = {
   edit: string;
   saved: string;
-  undo: string;
-  undone: string;
+  undo?: string;
+  undone?: string;
   invalid: string;
   errors: { generic: string } & Record<string, string>;
 };

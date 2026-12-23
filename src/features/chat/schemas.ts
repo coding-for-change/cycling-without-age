@@ -1,12 +1,18 @@
 import { z } from "zod";
+import { chapterRole } from "@/lib/access";
+import type { ChapterRole } from "@/lib/access";
 
 export const MAX_MESSAGE_CHARS = 4000;
 
 // Above 100 members a group turns into an announcement channel by itself, and
-// the owner cannot switch that off again until it shrinks.
+// its managers cannot switch that off again until it shrinks.
 export const GROUP_ANNOUNCEMENT_THRESHOLD = 100;
 
 export const GROUP_MAX_MEMBERS = 1000;
+export const GROUP_MAX_MANAGERS = 5;
+export const GROUP_TITLE_MAX = 120;
+export const MUTE_PRESETS = ["8h", "1w", "forever"] as const;
+export type MutePreset = (typeof MUTE_PRESETS)[number];
 export const GROUP_MIN_OTHER_MEMBERS = 1;
 export const CONVERSATION_PAGE_SIZE = 50;
 export const MESSAGE_PAGE_SIZE = 50;
@@ -33,6 +39,10 @@ export const systemMeta = z.object({
     "announcementOff",
     "joined",
     "departed",
+    "renamed",
+    "roleChanged",
+    "madeManager",
+    "unmadeManager",
   ]),
   actorUserId: z.string().nullable(),
 });
@@ -68,6 +78,7 @@ export type ConversationSummary = {
   lastMessageAt: string | null;
   otherUserId: string | null;
   memberCount: number;
+  followsRole: ChapterRole | null;
   lastMessage: ChatMessageView | null;
   me: {
     role: ConversationMemberRole;
@@ -81,6 +92,8 @@ export type MemberView = {
   role: ConversationMemberRole;
   lastReadSeq: number;
   joinedAt: string;
+  viaRole: boolean;
+  mutedUntil: string | null;
 };
 
 const id = z.string().min(1).max(64);
@@ -120,7 +133,7 @@ export const emoji = z
 export const groupTitle = z
   .string()
   .transform((value) => value.replace(/\s+/g, " ").trim())
-  .pipe(z.string().min(1).max(120));
+  .pipe(z.string().min(1).max(GROUP_TITLE_MAX));
 
 export const toggleReactionInput = z.object({
   messageId: id,
@@ -150,18 +163,33 @@ export const createGroupInput = z
     createdByUserId: id,
     memberUserIds: z
       .array(id)
-      .min(GROUP_MIN_OTHER_MEMBERS)
       .max(GROUP_MAX_MEMBERS)
       .refine(
         (ids) => new Set(ids).size === ids.length,
         "members must be unique",
       ),
+    followsRole: chapterRole.nullable().default(null),
+    roleMemberUserIds: z.array(id).max(GROUP_MAX_MEMBERS).default([]),
     announcementOnly: z.boolean().default(false),
   })
   .refine(
     ({ createdByUserId, memberUserIds }) =>
       !memberUserIds.includes(createdByUserId),
     "members must not include the creator",
+  )
+  .refine(
+    ({ followsRole, memberUserIds }) =>
+      followsRole !== null || memberUserIds.length >= GROUP_MIN_OTHER_MEMBERS,
+    "a hand-picked group needs at least one other member",
+  )
+  .refine(
+    ({ followsRole, createdByUserId, memberUserIds, roleMemberUserIds }) =>
+      (followsRole !== null || roleMemberUserIds.length === 0) &&
+      roleMemberUserIds.every(
+        (userId) =>
+          userId === createdByUserId || memberUserIds.includes(userId),
+      ),
+    "role members must be members of a role group",
   );
 export type CreateGroupInput = z.input<typeof createGroupInput>;
 
