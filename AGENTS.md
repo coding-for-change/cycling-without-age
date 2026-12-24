@@ -91,6 +91,18 @@ Observability:
 - Counters and histograms come from `@/lib/observability/metrics` (`web.*`, `worker.*`). `pino` and `prom-client` may only be imported inside `src/lib/observability/**`.
 - Capture only at boundaries: Actions (`actionFailure`), route handlers (`onRequestError`), the Worker and Use Cases. Facades and Services throw and never report. The `chat-notifications/*` use-cases never log, tag or capture message content.
 
+## Worktrees (parallel tickets)
+
+`.agentastic/setup.sh` prepares every new worktree, on the Mac and on a remote machine: its own
+MySQL database, Redis index and ports, written to the worktree's `.env.local`. The Docker services
+are shared and run once per machine.
+
+- Start the app with `npx dotenv -e .env.local -- npm run dev` (worker: `npm run dev:worker`). A
+  plain `npm run dev` ignores the worktree's `PORT`. The URL is `BETTER_AUTH_URL` in `.env.local`.
+- Never run `docker compose down` or `docker compose up` from a worktree; other tickets use the
+  same services.
+- Only one open ticket at a time changes `prisma/schema.prisma`.
+
 ## 7. NATIVE (CAPACITOR) RULES
 The iOS/Android apps are thin Capacitor shells whose WebView loads https://cwa.codingforchange.com.
 
