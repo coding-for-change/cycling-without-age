@@ -12,7 +12,7 @@ export type HandOverTarget =
 async function requireMemberOf(userId: string, chapterId: string) {
   const roles = await membership.getMemberRoles(userId, chapterId);
   if (!roles.length) throw new DomainError("notChapterMember");
-  return userId;
+  return { userId, chapterAdmin: roles.includes("admin") };
 }
 
 /**
@@ -37,11 +37,19 @@ export async function handOverRider({
 
   let toUserId: string;
   let invited = false;
+  let chapterAdmin = false;
   if (target.kind === "member") {
-    toUserId = await requireMemberOf(target.userId, rider.chapterId);
+    ({ userId: toUserId, chapterAdmin } = await requireMemberOf(
+      target.userId,
+      rider.chapterId,
+    ));
   } else {
     const existing = await accounts.findUserIdByContact(target.contact);
-    if (existing) toUserId = await requireMemberOf(existing, rider.chapterId);
+    if (existing)
+      ({ userId: toUserId, chapterAdmin } = await requireMemberOf(
+        existing,
+        rider.chapterId,
+      ));
     else {
       const { userId } = await accounts.provisionUserStrict({
         name: target.name,
@@ -59,7 +67,7 @@ export async function handOverRider({
     passengerId,
     toUserId,
     actorUserId,
-    { invited },
+    { invited, chapterAdmin },
   );
   await rideRequests.handOverOpenRequests(
     passengerId,

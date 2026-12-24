@@ -486,7 +486,8 @@
         "alreadyDecided": "Someone already decided this one.",
         "generic": "That didn't work. Try again.",
         "lastAdmin": "A chapter can't lose its last admin. Add another one first.",
-        "self": "You can't change your own role. Ask another admin."
+        "self": "You can't change your own role. Ask another admin.",
+        "managesRiders": "They still look after riders in this chapter. Hand each one over to someone else from the rider's page first."
       },
       "history": "History",
       "invite": {
@@ -699,13 +700,27 @@
         "pickupMissing": "Pick the address from the list, or choose care home.",
         "another": "Add another right after",
         "anotherHint": "Keeps the form open for the next resident.",
-        "body": "For someone who signs up at the door rather than on a phone. They can take the account over later with the same email or number.",
-        "contact": "Email or phone number",
+        "body": "For someone who signs up at the door rather than on a phone. With their email or number they can take the account over later; without one, you look after them for the chapter.",
+        "contact": "Email or phone number (optional)",
+        "contactHint": "Without one, you look after them for the chapter and they can't sign in themselves.",
+        "choose": "Choose …",
         "errors": {
           "exists": "That email or number already has an account.",
           "tooMany": "Someone can look after up to 10 people.",
           "generic": "That didn't work. Try again.",
-          "invalid": "Check the details — something isn't quite right."
+          "invalid": "Some details are missing or don't look right. Check the marked fields."
+        },
+        "fieldErrors": {
+          "firstName": "Enter a first name.",
+          "lastName": "Enter a last name.",
+          "birthDate": "Enter the birthday.",
+          "birthDateRange": "Enter a birthday between 1900 and today.",
+          "gender": "Choose a gender.",
+          "contact": "Enter a valid email address or phone number.",
+          "helperName": "Enter the helper's name.",
+          "helperRelationship": "Choose how they're related.",
+          "helperContact": "Enter a valid email address or phone number for the helper.",
+          "tooLong": "That's too long. Keep it shorter."
         },
         "helper": "Someone helps this person",
         "helperContact": "Their email or phone number",
