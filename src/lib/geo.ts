@@ -44,6 +44,14 @@ export function circleRing(
   return ring;
 }
 
+export const hasMapTarget = (place: {
+  address: string | null;
+  latitude: number | null;
+  longitude: number | null;
+}) =>
+  (place.latitude != null && place.longitude != null) ||
+  Boolean(place.address?.trim());
+
 export function googleMapsUrl(place: {
   address: string | null;
   latitude: number | null;

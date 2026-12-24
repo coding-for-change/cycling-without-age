@@ -1,4 +1,10 @@
-import { appleMapsUrl, circleRing, distanceMeters, googleMapsUrl } from "./geo";
+import {
+  appleMapsUrl,
+  circleRing,
+  distanceMeters,
+  googleMapsUrl,
+  hasMapTarget,
+} from "./geo";
 
 describe("circleRing", () => {
   const aarhus = { lat: 56.17, lng: 10.2 };
@@ -10,6 +16,24 @@ describe("circleRing", () => {
     for (const [lng, lat] of ring) {
       expect(distanceMeters(aarhus, { lat, lng })).toBeCloseTo(10_000, -2);
     }
+  });
+});
+
+describe("hasMapTarget", () => {
+  it("needs coordinates or an address", () => {
+    expect(
+      hasMapTarget({ address: null, latitude: 48.1, longitude: 11.5 }),
+    ).toBe(true);
+    expect(
+      hasMapTarget({
+        address: "Sonnenstraße 12",
+        latitude: null,
+        longitude: null,
+      }),
+    ).toBe(true);
+    expect(
+      hasMapTarget({ address: "  ", latitude: null, longitude: null }),
+    ).toBe(false);
   });
 });
 
