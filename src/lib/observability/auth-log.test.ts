@@ -10,6 +10,11 @@ jest.mock("./logger", () => ({
   },
 }));
 
+const cancelledPrerender = () =>
+  Object.assign(new Error("During prerendering, `io()` rejects"), {
+    digest: "HANGING_PROMISE_REJECTION",
+  });
+
 describe("authLog", () => {
   beforeEach(() => jest.clearAllMocks());
 
@@ -45,5 +50,17 @@ describe("authLog", () => {
       { source: "better-auth" },
       "better-auth",
     );
+  });
+
+  it.each([
+    ["directly", cancelledPrerender()],
+    [
+      "as the cause of another error",
+      new Error("Failed to get session", { cause: cancelledPrerender() }),
+    ],
+  ])("skips a prerender Next cancelled, passed %s", (_, error) => {
+    authLog("error", "INTERNAL_SERVER_ERROR", error);
+
+    expect(logger.error).not.toHaveBeenCalled();
   });
 });
