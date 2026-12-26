@@ -3307,6 +3307,7 @@
     "rides": {
       "detail": {
         "about": "Om turen",
+        "bookedBy": "Booket af {name}",
         "call": "Ring til {name}",
         "cantMake": {
           "body": "Meld fra, mens der stadig er tid, så din afdeling kan finde en anden.",
@@ -3321,6 +3322,8 @@
         "completed": "Turen er kørt. Tak fordi du kørte den.",
         "crew": "Kører med dig",
         "day": "Din tur",
+        "meetAt": "Passagererne møder dig ved {place}",
+        "message": "Skriv til {name}",
         "noPlace": "Intet sted endnu.",
         "noRiders": "Ingen er booket endnu.",
         "note": "Besked til piloterne",
@@ -3332,7 +3335,6 @@
         "riders": "Passagerer",
         "solo": "Det er bare dig denne gang.",
         "trishaws": "Rickshawer",
-        "via": "via {name}",
         "withdraw": {
           "body": "Din afdeling får besked og kan finde en anden.",
           "bodyBoth": "Du melder fra til begge veje af turen, så vidt der stadig er tid. Din afdeling får besked og kan finde en anden.",

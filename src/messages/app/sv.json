@@ -3307,6 +3307,7 @@
     "rides": {
       "detail": {
         "about": "Om den här turen",
+        "bookedBy": "Bokad av {name}",
         "call": "Ring {name}",
         "cantMake": {
           "body": "Hoppa av medan det fortfarande finns tid, så att din avdelning kan hitta någon annan.",
@@ -3321,6 +3322,8 @@
         "completed": "Den här turen har genomförts. Tack för att du körde den.",
         "crew": "Med dig på turen",
         "day": "Din tur",
+        "meetAt": "Passagerarna möter dig vid {place}",
+        "message": "Skriv till {name}",
         "noPlace": "Ingen plats bestämd än.",
         "noRiders": "Ingen är bokad än.",
         "note": "Meddelande till piloterna",
@@ -3332,7 +3335,6 @@
         "riders": "Passagerare",
         "solo": "Bara du den här gången.",
         "trishaws": "Rickshaws",
-        "via": "via {name}",
         "withdraw": {
           "body": "Din avdelning får besked och kan leta efter någon annan.",
           "bodyBoth": "Du hoppar av båda sträckorna på tur- och returresan, så långt det fortfarande finns tid. Din avdelning får besked och kan leta efter någon annan.",

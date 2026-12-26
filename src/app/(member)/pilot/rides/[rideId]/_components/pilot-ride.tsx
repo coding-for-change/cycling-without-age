@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { headers } from "next/headers";
 import {
@@ -14,12 +15,16 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
+import { MessagePersonButton } from "@/features/chat/components/message-person-button";
 import { membership } from "@/features/membership";
-import { pickupLabel, pickupOf } from "@/features/passengers";
 import { rides, type PilotRideDetailRow } from "@/features/rides";
 import { CheckInList } from "@/features/rides/components/check-in-list";
 import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet";
-import { rideHeadline } from "@/features/rides/components/ride-presentation";
+import {
+  rideHeadline,
+  riderContact,
+  riderPickup,
+} from "@/features/rides/components/ride-presentation";
 import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
 import {
@@ -153,6 +158,39 @@ export async function PilotRide({
   };
   const chapterEmail = settings.replyToEmail?.trim() || null;
   const faceOf = new Map(riders.map((face) => [face.id, face]));
+  const meetingPlace = event
+    ? ride.locationName?.trim() || ride.locationAddress?.trim() || null
+    : null;
+  const rows = ride.roster.map((entry) => {
+    const { passenger } = entry;
+    const contact = passenger ? riderContact(passenger) : null;
+    const name = passenger ? fullName(passenger) : (entry.guestName ?? "");
+    const place = passenger
+      ? riderPickup(ride.model, passenger, dict.calendar.pickupCareHome)
+      : null;
+    const messageTo = contact?.bookedBy ?? name;
+    return {
+      entry,
+      name,
+      contact,
+      pickup: place
+        ? formatMessage(dict.calendar.pickupLabel, { place }, words)
+        : null,
+      avatar: avatarOf(faceOf.get(entry.id), entry.id),
+      message:
+        contact && !contact.phone && contact.chatUserId !== userId ? (
+          <MessagePersonButton
+            userId={contact.chatUserId}
+            home="/pilot"
+            label={formatMessage(strings.message, { name: messageTo }, words)}
+            errors={{
+              generic: dict.chat.errors.generic,
+              rateLimited: dict.chat.errors.rateLimited,
+            }}
+          />
+        ) : null,
+    };
+  });
 
   const ridersSection =
     doorOpen || completed ? (
@@ -162,31 +200,22 @@ export async function PilotRide({
       >
         <CheckInList
           rideId={ride.id}
-          entries={ride.roster.map((entry) => ({
-            id: entry.id,
-            name: entry.passenger
-              ? fullName(entry.passenger)
-              : (entry.guestName ?? ""),
-            walkUp: !entry.passenger,
-            attendance: entry.attendance,
-            pickup: entry.passenger
-              ? pickupLine(entry.passenger, dict, words)
-              : null,
-            phone: entry.passenger
-              ? (entry.passenger.user?.phoneNumber ??
-                entry.passenger.managedBy.phoneNumber)
-              : null,
-            via:
-              entry.passenger && !entry.passenger.user?.phoneNumber
-                ? entry.passenger.managedBy.name
-                : null,
-            avatar: avatarOf(faceOf.get(entry.id), entry.id),
+          entries={rows.map((row) => ({
+            id: row.entry.id,
+            name: row.name,
+            walkUp: !row.entry.passenger,
+            attendance: row.entry.attendance,
+            pickup: row.pickup,
+            phone: row.contact?.phone ?? null,
+            bookedBy: row.contact?.bookedBy ?? null,
+            message: row.message,
+            avatar: row.avatar,
           }))}
           open={doorOpen}
           language={language}
           labels={checkInStrings(dict, {
             call: strings.call,
-            via: strings.via,
+            bookedBy: strings.bookedBy,
           })}
         />
         {doorOpen ? (
@@ -199,45 +228,43 @@ export async function PilotRide({
         ) : null}
       </DetailSection>
     ) : (
-      <DetailSection title={strings.riders}>
-        {ride.roster.length > 0 ? (
+      <DetailSection
+        title={strings.riders}
+        hint={
+          meetingPlace && ride.roster.length > 0 && ahead
+            ? formatMessage(strings.meetAt, { place: meetingPlace }, words)
+            : null
+        }
+      >
+        {rows.length > 0 ? (
           <ul className="divide-y divide-line rounded-2xl border border-line">
-            {ride.roster.map(({ id, passenger, guestName }) => {
-              const avatar = avatarOf(faceOf.get(id), id);
-              return (
-                <li
-                  key={id}
-                  className="flex min-h-14 items-center gap-3 px-4 py-3"
-                >
-                  <PersonAvatar
-                    svg={avatar.svg}
-                    photoUrl={avatar.photoUrl}
-                    size="lg"
+            {rows.map(({ entry, name, contact, pickup, avatar, message }) => (
+              <li
+                key={entry.id}
+                className="flex min-h-14 items-center gap-3 px-4 py-3"
+              >
+                <PersonAvatar
+                  svg={avatar.svg}
+                  photoUrl={avatar.photoUrl}
+                  size="lg"
+                />
+                {contact ? (
+                  <RiderContact
+                    name={name}
+                    pickup={pickup}
+                    phone={contact.phone}
+                    bookedBy={contact.bookedBy}
+                    message={message}
+                    strings={strings}
+                    words={words}
                   />
-                  {passenger ? (
-                    <RiderContact
-                      name={fullName(passenger)}
-                      pickup={pickupLine(passenger, dict, words)}
-                      phone={
-                        passenger.user?.phoneNumber ??
-                        passenger.managedBy.phoneNumber
-                      }
-                      via={
-                        passenger.user?.phoneNumber
-                          ? null
-                          : passenger.managedBy.name
-                      }
-                      strings={strings}
-                      words={words}
-                    />
-                  ) : (
-                    <span className="min-w-0 flex-1 truncate font-medium">
-                      {guestName}
-                    </span>
-                  )}
-                </li>
-              );
-            })}
+                ) : (
+                  <span className="min-w-0 flex-1 truncate font-medium">
+                    {name}
+                  </span>
+                )}
+              </li>
+            ))}
           </ul>
         ) : (
           <Muted>{strings.noRiders}</Muted>
@@ -747,14 +774,16 @@ function RiderContact({
   name,
   pickup,
   phone,
-  via,
+  bookedBy,
+  message,
   strings,
   words,
 }: {
   name: string;
   pickup: string | null;
   phone: string | null;
-  via: string | null;
+  bookedBy: string | null;
+  message: ReactNode;
   strings: Strings;
   words: Locale;
 }) {
@@ -765,9 +794,9 @@ function RiderContact({
         {pickup ? (
           <span className="truncate text-2sm text-ink-soft">{pickup}</span>
         ) : null}
-        {phone && via ? (
+        {bookedBy ? (
           <span className="truncate text-2sm text-ink-soft">
-            {formatMessage(strings.via, { name: via }, words)}
+            {formatMessage(strings.bookedBy, { name: bookedBy }, words)}
           </span>
         ) : null}
       </span>
@@ -783,20 +812,11 @@ function RiderContact({
           />
           {phone}
         </a>
-      ) : null}
+      ) : (
+        message
+      )}
     </>
   );
-}
-
-function pickupLine(
-  passenger: Parameters<typeof pickupOf>[0],
-  dict: Dictionary,
-  words: Locale,
-) {
-  const place = pickupLabel(pickupOf(passenger), dict.calendar.pickupCareHome);
-  return place
-    ? formatMessage(dict.calendar.pickupLabel, { place }, words)
-    : null;
 }
 
 function Muted({ children }: { children: string }) {
