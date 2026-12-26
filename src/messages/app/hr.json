@@ -1136,7 +1136,7 @@
         "body": "Što piloti vide kad završe vožnju: kamo vratiti rikšu, što provjeriti, koga nazvati.",
         "hint": "Markdown radi: **podebljano**, popisi, poveznice.",
         "label": "Upute nakon vožnje",
-        "placeholder": "Uključi punjač, obriši sjedalo i vrati ključ u sef.",
+        "placeholder": "Na primjer: uključi punjač, obriši sjedalo i vrati ključ u sef.",
         "title": "Nakon vožnje"
       },
       "reminders": {
@@ -2263,7 +2263,7 @@
     "finish": {
       "accessCode": "Pristupni kod",
       "accessNotes": "Kako ući",
-      "beforeYouLeave": "Prije nego što odeš",
+      "beforeYouLeave": "Nakon vožnje",
       "done": "Gotovo",
       "entrance": "Ulaz",
       "entrancePhoto": "Ulaz – {location}",
