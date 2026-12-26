@@ -1,21 +1,19 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
-import { isHttpUrl } from "@/features/chapters/schemas";
+import { fileUrl } from "@/lib/storage/file-url";
 import { cn, getInitials } from "@/lib/utils";
 
 export function ChapterLogo({
-  logo,
+  fileId,
   name,
   className,
 }: {
-  logo: string | null;
+  fileId: string | null;
   name: string;
   className?: string;
 }) {
   const [broken, setBroken] = useState<string | null>(null);
-  const usable = logo && logo !== broken && isHttpUrl(logo);
 
   return (
     <span
@@ -24,15 +22,14 @@ export function ChapterLogo({
         className,
       )}
     >
-      {usable ? (
-        <Image
-          src={logo}
+      {fileId && fileId !== broken ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={fileUrl(fileId)}
           alt=""
-          fill
-          unoptimized
-          sizes="96px"
-          className="object-contain p-1"
-          onError={() => setBroken(logo)}
+          decoding="async"
+          className="absolute inset-0 size-full object-cover"
+          onError={() => setBroken(fileId)}
         />
       ) : (
         <span aria-hidden>{getInitials(name || "?")}</span>

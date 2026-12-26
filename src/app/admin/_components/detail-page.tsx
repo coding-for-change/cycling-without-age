@@ -281,6 +281,9 @@ export function DetailEmpty({
   );
 }
 
+export const SUBHEADING =
+  "text-xs font-semibold tracking-wide text-ink-soft uppercase";
+
 export const DETAIL_LIST =
   "grid divide-y divide-line overflow-hidden rounded-lg border border-line";
 

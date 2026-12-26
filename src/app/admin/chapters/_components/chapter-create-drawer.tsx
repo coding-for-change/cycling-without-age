@@ -30,6 +30,7 @@ import { JoinLinkActions } from "../../_components/join-link-actions";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -51,7 +52,6 @@ import {
   CHAPTER_DESCRIPTION_MAX,
   CHAPTER_RADIUS_KM,
   chapterInput,
-  isHttpUrl,
   slugify,
   type ChapterInput,
 } from "@/features/chapters/schemas";
@@ -73,7 +73,6 @@ import {
   reverseChapterPlace,
   suggestChapterPlaces,
 } from "../actions";
-import { ChapterLogo } from "./chapter-logo";
 import type { ChapterPin } from "./chapters-map-view";
 import type { ChapterRow } from "./chapters-table";
 
@@ -92,7 +91,6 @@ const EMPTY: DefaultValues<ChapterInput> = {
   address: "",
   careHomeName: "",
   description: "",
-  logo: undefined,
   latitude: undefined,
   longitude: undefined,
   serviceRadiusKm: CHAPTER_RADIUS_KM.default,
@@ -109,7 +107,7 @@ export type ChapterCreateStrings = {
     city: string;
     careHomeName: string;
     description: string;
-    logo: string;
+    descriptionHint: string;
   };
   create: {
     intro: string;
@@ -136,7 +134,6 @@ export type ChapterCreateStrings = {
     addCountry: string;
     countryAdded: string;
     needCountryAdmin: string;
-    logoPreview: string;
     optional: string;
     counter: string;
     submit: string;
@@ -359,7 +356,6 @@ export function ChapterCreateDrawer({
         address: input.address || undefined,
         careHomeName: input.careHomeName || undefined,
         description: input.description || undefined,
-        logo: input.logo || undefined,
       });
       if (!result.ok) {
         notify(result, { done: "", errors: strings.errors });
@@ -378,7 +374,6 @@ export function ChapterCreateDrawer({
         address: input.address || null,
         careHomeName: input.careHomeName || null,
         description: input.description || null,
-        logo: input.logo || null,
         latitude: input.latitude,
         longitude: input.longitude,
         serviceRadiusKm: input.serviceRadiusKm ?? CHAPTER_RADIUS_KM.default,
@@ -748,6 +743,9 @@ export function ChapterCreateDrawer({
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>{strings.fields.description}</FormLabel>
+                      <FormDescription>
+                        {strings.fields.descriptionHint}
+                      </FormDescription>
                       <FormControl>
                         <Textarea
                           {...field}
@@ -767,44 +765,6 @@ export function ChapterCreateDrawer({
                           language,
                         )}
                       </p>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="logo"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{strings.fields.logo}</FormLabel>
-                      <div className="flex items-start gap-3">
-                        <FormControl>
-                          <Input
-                            {...field}
-                            type="url"
-                            inputMode="url"
-                            value={field.value ?? ""}
-                            onChange={(event) =>
-                              field.onChange(event.target.value || undefined)
-                            }
-                            autoComplete="off"
-                            className="h-11 border-line text-base"
-                          />
-                        </FormControl>
-                        {isHttpUrl(field.value) ? (
-                          <span className="grid shrink-0 justify-items-center gap-1">
-                            <ChapterLogo
-                              logo={field.value ?? null}
-                              name={values.name ?? ""}
-                              className="size-14"
-                            />
-                            <span className="text-xs text-ink-faint">
-                              {strings.create.logoPreview}
-                            </span>
-                          </span>
-                        ) : null}
-                      </div>
                       <FormMessage />
                     </FormItem>
                   )}

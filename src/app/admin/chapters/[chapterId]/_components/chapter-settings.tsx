@@ -4,7 +4,7 @@ import { markdownToolLabels } from "@/components/markdown-editor";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/locales";
-import { DetailSection } from "../../../_components/detail-page";
+import { DetailSection, SUBHEADING } from "../../../_components/detail-page";
 import { BookingSettings } from "./booking-settings";
 import { NotificationSettings } from "./notification-settings";
 import { PostRideInstructions } from "./post-ride-instructions";
@@ -23,7 +23,7 @@ function SettingsGroup({
 }) {
   return (
     <div className="grid gap-1">
-      <h3 className="text-2sm font-medium">{title}</h3>
+      <h3 className={SUBHEADING}>{title}</h3>
       <p className="max-w-prose text-2sm text-ink-soft">{body}</p>
       {children}
     </div>
@@ -49,6 +49,7 @@ export async function ChapterSettings({
       <DetailSection
         title={sections.booking}
         description={strings.booking.body}
+        className="gap-8"
       >
         <BookingSettings
           chapterId={chapterId}
@@ -75,7 +76,10 @@ export async function ChapterSettings({
         />
       </DetailSection>
 
-      <DetailSection title={sections.notifications}>
+      <DetailSection
+        title={sections.notifications}
+        className="gap-8"
+      >
         <SettingsGroup
           title={strings.reminders.title}
           body={strings.reminders.body}

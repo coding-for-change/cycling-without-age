@@ -19,7 +19,7 @@ const ChapterMap = dynamic(() => import("./chapter-map"), {
   loading: () => <Skeleton className="size-full rounded-none" />,
 });
 
-export type ChapterPin = MapPin & { logo: string | null };
+export type ChapterPin = MapPin & { bannerFileId: string | null };
 
 export type ChaptersMapStrings = {
   empty: string;
@@ -80,7 +80,7 @@ export function ChaptersMapView({
 
           <div className="flex items-start gap-3 pr-8">
             <ChapterLogo
-              logo={selected.logo}
+              fileId={selected.bannerFileId}
               name={selected.name}
               className="size-11"
             />

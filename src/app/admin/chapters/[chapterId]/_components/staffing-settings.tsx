@@ -43,7 +43,7 @@ export function StaffingSettings({
       : formatMessage(labels.lead.hours, { count: hours }, language);
 
   return (
-    <ul className="grid divide-y divide-line">
+    <ul className="grid">
       <ToggleRow
         value={settings.pilotsMaySelfAssign}
         label={labels.selfAssign.label}

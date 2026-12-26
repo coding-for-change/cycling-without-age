@@ -178,7 +178,7 @@ export async function ChapterBody({
         careHomeName={chapter.careHomeName}
         address={chapter.address}
         description={chapter.description}
-        logo={chapter.logo}
+        bannerFileId={chapter.bannerFileId}
         countryName={country?.name ?? ""}
         coords={{ lat: chapter.latitude, lng: chapter.longitude }}
         radiusKm={chapter.serviceRadiusKm}
@@ -198,7 +198,9 @@ export async function ChapterBody({
             name: strings.fields.name,
             careHomeName: strings.fields.careHomeName,
             description: strings.fields.description,
-            logo: strings.fields.logo,
+            descriptionHint: strings.fields.descriptionHint,
+            banner: strings.fields.banner,
+            bannerHint: strings.fields.bannerHint,
           },
           placeholders: detail.placeholders,
           properties: detail.properties,
@@ -207,6 +209,7 @@ export async function ChapterBody({
           createdLabel: detail.createdLabel,
           location: detail.location,
           about: detail.about,
+          gallery: { ...dict.common.gallery, errors: strings.errors },
           address: strings.create.address,
           map: { label: strings.mapLabel, unavailable: strings.mapUnavailable },
           radius: detail.radius,

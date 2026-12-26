@@ -27,6 +27,13 @@ import {
 } from "@/lib/mapbox";
 import { withinRateLimit } from "@/lib/rate-limit";
 import {
+  commitUpload,
+  requestUpload,
+  uploadCommit,
+  uploadRequest,
+  withinUploadLimit,
+} from "@/lib/storage";
+import {
   createChapter,
   deleteChapter,
   updateChapter,
@@ -172,4 +179,54 @@ export async function reverseChapterPlace(
     return null;
   const { lat, lng, language } = parsed.data;
   return reversePlace({ lat, lng }, { language });
+}
+
+type UploadFailure = { ok: false; error: "generic" | "rateLimited" };
+
+export async function requestChapterBannerUploadAction(
+  id: string,
+  input: z.input<typeof uploadRequest>,
+): Promise<{ ok: true; key: string; url: string } | UploadFailure> {
+  const parsedId = chapterId.safeParse(id);
+  const parsed = uploadRequest.safeParse(input);
+  if (!parsedId.success || !parsed.success)
+    return { ok: false, error: "generic" };
+  const session = await requireCountryAdminOfChapter(parsedId.data);
+  if (!withinUploadLimit(session.user.id))
+    return { ok: false, error: "rateLimited" };
+
+  try {
+    const staged = await requestUpload(
+      session.user.id,
+      "chapterBanner",
+      parsed.data,
+    );
+    return { ok: true, ...staged };
+  } catch (error) {
+    actionFailure(error, {});
+    return { ok: false, error: "generic" };
+  }
+}
+
+export async function commitChapterBannerUploadAction(
+  id: string,
+  input: z.input<typeof uploadCommit>,
+): Promise<{ ok: true; fileId: string } | UploadFailure> {
+  const parsedId = chapterId.safeParse(id);
+  const parsed = uploadCommit.safeParse(input);
+  if (!parsedId.success || !parsed.success)
+    return { ok: false, error: "generic" };
+  const session = await requireCountryAdminOfChapter(parsedId.data);
+
+  try {
+    const file = await commitUpload(
+      session.user.id,
+      "chapterBanner",
+      parsed.data.key,
+    );
+    return { ok: true, fileId: file.id };
+  } catch (error) {
+    actionFailure(error, {});
+    return { ok: false, error: "generic" };
+  }
 }

@@ -47,7 +47,7 @@ export function ReminderSettings({
   }));
 
   return (
-    <ul className="grid divide-y divide-line">
+    <ul className="grid">
       <SelectRow
         value={String(settings.riderReminderLeadMinutes)}
         label={labels.rider.label}

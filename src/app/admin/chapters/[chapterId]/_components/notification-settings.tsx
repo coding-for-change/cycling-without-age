@@ -38,7 +38,7 @@ export function NotificationSettings({
     updateChapterSettingsAction(chapterId, input);
 
   return (
-    <ul className="grid divide-y divide-line">
+    <ul className="grid">
       <ToggleRow
         value={settings.notifyOnMemberJoined}
         label={labels.memberJoined.label}

@@ -192,7 +192,6 @@
         },
         "dragHint": "Dra i nålen för att finjustera. Adressen följer med.",
         "intro": "Ett namn och en adress är allt som behövs. Resten kan komma senare.",
-        "logoPreview": "Så här kommer det att se ut",
         "needCountryAdmin": "Be en superadmin att lägga till {country} först.",
         "optional": "Valfritt",
         "overlap": "Överlappar med {name}, {distance} bort.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} finns på kartan.",
       "detail": {
-        "about": "Om avdelningen",
+        "about": "Offentlig beskrivning",
         "back": "Tillbaka till avdelningar",
         "country": "Land",
         "createdLabel": "Startad",
@@ -235,8 +234,7 @@
         "people": "Människor",
         "placeholders": {
           "careHome": "Lägg till vårdboendet",
-          "description": "Berätta vad avdelningen handlar om",
-          "logo": "Klistra in webbadressen till en logotyp"
+          "description": "Berätta vad avdelningen handlar om. Alla kan läsa det."
         },
         "properties": "Egenskaper",
         "radius": "Hur långt den cyklar",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Adress",
+        "banner": "Bild",
+        "bannerHint": "Visas högst upp på den offentliga anslutningssidan. En bred liggande bild fungerar bäst, ungefär 3:1 (till exempel 1800 × 600 px). Allt som är högre beskärs upptill och nedtill.",
         "careHomeName": "Vårdboende",
         "city": "Ort",
         "country": "Land",
-        "description": "Beskrivning",
+        "description": "Offentlig beskrivning",
+        "descriptionHint": "Visas på den offentliga anslutningssidan som alla med länken eller QR-koden kan öppna. Skriv inga dörrkoder, nyckelskåpskoder eller andra interna uppgifter här.",
         "latitude": "Latitud",
         "location": "Plats",
-        "logo": "Logotypens webbadress",
         "longitude": "Longitud",
         "name": "Avdelningens namn",
         "serviceRadiusKm": "Hur långt den cyklar (km)",
@@ -405,11 +405,11 @@
       "countryDeleted": "{actor} raderade landet {name}",
       "emailSent": "Ett mejl skickades — {template}",
       "fields": {
+        "bannerFileId": "bilden",
         "careHomeName": "vårdboendet",
         "city": "orten",
         "description": "beskrivningen",
         "location": "platsen",
-        "logo": "logotypen",
         "name": "namnet",
         "serviceRadiusKm": "räckvidden"
       },

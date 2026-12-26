@@ -192,7 +192,6 @@
         },
         "dragHint": "Povuci pribadaču za fino podešavanje. Adresa je prati.",
         "intro": "Naziv i adresa sve su što treba. Ostalo može doći kasnije.",
-        "logoPreview": "Kako će izgledati",
         "needCountryAdmin": "Zamoli superadministratora da najprije doda državu {country}.",
         "optional": "Neobavezno",
         "overlap": "Preklapa se s ogrankom {name}, udaljenim {distance}.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} je na karti.",
       "detail": {
-        "about": "O ogranku",
+        "about": "Javni opis",
         "back": "Natrag na ogranke",
         "country": "Država",
         "createdLabel": "Pokrenuto",
@@ -235,8 +234,7 @@
         "people": "Ljudi",
         "placeholders": {
           "careHome": "Dodaj dom za starije",
-          "description": "Reci ljudima čime se ogranak bavi",
-          "logo": "Zalijepi web-adresu logotipa"
+          "description": "Reci ljudima čime se ogranak bavi. Ovo može pročitati svatko."
         },
         "properties": "Svojstva",
         "radius": "Koliko daleko vozi",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Adresa",
+        "banner": "Slika",
+        "bannerHint": "Prikazuje se na vrhu javne stranice za pridruživanje. Najbolje pristaje široka vodoravna slika, otprilike 3:1 (na primjer 1800 × 600 px). Sve što je više odrezat će se gore i dolje.",
         "careHomeName": "Dom za starije",
         "city": "Grad",
         "country": "Država",
-        "description": "Opis",
+        "description": "Javni opis",
+        "descriptionHint": "Prikazuje se na javnoj stranici za pridruživanje koju može otvoriti svatko s poveznicom ili QR kodom. Ovdje nemoj pisati šifre vrata, šifre sefa za ključeve ni druge interne podatke.",
         "latitude": "Geografska širina",
         "location": "Lokacija",
-        "logo": "Web-adresa logotipa",
         "longitude": "Geografska dužina",
         "name": "Naziv ogranka",
         "serviceRadiusKm": "Koliko daleko vozi (km)",
@@ -405,11 +405,11 @@
       "countryDeleted": "{actor}: izbrisana država {name}",
       "emailSent": "Poslana je e-poruka — {template}",
       "fields": {
+        "bannerFileId": "sliku",
         "careHomeName": "dom za starije",
         "city": "mjesto",
         "description": "opis",
         "location": "lokacija",
-        "logo": "logotip",
         "name": "naziv",
         "serviceRadiusKm": "doseg vožnji"
       },

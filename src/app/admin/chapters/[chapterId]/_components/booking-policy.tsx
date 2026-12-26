@@ -66,7 +66,7 @@ export function BookingPolicy({
   );
 
   return (
-    <ul className="grid divide-y divide-line">
+    <ul className="grid">
       {row(
         "leadTimeHours",
         strings.leadTime,

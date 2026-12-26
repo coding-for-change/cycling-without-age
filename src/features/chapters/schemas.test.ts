@@ -27,16 +27,6 @@ describe("slugify", () => {
   });
 });
 
-describe("chapter logo", () => {
-  it("takes web addresses only", () => {
-    const parse = (logo: string) =>
-      chapterInput.shape.logo.safeParse(logo).success;
-    expect(parse("https://example.org/logo.png")).toBe(true);
-    expect(parse("javascript:alert(1)")).toBe(false);
-    expect(parse("data:image/png;base64,AAAA")).toBe(false);
-  });
-});
-
 describe("the reminder leads", () => {
   it("takes every lead the Reminders card offers", () => {
     for (const minutes of REMINDER_LEAD_MINUTES)

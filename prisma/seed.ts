@@ -209,12 +209,16 @@ async function seedChapters(countryIds: Map<string, string>) {
         existing.serviceRadiusKm !== radius ||
         existing.description !== chapter.description
       ) {
-        await chapters.updateChapter(existing.id, {
-          latitude: chapter.latitude,
-          longitude: chapter.longitude,
-          serviceRadiusKm: radius,
-          description: chapter.description,
-        });
+        await chapters.updateChapter(
+          existing.id,
+          {
+            latitude: chapter.latitude,
+            longitude: chapter.longitude,
+            serviceRadiusKm: radius,
+            description: chapter.description,
+          },
+          "seed",
+        );
       }
       continue;
     }

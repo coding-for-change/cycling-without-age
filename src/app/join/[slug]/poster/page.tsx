@@ -4,7 +4,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { chapters } from "@/features/chapters";
 import { joinUrl } from "@/lib/app-url";
-import { getDictionary } from "@/lib/i18n";
+import { localeOfCountry } from "@/lib/i18n/locales";
+import { loadMessages } from "@/lib/i18n/messages";
 import { QrCode } from "@/components/qr-code";
 import { Skeleton } from "@/components/ui/skeleton";
 import { AutoPrint } from "./_components/auto-print";
@@ -44,7 +45,6 @@ function PosterSkeleton() {
         <Skeleton className="h-[17mm] w-[48mm]" />
         <Skeleton className="mt-[8mm] h-[15mm] w-[130mm]" />
         <Skeleton className="mt-[4mm] h-[7mm] w-[80mm]" />
-        <Skeleton className="mt-[5mm] h-[18mm] w-[135mm]" />
       </div>
       <Skeleton className="mt-[10mm] flex-1 rounded-none" />
     </>
@@ -52,20 +52,21 @@ function PosterSkeleton() {
 }
 
 async function Poster({ params, searchParams }: Props) {
-  const [{ slug }, query, dict] = await Promise.all([
-    params,
-    searchParams,
-    getDictionary(),
-  ]);
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const chapter = await chapters.getChapterBySlug(slug);
 
   if (!chapter) notFound();
 
+  const country = await chapters.getCountry(chapter.countryId);
+  const locale = localeOfCountry(country?.code ?? "");
+  const strings = (await loadMessages(locale)).join.poster;
   const url = joinUrl(chapter.slug);
-  const strings = dict.join.poster;
 
   return (
-    <>
+    <div
+      lang={locale}
+      className="contents"
+    >
       {query.print === "1" ? <AutoPrint /> : null}
 
       <header className="px-[16mm] pt-[12mm]">
@@ -83,11 +84,6 @@ async function Poster({ params, searchParams }: Props) {
         <p className="mt-[4mm] text-[15pt] text-ink-soft">
           {chapter.careHomeName ?? chapter.city}
         </p>
-        {chapter.description ? (
-          <p className="mt-[5mm] line-clamp-3 max-w-[135mm] text-[11.5pt] leading-relaxed text-ink-soft text-pretty">
-            {chapter.description}
-          </p>
-        ) : null}
       </header>
 
       <section className="mt-[10mm] flex flex-1 flex-col items-center justify-center gap-[6mm] bg-mint px-[16mm] py-[8mm] [clip-path:polygon(0_0,100%_6%,100%_100%,0_100%)]">
@@ -114,6 +110,6 @@ async function Poster({ params, searchParams }: Props) {
         <span>{strings.madeWith}</span>
         <span>codingforchange.org</span>
       </footer>
-    </>
+    </div>
   );
 }

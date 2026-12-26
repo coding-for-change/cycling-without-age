@@ -10,7 +10,7 @@ const AARHUS = {
   address: "Randersvej 1",
   careHomeName: null,
   description: "",
-  logo: null,
+  bannerFileId: null,
   latitude: 56.17,
   longitude: 10.2,
   serviceRadiusKm: 10,
@@ -91,5 +91,14 @@ describe("withDerivedTimeZone", () => {
       .map((change) => change.field);
     expect(fields).toContain("timeZone");
     expect(fields).toContain("location");
+  });
+
+  it("names a new or removed picture without printing its file id", () => {
+    expect(
+      chapters.diffChapter(AARHUS as never, { bannerFileId: "file1" }),
+    ).toEqual([{ field: "bannerFileId" }]);
+    expect(
+      chapters.diffChapter(AARHUS as never, { bannerFileId: null }),
+    ).toEqual([]);
   });
 });

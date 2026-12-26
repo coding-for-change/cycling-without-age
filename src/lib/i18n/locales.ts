@@ -21,3 +21,15 @@ export const LOCALE_LABELS: Record<Locale, { name: string }> = {
   nl: { name: "Nederlands" },
   hr: { name: "Hrvatski" },
 };
+
+const COUNTRY_LOCALE: Record<string, Locale> = {
+  DK: "da",
+  DE: "de",
+  AT: "de",
+  SE: "sv",
+  NL: "nl",
+  HR: "hr",
+};
+
+export const localeOfCountry = (code: string): Locale =>
+  COUNTRY_LOCALE[code.toUpperCase()] ?? defaultLocale;
