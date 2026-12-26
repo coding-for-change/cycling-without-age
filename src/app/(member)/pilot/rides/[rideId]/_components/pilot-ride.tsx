@@ -58,6 +58,7 @@ import { PersonalHeader } from "../../../../_components/ride-detail/personal-hea
 import { PlaceCard } from "../../../../_components/ride-detail/place-card";
 import { TimelineStop } from "../../../../_components/ride-detail/timeline-stop";
 import { pilotChapterIds } from "../../_components/open-rides";
+import { RidingNeeds } from "@/components/riders/riding-needs";
 import { OpenRide } from "./open-ride";
 import { PickupCard } from "./pickup-card";
 import { WithdrawButton } from "./withdraw-button";
@@ -180,6 +181,8 @@ export async function PilotRide({
               entry.passenger && !entry.passenger.user?.phoneNumber
                 ? entry.passenger.managedBy.name
                 : null,
+            wheelchair: entry.passenger?.needsWheelchairBike ?? false,
+            note: entry.passenger?.note ?? null,
             avatar: avatarOf(faceOf.get(entry.id), entry.id),
           }))}
           open={doorOpen}
@@ -187,6 +190,8 @@ export async function PilotRide({
           labels={checkInStrings(dict, {
             call: strings.call,
             via: strings.via,
+            wheelchair: dict.riders.needs.wheelchair,
+            note: dict.riders.needs.note,
           })}
         />
         {doorOpen ? (
@@ -207,34 +212,42 @@ export async function PilotRide({
               return (
                 <li
                   key={id}
-                  className="flex min-h-14 items-center gap-3 px-4 py-3"
+                  className="flex flex-col gap-3 px-4 py-3"
                 >
-                  <PersonAvatar
-                    svg={avatar.svg}
-                    photoUrl={avatar.photoUrl}
-                    size="lg"
-                  />
-                  {passenger ? (
-                    <RiderContact
-                      name={fullName(passenger)}
-                      pickup={pickupLine(passenger, dict, words)}
-                      phone={
-                        passenger.user?.phoneNumber ??
-                        passenger.managedBy.phoneNumber
-                      }
-                      via={
-                        passenger.user?.phoneNumber
-                          ? null
-                          : passenger.managedBy.name
-                      }
-                      strings={strings}
-                      words={words}
+                  <div className="flex min-h-8 items-center gap-3">
+                    <PersonAvatar
+                      svg={avatar.svg}
+                      photoUrl={avatar.photoUrl}
+                      size="lg"
                     />
-                  ) : (
-                    <span className="min-w-0 flex-1 truncate font-medium">
-                      {guestName}
-                    </span>
-                  )}
+                    {passenger ? (
+                      <RiderContact
+                        name={fullName(passenger)}
+                        pickup={pickupLine(passenger, dict, words)}
+                        phone={
+                          passenger.user?.phoneNumber ??
+                          passenger.managedBy.phoneNumber
+                        }
+                        via={
+                          passenger.user?.phoneNumber
+                            ? null
+                            : passenger.managedBy.name
+                        }
+                        strings={strings}
+                        words={words}
+                      />
+                    ) : (
+                      <span className="min-w-0 flex-1 truncate font-medium">
+                        {guestName}
+                      </span>
+                    )}
+                  </div>
+                  {passenger ? (
+                    <RidingNeeds
+                      needs={passenger}
+                      labels={dict.riders.needs}
+                    />
+                  ) : null}
                 </li>
               );
             })}

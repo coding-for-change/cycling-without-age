@@ -145,7 +145,7 @@ export function ProfileEditor({
             </ProfileSection>
           ) : null}
 
-          <p className="border-t border-line pt-5 text-center text-xs text-ink-soft">
+          <p className="text-center text-xs text-ink-soft">
             {strings.visibility}
           </p>
         </div>

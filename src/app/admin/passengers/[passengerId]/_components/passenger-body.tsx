@@ -5,6 +5,7 @@ import { HeartHandshake } from "lucide-react";
 import { chapters as chapterFeature } from "@/features/chapters";
 import { membership } from "@/features/membership";
 import { PersonAvatar } from "@/components/person-avatar";
+import { RidingNeeds, hasRidingNeeds } from "@/components/riders/riding-needs";
 import { passengers } from "@/features/passengers";
 import { personProfiles, photoUrl } from "@/features/person-profiles";
 import { ProfileView } from "@/features/person-profiles/components/profile-view";
@@ -209,6 +210,16 @@ export async function PassengerBody({
           </SidePanel>
         }
       >
+        <DetailSection title={dict.riders.needs.title}>
+          {hasRidingNeeds(rider) ? (
+            <RidingNeeds
+              needs={rider}
+              labels={dict.riders.needs}
+            />
+          ) : (
+            <p className="text-sm text-ink-soft">{dict.riders.needs.none}</p>
+          )}
+        </DetailSection>
         <DetailSection title={strings.profile}>
           <ProfileView
             name={target.name}

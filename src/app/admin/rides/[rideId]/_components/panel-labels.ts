@@ -51,6 +51,6 @@ export const TRISHAW_LABELS = [
 export type PilotLabels = Pick<Detail, (typeof PILOT_LABELS)[number]> &
   Errors & { full: string };
 export type RosterLabels = Pick<Detail, (typeof ROSTER_LABELS)[number]> &
-  Errors & { pickupLabel: string };
+  Errors & { pickupLabel: string; wheelchair: string; note: string };
 export type TrishawPanelLabels = Pick<Detail, (typeof TRISHAW_LABELS)[number]> &
   Errors & { search: string; noMatch: string };

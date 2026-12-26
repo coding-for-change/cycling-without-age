@@ -4,6 +4,7 @@ import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { ConfirmDeleteDialog } from "@/components/confirm-delete-dialog";
 import { PersonAvatar } from "@/components/person-avatar";
+import { RidingNeeds, hasRidingNeeds } from "@/components/riders/riding-needs";
 import {
   BackLink,
   DETAIL_MEDIA,
@@ -491,6 +492,19 @@ export async function PersonBody({
                 );
               })}
             </DetailList>
+          </DetailSection>
+        ) : null}
+
+        {ownRider && chapterIds.includes(ownRider.chapterId) ? (
+          <DetailSection title={dict.riders.needs.title}>
+            {hasRidingNeeds(ownRider) ? (
+              <RidingNeeds
+                needs={ownRider}
+                labels={dict.riders.needs}
+              />
+            ) : (
+              <p className="text-sm text-ink-soft">{dict.riders.needs.none}</p>
+            )}
           </DetailSection>
         ) : null}
 

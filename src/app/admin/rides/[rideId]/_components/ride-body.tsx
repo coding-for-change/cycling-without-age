@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { Ban } from "lucide-react";
+import { Ban, TriangleAlert } from "lucide-react";
 import { membership } from "@/features/membership";
 import { passengers, pickupLabel, pickupOf } from "@/features/passengers";
 import { modelLimits, rides, slotOf } from "@/features/rides";
@@ -31,6 +31,7 @@ import { readinessOfPilots } from "@/use-cases/pilot-readiness";
 import {
   formatDate,
   formatDateTime,
+  formatList,
   formatShortDateWithWeekday,
   formatTimeRange,
   resolveLocale,
@@ -43,7 +44,7 @@ import { formatMessage } from "@/lib/i18n/format";
 import { cyclingRoute } from "@/lib/mapbox";
 import { trishawRoute } from "@/lib/trishaw-pace";
 import { avatarSvg } from "@/lib/avatar";
-import { pick } from "@/lib/utils";
+import { fullName, pick } from "@/lib/utils";
 import { markdownToolLabels } from "@/components/markdown-editor";
 import {
   BackLink,
@@ -170,6 +171,14 @@ export async function RideBody({
   const seatedRiders = ride.roster.filter(
     (entry) => entry.attendance !== "cancelled",
   );
+  const wheelchairRiders = editable
+    ? seatedRiders.flatMap((entry) =>
+        entry.passenger?.needsWheelchairBike ? [fullName(entry.passenger)] : [],
+      )
+    : [];
+  const takesWheelchair = ride.trishaws.some(
+    ({ trishaw }) => trishaw.type?.wheelchairAccessible,
+  );
   const day = dict.rides.execution;
   const rosterRow = (entry: (typeof ride.roster)[number]) =>
     entry.passenger
@@ -183,6 +192,8 @@ export async function RideBody({
               pickupOf(entry.passenger),
               dict.calendar.pickupCareHome,
             ),
+            wheelchair: entry.passenger.needsWheelchairBike,
+            note: entry.passenger.note,
             attendance: {
               value: entry.attendance,
               label: day.attendance[entry.attendance],
@@ -524,6 +535,21 @@ export async function RideBody({
           />
         ) : null}
 
+        {wheelchairRiders.length > 0 && !takesWheelchair ? (
+          <DetailNotice icon={TriangleAlert}>
+            <p>
+              {formatMessage(
+                dict.riders.needs.trishawWarning,
+                {
+                  count: wheelchairRiders.length,
+                  names: formatList(wheelchairRiders, words),
+                },
+                words,
+              )}
+            </p>
+          </DetailNotice>
+        ) : null}
+
         <RideRoster
           rideId={ride.id}
           editable={editable}
@@ -555,6 +581,8 @@ export async function RideBody({
           labels={{
             ...pick(detail, ROSTER_LABELS),
             pickupLabel: dict.calendar.pickupLabel,
+            wheelchair: dict.riders.needs.wheelchair,
+            note: dict.riders.needs.note,
             givenUp: day.givenUp,
             walkUps: day.walkUp.badge,
             errors,

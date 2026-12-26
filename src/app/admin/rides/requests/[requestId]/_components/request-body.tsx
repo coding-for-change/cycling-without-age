@@ -15,6 +15,10 @@ import {
   Undo2,
   type LucideIcon,
 } from "lucide-react";
+import {
+  RiderNote,
+  WheelchairBikeBadge,
+} from "@/components/riders/riding-needs";
 import { Button } from "@/components/ui/button";
 import { chapters } from "@/features/chapters";
 import { rideRequests, type RideRequestRow } from "@/features/ride-requests";
@@ -412,10 +416,24 @@ export async function RequestBody({
                   {},
                 )}
               >
-                {`${passenger.firstName} ${passenger.lastName}`.trim()}
+                <span className="min-w-0 flex-1 truncate">
+                  {`${passenger.firstName} ${passenger.lastName}`.trim()}
+                </span>
+                {passenger.needsWheelchairBike ? (
+                  <WheelchairBikeBadge label={dict.riders.needs.wheelchair} />
+                ) : null}
               </DetailListRow>
             ))}
           </DetailList>
+          {request.passengers.map(({ passenger }) =>
+            passenger.note?.trim() ? (
+              <RiderNote
+                key={passenger.id}
+                label={`${dict.riders.needs.note} · ${`${passenger.firstName} ${passenger.lastName}`.trim()}`}
+                note={passenger.note.trim()}
+              />
+            ) : null,
+          )}
         </DetailSection>
 
         <DetailSection title={detail.history}>

@@ -30,6 +30,7 @@ export type BookableRider = {
   lastName: string;
   chapterId: string;
   bookable: boolean;
+  needsWheelchairBike: boolean;
   home: Pickup | null;
 };
 
@@ -56,6 +57,7 @@ export async function ridersToBook(userId: string): Promise<BookableRider[]> {
     lastName: rider.lastName,
     chapterId: rider.chapterId,
     bookable: member.has(rider.chapterId),
+    needsWheelchairBike: rider.needsWheelchairBike,
     home: pickupOf(rider),
   }));
 }
@@ -107,7 +109,10 @@ export async function submitRideRequest(
     fleet.maxSeats(chapterId),
   ]);
   if (!chapter) throw new DomainError("unknownChapter");
-  if (picked.length > maxRidersFor(seats))
+  if (
+    picked.length > maxRidersFor(seats) ||
+    (picked.length > 1 && picked.some((rider) => rider.needsWheelchairBike))
+  )
     throw new DomainError("tooManyRiders");
 
   const { date, startMinute, endMinute } = data.window;

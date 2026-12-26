@@ -209,10 +209,17 @@ async function ProfileBody({
           <ManagedRiderDetails
             passengerId={target.subject.id}
             backHref={base}
+            needs={
+              <Suspense fallback={null}>
+                <NeedsForManager
+                  subject={target.subject}
+                  viewerId={session.user.id}
+                />
+              </Suspense>
+            }
           />
         </Suspense>
-      ) : null}
-      {isOwn ? null : (
+      ) : isOwn ? null : (
         <Suspense fallback={null}>
           <NeedsForManager
             subject={target.subject}
@@ -281,9 +288,11 @@ async function NeedsForManager({
 async function ManagedRiderDetails({
   passengerId,
   backHref,
+  needs,
 }: {
   passengerId: string;
   backHref: string;
+  needs: ReactNode;
 }) {
   const [rider, dict, language, head] = await Promise.all([
     passengers.getPassenger(passengerId),
@@ -291,7 +300,7 @@ async function ManagedRiderDetails({
     getLocale(),
     headers(),
   ]);
-  if (!rider || rider.userId) return null;
+  if (!rider || rider.userId) return needs;
   const strings = dict.personProfile.managed;
 
   return (
@@ -331,7 +340,9 @@ async function ManagedRiderDetails({
         language={language}
         notation={resolveLocale(head.get("accept-language"))}
         backHref={backHref}
-      />
+      >
+        {needs}
+      </RiderDetails>
     </ProfileSection>
   );
 }

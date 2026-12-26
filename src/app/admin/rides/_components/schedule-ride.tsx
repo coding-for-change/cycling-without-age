@@ -167,6 +167,7 @@ async function loadCrew(
     passengers: riders.map((passenger) => ({
       ...toPassengerChoice(passenger, careHome),
       chapterId: passenger.chapterId,
+      wheelchair: passenger.needsWheelchairBike,
     })),
     pilots: withReadiness(
       pilots.map((member) => ({
@@ -231,6 +232,9 @@ function prefillOf(
     ),
     roundTrip: request.roundTrip,
     passengerIds: request.passengers.map(({ passenger }) => passenger.id),
+    wheelchair: request.passengers.some(
+      ({ passenger }) => passenger.needsWheelchairBike,
+    ),
     note: request.note,
   };
 }
@@ -348,6 +352,7 @@ export async function ScheduleRide({
       fleet={{
         pool: common.pool,
         wheelchair: common.wheelchair,
+        wheelchairWarning: dict.riders.needs.trishawWarning,
         damaged: common.damaged,
         selected: allocation.selected,
         nothingSelected: allocation.nothingSelected,
