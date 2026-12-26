@@ -1177,6 +1177,16 @@
         },
         "title": "Besetzung"
       },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Die Nummer, die Pilot:innen und Fahrgäste wegen einer Fahrt anrufen.",
+        "label": "Telefonnummer",
+        "hint": "Leere das Feld, um wieder die eigene Nummer der ersten Admin-Person zu verwenden.",
+        "default": "Das ist die eigene Nummer von {name}. Sie gilt, bis du eine andere einträgst.",
+        "placeholder": "Telefonnummer hinzufügen",
+        "missing": "Deine Ortsgruppe ist noch nicht telefonisch erreichbar: Keine Admin-Person hat eine Telefonnummer im Konto. Kurz vor einer Fahrt können Pilot:innen nur noch telefonisch absagen, also trag bitte eine ein.",
+        "invalid": "Diese Telefonnummer funktioniert nicht. Prüf sie oder beginne mit der Ländervorwahl."
+      },
       "hours": {
         "title": "Fahrzeiten",
         "body": "Wann deine Ortsgruppe fährt. Die Woche graut den Rest aus, und die Planung warnt, wenn eine Ausfahrt außerhalb liegt.",
@@ -3342,7 +3352,8 @@
           "label": "Von dieser Fahrt austragen",
           "title": "Von dieser Fahrt austragen?"
         },
-        "withdrawClosed": "Weniger als {hours, plural, one {# Stunde} other {# Stunden}} vor der Fahrt geht das nur noch telefonisch: Ruf bitte {chapter} an."
+        "withdrawClosed": "Weniger als {hours, plural, one {# Stunde} other {# Stunden}} vor der Fahrt geht das nur noch telefonisch: Ruf bitte {chapter} an.",
+        "withdrawClosedNoPhone": "Weniger als {hours, plural, one {# Stunde} other {# Stunden}} vor der Fahrt kannst du hier nicht mehr absagen. Gib {chapter} bitte so schnell wie möglich Bescheid."
       },
       "errors": {
         "notAssigned": "Du bist nicht mehr für diese Fahrt eingetragen.",

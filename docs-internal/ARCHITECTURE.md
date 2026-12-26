@@ -342,7 +342,14 @@ lazily: `chapters.getSettings(chapterId)` answers with `DEFAULT_CHAPTER_SETTINGS
 there is no row, so nothing downstream ever branches on a missing one, and
 `chapters.updateSettings` upserts (refusing a chapter that does not exist with
 `DomainError("unknownChapter")`). Today it holds `notifyOnMemberJoined`,
-`applicationAlertPush`, `replyToEmail` and `welcomeNote`.
+`applicationAlertPush`, `replyToEmail`, `phoneNumber` and `welcomeNote`.
+
+`phoneNumber` (E.164, read in the chapter's country) is the number pilots and riders ring.
+While it is `null`, `chapterContact` (`src/lib/chapter-contact.ts`) stands in with the number of
+the longest-standing chapter admin who has one, leaving out the viewer. That default is looked
+up on every read and never copied, so it leaves with the admin. Pages load
+`chapters.getSettings` and `membership.listChapterAdminPhones` and show the result only to
+someone the ride or request concerns.
 
 Everything reads it through the facade, never the table: the notification kinds
 (`chapter.memberJoined` returns no recipients at all when the chapter switched the card

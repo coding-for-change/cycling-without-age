@@ -1177,6 +1177,16 @@
         },
         "title": "Bemanning"
       },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Numret som piloter och passagerare ringer om en tur.",
+        "label": "Telefonnummer",
+        "hint": "Töm fältet för att gå tillbaka till den första administratörens eget nummer.",
+        "default": "Det här är numret till {name} personligen. Det används tills du anger ett annat.",
+        "placeholder": "Lägg till ett telefonnummer",
+        "missing": "Ingen kan ringa din avdelning än: ingen av administratörerna har ett telefonnummer på sitt konto. Nära en tur kan piloter bara hoppa av per telefon, så lägg till ett.",
+        "invalid": "Det telefonnumret fungerar inte. Kontrollera det eller börja med landskoden."
+      },
       "hours": {
         "title": "Turtider",
         "body": "När din avdelning cyklar. Veckovyn tonar ned resten, och schemaläggningen varnar när en tur hamnar utanför.",
@@ -3342,7 +3352,8 @@
           "label": "Hoppa av den här turen",
           "title": "Hoppa av den här turen?"
         },
-        "withdrawClosed": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar hoppar du av per telefon: ring {chapter}."
+        "withdrawClosed": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar hoppar du av per telefon: ring {chapter}.",
+        "withdrawClosedNoPhone": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar kan du inte längre hoppa av här. Meddela {chapter} så snart du kan."
       },
       "errors": {
         "notAssigned": "Du är inte längre med på den här turen.",

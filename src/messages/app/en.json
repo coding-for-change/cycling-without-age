@@ -1177,6 +1177,16 @@
         },
         "title": "Staffing"
       },
+      "contact": {
+        "title": "Contact",
+        "body": "The number pilots and riders ring about a ride.",
+        "label": "Phone number",
+        "hint": "Clear it to go back to the first chapter admin's own number.",
+        "default": "This is {name}'s own number, used until you enter another one.",
+        "placeholder": "Add a phone number",
+        "missing": "Nobody can ring your chapter yet: none of its admins has a phone number on their account. Close to a ride, pilots can only step back by phone, so please add one.",
+        "invalid": "That isn't a phone number we can ring. Check it, or start with the country code."
+      },
       "hours": {
         "title": "Riding hours",
         "body": "When your chapter rides. The week shades the rest, and the scheduling drawer warns when a ride falls outside.",
@@ -3342,7 +3352,8 @@
           "label": "Step back from this ride",
           "title": "Step back from this ride?"
         },
-        "withdrawClosed": "With less than {hours, plural, one {# hour} other {# hours}} to go, stepping back is a phone call: please ring {chapter}."
+        "withdrawClosed": "With less than {hours, plural, one {# hour} other {# hours}} to go, stepping back is a phone call: please ring {chapter}.",
+        "withdrawClosedNoPhone": "With less than {hours, plural, one {# hour} other {# hours}} to go, you can't step back here anymore. Please let {chapter} know as soon as you can."
       },
       "errors": {
         "notAssigned": "You're not on this ride anymore.",

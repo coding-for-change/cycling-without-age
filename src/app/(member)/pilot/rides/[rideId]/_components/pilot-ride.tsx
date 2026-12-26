@@ -30,6 +30,7 @@ import { WalkUpDrawer } from "@/features/rides/components/walk-up-drawer";
 import { requirePerspective } from "@/lib/auth-guards";
 import { avatarSvg } from "@/lib/avatar";
 import { calendarDate, sameDay } from "@/lib/calendar";
+import { chapterContact } from "@/lib/chapter-contact";
 import {
   formatDateMedium,
   formatRelativeTime,
@@ -44,7 +45,7 @@ import { formatMessage } from "@/lib/i18n/format";
 import { cn, fullName } from "@/lib/utils";
 import { pickupView } from "@/use-cases/finish-ride";
 import { ChapterMail } from "../../../../_components/chapter-mail";
-import { ChapterPhones } from "../../../../_components/chapter-phones";
+import { ChapterPhone } from "../../../../_components/chapter-phone";
 import { MemberTitle } from "../../../../_components/member-title";
 import {
   personFaces,
@@ -152,6 +153,12 @@ export async function PilotRide({
     longitude: ride.longitude,
   };
   const chapterEmail = settings.replyToEmail?.trim() || null;
+  const contact = chapterContact({
+    chapterName: ride.chapter.name,
+    phoneNumber: settings.phoneNumber,
+    adminPhones,
+    viewerId: userId,
+  });
   const faceOf = new Map(riders.map((face) => [face.id, face]));
 
   const ridersSection =
@@ -463,7 +470,9 @@ export async function PilotRide({
             {mayWithdraw
               ? strings.cantMake.body
               : formatMessage(
-                  strings.withdrawClosed,
+                  contact
+                    ? strings.withdrawClosed
+                    : strings.withdrawClosedNoPhone,
                   {
                     hours: settings.staffingCheckLeadHours,
                     chapter: ride.chapter.name,
@@ -485,8 +494,8 @@ export async function PilotRide({
             />
           ) : (
             <>
-              <ChapterPhones
-                phones={adminPhones.filter((phone) => phone.userId !== userId)}
+              <ChapterPhone
+                contact={contact}
                 call={strings.call}
                 words={words}
               />

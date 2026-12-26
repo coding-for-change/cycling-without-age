@@ -181,6 +181,8 @@ const PERSONAS: Persona[] = [
   },
 ];
 
+const MUENCHEN_PHONE = "+49 89 99998123";
+
 async function seedCountries() {
   const ids = new Map<string, string>();
   for (const country of COUNTRIES) {
@@ -225,6 +227,9 @@ async function seedChapters(countryIds: Map<string, string>) {
       (await chapters.createChapter({ ...chapter, countryId })).id,
     );
   }
+  const muenchen = ids.get("muenchen");
+  if (muenchen && !(await chapters.getSettings(muenchen)).phoneNumber)
+    await chapters.updateSettings(muenchen, { phoneNumber: MUENCHEN_PHONE });
   for (const id of ids.values()) {
     const chapter = (await chapters.getChapter(id))!;
     if (!(await fleet.getDefaultLocation(id)))

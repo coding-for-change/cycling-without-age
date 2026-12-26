@@ -1,11 +1,16 @@
 import type { ReactNode } from "react";
 import { chapters } from "@/features/chapters";
+import { membership } from "@/features/membership";
 import { markdownToolLabels } from "@/components/markdown-editor";
 import { Skeleton } from "@/components/ui/skeleton";
+import { chapterContact } from "@/lib/chapter-contact";
 import type { Dictionary } from "@/lib/i18n";
+import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
+import { formatPhone } from "@/lib/identity";
 import { DetailSection } from "../../../_components/detail-page";
 import { BookingSettings } from "./booking-settings";
+import { ContactSettings } from "./contact-settings";
 import { NotificationSettings } from "./notification-settings";
 import { PostRideInstructions } from "./post-ride-instructions";
 import { ReminderSettings } from "./reminder-settings";
@@ -39,13 +44,45 @@ export async function ChapterSettings({
   dict: Dictionary;
   language: Locale;
 }) {
-  const settings = await chapters.getSettings(chapterId);
+  const [settings, adminPhones] = await Promise.all([
+    chapters.getSettings(chapterId),
+    membership.listChapterAdminPhones(chapterId),
+  ]);
+  const fallback = chapterContact({
+    chapterName: "",
+    phoneNumber: null,
+    adminPhones,
+  });
   const strings = dict.admin.settings;
   const sections = dict.admin.chapters.detail.sections;
   const field = strings.notifications.field;
 
   return (
     <>
+      <DetailSection
+        title={strings.contact.title}
+        description={strings.contact.body}
+      >
+        <ContactSettings
+          chapterId={chapterId}
+          phone={settings.phoneNumber && formatPhone(settings.phoneNumber)}
+          fallbackPhone={fallback && formatPhone(fallback.phoneNumber)}
+          labels={{
+            ...strings.contact,
+            hint: fallback
+              ? formatMessage(
+                  settings.phoneNumber
+                    ? strings.contact.hint
+                    : strings.contact.default,
+                  { name: fallback.name },
+                  language,
+                )
+              : undefined,
+            field,
+          }}
+        />
+      </DetailSection>
+
       <DetailSection
         title={sections.booking}
         description={strings.booking.body}
@@ -118,6 +155,7 @@ export async function ChapterSettings({
 }
 
 const SECTION_LINES = [
+  ["w-24", "w-56"],
   ["w-44", "w-72", "w-64", "w-56"],
   ["w-32", "w-64", "w-52"],
   ["w-52", "w-72", "w-60", "w-48"],
