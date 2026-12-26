@@ -44,6 +44,7 @@ export function PropertySwitch({
   value,
   label,
   icon: Icon,
+  describedBy,
   onSave,
   labels,
 }: {
@@ -51,6 +52,7 @@ export function PropertySwitch({
   value: boolean;
   label: string;
   icon?: LucideIcon;
+  describedBy?: string;
   onSave: (next: boolean) => Promise<ActionResult>;
   labels: SaveLabels;
 }) {
@@ -67,6 +69,7 @@ export function PropertySwitch({
         id={id}
         size="sm"
         aria-label={label}
+        aria-describedby={describedBy}
         checked={shown}
         onCheckedChange={(next) => void persist(next, !next)}
       />

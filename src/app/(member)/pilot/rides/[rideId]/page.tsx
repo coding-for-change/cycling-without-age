@@ -9,7 +9,7 @@ export default function PilotRidePage({
   params: Promise<{ rideId: string }>;
 }) {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <Suspense fallback={<PilotRideFallback />}>
         <PilotRide params={params} />
       </Suspense>

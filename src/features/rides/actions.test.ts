@@ -18,7 +18,10 @@ import { requireAdminScope, requireChapterAdmin } from "@/lib/auth-guards";
 import { cyclingRoute } from "@/lib/mapbox";
 import { withinRateLimit } from "@/lib/rate-limit";
 
-jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
+jest.mock("next/cache", () => ({
+  revalidatePath: jest.fn(),
+  revalidateTag: jest.fn(),
+}));
 jest.mock("@/lib/auth-guards", () => ({
   requireAdminScope: jest.fn(async () => undefined),
   requireAuth: jest.fn(async () => ({ user: { id: "user-1" }, access: {} })),

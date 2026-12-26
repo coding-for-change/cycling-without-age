@@ -316,7 +316,8 @@
       "viewAsPassenger": "View as passenger",
       "viewAsPilot": "View as pilot",
       "newCourse": "Create a training course",
-      "inviteSuperadmin": "Invite a superadmin"
+      "inviteSuperadmin": "Invite a superadmin",
+      "newEmbed": "Create a website embed"
     },
     "countries": {
       "admins": "Country admins",
@@ -386,7 +387,8 @@
       "lessons": "{count, plural, one {1 lesson} other {# lessons}}",
       "questions": "{count, plural, one {1 quiz question} other {# quiz questions}}",
       "enrollments": "{count, plural, one {the progress of 1 pilot} other {the progress of # pilots}}",
-      "completions": "{count, plural, one {1 passed course record} other {# passed course records}}"
+      "completions": "{count, plural, one {1 passed course record} other {# passed course records}}",
+      "embeds": "{count, plural, one {1 website embed} other {# website embeds}}"
     },
     "history": {
       "accountClaimed": "This person took the account over",
@@ -411,7 +413,10 @@
         "location": "the location",
         "logo": "the logo",
         "name": "the name",
-        "serviceRadiusKm": "how far it rides"
+        "serviceRadiusKm": "how far it rides",
+        "locale": "the language",
+        "layout": "the layout",
+        "showPastPhotos": "photos on past rides"
       },
       "invited": "{actor} sent an invitation",
       "memberRemoved": "{actor} removed this person from the chapter",
@@ -466,7 +471,18 @@
       "trainingPassed": "{actor} passed the course {name}",
       "trainingExemptionGranted": "{actor} exempted this person from {scope, select, all {all training courses} other {the course {name}}}",
       "trainingExemptionRevoked": "{actor} took back the exemption from {scope, select, all {all training courses} other {the course {name}}}",
-      "inPersonTrainingConfirmed": "{actor} confirmed the in-person training"
+      "inPersonTrainingConfirmed": "{actor} confirmed the in-person training",
+      "embedCreated": "{actor} created the website embed {name}",
+      "embedUpdated": "{actor} changed {field} of the website embed {name}",
+      "embedDeleted": "{actor} deleted the website embed {name}",
+      "embedValues": {
+        "list": "List",
+        "cards": "Cards",
+        "calendar": "Calendar",
+        "browser": "The visitor's language",
+        "on": "On",
+        "off": "Off"
+      }
     },
     "members": {
       "actions": "Actions for {name}",
@@ -580,7 +596,8 @@
       "reports": "Reports",
       "rides": "Rides",
       "myChapter": "My chapter",
-      "training": "Training"
+      "training": "Training",
+      "embeds": "Website embeds"
     },
     "navGroups": {
       "footer": "Account",
@@ -691,6 +708,10 @@
       "training": {
         "title": "Training",
         "body": "Courses and videos that get new pilots ready to ride."
+      },
+      "embeds": {
+        "title": "Website embeds",
+        "body": "Show your announced events on your own website. Create an embed here, then paste its code into a page."
       }
     },
     "passengers": {
@@ -1838,6 +1859,126 @@
         "lastSuperadmin": "The platform needs at least one superadmin, so this one stays.",
         "inviteClosed": "That invitation was already accepted or withdrawn.",
         "stepUpFailed": "Your passkey wasn't confirmed, so nothing changed."
+      }
+    },
+    "embeds": {
+      "new": "New embed",
+      "cancel": "Cancel",
+      "emptyTitle": "Your events, on your own website",
+      "empty": "A website embed shows a chapter's or country's announced events to anyone who visits your site. Create one, copy its code and paste it into a page.",
+      "fields": {
+        "name": "Name",
+        "scope": "Shows",
+        "kind": "Scope",
+        "layout": "Default layout",
+        "language": "Language",
+        "views": "Views (30 days)",
+        "created": "Created"
+      },
+      "scopes": {
+        "country": "Country",
+        "chapter": "Chapter"
+      },
+      "layouts": {
+        "list": "List",
+        "cards": "Cards",
+        "calendar": "Calendar"
+      },
+      "browserLanguage": "Visitor's language",
+      "errors": {
+        "generic": "That didn't work. Try again.",
+        "unknownEmbed": "This embed no longer exists.",
+        "nameRequired": "Give the embed a name.",
+        "ownerRequired": "Pick whose events it shows."
+      },
+      "create": {
+        "title": "New website embed",
+        "body": "Only announced events appear. Personal rides never do.",
+        "namePlaceholder": "Homepage embed",
+        "nameHint": "Only admins see this name.",
+        "scopeHint": "This cannot be changed later.",
+        "country": "Country",
+        "chapter": "Chapter",
+        "pickCountry": "Search countries",
+        "pickChapter": "Search chapters",
+        "noMatch": "Nothing goes by that name.",
+        "submit": "Create embed",
+        "created": "{name} is ready to go on your website."
+      },
+      "detail": {
+        "back": "Back to website embeds",
+        "edit": "Edit",
+        "saved": "Saved {when}",
+        "saving": "Saving",
+        "undo": "Undo",
+        "undone": "Put back.",
+        "savedToast": "Saved.",
+        "properties": "Properties",
+        "createdBy": "Created by",
+        "pastPhotos": "Photos on past rides",
+        "pastPhotosHint": "Shows the photos of past events to anyone on the internet. Switch this on only if everyone in them agreed to that.",
+        "preview": {
+          "title": "Preview",
+          "body": "This is what visitors see. Views from here are not counted.",
+          "width": "Preview width",
+          "desktop": "Desktop",
+          "tablet": "Tablet",
+          "phone": "Phone",
+          "frame": "Preview of {name}"
+        },
+        "code": {
+          "title": "Code for your website",
+          "body": "Paste it into any website. New rides appear on their own.",
+          "kind": "Type of code",
+          "auto": "Adjusts its height",
+          "fixed": "Fixed height",
+          "autoHint": "Grows with its content.",
+          "fixedHint": "For websites that block scripts. Scrolls inside its frame.",
+          "copy": "Copy code",
+          "copied": "Copied",
+          "page": "Full page",
+          "pageBody": "The same embed as a page of its own, for emails or social media.",
+          "copyLink": "Copy link",
+          "open": "Open full page",
+          "help": {
+            "label": "How it works",
+            "how": "How it works",
+            "howBody": "The code shows this embed in a frame on your page. New rides and changes you make here appear on their own, so you only paste it once.",
+            "add": "Add it to your website",
+            "steps": {
+              "1": "Copy the code.",
+              "2": "Open your page in the website editor and add a block for HTML.",
+              "3": "Paste the code and publish the page."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "The block is called \"Custom HTML\".",
+            "other": "Other websites",
+            "otherBody": "Look for a block called \"HTML\", \"Code\" or \"Embed\". If the embed stays cut off, use the fixed height."
+          }
+        },
+        "usage": {
+          "title": "Usage",
+          "body": "The last 30 days. The numbers are approximate, and nothing about the visitors is stored.",
+          "views": "{count, plural, one {# view} other {# views}}",
+          "empty": "Nobody has seen it yet. Once the code is on a website, that site shows up here.",
+          "lastSeen": "Last seen {date}",
+          "other": "Other or unknown websites"
+        },
+        "history": "History",
+        "historyEmpty": "Nothing to tell yet. Every change to the embed lands here.",
+        "danger": "Delete",
+        "dangerHint": "Websites that still carry the code will show a short notice instead.",
+        "delete": {
+          "body": "Websites that carry its code will show a short notice instead. This cannot be undone.",
+          "done": "{name} is gone.",
+          "label": "Type {word} to confirm",
+          "open": "Delete embed",
+          "submit": "Delete embed",
+          "title": "Delete {name} for good?",
+          "word": "DELETE",
+          "consequences": "In the last 30 days it was seen on:",
+          "more": "{count, plural, one {1 more website} other {# more websites}}"
+        }
       }
     }
   },
@@ -4334,6 +4475,75 @@
       "passkeyRequired": "Create a passkey first, then accept.",
       "inviteClosed": "This invitation was already accepted or withdrawn.",
       "inviteExpired": "This invitation ran out. Ask for a new one."
+    }
+  },
+  "embed": {
+    "title": "Rides in {place}",
+    "tense": {
+      "label": "Which rides",
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "views": {
+      "label": "Layout",
+      "list": "List",
+      "cards": "Cards",
+      "calendar": "Calendar"
+    },
+    "filters": {
+      "label": "Filter the rides",
+      "search": "Search rides",
+      "searchPlaceholder": "Search by name or place",
+      "chapter": "Chapter",
+      "allChapters": "All chapters",
+      "month": "Month",
+      "allMonths": "Any month",
+      "seats": "Seats available",
+      "apply": "Apply",
+      "clear": "Clear filters"
+    },
+    "card": {
+      "live": "Happening now",
+      "full": "Fully booked",
+      "seatsLeft": "{count, plural, one {1 seat left} other {# seats left}}",
+      "eventIn": "Event in {chapter}"
+    },
+    "more": "Show more rides",
+    "loading": "Loading …",
+    "moreFailed": "That didn't work. Try again.",
+    "calendar": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "This month",
+      "moreOnDay": "{count, plural, one {1 more} other {# more}}",
+      "emptyMonth": "No rides this month."
+    },
+    "empty": {
+      "upcomingTitle": "No rides planned yet",
+      "upcoming": "New rides appear here as soon as they are announced.",
+      "pastTitle": "No past rides",
+      "past": "Rides from the last 12 months appear here.",
+      "filteredTitle": "Nothing matches",
+      "filtered": "Try another word or fewer filters.",
+      "busyTitle": "One moment",
+      "busy": "That was a lot of searches. Try again in a minute."
+    },
+    "detail": {
+      "back": "All rides",
+      "book": "Book a seat",
+      "newTab": "opens in a new tab",
+      "maps": "Open in maps",
+      "when": "When",
+      "where": "Where",
+      "organiser": "Organised by {chapter}",
+      "pastNotice": "This ride has already taken place.",
+      "unavailableTitle": "This ride is no longer available",
+      "unavailable": "It may have been cancelled or moved. Have a look at the other rides."
+    },
+    "unavailable": {
+      "title": "This calendar is no longer available",
+      "description": "The chapter may have replaced it. You can still find rides in the Cycling Without Age app.",
+      "open": "Open the app"
     }
   }
 }

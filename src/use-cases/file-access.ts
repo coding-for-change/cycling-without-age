@@ -1,8 +1,10 @@
+import { embeds } from "@/features/embeds";
 import { fleet } from "@/features/fleet";
 import { personProfiles } from "@/features/person-profiles";
 import { rides } from "@/features/rides";
 import { canReadFile } from "@/lib/auth-guards";
 import { fileKindOf } from "@/lib/storage";
+import { embedPastSince } from "./public-embed";
 import { accessPerson, type Viewer } from "./person-access";
 import { readableTrainingAttachment } from "./training-access";
 
@@ -28,8 +30,15 @@ export async function readableFile(
   return found.file;
 }
 
-export async function publicFile(fileId: string): Promise<ReadableFile | null> {
-  return (await fileKindOf(fileId)) === "ridePhoto"
-    ? rides.publicEventPhoto(fileId)
+export async function publicFile(
+  fileId: string,
+  now = new Date(),
+): Promise<ReadableFile | null> {
+  if ((await fileKindOf(fileId)) !== "ridePhoto") return null;
+  const current = await rides.publicEventPhoto(fileId, now);
+  if (current) return current;
+  const past = await rides.pastEventPhoto(fileId, embedPastSince(now), now);
+  return past && (await embeds.showsPastPhotos(past.chapterId))
+    ? past.file
     : null;
 }

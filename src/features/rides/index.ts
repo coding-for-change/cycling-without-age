@@ -10,6 +10,7 @@ export type {
   PassengerRideRow,
   PilotRideDetailRow,
   PilotRideRow,
+  PublicEventRow,
   RideCalendarRow,
   RideFeedRow,
   RideScope,

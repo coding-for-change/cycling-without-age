@@ -17,6 +17,7 @@ export type IconKey =
   | "chapters"
   | "countries"
   | "admins"
+  | "embeds"
   | "settings"
   | "help"
   | "admin"

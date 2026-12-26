@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Check, ChevronsUpDown } from "lucide-react";
 import {
@@ -21,30 +22,29 @@ import type { PerspectiveChoice } from "@/lib/perspectives";
 export function PerspectiveSwitcher({
   perspectives,
   activePerspective,
-  label,
-  subtitle,
   strings,
 }: {
   perspectives: PerspectiveChoice[];
   activePerspective: Perspective;
-  label: string;
-  subtitle: string;
   strings: { switchLabel: string; label: string };
 }) {
-  const ActiveIcon = ICONS[activePerspective];
-
   const identity = (
     <>
-      <span
-        aria-hidden
-        className="flex aspect-square size-8 shrink-0 items-center justify-center rounded-lg bg-mint text-ink"
-      >
-        <ActiveIcon className="size-4" />
-      </span>
-      <span className="grid flex-1 text-left leading-tight">
-        <span className="truncate font-medium">{label}</span>
-        <span className="truncate text-xs text-ink-soft">{subtitle}</span>
-      </span>
+      <Image
+        src="/logo.png"
+        alt="Cycling Without Age"
+        width={112}
+        height={40}
+        priority
+        className="brand-logo h-10 w-auto group-data-[collapsible=icon]:hidden"
+      />
+      <Image
+        src="/cwa-mark.png"
+        alt="Cycling Without Age"
+        width={32}
+        height={32}
+        className="brand-logo hidden size-8 object-contain group-data-[collapsible=icon]:block"
+      />
     </>
   );
 
@@ -52,7 +52,7 @@ export function PerspectiveSwitcher({
     return (
       <SidebarMenu>
         <SidebarMenuItem>
-          <div className="flex h-12 items-center gap-2 rounded-md p-2 text-sm group-data-[collapsible=icon]:p-0!">
+          <div className="flex h-12 items-center p-2 group-data-[collapsible=icon]:p-0!">
             {identity}
           </div>
         </SidebarMenuItem>

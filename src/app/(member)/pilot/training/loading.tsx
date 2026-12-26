@@ -3,7 +3,7 @@ import { TrainingHomeSkeleton } from "./_components/skeletons";
 
 export default function Loading() {
   return (
-    <MemberPageShell wide>
+    <MemberPageShell width="wide">
       <TrainingHomeSkeleton />
     </MemberPageShell>
   );

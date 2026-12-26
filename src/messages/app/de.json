@@ -316,7 +316,8 @@
       "viewAsPassenger": "Als Passagier ansehen",
       "viewAsPilot": "Als Pilot ansehen",
       "newCourse": "Schulungskurs anlegen",
-      "inviteSuperadmin": "Superadmin einladen"
+      "inviteSuperadmin": "Superadmin einladen",
+      "newEmbed": "Website-Embed erstellen"
     },
     "countries": {
       "admins": "Länder-Admins",
@@ -386,7 +387,8 @@
       "lessons": "{count, plural, one {1 Lektion} other {# Lektionen}}",
       "questions": "{count, plural, one {1 Quizfrage} other {# Quizfragen}}",
       "enrollments": "{count, plural, one {den Fortschritt von 1 Pilot*in} other {den Fortschritt von # Pilot*innen}}",
-      "completions": "{count, plural, one {1 bestandenen Kurs} other {# bestandene Kurse}}"
+      "completions": "{count, plural, one {1 bestandenen Kurs} other {# bestandene Kurse}}",
+      "embeds": "{count, plural, one {1 Website-Embed} other {# Website-Embeds}}"
     },
     "history": {
       "accountClaimed": "Diese Person hat das Konto übernommen",
@@ -411,7 +413,10 @@
         "location": "den Standort",
         "logo": "das Logo",
         "name": "den Namen",
-        "serviceRadiusKm": "die Reichweite"
+        "serviceRadiusKm": "die Reichweite",
+        "locale": "die Sprache",
+        "layout": "das Layout",
+        "showPastPhotos": "die Fotos vergangener Fahrten"
       },
       "invited": "{actor} hat eine Einladung geschickt",
       "memberRemoved": "{actor} hat diese Person aus der Ortsgruppe entfernt",
@@ -466,7 +471,18 @@
       "trainingPassed": "{actor} hat den Kurs {name} bestanden",
       "trainingExemptionGranted": "{actor} hat diese Person von {scope, select, all {allen Schulungen} other {dem Kurs {name}}} befreit",
       "trainingExemptionRevoked": "{actor} hat die Befreiung von {scope, select, all {allen Schulungen} other {dem Kurs {name}}} zurückgenommen",
-      "inPersonTrainingConfirmed": "{actor} hat die Präsenzschulung bestätigt"
+      "inPersonTrainingConfirmed": "{actor} hat die Präsenzschulung bestätigt",
+      "embedCreated": "{actor} hat das Website-Embed {name} erstellt",
+      "embedUpdated": "{actor} hat {field} im Website-Embed {name} geändert",
+      "embedDeleted": "{actor} hat das Website-Embed {name} gelöscht",
+      "embedValues": {
+        "list": "Liste",
+        "cards": "Karten",
+        "calendar": "Kalender",
+        "browser": "Sprache der Besucher",
+        "on": "An",
+        "off": "Aus"
+      }
     },
     "members": {
       "actions": "Aktionen für {name}",
@@ -580,7 +596,8 @@
       "reports": "Berichte",
       "rides": "Ausfahrten",
       "myChapter": "Meine Ortsgruppe",
-      "training": "Training"
+      "training": "Training",
+      "embeds": "Website-Embeds"
     },
     "navGroups": {
       "footer": "Konto",
@@ -691,6 +708,10 @@
       "training": {
         "title": "Training",
         "body": "Kurse und Videos, mit denen neue Pilot:innen startklar werden."
+      },
+      "embeds": {
+        "title": "Website-Embeds",
+        "body": "Zeig eure angekündigten Ausfahrten auf eurer eigenen Website. Erstelle hier ein Embed und füge den Code in eine Seite ein."
       }
     },
     "passengers": {
@@ -1838,6 +1859,126 @@
         "lastSuperadmin": "Die Plattform braucht mindestens einen Superadmin, deshalb bleibt diese Person.",
         "inviteClosed": "Diese Einladung wurde schon angenommen oder zurückgezogen.",
         "stepUpFailed": "Dein Passkey wurde nicht bestätigt, es hat sich nichts geändert."
+      }
+    },
+    "embeds": {
+      "new": "Neues Embed",
+      "cancel": "Abbrechen",
+      "emptyTitle": "Eure Ausfahrten auf eurer eigenen Website",
+      "empty": "Ein Website-Embed zeigt allen, die eure Website besuchen, die angekündigten Ausfahrten einer Ortsgruppe oder eines Landes. Erstelle eins, kopiere den Code und füge ihn in eine Seite ein.",
+      "fields": {
+        "name": "Name",
+        "scope": "Zeigt",
+        "kind": "Bereich",
+        "layout": "Standardlayout",
+        "language": "Sprache",
+        "views": "Aufrufe (30 Tage)",
+        "created": "Erstellt"
+      },
+      "scopes": {
+        "country": "Land",
+        "chapter": "Ortsgruppe"
+      },
+      "layouts": {
+        "list": "Liste",
+        "cards": "Karten",
+        "calendar": "Kalender"
+      },
+      "browserLanguage": "Sprache der Besucher",
+      "errors": {
+        "generic": "Das hat nicht geklappt. Versuch es noch einmal.",
+        "unknownEmbed": "Dieses Embed gibt es nicht mehr.",
+        "nameRequired": "Gib dem Embed einen Namen.",
+        "ownerRequired": "Wähle aus, wessen Ausfahrten es zeigt."
+      },
+      "create": {
+        "title": "Neues Website-Embed",
+        "body": "Nur angekündigte Ausfahrten erscheinen. Persönliche Fahrten nie.",
+        "namePlaceholder": "Embed für die Startseite",
+        "nameHint": "Nur Admins sehen diesen Namen.",
+        "scopeHint": "Das lässt sich später nicht ändern.",
+        "country": "Land",
+        "chapter": "Ortsgruppe",
+        "pickCountry": "Länder suchen",
+        "pickChapter": "Ortsgruppen suchen",
+        "noMatch": "Nichts trägt diesen Namen.",
+        "submit": "Embed erstellen",
+        "created": "{name} ist bereit für eure Website."
+      },
+      "detail": {
+        "back": "Zurück zu den Website-Embeds",
+        "edit": "Bearbeiten",
+        "saved": "Gespeichert {when}",
+        "saving": "Speichert",
+        "undo": "Rückgängig",
+        "undone": "Zurückgesetzt.",
+        "savedToast": "Gespeichert.",
+        "properties": "Eigenschaften",
+        "createdBy": "Erstellt von",
+        "pastPhotos": "Fotos vergangener Fahrten",
+        "pastPhotosHint": "Zeigt die Fotos vergangener Ausfahrten allen im Internet. Schalte das nur ein, wenn alle Abgebildeten zugestimmt haben.",
+        "preview": {
+          "title": "Vorschau",
+          "body": "Das sehen Besucher. Aufrufe von hier zählen nicht mit.",
+          "width": "Breite der Vorschau",
+          "desktop": "Computer",
+          "tablet": "Tablet",
+          "phone": "Handy",
+          "frame": "Vorschau von {name}"
+        },
+        "code": {
+          "title": "Code für eure Website",
+          "body": "Auf jeder Website einfügen. Neue Fahrten erscheinen von selbst.",
+          "kind": "Art des Codes",
+          "auto": "Passt die Höhe an",
+          "fixed": "Feste Höhe",
+          "autoHint": "Wächst mit dem Inhalt.",
+          "fixedHint": "Für Websites, die Skripte blockieren. Scrollt im eigenen Rahmen.",
+          "copy": "Code kopieren",
+          "copied": "Kopiert",
+          "page": "Ganze Seite",
+          "pageBody": "Dasselbe Embed als eigene Seite, für E-Mails oder soziale Medien.",
+          "copyLink": "Link kopieren",
+          "open": "Ganze Seite öffnen",
+          "help": {
+            "label": "So funktioniert’s",
+            "how": "So funktioniert’s",
+            "howBody": "Der Code zeigt dieses Embed in einem Rahmen auf eurer Seite. Neue Fahrten und Änderungen, die du hier machst, erscheinen von selbst. Du fügst ihn also nur einmal ein.",
+            "add": "Auf eurer Website einbauen",
+            "steps": {
+              "1": "Kopiere den Code.",
+              "2": "Öffne die Seite im Editor eurer Website und füge einen Block für HTML hinzu.",
+              "3": "Setze den Code ein und veröffentliche die Seite."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "Der Block heißt „Individuelles HTML“.",
+            "other": "Andere Websites",
+            "otherBody": "Such nach einem Block namens „HTML“, „Code“ oder „Embed“. Bleibt das Embed abgeschnitten, nimm die feste Höhe."
+          }
+        },
+        "usage": {
+          "title": "Nutzung",
+          "body": "Die letzten 30 Tage. Die Zahlen sind ungefähr, und über die Besucher wird nichts gespeichert.",
+          "views": "{count, plural, one {# Aufruf} other {# Aufrufe}}",
+          "empty": "Noch hat es niemand gesehen. Sobald der Code auf einer Website steht, erscheint sie hier.",
+          "lastSeen": "Zuletzt gesehen {date}",
+          "other": "Andere oder unbekannte Websites"
+        },
+        "history": "Verlauf",
+        "historyEmpty": "Noch nichts zu erzählen. Jede Änderung am Embed landet hier.",
+        "danger": "Löschen",
+        "dangerHint": "Websites, die den Code noch enthalten, zeigen stattdessen einen kurzen Hinweis.",
+        "delete": {
+          "body": "Websites mit dem Code zeigen stattdessen einen kurzen Hinweis. Das lässt sich nicht rückgängig machen.",
+          "done": "{name} ist weg.",
+          "label": "Gib zur Bestätigung {word} ein",
+          "open": "Embed löschen",
+          "submit": "Embed löschen",
+          "title": "{name} endgültig löschen?",
+          "word": "DELETE",
+          "consequences": "In den letzten 30 Tagen war es zu sehen auf:",
+          "more": "{count, plural, one {1 weitere Website} other {# weitere Websites}}"
+        }
       }
     }
   },
@@ -4334,6 +4475,75 @@
       "passkeyRequired": "Leg zuerst einen Passkey an und nimm dann an.",
       "inviteClosed": "Diese Einladung wurde schon angenommen oder zurückgezogen.",
       "inviteExpired": "Diese Einladung ist abgelaufen. Bitte um eine neue."
+    }
+  },
+  "embed": {
+    "title": "Fahrten in {place}",
+    "tense": {
+      "label": "Welche Fahrten",
+      "upcoming": "Kommende",
+      "past": "Vergangene"
+    },
+    "views": {
+      "label": "Layout",
+      "list": "Liste",
+      "cards": "Karten",
+      "calendar": "Kalender"
+    },
+    "filters": {
+      "label": "Fahrten filtern",
+      "search": "Fahrten suchen",
+      "searchPlaceholder": "Nach Name oder Ort suchen",
+      "chapter": "Ortsgruppe",
+      "allChapters": "Alle Ortsgruppen",
+      "month": "Monat",
+      "allMonths": "Alle Monate",
+      "seats": "Freie Plätze",
+      "apply": "Anwenden",
+      "clear": "Filter zurücksetzen"
+    },
+    "card": {
+      "live": "Findet gerade statt",
+      "full": "Ausgebucht",
+      "seatsLeft": "{count, plural, one {Noch 1 Platz frei} other {Noch # Plätze frei}}",
+      "eventIn": "Ausfahrt in {chapter}"
+    },
+    "more": "Mehr Fahrten zeigen",
+    "loading": "Lädt …",
+    "moreFailed": "Das hat nicht geklappt. Versuch es noch einmal.",
+    "calendar": {
+      "previous": "Voriger Monat",
+      "next": "Nächster Monat",
+      "today": "Dieser Monat",
+      "moreOnDay": "{count, plural, one {1 weitere} other {# weitere}}",
+      "emptyMonth": "Keine Fahrten in diesem Monat."
+    },
+    "empty": {
+      "upcomingTitle": "Noch keine Fahrten geplant",
+      "upcoming": "Neue Fahrten erscheinen hier, sobald sie angekündigt sind.",
+      "pastTitle": "Keine vergangenen Fahrten",
+      "past": "Fahrten der letzten 12 Monate erscheinen hier.",
+      "filteredTitle": "Nichts gefunden",
+      "filtered": "Versuch es mit einem anderen Wort oder weniger Filtern.",
+      "busyTitle": "Einen Moment",
+      "busy": "Das waren viele Suchen. Versuch es in einer Minute noch einmal."
+    },
+    "detail": {
+      "back": "Alle Fahrten",
+      "book": "Platz buchen",
+      "newTab": "öffnet in einem neuen Tab",
+      "maps": "In Karten öffnen",
+      "when": "Wann",
+      "where": "Wo",
+      "organiser": "Organisiert von {chapter}",
+      "pastNotice": "Diese Fahrt hat schon stattgefunden.",
+      "unavailableTitle": "Diese Fahrt ist nicht mehr verfügbar",
+      "unavailable": "Vielleicht wurde sie abgesagt oder verschoben. Schau dir die anderen Fahrten an."
+    },
+    "unavailable": {
+      "title": "Dieser Kalender ist nicht mehr verfügbar",
+      "description": "Vielleicht hat die Ortsgruppe ihn ersetzt. In der App von Cycling Without Age findest du weiterhin Fahrten.",
+      "open": "App öffnen"
     }
   }
 }

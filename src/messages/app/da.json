@@ -316,7 +316,8 @@
       "viewAsPassenger": "Se som passager",
       "viewAsPilot": "Se som pilot",
       "newCourse": "Opret et træningskursus",
-      "inviteSuperadmin": "Inviter en superadmin"
+      "inviteSuperadmin": "Inviter en superadmin",
+      "newEmbed": "Opret et hjemmeside-embed"
     },
     "countries": {
       "admins": "Landeadmins",
@@ -386,7 +387,8 @@
       "lessons": "{count, plural, one {1 lektion} other {# lektioner}}",
       "questions": "{count, plural, one {1 quizspørgsmål} other {# quizspørgsmål}}",
       "enrollments": "{count, plural, one {fremskridtet for 1 pilot} other {fremskridtet for # piloter}}",
-      "completions": "{count, plural, one {1 bestået kursus} other {# beståede kurser}}"
+      "completions": "{count, plural, one {1 bestået kursus} other {# beståede kurser}}",
+      "embeds": "{count, plural, one {1 hjemmeside-embed} other {# hjemmeside-embeds}}"
     },
     "history": {
       "accountClaimed": "Personen overtog selv kontoen",
@@ -411,7 +413,10 @@
         "location": "placeringen",
         "logo": "logoet",
         "name": "navnet",
-        "serviceRadiusKm": "rækkevidden"
+        "serviceRadiusKm": "rækkevidden",
+        "locale": "sproget",
+        "layout": "layoutet",
+        "showPastPhotos": "billeder på tidligere ture"
       },
       "invited": "{actor} sendte en invitation",
       "memberRemoved": "{actor} fjernede personen fra afdelingen",
@@ -466,7 +471,18 @@
       "trainingPassed": "{actor} bestod kurset {name}",
       "trainingExemptionGranted": "{actor} fritog personen for {scope, select, all {al træning} other {kurset {name}}}",
       "trainingExemptionRevoked": "{actor} trak fritagelsen for {scope, select, all {al træning} other {kurset {name}}} tilbage",
-      "inPersonTrainingConfirmed": "{actor} bekræftede den fysiske træning"
+      "inPersonTrainingConfirmed": "{actor} bekræftede den fysiske træning",
+      "embedCreated": "{actor} oprettede hjemmeside-embeddet {name}",
+      "embedUpdated": "{actor} ændrede {field} for hjemmeside-embeddet {name}",
+      "embedDeleted": "{actor} slettede hjemmeside-embeddet {name}",
+      "embedValues": {
+        "list": "Liste",
+        "cards": "Kort",
+        "calendar": "Kalender",
+        "browser": "Den besøgendes sprog",
+        "on": "Til",
+        "off": "Fra"
+      }
     },
     "members": {
       "actions": "Handlinger for {name}",
@@ -580,7 +596,8 @@
       "reports": "Rapporter",
       "rides": "Ture",
       "myChapter": "Min afdeling",
-      "training": "Træning"
+      "training": "Træning",
+      "embeds": "Hjemmeside-embeds"
     },
     "navGroups": {
       "footer": "Konto",
@@ -691,6 +708,10 @@
       "training": {
         "title": "Træning",
         "body": "Kurser og videoer, der gør nye piloter klar til at køre."
+      },
+      "embeds": {
+        "title": "Hjemmeside-embeds",
+        "body": "Vis jeres annoncerede arrangementer på jeres egen hjemmeside. Opret et embed her, og indsæt koden på en side."
       }
     },
     "passengers": {
@@ -1838,6 +1859,126 @@
         "lastSuperadmin": "Platformen skal have mindst én superadmin, så denne bliver.",
         "inviteClosed": "Invitationen er allerede accepteret eller trukket tilbage.",
         "stepUpFailed": "Din adgangsnøgle blev ikke bekræftet, så intet er ændret."
+      }
+    },
+    "embeds": {
+      "new": "Nyt embed",
+      "cancel": "Annuller",
+      "emptyTitle": "Jeres arrangementer på jeres egen hjemmeside",
+      "empty": "Et hjemmeside-embed viser en afdelings eller et lands annoncerede arrangementer til alle, der besøger jeres side. Opret et, kopiér koden, og indsæt den på en side.",
+      "fields": {
+        "name": "Navn",
+        "scope": "Viser",
+        "kind": "Omfang",
+        "layout": "Standardlayout",
+        "language": "Sprog",
+        "views": "Visninger (30 dage)",
+        "created": "Oprettet"
+      },
+      "scopes": {
+        "country": "Land",
+        "chapter": "Afdeling"
+      },
+      "layouts": {
+        "list": "Liste",
+        "cards": "Kort",
+        "calendar": "Kalender"
+      },
+      "browserLanguage": "Den besøgendes sprog",
+      "errors": {
+        "generic": "Det virkede ikke. Prøv igen.",
+        "unknownEmbed": "Dette embed findes ikke længere.",
+        "nameRequired": "Giv embeddet et navn.",
+        "ownerRequired": "Vælg, hvis arrangementer det skal vise."
+      },
+      "create": {
+        "title": "Nyt hjemmeside-embed",
+        "body": "Kun annoncerede arrangementer vises. Personlige ture vises aldrig.",
+        "namePlaceholder": "Embed til forsiden",
+        "nameHint": "Kun administratorer ser navnet.",
+        "scopeHint": "Det kan ikke ændres senere.",
+        "country": "Land",
+        "chapter": "Afdeling",
+        "pickCountry": "Søg efter lande",
+        "pickChapter": "Søg efter afdelinger",
+        "noMatch": "Intet har det navn.",
+        "submit": "Opret embed",
+        "created": "{name} er klar til jeres hjemmeside."
+      },
+      "detail": {
+        "back": "Tilbage til hjemmeside-embeds",
+        "edit": "Rediger",
+        "saved": "Gemt {when}",
+        "saving": "Gemmer",
+        "undo": "Fortryd",
+        "undone": "Sat tilbage.",
+        "savedToast": "Gemt.",
+        "properties": "Egenskaber",
+        "createdBy": "Oprettet af",
+        "pastPhotos": "Billeder på tidligere ture",
+        "pastPhotosHint": "Viser billederne fra tidligere arrangementer til alle på internettet. Slå det kun til, hvis alle på billederne har sagt ja til det.",
+        "preview": {
+          "title": "Forhåndsvisning",
+          "body": "Sådan ser det ud for besøgende. Visninger herfra tælles ikke.",
+          "width": "Bredde på forhåndsvisning",
+          "desktop": "Computer",
+          "tablet": "Tablet",
+          "phone": "Telefon",
+          "frame": "Forhåndsvisning af {name}"
+        },
+        "code": {
+          "title": "Kode til jeres hjemmeside",
+          "body": "Indsæt den på en hvilken som helst hjemmeside. Nye ture dukker op af sig selv.",
+          "kind": "Kodetype",
+          "auto": "Tilpasser højden",
+          "fixed": "Fast højde",
+          "autoHint": "Vokser med indholdet.",
+          "fixedHint": "Til hjemmesider, der blokerer scripts. Ruller inde i sin ramme.",
+          "copy": "Kopiér kode",
+          "copied": "Kopieret",
+          "page": "Hel side",
+          "pageBody": "Det samme embed som en side for sig selv, til e-mails eller sociale medier.",
+          "copyLink": "Kopiér link",
+          "open": "Åbn hel side",
+          "help": {
+            "label": "Sådan virker det",
+            "how": "Sådan virker det",
+            "howBody": "Koden viser dette embed i en ramme på jeres side. Nye ture og ændringer, du laver her, dukker op af sig selv, så du skal kun indsætte den én gang.",
+            "add": "Sæt det på jeres hjemmeside",
+            "steps": {
+              "1": "Kopiér koden.",
+              "2": "Åbn siden i hjemmesidens editor, og tilføj en blok til HTML.",
+              "3": "Indsæt koden, og udgiv siden."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "Blokken hedder \"Brugerdefineret HTML\".",
+            "other": "Andre hjemmesider",
+            "otherBody": "Led efter en blok, der hedder \"HTML\", \"Kode\" eller \"Embed\". Bliver embeddet ved med at være skåret af, så brug den faste højde."
+          }
+        },
+        "usage": {
+          "title": "Brug",
+          "body": "De seneste 30 dage. Tallene er omtrentlige, og der gemmes intet om de besøgende.",
+          "views": "{count, plural, one {# visning} other {# visninger}}",
+          "empty": "Ingen har set det endnu. Når koden ligger på en hjemmeside, dukker siden op her.",
+          "lastSeen": "Sidst set {date}",
+          "other": "Andre eller ukendte hjemmesider"
+        },
+        "history": "Historik",
+        "historyEmpty": "Intet at fortælle endnu. Alle ændringer af embeddet lander her.",
+        "danger": "Slet",
+        "dangerHint": "Hjemmesider, der stadig har koden, viser en kort besked i stedet.",
+        "delete": {
+          "body": "Hjemmesider med koden viser en kort besked i stedet. Det kan ikke fortrydes.",
+          "done": "{name} er væk.",
+          "label": "Skriv {word} for at bekræfte",
+          "open": "Slet embed",
+          "submit": "Slet embed",
+          "title": "Vil du slette {name} for altid?",
+          "word": "DELETE",
+          "consequences": "De seneste 30 dage er det set på:",
+          "more": "{count, plural, one {1 hjemmeside mere} other {# hjemmesider mere}}"
+        }
       }
     }
   },
@@ -4334,6 +4475,75 @@
       "passkeyRequired": "Opret først en adgangsnøgle, og accepter så.",
       "inviteClosed": "Invitationen er allerede accepteret eller trukket tilbage.",
       "inviteExpired": "Invitationen er udløbet. Bed om en ny."
+    }
+  },
+  "embed": {
+    "title": "Ture i {place}",
+    "tense": {
+      "label": "Hvilke ture",
+      "upcoming": "Kommende",
+      "past": "Tidligere"
+    },
+    "views": {
+      "label": "Layout",
+      "list": "Liste",
+      "cards": "Kort",
+      "calendar": "Kalender"
+    },
+    "filters": {
+      "label": "Filtrér turene",
+      "search": "Søg efter ture",
+      "searchPlaceholder": "Søg på navn eller sted",
+      "chapter": "Afdeling",
+      "allChapters": "Alle afdelinger",
+      "month": "Måned",
+      "allMonths": "Alle måneder",
+      "seats": "Ledige pladser",
+      "apply": "Anvend",
+      "clear": "Ryd filtre"
+    },
+    "card": {
+      "live": "I gang nu",
+      "full": "Fuldt booket",
+      "seatsLeft": "{count, plural, one {1 plads tilbage} other {# pladser tilbage}}",
+      "eventIn": "Arrangement i {chapter}"
+    },
+    "more": "Vis flere ture",
+    "loading": "Indlæser …",
+    "moreFailed": "Det virkede ikke. Prøv igen.",
+    "calendar": {
+      "previous": "Forrige måned",
+      "next": "Næste måned",
+      "today": "Denne måned",
+      "moreOnDay": "{count, plural, one {1 mere} other {# mere}}",
+      "emptyMonth": "Ingen ture denne måned."
+    },
+    "empty": {
+      "upcomingTitle": "Ingen ture planlagt endnu",
+      "upcoming": "Nye ture dukker op her, så snart de er annonceret.",
+      "pastTitle": "Ingen tidligere ture",
+      "past": "Ture fra de seneste 12 måneder vises her.",
+      "filteredTitle": "Intet passer",
+      "filtered": "Prøv et andet ord eller færre filtre.",
+      "busyTitle": "Et øjeblik",
+      "busy": "Det var mange søgninger. Prøv igen om et minut."
+    },
+    "detail": {
+      "back": "Alle ture",
+      "book": "Book en plads",
+      "newTab": "åbner i en ny fane",
+      "maps": "Åbn i kort",
+      "when": "Hvornår",
+      "where": "Hvor",
+      "organiser": "Arrangeret af {chapter}",
+      "pastNotice": "Turen har allerede fundet sted.",
+      "unavailableTitle": "Turen er ikke længere tilgængelig",
+      "unavailable": "Den kan være aflyst eller flyttet. Kig på de andre ture."
+    },
+    "unavailable": {
+      "title": "Kalenderen er ikke længere tilgængelig",
+      "description": "Afdelingen har måske erstattet den. Du kan stadig finde ture i Cycling Without Age-appen.",
+      "open": "Åbn appen"
     }
   }
 }

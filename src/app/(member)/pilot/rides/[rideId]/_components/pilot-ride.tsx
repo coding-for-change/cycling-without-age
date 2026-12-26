@@ -52,6 +52,7 @@ import {
   type PersonFace,
 } from "../../../../_components/person-faces";
 import { DetailSection } from "../../../../_components/ride-detail/detail-section";
+import { DetailLayout } from "../../../../_components/ride-detail/detail-layout";
 import { EventHeader } from "../../../../_components/ride-detail/event-header";
 import { EventHero } from "../../../../_components/ride-detail/event-hero";
 import { PersonalHeader } from "../../../../_components/ride-detail/personal-header";
@@ -248,272 +249,285 @@ export async function PilotRide({
   return (
     <>
       <MemberTitle title={headline} />
-      {event ? (
-        <>
-          <EventHero
-            rideId={ride.id}
-            title={headline}
-            photos={ride.photos}
-          />
-          <EventHeader
-            eyebrow={ride.chapter.name}
+      <DetailLayout
+        media={
+          event ? (
+            <EventHero
+              rideId={ride.id}
+              title={headline}
+              photos={ride.photos}
+            />
+          ) : null
+        }
+      >
+        {event ? (
+          <>
+            <EventHeader
+              eyebrow={ride.chapter.name}
+              title={headline}
+              startsAt={ride.startsAt}
+              endsAt={ride.endsAt}
+              timeZone={zone}
+              locale={locale}
+              after={relative}
+            />
+          </>
+        ) : (
+          <PersonalHeader
+            badge={
+              cancelled || completed ? (
+                <Badge
+                  className={cn(
+                    "w-fit",
+                    cancelled
+                      ? "bg-canvas-deeper text-ink"
+                      : "bg-mint-tint text-ink",
+                  )}
+                >
+                  {dict.calendar.statuses[ride.status]}
+                </Badge>
+              ) : null
+            }
             title={headline}
             startsAt={ride.startsAt}
             endsAt={ride.endsAt}
             timeZone={zone}
             locale={locale}
             after={relative}
-          />
-        </>
-      ) : (
-        <PersonalHeader
-          badge={
-            cancelled || completed ? (
-              <Badge
-                className={cn(
-                  "w-fit",
-                  cancelled
-                    ? "bg-canvas-deeper text-ink"
-                    : "bg-mint-tint text-ink",
-                )}
-              >
-                {dict.calendar.statuses[ride.status]}
-              </Badge>
-            ) : null
-          }
-          title={headline}
-          startsAt={ride.startsAt}
-          endsAt={ride.endsAt}
-          timeZone={zone}
-          locale={locale}
-          after={relative}
-        >
-          <p className="text-2sm text-ink-soft">
-            {[dict.calendar.models[ride.model], ride.chapter.name].join(" · ")}
-          </p>
-        </PersonalHeader>
-      )}
+          >
+            <p className="text-2sm text-ink-soft">
+              {[dict.calendar.models[ride.model], ride.chapter.name].join(
+                " · ",
+              )}
+            </p>
+          </PersonalHeader>
+        )}
 
-      {doorOpen ? ridersSection : null}
+        {doorOpen ? ridersSection : null}
 
-      <PilotRideState
-        ride={ride}
-        strings={strings}
-        reasons={dict.rides.reasons}
-      />
-
-      {canFinish ? (
-        <Link
-          href={`/pilot/rides/${ride.id}/finish`}
-          transitionTypes={["push"]}
-          className="flex items-center gap-4 rounded-2xl border border-mint bg-mint-tint p-4 transition-colors hover:bg-mint motion-reduce:transition-none"
-        >
-          <Flag
-            aria-hidden
-            className="size-5 shrink-0 text-ink"
-          />
-          <span className="min-w-0">
-            <span className="block font-medium">{dict.fleet.finish.title}</span>
-            <span className="block text-sm text-ink-soft">
-              {dict.fleet.finish.homeCard.body}
-            </span>
-          </span>
-          <ArrowRight
-            aria-hidden
-            className="ml-auto size-4 shrink-0 text-ink-soft"
-          />
-        </Link>
-      ) : null}
-
-      {event ? (
-        <PlaceCard
-          place={startPlace}
-          mapOf={dict.passenger.rides.detail.mapOf}
-          strings={dict.member.rides.map}
-          words={words}
+        <PilotRideState
+          ride={ride}
+          strings={strings}
+          reasons={dict.rides.reasons}
         />
-      ) : null}
 
-      {event && ride.description?.trim() ? (
-        <RichText
-          text={ride.description}
-          className="text-base"
-        />
-      ) : null}
-
-      {ride.note?.trim() ? (
-        <section
-          aria-label={strings.note}
-          className="flex items-start gap-3 rounded-2xl bg-mint-tint p-4"
-        >
-          <StickyNote
-            aria-hidden
-            className="mt-0.5 size-5 shrink-0 text-ink"
-          />
-          <div className="flex min-w-0 flex-col gap-1">
-            <p className="text-2sm font-medium">{strings.note}</p>
-            <RichText
-              text={ride.note}
-              className="text-sm"
+        {canFinish ? (
+          <Link
+            href={`/pilot/rides/${ride.id}/finish`}
+            transitionTypes={["push"]}
+            className="flex items-center gap-4 rounded-2xl border border-mint bg-mint-tint p-4 transition-colors hover:bg-mint motion-reduce:transition-none"
+          >
+            <Flag
+              aria-hidden
+              className="size-5 shrink-0 text-ink"
             />
-          </div>
-        </section>
-      ) : null}
-
-      <RideDay
-        ride={ride}
-        event={event}
-        otherLeg={otherLeg && otherLegOpen ? otherLeg : null}
-        dict={dict}
-        locale={locale}
-        words={words}
-      />
-
-      {pickup && running ? (
-        <PickupCard
-          places={pickup}
-          dict={dict}
-          words={words}
-        />
-      ) : null}
-
-      {doorOpen ? null : ridersSection}
-
-      <DetailSection title={strings.crew}>
-        {crewFaces.length > 0 ? (
-          <ul className="flex flex-col gap-4">
-            {crewFaces.map((face) => (
-              <CrewRow
-                key={face.id}
-                face={face}
-              />
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-ink-soft">{strings.solo}</p>
-        )}
-        {chatId ? (
-          <div className="flex flex-col gap-1.25">
-            <Button
-              asChild
-              variant="outline"
-              className="min-h-11 w-full rounded-full border-line sm:w-fit"
-            >
-              <Link
-                href={`/pilot/chat/${chatId}`}
-                transitionTypes={["push"]}
-              >
-                <MessageCircle aria-hidden />
-                {strings.chat}
-              </Link>
-            </Button>
-            <p className="text-2sm text-ink-soft">{strings.chatHint}</p>
-          </div>
+            <span className="min-w-0">
+              <span className="block font-medium">
+                {dict.fleet.finish.title}
+              </span>
+              <span className="block text-sm text-ink-soft">
+                {dict.fleet.finish.homeCard.body}
+              </span>
+            </span>
+            <ArrowRight
+              aria-hidden
+              className="ml-auto size-4 shrink-0 text-ink-soft"
+            />
+          </Link>
         ) : null}
-      </DetailSection>
 
-      <DetailSection title={strings.trishaws}>
-        {ride.trishaws.length > 0 ? (
-          <ul className="divide-y divide-line rounded-2xl border border-line">
-            {ride.trishaws.map(({ trishaw }) => (
-              <li
-                key={trishaw.id}
-                className="flex min-h-12 items-center gap-3 px-4 py-3"
-              >
-                <Bike
-                  aria-hidden
-                  className="size-4 shrink-0 text-ink-soft"
-                />
-                <span className="flex min-w-0 flex-col">
-                  <span className="truncate">{trishaw.name}</span>
-                  {trishaw.type ? (
-                    <span className="truncate text-2sm text-ink-soft">
-                      {trishaw.type.name}
-                    </span>
-                  ) : null}
-                </span>
-                {trishaw.status !== "active" ? (
-                  <Badge
-                    variant="outline"
-                    className="ml-auto border-line text-ink-soft"
-                  >
-                    {dict.calendar.trishawStatuses[trishaw.status]}
-                  </Badge>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Muted>{strings.noTrishaws}</Muted>
-        )}
-      </DetailSection>
+        {event ? (
+          <PlaceCard
+            place={startPlace}
+            mapOf={dict.passenger.rides.detail.mapOf}
+            strings={dict.member.rides.map}
+            words={words}
+          />
+        ) : null}
 
-      {!event && ride.description?.trim() ? (
-        <DetailSection title={strings.about}>
+        {event && ride.description?.trim() ? (
           <RichText
             text={ride.description}
-            className="text-sm"
+            className="text-base desktop:text-sm"
           />
-        </DetailSection>
-      ) : null}
+        ) : null}
 
-      {ahead ? (
-        <DetailSection title={strings.cantMake.title}>
-          <p className="text-sm text-ink-soft">
-            {mayWithdraw
-              ? strings.cantMake.body
-              : formatMessage(
-                  strings.withdrawClosed,
-                  {
-                    hours: settings.staffingCheckLeadHours,
-                    chapter: ride.chapter.name,
-                  },
-                  words,
-                )}
-          </p>
-          {mayWithdraw ? (
-            <WithdrawButton
-              rideId={ride.id}
-              labels={{
-                ...strings.withdraw,
-                body:
-                  otherLegOpen && otherLeg?.status === "scheduled"
-                    ? strings.withdraw.bodyBoth
-                    : strings.withdraw.body,
-              }}
-              errors={{ ...dict.common.errors, ...dict.pilot.rides.errors }}
+        {ride.note?.trim() ? (
+          <section
+            aria-label={strings.note}
+            className="flex items-start gap-3 rounded-2xl bg-mint-tint p-4"
+          >
+            <StickyNote
+              aria-hidden
+              className="mt-0.5 size-5 shrink-0 text-ink"
             />
-          ) : (
-            <>
-              <ChapterPhones
-                phones={adminPhones.filter((phone) => phone.userId !== userId)}
-                call={strings.call}
-                words={words}
+            <div className="flex min-w-0 flex-col gap-1">
+              <p className="text-2sm font-medium">{strings.note}</p>
+              <RichText
+                text={ride.note}
+                className="text-sm"
               />
-              {chapterEmail ? (
-                <ChapterMail
-                  email={chapterEmail}
-                  subject={formatMessage(
-                    strings.cantMake.subject,
+            </div>
+          </section>
+        ) : null}
+
+        <RideDay
+          ride={ride}
+          event={event}
+          otherLeg={otherLeg && otherLegOpen ? otherLeg : null}
+          dict={dict}
+          locale={locale}
+          words={words}
+        />
+
+        {pickup && running ? (
+          <PickupCard
+            places={pickup}
+            dict={dict}
+            words={words}
+          />
+        ) : null}
+
+        {doorOpen ? null : ridersSection}
+
+        <DetailSection title={strings.crew}>
+          {crewFaces.length > 0 ? (
+            <ul className="flex flex-col gap-4">
+              {crewFaces.map((face) => (
+                <CrewRow
+                  key={face.id}
+                  face={face}
+                />
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-ink-soft">{strings.solo}</p>
+          )}
+          {chatId ? (
+            <div className="flex flex-col gap-1.25">
+              <Button
+                asChild
+                variant="outline"
+                className="min-h-11 w-full rounded-full border-line sm:w-fit"
+              >
+                <Link
+                  href={`/pilot/chat/${chatId}`}
+                  transitionTypes={["push"]}
+                >
+                  <MessageCircle aria-hidden />
+                  {strings.chat}
+                </Link>
+              </Button>
+              <p className="text-2sm text-ink-soft">{strings.chatHint}</p>
+            </div>
+          ) : null}
+        </DetailSection>
+
+        <DetailSection title={strings.trishaws}>
+          {ride.trishaws.length > 0 ? (
+            <ul className="divide-y divide-line rounded-2xl border border-line">
+              {ride.trishaws.map(({ trishaw }) => (
+                <li
+                  key={trishaw.id}
+                  className="flex min-h-12 items-center gap-3 px-4 py-3"
+                >
+                  <Bike
+                    aria-hidden
+                    className="size-4 shrink-0 text-ink-soft"
+                  />
+                  <span className="flex min-w-0 flex-col">
+                    <span className="truncate">{trishaw.name}</span>
+                    {trishaw.type ? (
+                      <span className="truncate text-2sm text-ink-soft">
+                        {trishaw.type.name}
+                      </span>
+                    ) : null}
+                  </span>
+                  {trishaw.status !== "active" ? (
+                    <Badge
+                      variant="outline"
+                      className="ml-auto border-line text-ink-soft"
+                    >
+                      {dict.calendar.trishawStatuses[trishaw.status]}
+                    </Badge>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Muted>{strings.noTrishaws}</Muted>
+          )}
+        </DetailSection>
+
+        {!event && ride.description?.trim() ? (
+          <DetailSection title={strings.about}>
+            <RichText
+              text={ride.description}
+              className="text-sm"
+            />
+          </DetailSection>
+        ) : null}
+
+        {ahead ? (
+          <DetailSection title={strings.cantMake.title}>
+            <p className="text-sm text-ink-soft">
+              {mayWithdraw
+                ? strings.cantMake.body
+                : formatMessage(
+                    strings.withdrawClosed,
                     {
-                      date: formatDateMedium(
-                        calendarDate(ride.startsAt, zone),
-                        locale,
-                      ),
+                      hours: settings.staffingCheckLeadHours,
+                      chapter: ride.chapter.name,
                     },
                     words,
                   )}
-                  label={formatMessage(
-                    strings.cantMake.write,
-                    { chapter: ride.chapter.name },
-                    words,
+            </p>
+            {mayWithdraw ? (
+              <WithdrawButton
+                rideId={ride.id}
+                labels={{
+                  ...strings.withdraw,
+                  body:
+                    otherLegOpen && otherLeg?.status === "scheduled"
+                      ? strings.withdraw.bodyBoth
+                      : strings.withdraw.body,
+                }}
+                errors={{ ...dict.common.errors, ...dict.pilot.rides.errors }}
+              />
+            ) : (
+              <>
+                <ChapterPhones
+                  phones={adminPhones.filter(
+                    (phone) => phone.userId !== userId,
                   )}
+                  call={strings.call}
+                  words={words}
                 />
-              ) : null}
-            </>
-          )}
-        </DetailSection>
-      ) : null}
+                {chapterEmail ? (
+                  <ChapterMail
+                    email={chapterEmail}
+                    subject={formatMessage(
+                      strings.cantMake.subject,
+                      {
+                        date: formatDateMedium(
+                          calendarDate(ride.startsAt, zone),
+                          locale,
+                        ),
+                      },
+                      words,
+                    )}
+                    label={formatMessage(
+                      strings.cantMake.write,
+                      { chapter: ride.chapter.name },
+                      words,
+                    )}
+                  />
+                ) : null}
+              </>
+            )}
+          </DetailSection>
+        ) : null}
+      </DetailLayout>
     </>
   );
 }

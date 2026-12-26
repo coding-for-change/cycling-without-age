@@ -53,7 +53,9 @@ the two in full, with page references. Don't cite the book for a rule it doesn't
    (`docs/BRAND.md` has the table) and this app deviates on both, deliberately — see
    BRAND.md. **Headlines differ by weight, not typeface**: `h1`–`h4` default to
    `--font-display` at 700, elsewhere use the `font-display` utility. Do not add a
-   second font — adding one is a brand decision, not a styling one.
+   second font — adding one is a brand decision, not a styling one. The one
+   exception, decided for the website embeds: code snippets use JetBrains Mono through
+   `admin/embeds/[embedId]/_components/code-font.ts`.
 6. **Whitespace is a feature** ("We love space. Less is definitely more."): one clear
    hero action per screen, calm sections, never justify text.
 7. **Tone**: light-hearted, fun, engaging, authentic. Storytelling copy, concrete detail

@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
 import { signInHref } from "@/lib/redirects";
+import { DetailLayout } from "../../../../_components/ride-detail/detail-layout";
 import { EventHeader } from "../../../../_components/ride-detail/event-header";
 import { EventHero } from "../../../../_components/ride-detail/event-hero";
 import { MemberTitle } from "../../../../_components/member-title";
@@ -32,37 +33,42 @@ export function GuestEvent({
   return (
     <>
       <MemberTitle title={title} />
-      <EventHero
-        rideId={event.id}
-        title={title}
-        photos={event.photos}
-      />
-      <EventHeader
-        eyebrow={event.chapter.name}
-        title={title}
-        startsAt={event.startsAt}
-        endsAt={event.endsAt}
-        timeZone={event.chapter.timeZone}
-        locale={locale}
-      />
-      {event.description?.trim() ? (
-        <RichText
-          text={event.description}
-          className="text-base"
+      <DetailLayout
+        media={
+          <EventHero
+            rideId={event.id}
+            title={title}
+            photos={event.photos}
+          />
+        }
+      >
+        <EventHeader
+          eyebrow={event.chapter.name}
+          title={title}
+          startsAt={event.startsAt}
+          endsAt={event.endsAt}
+          timeZone={event.chapter.timeZone}
+          locale={locale}
         />
-      ) : null}
-      <section className="flex flex-col gap-3 border-t border-line pt-5">
-        <p className="text-ink-soft">{dict.member.guest.heroHint}</p>
-        <Button
-          asChild
-          variant="brand"
-          size="hero"
-        >
-          <Link href={signInHref(`/passenger/rides/${event.id}`)}>
-            {dict.passenger.rides.events.guestBook}
-          </Link>
-        </Button>
-      </section>
+        {event.description?.trim() ? (
+          <RichText
+            text={event.description}
+            className="text-base desktop:text-sm"
+          />
+        ) : null}
+        <section className="flex flex-col gap-3 border-t border-line pt-5">
+          <p className="text-ink-soft">{dict.member.guest.heroHint}</p>
+          <Button
+            asChild
+            variant="brand"
+            size="hero"
+          >
+            <Link href={signInHref(`/passenger/rides/${event.id}`)}>
+              {dict.passenger.rides.events.guestBook}
+            </Link>
+          </Button>
+        </section>
+      </DetailLayout>
     </>
   );
 }

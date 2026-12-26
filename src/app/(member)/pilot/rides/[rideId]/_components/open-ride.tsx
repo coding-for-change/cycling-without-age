@@ -19,6 +19,7 @@ import { formatMessage } from "@/lib/i18n/format";
 import { getOpenRide } from "@/use-cases/open-rides";
 import { pilotReadiness } from "@/use-cases/pilot-readiness";
 import { MemberTitle } from "../../../../_components/member-title";
+import { DetailLayout } from "../../../../_components/ride-detail/detail-layout";
 import { EventHeader } from "../../../../_components/ride-detail/event-header";
 import { EventHero } from "../../../../_components/ride-detail/event-hero";
 import { PersonalHeader } from "../../../../_components/ride-detail/personal-header";
@@ -118,174 +119,183 @@ export async function OpenRide({
   return (
     <>
       <MemberTitle title={headline} />
-      {event ? (
-        <>
-          <EventHero
-            rideId={ride.id}
-            title={headline}
-            photos={ride.photos}
-          />
-          <EventHeader
-            eyebrow={ride.chapter.name}
+      <DetailLayout
+        media={
+          event ? (
+            <EventHero
+              rideId={ride.id}
+              title={headline}
+              photos={ride.photos}
+            />
+          ) : null
+        }
+      >
+        {event ? (
+          <>
+            <EventHeader
+              eyebrow={ride.chapter.name}
+              title={headline}
+              startsAt={ride.startsAt}
+              endsAt={ride.endsAt}
+              timeZone={zone}
+              locale={locale}
+              after={relative}
+            />
+            {needs}
+          </>
+        ) : (
+          <PersonalHeader
+            badge={needs}
             title={headline}
             startsAt={ride.startsAt}
             endsAt={ride.endsAt}
             timeZone={zone}
             locale={locale}
             after={relative}
-          />
-          {needs}
-        </>
-      ) : (
-        <PersonalHeader
-          badge={needs}
-          title={headline}
-          startsAt={ride.startsAt}
-          endsAt={ride.endsAt}
-          timeZone={zone}
-          locale={locale}
-          after={relative}
-        >
-          <p className="text-2sm text-ink-soft">
-            {[dict.calendar.models[ride.model], ride.chapter.name].join(" · ")}
-          </p>
-        </PersonalHeader>
-      )}
-
-      {ride.locationName?.trim() || ride.locationAddress?.trim() ? (
-        <PlaceCard
-          place={{
-            name: ride.locationName,
-            address: ride.locationAddress,
-            latitude: ride.latitude,
-            longitude: ride.longitude,
-          }}
-          mapOf={dict.passenger.rides.detail.mapOf}
-          strings={dict.member.rides.map}
-          words={words}
-        />
-      ) : (
-        <p className="rounded-2xl border border-line p-4 text-2sm text-ink-soft">
-          {strings.detail.noPlace}
-        </p>
-      )}
-
-      {event && ride.description?.trim() ? (
-        <RichText
-          text={ride.description}
-          className="text-base"
-        />
-      ) : null}
-
-      <ul className="divide-y divide-line rounded-2xl border border-line">
-        {ride.destinationName ? (
-          <li className="flex min-h-12 items-start gap-3 px-4 py-3">
-            <MapPinned
-              aria-hidden
-              className="mt-0.5 size-4 shrink-0 text-mint-ink"
-            />
-            <span>
-              {formatMessage(
-                strings.signUp.to,
-                { destination: ride.destinationName },
-                words,
+          >
+            <p className="text-2sm text-ink-soft">
+              {[dict.calendar.models[ride.model], ride.chapter.name].join(
+                " · ",
               )}
-            </span>
-          </li>
-        ) : null}
-        {otherLeg ? (
-          <li className="flex min-h-12 items-start gap-3 px-4 py-3">
-            <ArrowLeftRight
-              aria-hidden
-              className="mt-0.5 size-4 shrink-0 text-ink-soft"
-            />
-            <span>
-              {formatMessage(
-                otherLeg === ride.returnLeg
-                  ? strings.signUp.alsoWayBack
-                  : strings.signUp.alsoWayThere,
-                {
-                  time: formatTimeRange(
-                    otherLeg.startsAt,
-                    otherLeg.endsAt,
-                    locale,
-                    zone,
-                  ),
-                },
-                words,
-              )}
-            </span>
-          </li>
-        ) : null}
-        <li className="flex min-h-12 items-center gap-3 px-4 py-3">
-          <UsersRound
-            aria-hidden
-            className="size-4 shrink-0 text-ink-soft"
-          />
-          <span>
-            {formatMessage(
-              strings.open.riders,
-              { count: ride._count.roster },
-              words,
-            )}
-          </span>
-        </li>
-      </ul>
-
-      <p className="text-sm">
-        {formatMessage(
-          strings.signUp.intro,
-          { chapter: ride.chapter.name },
-          words,
+            </p>
+          </PersonalHeader>
         )}
-      </p>
 
-      {late ? (
-        <p className="text-2sm text-ink-soft border-line rounded-2xl border p-4">
-          {formatMessage(
-            strings.signUp.late,
-            {
-              hours: settings.staffingCheckLeadHours,
-              chapter: ride.chapter.name,
-            },
-            words,
-          )}
-        </p>
-      ) : null}
-
-      <div className="mt-auto flex flex-col gap-3 pt-4">
-        {readiness.ready ? (
-          <SignUpButton
-            rideId={ride.id}
-            label={strings.signUp.cta}
-            done={strings.signUp.done}
-            errors={{ ...dict.common.errors, ...strings.errors }}
+        {ride.locationName?.trim() || ride.locationAddress?.trim() ? (
+          <PlaceCard
+            place={{
+              name: ride.locationName,
+              address: ride.locationAddress,
+              latitude: ride.latitude,
+              longitude: ride.longitude,
+            }}
+            mapOf={dict.passenger.rides.detail.mapOf}
+            strings={dict.member.rides.map}
+            words={words}
           />
         ) : (
-          <>
-            <p className="text-2sm text-ink-soft border-line flex items-start gap-3 rounded-2xl border p-4">
-              <GraduationCap
+          <p className="rounded-2xl border border-line p-4 text-2sm text-ink-soft">
+            {strings.detail.noPlace}
+          </p>
+        )}
+
+        {event && ride.description?.trim() ? (
+          <RichText
+            text={ride.description}
+            className="text-base desktop:text-sm"
+          />
+        ) : null}
+
+        <ul className="divide-y divide-line rounded-2xl border border-line">
+          {ride.destinationName ? (
+            <li className="flex min-h-12 items-start gap-3 px-4 py-3">
+              <MapPinned
                 aria-hidden
-                className="text-mint-ink mt-0.5 size-4 shrink-0"
+                className="mt-0.5 size-4 shrink-0 text-mint-ink"
               />
               <span>
                 {formatMessage(
-                  strings.signUp.notReady,
-                  { chapter: ride.chapter.name },
+                  strings.signUp.to,
+                  { destination: ride.destinationName },
                   words,
                 )}
               </span>
-            </p>
-            <Button
-              asChild
-              variant="brand"
-              size="hero"
-            >
-              <Link href="/pilot/training">{strings.signUp.notReadyCta}</Link>
-            </Button>
-          </>
-        )}
-      </div>
+            </li>
+          ) : null}
+          {otherLeg ? (
+            <li className="flex min-h-12 items-start gap-3 px-4 py-3">
+              <ArrowLeftRight
+                aria-hidden
+                className="mt-0.5 size-4 shrink-0 text-ink-soft"
+              />
+              <span>
+                {formatMessage(
+                  otherLeg === ride.returnLeg
+                    ? strings.signUp.alsoWayBack
+                    : strings.signUp.alsoWayThere,
+                  {
+                    time: formatTimeRange(
+                      otherLeg.startsAt,
+                      otherLeg.endsAt,
+                      locale,
+                      zone,
+                    ),
+                  },
+                  words,
+                )}
+              </span>
+            </li>
+          ) : null}
+          <li className="flex min-h-12 items-center gap-3 px-4 py-3">
+            <UsersRound
+              aria-hidden
+              className="size-4 shrink-0 text-ink-soft"
+            />
+            <span>
+              {formatMessage(
+                strings.open.riders,
+                { count: ride._count.roster },
+                words,
+              )}
+            </span>
+          </li>
+        </ul>
+
+        <p className="text-sm">
+          {formatMessage(
+            strings.signUp.intro,
+            { chapter: ride.chapter.name },
+            words,
+          )}
+        </p>
+
+        {late ? (
+          <p className="text-2sm text-ink-soft border-line rounded-2xl border p-4">
+            {formatMessage(
+              strings.signUp.late,
+              {
+                hours: settings.staffingCheckLeadHours,
+                chapter: ride.chapter.name,
+              },
+              words,
+            )}
+          </p>
+        ) : null}
+
+        <div className="mt-auto flex flex-col gap-3 pt-4 desktop:mt-0 desktop:pt-0">
+          {readiness.ready ? (
+            <SignUpButton
+              rideId={ride.id}
+              label={strings.signUp.cta}
+              done={strings.signUp.done}
+              errors={{ ...dict.common.errors, ...strings.errors }}
+            />
+          ) : (
+            <>
+              <p className="text-2sm text-ink-soft border-line flex items-start gap-3 rounded-2xl border p-4">
+                <GraduationCap
+                  aria-hidden
+                  className="text-mint-ink mt-0.5 size-4 shrink-0"
+                />
+                <span>
+                  {formatMessage(
+                    strings.signUp.notReady,
+                    { chapter: ride.chapter.name },
+                    words,
+                  )}
+                </span>
+              </p>
+              <Button
+                asChild
+                variant="brand"
+                size="hero"
+              >
+                <Link href="/pilot/training">{strings.signUp.notReadyCta}</Link>
+              </Button>
+            </>
+          )}
+        </div>
+      </DetailLayout>
     </>
   );
 }
@@ -311,42 +321,47 @@ function StaffedEvent({
   return (
     <>
       <MemberTitle title={headline} />
-      <EventHero
-        rideId={event.id}
-        title={headline}
-        photos={event.photos}
-      />
-      <EventHeader
-        eyebrow={event.chapter.name}
-        title={headline}
-        startsAt={event.startsAt}
-        endsAt={event.endsAt}
-        timeZone={event.chapter.timeZone}
-        locale={locale}
-        after={relative}
-      />
-      <p className="rounded-2xl bg-canvas-deep p-4 text-2sm text-ink-soft">
-        {dict.pilot.rides.open.staffed}
-      </p>
-      {event.locationName?.trim() || event.locationAddress?.trim() ? (
-        <PlaceCard
-          place={{
-            name: event.locationName,
-            address: event.locationAddress,
-            latitude: event.latitude,
-            longitude: event.longitude,
-          }}
-          mapOf={dict.passenger.rides.detail.mapOf}
-          strings={dict.member.rides.map}
-          words={words}
+      <DetailLayout
+        media={
+          <EventHero
+            rideId={event.id}
+            title={headline}
+            photos={event.photos}
+          />
+        }
+      >
+        <EventHeader
+          eyebrow={event.chapter.name}
+          title={headline}
+          startsAt={event.startsAt}
+          endsAt={event.endsAt}
+          timeZone={event.chapter.timeZone}
+          locale={locale}
+          after={relative}
         />
-      ) : null}
-      {event.description?.trim() ? (
-        <RichText
-          text={event.description}
-          className="text-base"
-        />
-      ) : null}
+        <p className="rounded-2xl bg-canvas-deep p-4 text-2sm text-ink-soft">
+          {dict.pilot.rides.open.staffed}
+        </p>
+        {event.locationName?.trim() || event.locationAddress?.trim() ? (
+          <PlaceCard
+            place={{
+              name: event.locationName,
+              address: event.locationAddress,
+              latitude: event.latitude,
+              longitude: event.longitude,
+            }}
+            mapOf={dict.passenger.rides.detail.mapOf}
+            strings={dict.member.rides.map}
+            words={words}
+          />
+        ) : null}
+        {event.description?.trim() ? (
+          <RichText
+            text={event.description}
+            className="text-base desktop:text-sm"
+          />
+        ) : null}
+      </DetailLayout>
     </>
   );
 }

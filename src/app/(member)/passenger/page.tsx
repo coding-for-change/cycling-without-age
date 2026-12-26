@@ -16,7 +16,7 @@ import { MemberPageShell } from "../_components/member-page";
 
 export default function PassengerHomePage() {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <Suspense fallback={<GreetingFallback />}>
         <Greeting perspective="passenger" />
       </Suspense>

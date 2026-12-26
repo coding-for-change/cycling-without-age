@@ -20,6 +20,7 @@ import { deletionConsequences } from "../../../_components/deletion-consequences
 import { JoinLinkActions } from "../../../_components/join-link-actions";
 import { activity } from "@/lib/activity";
 import { chapters } from "@/features/chapters";
+import { embeds } from "@/features/embeds";
 import { fleet } from "@/features/fleet";
 import { joinUrl } from "@/lib/app-url";
 import { resolveLocale } from "@/lib/format";
@@ -50,6 +51,7 @@ export async function ChapterBody({
     chapter,
     footprint,
     fleetFootprint,
+    embedCount,
     events,
     all,
     dict,
@@ -59,6 +61,7 @@ export async function ChapterBody({
     chapters.getChapter(chapterId),
     chapters.getChapterFootprint(chapterId),
     fleet.getChapterFleetFootprint(chapterId),
+    embeds.countForChapter(chapterId),
     activity.listForChapter(chapterId, historyTake(shown)),
     chapters.listChapters(),
     getDictionary(),
@@ -228,6 +231,7 @@ export async function ChapterBody({
                   pending: footprint.pendingApplications,
                   rides: footprint.rides,
                   ...fleetFootprint,
+                  embeds: embedCount,
                 },
                 dict.admin.deletion,
                 language,

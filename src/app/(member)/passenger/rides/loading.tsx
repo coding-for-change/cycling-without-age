@@ -3,7 +3,7 @@ import { RidesFallback } from "./_components/rides-fallback";
 
 export default function Loading() {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <RidesFallback />
     </MemberPageShell>
   );

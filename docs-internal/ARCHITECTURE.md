@@ -1760,6 +1760,38 @@ needs no migration later; nothing writes the contact columns yet.
 Recurrence, waivers, guest booking without an account, trishaw-type choice, pilot matching and
 the negotiation loop (stories 11–23) are still absent — see COD-155 / COD-179 / COD-151.
 
+### Public embeds: announced events on other websites
+
+An `Embed` shows the announced event rides of one country or one chapter inside an iframe on a
+chapter's own website. `features/embeds` owns the row (scope, language, default layout, past-photo
+switch) and the usage counts; `use-cases/public-embed.ts` joins it with `chapters` and `rides`.
+
+- **What is public.** Only `model event` and `announced` rides that are not cancelled. Upcoming
+  means not yet ended; past reaches back `EMBED_PAST_MONTHS` (12). `publicEventSelect` in
+  `rides/services` is the only public projection: no pilot, roster entry, note, coordinate or
+  account. A test pins its keys. A ride outside the embed's scope reads the same as a missing one.
+- **Routes.** `/embed/[embedId]` and `/embed/[embedId]/rides/[rideId]` are anonymous by design:
+  cookies are `SameSite=Lax`, so an iframe never carries a session. Filters live in the URL.
+- **Framing.** `next.config.ts` sends `frame-ancestors *` under `/embed` and `frame-ancestors
+  'self'` everywhere else, which is what keeps `/admin` out of other people's iframes.
+- **Host page.** `public/embed.js` resizes iframes marked `data-cwa-embed` and mirrors the open
+  ride into `#cwa-ride=<id>`. It accepts a message only from the app's origin and from the iframe it
+  belongs to. Without the script the iframe scrolls at its fixed height.
+- **No view transitions.** The embed must not mount `<ViewTransition>`: inside an iframe a transition
+  crashes the tab in some Chromium builds.
+- **Past photos.** `/api/files/[id]` stays the only door. `file-access.publicFile` serves the photo
+  of an ended event only while an embed with `showPastPhotos` covers that ride's chapter.
+- **Caching.** Lists without free text are cached for a minute under `publicEventsTag(chapterId)` and
+  `embedTag(id)`. An action that changes what the public sees calls `expirePublicEvents(chapterId)`.
+- **Usage.** `EmbedDailyView` counts views per day and host domain. No address or visitor data is
+  stored; the domain comes from the browser, so the numbers are approximate. New hosts beyond
+  `EMBED_HOSTS_PER_DAY` are counted as `other`, and rows older than 30 days go when a new one arrives.
+- **Authorization.** Every write goes through `requireCatalogueOwner` with the owner stored on the
+  row, never one sent by the client. A chapter admin neither sees nor edits a country's embeds.
+- **History.** `ActivityEvent.embedId` addresses the lines of one embed
+  (`activity.listForEmbed`), because a country embed has no chapter to hang them on. They go with the
+  embed; the `embedDeleted` line carries no `embedId` and stays.
+
 ### Calendar feed (COD-182)
 
 A member can subscribe to their rides from the calendar they already use. The account surface

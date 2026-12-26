@@ -3,7 +3,7 @@ import { PilotRidesFallback } from "./_components/pilot-rides-fallback";
 
 export default function Loading() {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <PilotRidesFallback />
     </MemberPageShell>
   );
