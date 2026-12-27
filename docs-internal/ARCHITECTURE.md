@@ -115,8 +115,9 @@ the operational rules.
   service worker above answers first once it is installed, so this page covers a fresh
   install, an evicted worker, a gateway error and a hung load. `scripts/build-native-offline-page.mjs`
   runs as the `capacitor:copy:before` hook and inlines the page's stylesheet and script, the
-  `nativeOffline` messages for every locale, the colour tokens from `globals.css` and the logos
-  into one self-contained `native/build/index.html` (the gitignored `webDir`), so the page never
+  `nativeOffline` messages for every locale, the colour tokens from `globals.css`, the logos and
+  its icons (written as `<i data-icon="WifiOff"></i>`, rendered from `lucide-react` like every
+  icon in the app) into one self-contained `native/build/index.html` (the gitignored `webDir`), so the page never
   drifts from the app. It has to be one file: with a remote `server.url`, Android's
   `WebViewLocalServer` serves only the exact error URL locally and sends every other request to
   the network, which is gone. A main-frame 502–599 shows the page (4xx, 500 and 501
