@@ -1,20 +1,18 @@
 "use client";
 
 import { useSyncExternalStore, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { haptics } from "@/lib/native/haptics";
 import { isNative } from "@/lib/native/platform";
 import { signInWithPasskey } from "@/lib/passkey-client";
-import { clearOfflineCaches } from "@/lib/offline-caches";
+import { finishSignIn } from "./finish-sign-in";
 
 const NEVER_CHANGES = () => () => {};
 const hasPasskeys = () =>
   isNative() || typeof window.PublicKeyCredential !== "undefined";
 
 export function PasskeyButton({ label }: { label: string }) {
-  const router = useRouter();
   const available = useSyncExternalStore(
     NEVER_CHANGES,
     hasPasskeys,
@@ -34,8 +32,7 @@ export function PasskeyButton({ label }: { label: string }) {
 
           if (result.error) return;
           haptics.success();
-          await clearOfflineCaches().catch(() => {});
-          router.replace("/onboarding");
+          await finishSignIn();
         })
       }
       size="hero"

@@ -8,9 +8,9 @@ import type {
   Prisma,
   RideCancellationReason,
   RideModel,
-} from "@/generated/prisma";
+} from "@/generated/prisma/client";
 
-if (process.env.NODE_ENV === "production" && !process.env.FEATURE_BRANCH) {
+if (process.env.NODE_ENV === "production") {
   throw new Error("Refusing to seed: NODE_ENV=production");
 }
 

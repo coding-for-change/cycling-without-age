@@ -1,12 +1,22 @@
 import en from "@/messages/errors/en.json";
 import da from "@/messages/errors/da.json";
 import de from "@/messages/errors/de.json";
+import sv from "@/messages/errors/sv.json";
+import nl from "@/messages/errors/nl.json";
+import hr from "@/messages/errors/hr.json";
 import { defaultLocale, hasLocale, type Locale } from "./locales";
 
 export type ErrorStrings = typeof en;
 export type ReportProblemStrings = ErrorStrings["drawer"];
 
-const ERROR_STRINGS: Record<Locale, ErrorStrings> = { en, de, da };
+const ERROR_STRINGS: Record<Locale, ErrorStrings> = {
+  en,
+  de,
+  da,
+  sv,
+  nl,
+  hr,
+};
 
 const normalise = (value: string | null | undefined): Locale | null => {
   const candidate = (value ?? "").slice(0, 2).toLowerCase();

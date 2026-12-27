@@ -24,6 +24,7 @@ export const CONTENT_LANGUAGES = [
   "pt",
   "pl",
   "cs",
+  "hr",
   "is",
   "ja",
 ] as const;

@@ -22,6 +22,7 @@ export function PeopleSearch({
   placeholder,
   strings,
   excludeUserIds = [],
+  chapterId,
   onPick,
   onError,
 }: {
@@ -29,6 +30,7 @@ export function PeopleSearch({
   placeholder: string;
   strings: { searching: string; noMatches: string };
   excludeUserIds?: string[];
+  chapterId?: string;
   onPick: (person: PersonSuggestion) => void;
   onError: (error: "rateLimited" | "generic") => void;
 }) {
@@ -43,7 +45,7 @@ export function PeopleSearch({
     if (!active) return;
     const current = ++request.current;
     const timer = setTimeout(async () => {
-      const response = await searchPeopleAction({ query: trimmed });
+      const response = await searchPeopleAction({ query: trimmed, chapterId });
       if (current !== request.current) return;
       if (!response.ok) {
         setResult({ query: trimmed, people: [] });
@@ -53,7 +55,7 @@ export function PeopleSearch({
       setResult({ query: trimmed, people: response.people });
     }, DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [active, trimmed, onError]);
+  }, [active, trimmed, chapterId, onError]);
 
   const settled = active && result?.query === trimmed;
   const people = settled

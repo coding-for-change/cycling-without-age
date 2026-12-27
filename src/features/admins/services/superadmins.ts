@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 
 const CANDIDATES = { role: { contains: "superadmin" } } as const;
 
@@ -27,6 +27,15 @@ export const findUserRole = async (
 ) =>
   (await db.user.findUnique({ where: { id: userId }, select: { role: true } }))
     ?.role ?? null;
+
+export const findUserRoles = (
+  userIds: string[],
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.user.findMany({
+    where: { id: { in: userIds } },
+    select: { id: true, role: true },
+  });
 
 export const updateUserRole = (
   userId: string,

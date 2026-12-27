@@ -110,8 +110,8 @@ export function taggedBundled(locale: Locale, bundled: Dictionary): Dictionary {
 }
 
 function tripBreaker() {
-  if (Date.now() < breakerUntil) return;
-  breakerUntil = Date.now() + BREAKER_MS;
+  if (performance.now() < breakerUntil) return;
+  breakerUntil = performance.now() + BREAKER_MS;
   logger.warn({ event: "i18n.tolgee_breaker_open" }, "tolgee breaker open");
 }
 
@@ -124,7 +124,7 @@ async function load(locale: Locale, bundled: Dictionary): Promise<Dictionary> {
   const value = live
     ? (tag(bundled, live, "", locale) as Dictionary)
     : taggedBundled(locale, bundled);
-  fresh.set(locale, { value, expires: Date.now() + LIVE_TTL_MS });
+  fresh.set(locale, { value, expires: performance.now() + LIVE_TTL_MS });
   return value;
 }
 
@@ -143,8 +143,8 @@ export async function liveMessages(
   bundled: Dictionary,
 ): Promise<Dictionary> {
   const entry = fresh.get(locale);
-  if (entry && entry.expires > Date.now()) return entry.value;
-  if (Date.now() < breakerUntil)
+  if (entry && entry.expires > performance.now()) return entry.value;
+  if (performance.now() < breakerUntil)
     return entry?.value ?? taggedBundled(locale, bundled);
   const next = refresh(locale, bundled);
   return entry?.value ?? next;

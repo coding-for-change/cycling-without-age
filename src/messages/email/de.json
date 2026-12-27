@@ -30,7 +30,7 @@
   "calendarFeed": {
     "cancelled": "Abgesagt: {title}",
     "description": "Fahrten mit Radeln ohne Alter. Hält sich von selbst aktuell.",
-    "descriptionCaretaker": "Die Fahrten der Menschen, die Sie begleiten, und Ihre eigenen, mit Radeln ohne Alter. Hält sich von selbst aktuell.",
+    "descriptionCaretaker": "Die Fahrten der Menschen, die du begleitest, und deine eigenen, mit Radeln ohne Alter. Hält sich von selbst aktuell.",
     "destination": "Nach {place}",
     "forRiders": "{title} · {names}",
     "details": "Details in der App: {url}",
@@ -46,13 +46,13 @@
   },
   "chatDigest": {
     "cta": "Unterhaltung öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil Push Sie nicht erreichen kann.",
-    "heading": "Während Sie weg waren",
+    "footer": "Du erhältst diese E-Mail, weil Push dich nicht erreichen kann.",
+    "heading": "Während du weg warst",
     "intro": "{count, plural, one {# ungelesene Nachricht in {title}.} other {# ungelesene Nachrichten in {title}.}}",
     "more": "und {count} weitere",
-    "preview": "Die Nachrichten, die auf Sie warten",
+    "preview": "Die Nachrichten, die auf dich warten",
     "someone": "Jemand",
-    "subjectDirect": "{name} hat Ihnen geschrieben",
+    "subjectDirect": "{name} hat dir geschrieben",
     "subjectGroup": "{count, plural, one {# neue Nachricht in {title}} other {# neue Nachrichten in {title}}}"
   },
   "countryAdminAppointed": {
@@ -75,7 +75,7 @@
     "affected": "{count, plural, one {Sie ist noch 1 kommenden Fahrt zugeteilt.} other {Sie ist noch # kommenden Fahrten zugeteilt.}}",
     "anonymous": "Ein Pilot",
     "cta": "Rikscha ansehen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie eine Ortsgruppe von Cycling Without Age mitgestalten, die diese Rikscha nutzt.",
+    "footer": "Du erhältst diese E-Mail, weil du eine Ortsgruppe von Cycling Without Age mitgestaltest, die diese Rikscha nutzt.",
     "heading": "Schaden an {trishaw} gemeldet",
     "headingGrounded": "{trishaw} ist gesperrt",
     "intro": "{name} hat ein Problem an {trishaw} gemeldet.",
@@ -113,40 +113,40 @@
   },
   "otp": {
     "expiry": "Der Code läuft in 10 Minuten ab.",
-    "footer": "Sie erhalten diese E-Mail, weil für Ihre Adresse ein Anmeldecode angefordert wurde.",
-    "heading": "Ihr Anmeldecode",
-    "ignore": "Nicht angefordert? Dann können Sie diese E-Mail einfach ignorieren.",
-    "intro": "Geben Sie diesen Code ein, um die Anmeldung abzuschließen.",
-    "preview": "Ihr Anmeldecode für Cycling Without Age",
-    "subject": "{otp} ist Ihr Cycling-Without-Age-Code"
+    "footer": "Du erhältst diese E-Mail, weil für deine Adresse ein Anmeldecode angefordert wurde.",
+    "heading": "Dein Anmeldecode",
+    "ignore": "Nicht angefordert? Dann kannst du diese E-Mail einfach ignorieren.",
+    "intro": "Gib diesen Code ein, um die Anmeldung abzuschließen.",
+    "preview": "Dein Anmeldecode für Cycling Without Age",
+    "subject": "{otp} ist dein Cycling-Without-Age-Code"
   },
   "poolAccessDecided": {
     "cta": "Standorte öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie eine Ortsgruppe von Cycling Without Age mitgestalten.",
+    "footer": "Du erhältst diese E-Mail, weil du eine Ortsgruppe von Cycling Without Age mitgestaltest.",
     "headingApproved": "Willkommen bei {pool}",
     "headingRejected": "Diesmal nicht",
-    "introApproved": "Ihre Ortsgruppe kann die Rikschas von {pool} jetzt ihren Fahrten zuteilen.",
+    "introApproved": "Deine Ortsgruppe kann die Rikschas von {pool} jetzt ihren Fahrten zuteilen.",
     "introRejected": "Die Anfrage von {chapter} für {pool} wurde abgelehnt.",
     "note": "Hinweis: {note}",
-    "preview": "Eine Antwort auf Ihre Pool-Anfrage",
+    "preview": "Eine Antwort auf deine Pool-Anfrage",
     "subjectApproved": "{chapter} kann jetzt {pool} nutzen",
-    "subjectRejected": "Ihre Anfrage für {pool} wurde abgelehnt",
+    "subjectRejected": "Deine Anfrage für {pool} wurde abgelehnt",
     "unnamed": "den Pool"
   },
   "poolAccessRequested": {
     "cta": "Anfrage ansehen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie Landes-Admin bei Cycling Without Age sind.",
+    "footer": "Du erhältst diese E-Mail, weil du Landes-Admin bei Cycling Without Age bist.",
     "heading": "Eine Anfrage für einen Pool",
-    "intro": "{chapter} möchte die Rikschas von {pool} nutzen. Bitte nehmen Sie die Anfrage an oder lehnen Sie sie ab.",
+    "intro": "{chapter} möchte die Rikschas von {pool} nutzen. Bitte nimm die Anfrage an oder lehne sie ab.",
     "preview": "Eine Anfrage für einen Pool",
     "subject": "{chapter} möchte {pool} nutzen",
     "unnamed": "den Pool"
   },
   "rideAnnounced": {
     "cta": "Veranstaltung ansehen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie einen Fahrgast bei einer Ortsgruppe von Cycling Without Age begleiten. In Ihren Benachrichtigungen können Sie sie abschalten.",
+    "footer": "Du erhältst diese E-Mail, weil du einen Fahrgast bei einer Ortsgruppe von Cycling Without Age begleitest. In deinen Benachrichtigungen kannst du sie abschalten.",
     "heading": "Eine neue Ausfahrt zum Mitfahren",
-    "intro": "{chapter} lädt Sie ein: {ride} am {date}, {time}, bei {place}. Die Plätze sind begrenzt, buchen können Sie in der App.",
+    "intro": "{chapter} lädt dich ein: {ride} am {date}, {time}, bei {place}. Die Plätze sind begrenzt, buchen kannst du in der App.",
     "preview": "{ride} · {time}",
     "subject": "{ride} am {date}"
   },
@@ -160,14 +160,14 @@
   },
   "rideBookingCancelled": {
     "cta": "Fahrt öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie eine Ortsgruppe von Cycling Without Age mitgestalten.",
+    "footer": "Du erhältst diese E-Mail, weil du eine Ortsgruppe von Cycling Without Age mitgestaltest.",
     "heading": "Ein Platz ist frei geworden",
     "headingEmpty": "Niemand fährt mehr mit",
     "intro": "{rider} fährt am {date}, {time}, nicht mehr mit (Start bei {place}). Vielleicht ist jetzt Platz für jemand anderen – oder niemand mehr angemeldet.",
     "introBoth": "{rider} fährt am {date} nicht mehr hin und zurück mit (Hinfahrt {time} ab {place}). Vielleicht ist jetzt Platz für jemand anderen – oder niemand mehr angemeldet.",
-    "introEmpty": "{rider} hat den letzten Platz der Fahrt am {date}, {time}, bei {place} abgesagt. Niemand fährt mehr mit – vielleicht möchten Sie die Fahrt absagen, damit Piloten und Rikscha wieder frei sind.",
-    "introEmptyBoth": "{rider} hat den letzten Platz der Fahrt am {date} hin und zurück abgesagt (Hinfahrt {time} ab {place}). Weder hin noch zurück fährt noch jemand mit – vielleicht möchten Sie die Fahrt absagen, damit Piloten und Rikscha wieder frei sind.",
-    "introEmptyRemoved": "{rider} wurde von der Fahrt am {date}, {time}, bei {place} genommen, und niemand fährt mehr mit. Vielleicht möchten Sie die Fahrt absagen, damit Piloten und Rikscha wieder frei sind.",
+    "introEmpty": "{rider} hat den letzten Platz der Fahrt am {date}, {time}, bei {place} abgesagt. Niemand fährt mehr mit – vielleicht möchtest du die Fahrt absagen, damit Piloten und Rikscha wieder frei sind.",
+    "introEmptyBoth": "{rider} hat den letzten Platz der Fahrt am {date} hin und zurück abgesagt (Hinfahrt {time} ab {place}). Weder hin noch zurück fährt noch jemand mit – vielleicht möchtest du die Fahrt absagen, damit Piloten und Rikscha wieder frei sind.",
+    "introEmptyRemoved": "{rider} wurde von der Fahrt am {date}, {time}, bei {place} genommen, und niemand fährt mehr mit. Vielleicht möchtest du die Fahrt absagen, damit Piloten und Rikscha wieder frei sind.",
     "preview": "{ride} · {time}",
     "someone": "Ein Fahrgast",
     "subject": "{rider} fährt am {date} nicht mehr mit",
@@ -175,12 +175,12 @@
   },
   "rideBookingConfirmed": {
     "cta": "Fahrt ansehen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie einen Fahrgast bei einer Ortsgruppe von Cycling Without Age begleiten.",
+    "footer": "Du erhältst diese E-Mail, weil du einen Fahrgast bei einer Ortsgruppe von Cycling Without Age begleitest.",
     "heading": "Ein Platz ist gebucht",
-    "intro": "{rider} ist für eine Fahrt am {date}, {time}, gebucht, mit Start bei {place}. Sobald ein Pilot eingeteilt ist, sehen Sie in der App, wer fährt.",
-    "introBoth": "{rider} ist am {date} für Hin- und Rückfahrt gebucht: Start {time} bei {place}. Sobald ein Pilot eingeteilt ist, sehen Sie in der App, wer fährt.",
+    "intro": "{rider} ist für eine Fahrt am {date}, {time}, gebucht, mit Start bei {place}. Sobald ein Pilot eingeteilt ist, siehst du in der App, wer fährt.",
+    "introBoth": "{rider} ist am {date} für Hin- und Rückfahrt gebucht: Start {time} bei {place}. Sobald ein Pilot eingeteilt ist, siehst du in der App, wer fährt.",
     "preview": "{ride} · {time}",
-    "someone": "Ihr Fahrgast",
+    "someone": "Dein Fahrgast",
     "subject": "{rider} ist für den {date} gebucht"
   },
   "rideCancelled": {
@@ -235,17 +235,17 @@
   },
   "ridePilotFound": {
     "cta": "Fahrt ansehen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie einen Fahrgast bei einer Ortsgruppe von Cycling Without Age begleiten.",
-    "heading": "Ihre Fahrt hat einen Piloten",
-    "intro": "{pilot} fährt die Fahrt am {date}, {time}, mit Start bei {place} ({ride}). Die Telefonnummer finden Sie bei der Fahrt in der App, dazu einen Chat mit allen, die dabei sind.",
-    "introBoth": "{pilot} fährt Ihre Fahrt am {date} hin und zurück: Hinfahrt {time}, Start bei {place} ({ride}). Die Telefonnummer finden Sie bei der Fahrt in der App, dazu einen Chat mit allen, die dabei sind.",
+    "footer": "Du erhältst diese E-Mail, weil du einen Fahrgast bei einer Ortsgruppe von Cycling Without Age begleitest.",
+    "heading": "Deine Fahrt hat einen Piloten",
+    "intro": "{pilot} fährt die Fahrt am {date}, {time}, mit Start bei {place} ({ride}). Die Telefonnummer findest du bei der Fahrt in der App, dazu einen Chat mit allen, die dabei sind.",
+    "introBoth": "{pilot} fährt deine Fahrt am {date} hin und zurück: Hinfahrt {time}, Start bei {place} ({ride}). Die Telefonnummer findest du bei der Fahrt in der App, dazu einen Chat mit allen, die dabei sind.",
     "preview": "{ride} · {time}",
     "someone": "Ein Pilot",
-    "subject": "{pilot} fährt Ihre Fahrt am {date}"
+    "subject": "{pilot} fährt deine Fahrt am {date}"
   },
   "ridePilotWithdrew": {
     "cta": "Fahrt öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie eine Ortsgruppe von Cycling Without Age mitgestalten. In Ihren Benachrichtigungen können Sie sie abschalten.",
+    "footer": "Du erhältst diese E-Mail, weil du eine Ortsgruppe von Cycling Without Age mitgestaltest. In deinen Benachrichtigungen kannst du sie abschalten.",
     "heading": "Ein Pilot hat sich ausgetragen",
     "intro": "{pilot} fährt die Fahrt am {date}, {time}, bei {place} ({ride}) nicht mehr. Vielleicht braucht sie jetzt jemand anderen.",
     "introBoth": "{pilot} fährt die Fahrt am {date} hin und zurück nicht mehr: Hinfahrt {time}, bei {place} ({ride}). Vielleicht brauchen beide Strecken jetzt jemand anderen.",
@@ -275,10 +275,10 @@
   },
   "rideUnderstaffed": {
     "cta": "Fahrt öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie eine Ortsgruppe von Cycling Without Age mitgestalten.",
+    "footer": "Du erhältst diese E-Mail, weil du eine Ortsgruppe von Cycling Without Age mitgestaltest.",
     "heading": "Einer Fahrt fehlen noch Piloten",
-    "intro": "Die Fahrt am {date}, {time}, bei {place} ({ride}) hat {assigned} von {required, plural, one {# Piloten} other {# Piloten}}. Finden Sie bald jemanden, oder sagen Sie den Fahrgästen rechtzeitig Bescheid.",
-    "introBoth": "Der Fahrt am {date} hin und zurück fehlen in beide Richtungen noch Piloten: Die Hinfahrt um {time} ab {place} ({ride}) hat {assigned} von {required, plural, one {# Piloten} other {# Piloten}}. Finden Sie bald jemanden, oder sagen Sie den Fahrgästen rechtzeitig Bescheid.",
+    "intro": "Die Fahrt am {date}, {time}, bei {place} ({ride}) hat {assigned} von {required, plural, one {# Piloten} other {# Piloten}}. Finde bald jemanden, oder sag den Fahrgästen rechtzeitig Bescheid.",
+    "introBoth": "Der Fahrt am {date} hin und zurück fehlen in beide Richtungen noch Piloten: Die Hinfahrt um {time} ab {place} ({ride}) hat {assigned} von {required, plural, one {# Piloten} other {# Piloten}}. Finde bald jemanden, oder sag den Fahrgästen rechtzeitig Bescheid.",
     "preview": "{ride} · {time}",
     "subject": "Fahrt am {date} ist nicht besetzt"
   },
@@ -305,15 +305,15 @@
   },
   "welcomeCaretaker": {
     "cta": "Erste Ausfahrt buchen",
-    "footer": "Sie erhalten diese E-Mail, weil für Ihre Adresse ein Konto angelegt wurde.",
-    "heading": "Wind im Haar für die Menschen, die Ihnen wichtig sind",
+    "footer": "Du erhältst diese E-Mail, weil für deine Adresse ein Konto angelegt wurde.",
+    "heading": "Wind im Haar für die Menschen, die dir wichtig sind",
     "how": {
-      "1": "Fragen Sie in der App nach einer Ausfahrt — Tag und Uhrzeit wählen Sie.",
-      "2": "Ein freiwilliger Pilot übernimmt sie und holt Ihren Fahrgast an der Tür ab.",
-      "3": "Ihr Fahrgast sitzt vorne und hat nur den Fahrtwind vor sich."
+      "1": "Frag in der App nach einer Ausfahrt — Tag und Uhrzeit wählst du.",
+      "2": "Ein freiwilliger Pilot übernimmt sie und holt deinen Fahrgast an der Tür ab.",
+      "3": "Dein Fahrgast sitzt vorne und hat nur den Fahrtwind vor sich."
     },
     "howHeading": "So läuft eine Ausfahrt",
-    "intro": "Ihr Konto ist fertig. Sie können jetzt Ausfahrten für die Menschen buchen, um die Sie sich kümmern, und bei {chapter} wartet schon ein Pilot aufs Treten.",
+    "intro": "Dein Konto ist fertig. Du kannst jetzt Ausfahrten für die Menschen buchen, um die du dich kümmerst, und bei {chapter} wartet schon ein Pilot aufs Treten.",
     "noteHeading": "Ein paar Zeilen von {chapter}",
     "preview": "Ein Platz vorne wartet",
     "subject": "Willkommen bei Cycling Without Age",
@@ -321,17 +321,17 @@
   },
   "welcomePassenger": {
     "cta": "Erste Ausfahrt anfragen",
-    "footer": "Sie erhalten diese E-Mail, weil für Ihre Adresse ein Konto angelegt wurde.",
-    "heading": "Wind im Haar, wann immer Sie mögen",
+    "footer": "Du erhältst diese E-Mail, weil für deine Adresse ein Konto angelegt wurde.",
+    "heading": "Wind im Haar, wann immer du magst",
     "how": {
-      "1": "Fragen Sie in der App nach einer Ausfahrt — Tag und Uhrzeit wählen Sie.",
-      "2": "Ein freiwilliger Pilot übernimmt sie und holt Sie an der Tür ab.",
-      "3": "Sie sitzen vorne. Zwischen Ihnen und der Straße nur der Fahrtwind."
+      "1": "Frag in der App nach einer Ausfahrt — Tag und Uhrzeit wählst du.",
+      "2": "Ein freiwilliger Pilot übernimmt sie und holt dich an der Tür ab.",
+      "3": "Du sitzt vorne. Zwischen dir und der Straße nur der Fahrtwind."
     },
     "howHeading": "So läuft eine Ausfahrt",
-    "intro": "Ihr Konto ist fertig. {chapter} hat Ihre Angaben, und ein Pilot wartet schon aufs Treten.",
+    "intro": "Dein Konto ist fertig. {chapter} hat deine Angaben, und ein Pilot wartet schon aufs Treten.",
     "noteHeading": "Ein paar Zeilen von {chapter}",
-    "preview": "Ihr Platz vorne ist bereit",
+    "preview": "Dein Platz vorne ist bereit",
     "subject": "Willkommen bei Cycling Without Age",
     "title": "Willkommen bei {chapter}"
   },
@@ -353,12 +353,12 @@
     "title": "Willkommen bei {chapter}"
   },
   "careRequested": {
-    "subject": "{requester} bittet Sie, sich um {rider} zu kümmern",
+    "subject": "{requester} bittet dich, dich um {rider} zu kümmern",
     "preview": "Fahrten für {rider} bei {chapter} buchen",
     "heading": "Sich um {rider} kümmern?",
-    "intro": "{requester} von {chapter} möchte, dass Sie Fahrten für {rider} buchen. Öffnen Sie die Anfrage, um zuzusagen oder abzulehnen – bis dahin ändert sich nichts.",
+    "intro": "{requester} von {chapter} möchte, dass du Fahrten für {rider} buchst. Öffne die Anfrage, um zuzusagen oder abzulehnen – bis dahin ändert sich nichts.",
     "cta": "Anfrage öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil eine Admin einer Cycling-Without-Age-Ortsgruppe Ihre Adresse als Begleitperson eines Fahrgasts eingetragen hat.",
+    "footer": "Du erhältst diese E-Mail, weil eine Admin einer Cycling-Without-Age-Ortsgruppe deine Adresse als Begleitperson eines Fahrgasts eingetragen hat.",
     "someone": "jemand"
   },
   "careDecided": {
@@ -373,22 +373,22 @@
     "someone": "jemand"
   },
   "careLinked": {
-    "subject": "{caretaker} hilft Ihnen jetzt bei Ihren Fahrten",
-    "preview": "{caretaker} kann bei {chapter} Fahrten für Sie buchen",
-    "heading": "{caretaker} hilft Ihnen jetzt bei Ihren Fahrten",
-    "intro": "{chapter} hat {caretaker} gefragt, und {caretaker} hat zugesagt, sich um Sie zu kümmern. Ab jetzt kann {caretaker} Fahrten für Sie buchen, und Sie können Ihre Fahrten weiter selbst buchen und sehen. Stimmt etwas nicht, sagen Sie bitte Ihrer Ortsgruppe Bescheid.",
-    "cta": "Ihre Fahrten öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil jetzt jemand bei einer Cycling-Without-Age-Ortsgruppe Fahrten für Sie bucht.",
+    "subject": "{caretaker} hilft dir jetzt bei deinen Fahrten",
+    "preview": "{caretaker} kann bei {chapter} Fahrten für dich buchen",
+    "heading": "{caretaker} hilft dir jetzt bei deinen Fahrten",
+    "intro": "{chapter} hat {caretaker} gefragt, und {caretaker} hat zugesagt, sich um dich zu kümmern. Ab jetzt kann {caretaker} Fahrten für dich buchen, und du kannst deine Fahrten weiter selbst buchen und sehen. Stimmt etwas nicht, sag bitte deiner Ortsgruppe Bescheid.",
+    "cta": "Deine Fahrten öffnen",
+    "footer": "Du erhältst diese E-Mail, weil jetzt jemand bei einer Cycling-Without-Age-Ortsgruppe Fahrten für dich bucht.",
     "someone": "jemand"
   },
   "careInvited": {
     "subject": "Fahrten für {rider} bei {chapter} buchen",
-    "preview": "Ein Konto wartet auf Sie",
-    "heading": "Sie sind eingeladen",
-    "intro": "{inviter} von {chapter} hat ein Konto für Sie angelegt, damit Sie Fahrten für {rider} buchen können.",
-    "how": "Melden Sie sich mit dieser E-Mail-Adresse an, wir schicken Ihnen einen Code – kein Passwort nötig.",
+    "preview": "Ein Konto wartet auf dich",
+    "heading": "Du bist eingeladen",
+    "intro": "{inviter} von {chapter} hat ein Konto für dich angelegt, damit du Fahrten für {rider} buchen kannst.",
+    "how": "Melde dich mit dieser E-Mail-Adresse an, wir schicken dir einen Code – kein Passwort nötig.",
     "cta": "Anmelden",
-    "footer": "Sie erhalten diese E-Mail, weil eine Admin einer Cycling-Without-Age-Ortsgruppe Ihre Adresse als Begleitperson eines Fahrgasts eingetragen hat.",
+    "footer": "Du erhältst diese E-Mail, weil eine Admin einer Cycling-Without-Age-Ortsgruppe deine Adresse als Begleitperson eines Fahrgasts eingetragen hat.",
     "someone": "jemand"
   },
   "legal": {
@@ -426,48 +426,48 @@
     "subject": "{chapter} kann die Fahrt am {date} nicht anbieten",
     "preview": "{date} · {time}",
     "heading": "Diesmal leider nicht",
-    "intro": "{chapter} hat Ihre Anfrage für {riders} am {date}, {time}, angesehen und kann diese Fahrt leider nicht möglich machen. Fragen Sie gern einen anderen Tag an.",
+    "intro": "{chapter} hat deine Anfrage für {riders} am {date}, {time}, angesehen und kann diese Fahrt leider nicht möglich machen. Frag gern einen anderen Tag an.",
     "noteHeading": "Eine Nachricht von {chapter}",
     "cta": "Anfrage ansehen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie bei einer Ortsgruppe von Cycling Without Age eine Fahrt angefragt haben."
+    "footer": "Du erhältst diese E-Mail, weil du bei einer Ortsgruppe von Cycling Without Age eine Fahrt angefragt hast."
   },
   "rideRequestScheduled": {
-    "subject": "Ihre Fahrt am {date} ist gebucht",
+    "subject": "Deine Fahrt am {date} ist gebucht",
     "preview": "{ride} · {time}",
-    "heading": "Ihre Fahrt ist gebucht",
-    "intro": "{chapter} hat die Fahrt für {riders} gebucht: {date}, {time}, ab {place}. Sobald ein Pilot eingeteilt ist, sehen Sie in der App, wer fährt.",
-    "introBoth": "{chapter} hat die Hin- und Rückfahrt für {riders} am {date} gebucht: hin {time} ab {place}, zurück {back}. Sobald ein Pilot eingeteilt ist, sehen Sie in der App, wer fährt.",
-    "calendarHeading": "In Ihrem Kalender",
-    "calendarText": "Öffnen Sie die angehängte Kalenderdatei, um die Fahrt in Ihren Kalender zu übernehmen.",
+    "heading": "Deine Fahrt ist gebucht",
+    "intro": "{chapter} hat die Fahrt für {riders} gebucht: {date}, {time}, ab {place}. Sobald ein Pilot eingeteilt ist, siehst du in der App, wer fährt.",
+    "introBoth": "{chapter} hat die Hin- und Rückfahrt für {riders} am {date} gebucht: hin {time} ab {place}, zurück {back}. Sobald ein Pilot eingeteilt ist, siehst du in der App, wer fährt.",
+    "calendarHeading": "In deinem Kalender",
+    "calendarText": "Öffne die angehängte Kalenderdatei, um die Fahrt in deinen Kalender zu übernehmen.",
     "calendarSummary": "{ride} mit {chapter}",
     "calendarFile": "fahrt.ics",
     "cta": "Fahrt ansehen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie bei einer Ortsgruppe von Cycling Without Age eine Fahrt angefragt haben."
+    "footer": "Du erhältst diese E-Mail, weil du bei einer Ortsgruppe von Cycling Without Age eine Fahrt angefragt hast."
   },
   "riderHandedOver": {
-    "subject": "Sie buchen jetzt die Fahrten für {rider}",
-    "preview": "{chapter} hat {rider} an Sie übergeben",
-    "heading": "Sie kümmern sich jetzt um {rider}",
-    "intro": "{chapter} hat {rider} an Sie übergeben. Ab jetzt fragen Sie die Fahrten für {rider} an, und alle Bestätigungen kommen zu Ihnen.",
-    "cta": "Ihre Fahrgäste ansehen",
-    "footer": "Sie erhalten diese E-Mail, weil eine Ortsgruppe von Cycling Without Age geändert hat, wer die Fahrten eines Fahrgasts bucht."
+    "subject": "Du buchst jetzt die Fahrten für {rider}",
+    "preview": "{chapter} hat {rider} an dich übergeben",
+    "heading": "Du kümmerst dich jetzt um {rider}",
+    "intro": "{chapter} hat {rider} an dich übergeben. Ab jetzt fragst du die Fahrten für {rider} an, und alle Bestätigungen kommen zu dir.",
+    "cta": "Deine Fahrgäste ansehen",
+    "footer": "Du erhältst diese E-Mail, weil eine Ortsgruppe von Cycling Without Age geändert hat, wer die Fahrten eines Fahrgasts bucht."
   },
   "riderHandedAway": {
     "subject": "{chapter} hat {rider} übergeben",
     "preview": "Neue Ansprechperson für {rider}",
     "heading": "Neue Ansprechperson für {rider}",
-    "intro": "{chapter} hat {rider} an eine andere Person übergeben. Sie buchen keine Fahrten mehr für {rider}, und Nachrichten zu Anfragen und Fahrten von {rider} kommen nicht mehr zu Ihnen.",
+    "intro": "{chapter} hat {rider} an eine andere Person übergeben. Du buchst keine Fahrten mehr für {rider}, und Nachrichten zu Anfragen und Fahrten von {rider} kommen nicht mehr zu dir.",
     "cta": "App öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil eine Ortsgruppe von Cycling Without Age geändert hat, wer die Fahrten eines Fahrgasts bucht."
+    "footer": "Du erhältst diese E-Mail, weil eine Ortsgruppe von Cycling Without Age geändert hat, wer die Fahrten eines Fahrgasts bucht."
   },
   "rideReminder": {
     "cta": "Fahrt öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie bei einer Ortsgruppe von Cycling Without Age Fahrten buchen.",
-    "heading": "Ihre Fahrt steht bald an",
-    "intro": "Ihre Fahrt am {date}, {time}, startet bei {place} ({ride}). Falls Sie nicht können, sagen Sie bitte in der App ab, damit die Ortsgruppe den Platz jemand anderem anbieten kann.",
-    "introBoth": "Ihre Fahrt am {date} hin und zurück: Hinfahrt {time} ab {place} ({ride}). Falls Sie nicht können, sagen Sie bitte in der App ab, damit die Ortsgruppe den Platz jemand anderem anbieten kann.",
+    "footer": "Du erhältst diese E-Mail, weil du bei einer Ortsgruppe von Cycling Without Age Fahrten buchst.",
+    "heading": "Deine Fahrt steht bald an",
+    "intro": "Deine Fahrt am {date}, {time}, startet bei {place} ({ride}). Falls du nicht kannst, sag bitte in der App ab, damit die Ortsgruppe den Platz jemand anderem anbieten kann.",
+    "introBoth": "Deine Fahrt am {date} hin und zurück: Hinfahrt {time} ab {place} ({ride}). Falls du nicht kannst, sag bitte in der App ab, damit die Ortsgruppe den Platz jemand anderem anbieten kann.",
     "preview": "{ride} · {time}",
-    "subject": "Ihre Fahrt am {date}"
+    "subject": "Deine Fahrt am {date}"
   },
   "pilotReminder": {
     "cta": "Fahrt öffnen",
@@ -483,16 +483,16 @@
   },
   "rideNoDemand": {
     "cta": "Fahrt öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie eine Ortsgruppe von Cycling Without Age mitgestalten.",
+    "footer": "Du erhältst diese E-Mail, weil du eine Ortsgruppe von Cycling Without Age mitgestaltest.",
     "heading": "Noch niemand angemeldet",
-    "intro": "Für die Fahrt am {date}, {time}, bei {place} ({ride}) ist noch niemand angemeldet. Buchen Sie bald Fahrgäste, oder sagen Sie die Fahrt mit dem Grund „Keine Fahrgäste“ ab, damit Piloten und Rikscha wieder frei sind.",
-    "introBoth": "Für die Hin- und Rückfahrt am {date} ist noch niemand angemeldet: Hinfahrt {time} ab {place} ({ride}). Buchen Sie bald Fahrgäste, oder sagen Sie die Fahrt mit dem Grund „Keine Fahrgäste“ ab, damit Piloten und Rikscha wieder frei sind.",
+    "intro": "Für die Fahrt am {date}, {time}, bei {place} ({ride}) ist noch niemand angemeldet. Buche bald Fahrgäste, oder sag die Fahrt mit dem Grund „Keine Fahrgäste“ ab, damit Piloten und Rikscha wieder frei sind.",
+    "introBoth": "Für die Hin- und Rückfahrt am {date} ist noch niemand angemeldet: Hinfahrt {time} ab {place} ({ride}). Buche bald Fahrgäste, oder sag die Fahrt mit dem Grund „Keine Fahrgäste“ ab, damit Piloten und Rikscha wieder frei sind.",
     "preview": "{ride} · {time}",
     "subject": "Für den {date} ist niemand angemeldet"
   },
   "rideRosterRefilled": {
     "cta": "Fahrt öffnen",
-    "footer": "Sie erhalten diese E-Mail, weil Sie eine Ortsgruppe von Cycling Without Age mitgestalten.",
+    "footer": "Du erhältst diese E-Mail, weil du eine Ortsgruppe von Cycling Without Age mitgestaltest.",
     "heading": "Ein Fahrgast ist wieder dabei",
     "intro": "{rider} hat den Platz für die Fahrt am {date}, {time}, bei {place} zurückgenommen. Die Fahrt hat wieder jemanden, der mitfährt.",
     "preview": "{ride} · {time}",

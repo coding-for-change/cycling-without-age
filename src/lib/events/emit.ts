@@ -2,7 +2,7 @@ import { logDomainEvent, logger } from "@/lib/observability/logger";
 import { reasonOf } from "@/lib/observability/errors";
 import { web } from "@/lib/observability/metrics";
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 import type { DomainEvent } from "./catalog";
 import { insertEvent, scopeOf } from "./store";
 import { withTimeout } from "@/lib/with-timeout";

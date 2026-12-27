@@ -81,6 +81,9 @@ describe("wordsLocale", () => {
   it("follows the UI language, whatever the browser's notation", () => {
     expect(wordsLocale("de")).toBe("de-DE");
     expect(wordsLocale("da")).toBe("da-DK");
+    expect(wordsLocale("sv")).toBe("sv-SE");
+    expect(wordsLocale("nl")).toBe("nl-NL");
+    expect(wordsLocale("hr")).toBe("hr-HR");
     expect(wordsLocale("en").startsWith("en")).toBe(true);
   });
 });

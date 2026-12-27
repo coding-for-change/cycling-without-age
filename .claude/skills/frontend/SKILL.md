@@ -57,10 +57,9 @@ the two in full, with page references. Don't cite the book for a rule it doesn't
 6. **Whitespace is a feature** ("We love space. Less is definitely more."): one clear
    hero action per screen, calm sections, never justify text.
 7. **Tone**: light-hearted, fun, engaging, authentic. Storytelling copy, concrete detail
-   over abstraction. Copy ships in three languages (see "Strings and the character"
-   below): German uses Sie-form for passenger-facing copy and du-form for
-   pilot/volunteer/admin-facing copy, Danish is informal — so write strings that can be
-   extracted, and never bake user-visible text into a conditional or a template deep in
+   over abstraction. Copy ships in six languages (see "Strings and the character"
+   below), all of them informal (German du, Dutch je, Croatian ti) — so write strings that
+   can be extracted, and never bake user-visible text into a conditional or a template deep in
    the markup.
 8. **Logo**: horizontal lockup, clear space, never restyled. The slogan "The right to
    wind in your hair" is never set larger than the accompanying CWA headline.
@@ -196,12 +195,11 @@ the two in full, with page references. Don't cite the book for a rule it doesn't
 
 - **i18n exists**: messages live in `src/messages/app/{locale}.json` (ICU), loaded by
   `getDictionary()` from `src/lib/i18n`, which is server-only by construction (it reads
-  `next/headers`). `en.json` is the source of truth for the *shape*; `da.json`/`de.json` are
+  `next/headers`). `en.json` is the source of truth for the *shape*; the other locale files are
   typed against it and `src/lib/i18n/messages.test.ts` checks keys, arguments and plural
   categories. **Pass strings down as props** — Client Components get finished strings or raw
-  message slices, never keys. German uses Sie-form for
-  passenger-facing copy and du-form for pilot-facing copy, so the same English sentence
-  sometimes needs two German ones. Interpolate with `formatMessage(template, values, locale)`
+  message slices, never keys. Every language is informal (German du, Dutch je, Croatian ti),
+  for passengers as much as for pilots. Interpolate with `formatMessage(template, values, locale)`
   from `@/lib/i18n/format`; counts are ICU plurals (`{count, plural, one {…} other {# …}}`),
   never `count === 1`. Lists are objects keyed `"1"…"n"`, iterated with `Object.values`.
   New keys are added to all locale files by hand and pushed with `npm run i18n:push`.
@@ -281,10 +279,10 @@ needs one, give it its own module in its own slice rather than growing this one.
 
 ## What is deliberately not here yet
 
-There is no illustration system beyond the character. The one hook for artwork is
-`EmptyState`'s optional `illustration` prop (`@/components/empty-state`): a public URL such as
-`/illustrations/chat/no-conversations.svg` replaces the lucide icon, and the icon stays the
-fallback while the file does not exist. Every empty state in the app goes through that one
+Artwork is `.svg` files under `public/illustrations/` (style in `docs-internal/BRAND.md`), all
+440×326, shown with `next/image` and `alt=""`, never drawn as JSX. `EmptyState`'s optional
+`illustration` prop (`@/components/empty-state`) takes such a URL and replaces the lucide icon.
+Every empty state in the app goes through that one
 component — chat's wrappers in `features/chat/components/chat-empty-*.tsx` only bind strings
 and file names. If a task needs something new, build it in the right layer per `AGENTS.md`
 and extend this skill in the same change.

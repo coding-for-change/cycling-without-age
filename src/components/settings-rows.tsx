@@ -9,6 +9,7 @@ import {
 import type { ActionResult } from "@/components/action-feedback";
 import type { InlineFieldLabels } from "@/components/inline-field";
 import { useOptimisticSave } from "@/components/use-optimistic-save";
+import { cn } from "@/lib/utils";
 
 export function ToggleRow({
   value,
@@ -78,7 +79,12 @@ export function SelectRow({
   );
 
   return (
-    <li className="flex min-h-11 items-start justify-between gap-5 py-3">
+    <li
+      className={cn(
+        "flex min-h-11 justify-between gap-5 py-3",
+        hint ? "items-start" : "items-center",
+      )}
+    >
       <div className="grid gap-1">
         <label
           htmlFor={id}
@@ -88,7 +94,7 @@ export function SelectRow({
         </label>
         {hint ? <span className="text-2sm text-ink-soft">{hint}</span> : null}
       </div>
-      <div className="mt-1 shrink-0">
+      <div className={cn("shrink-0", hint && "mt-1")}>
         <NativeSelect
           id={id}
           wrapperClassName={selectClassName}

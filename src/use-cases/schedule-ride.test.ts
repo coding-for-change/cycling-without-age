@@ -12,6 +12,7 @@ import {
 import { domainCode } from "@/lib/domain-error";
 import {
   allocateTrishaws,
+  busyCrewInWindow,
   freeTrishawsInWindow,
   scheduleRideAt,
 } from "@/use-cases/schedule-ride";
@@ -51,6 +52,7 @@ jest.mock("@/features/rides", () => ({
     setRideTrishaws: jest.fn(),
     scheduleRide: jest.fn(),
     bookedTrishawIds: jest.fn(),
+    busyCrewIds: jest.fn(),
   },
 }));
 
@@ -245,6 +247,31 @@ describe("freeTrishawsInWindow", () => {
       stayMinutes: 30,
     });
     expect(busy["busy-back"]).toBe(true);
+  });
+});
+
+describe("busyCrewInWindow", () => {
+  it("asks for the chapter's busy people in both windows of a round trip", async () => {
+    const busy = { pilotIds: new Set(["pilot-1"]), passengerIds: new Set() };
+    (rides.busyCrewIds as jest.Mock).mockResolvedValue(busy);
+    expect(
+      await busyCrewInWindow({
+        chapterId: CHAPTER,
+        slot: { date: "2026-10-27", start: "09:30", durationMinutes: 60 },
+        roundTrip: true,
+        stayMinutes: 30,
+      }),
+    ).toBe(busy);
+    expect(rides.busyCrewIds).toHaveBeenCalledWith(CHAPTER, [
+      {
+        startsAt: new Date("2026-10-27T08:30:00Z"),
+        endsAt: new Date("2026-10-27T09:30:00Z"),
+      },
+      {
+        startsAt: new Date("2026-10-27T10:00:00Z"),
+        endsAt: new Date("2026-10-27T11:00:00Z"),
+      },
+    ]);
   });
 });
 

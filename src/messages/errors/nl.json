@@ -1,0 +1,17 @@
+{
+  "body": "Deze pagina viel midden in de rit stil. Probeer het opnieuw — en als het blijft gebeuren, vertel ons dan wat je aan het doen was.",
+  "drawer": {
+    "cancel": "Annuleren",
+    "description": "Een zin of twee is genoeg. Het gaat rechtstreeks naar de mensen die het kunnen oplossen.",
+    "done": "Dank je. Dat helpt meer dan je denkt.",
+    "failed": "Dat is niet verstuurd. Probeer het zo nog eens.",
+    "placeholder": "Ik tikte op Opslaan in mijn profiel en het scherm werd leeg.",
+    "submit": "Versturen",
+    "title": "Vertel ons wat er gebeurde",
+    "tooShort": "Nog een paar woorden, graag — minstens tien tekens."
+  },
+  "errorId": "Fout-ID: {id}",
+  "report": "Vertel ons wat er gebeurde",
+  "retry": "Opnieuw proberen",
+  "title": "De ketting liep eraf"
+}

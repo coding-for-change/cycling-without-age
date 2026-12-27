@@ -11,7 +11,15 @@
  * to `de-DE`, and nothing at the call site made that visible.
  */
 
-export const SUPPORTED_LOCALES = ["en-US", "en-GB", "de-DE", "da-DK"] as const;
+export const SUPPORTED_LOCALES = [
+  "en-US",
+  "en-GB",
+  "de-DE",
+  "da-DK",
+  "sv-SE",
+  "nl-NL",
+  "hr-HR",
+] as const;
 
 export type Locale = (typeof SUPPORTED_LOCALES)[number];
 

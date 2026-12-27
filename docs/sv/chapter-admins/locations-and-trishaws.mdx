@@ -1,0 +1,55 @@
+---
+title: "Lägg till platser och rickshaws"
+description: "Ange var era rickshaws förvaras och lägg till varje rickshaw."
+audience: ["chapter-admin", "country-admin", "superadmin"]
+public: true
+mode: "wide"
+---
+
+Varje rickshaw hör hemma på en förvaringsplats. Piloterna ser platsens adress, ingång och åtkomstkod när de hämtar och lämnar rickshawn.
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl border border-gray-200 dark:border-gray-800" src="/videos/admin-new-location.mp4" />
+
+## Lägg till en förvaringsplats
+
+1. Öppna **Platser** i sidofältet och klicka på **Ny plats**.
+2. Skriv ett **Namn**, till exempel ”Garaget bakom vårdboendet”.
+3. Skriv gatan under **Adress** och välj rätt träff. Dra i kartnålen för att finjustera.
+4. Fyll i **Så hittar man ingången**. Lägg till ett **Foto på ingången** om du kan.
+5. Skriv **Åtkomstkod** till dörren eller nyckelskåpet.
+6. Lägg till **Anvisningar för tillträde** och **Vid återlämning**, till exempel ”Sätt i laddaren och stäng grinden.”
+7. Klicka på **Lägg till plats**.
+
+Platsens sida öppnas. Där kan du ändra varje fält senare med pennan.
+
+<Note>
+Bara admins och piloter ser åtkomstkoden. Passagerare ser den aldrig.
+</Note>
+
+## Lägg till en rickshaw
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl border border-gray-200 dark:border-gray-800" src="/videos/admin-new-trishaw.mp4" />
+
+1. Öppna **Rickshaws** och klicka på **Ny rickshaw**.
+2. Ge den ett **Namn** som piloterna känner igen.
+3. Skriv **Ramnummer**, som är instansat i ramen.
+4. Sök och välj modellen under **Modell**.
+5. Välj var den förvaras under **Plats**.
+6. Lägg till ett **Foto** och en **Beskrivning**, till exempel färgen eller ett regnskydd.
+7. Klicka på **Lägg till rickshaw**.
+
+<Warning>
+Kontrollera ramnumret innan du sparar. Det går inte att ändra i efterhand.
+</Warning>
+
+## Status och veckoplan
+
+En rickshaws **Status** är **Redo**, **På verkstad** eller **Utrangerad**. Du ändrar den under **Om** på rickshawns sida. Bara rickshaws som är **Redo** kan bokas.
+
+Fliken **Veckoplan** visar varje rickshaws turer, vecka för vecka. Där ser du vilken rickshaw som är ledig.
+
+## Bra att veta
+
+- Finns det ingen modell som passar? Modeller delas per avdelning, per land eller överallt. Se [Dela rickshawmodeller](/sv/organisation/models).
+- Delar ni depå med andra avdelningar? Klicka på **Gå med i en pool** under **Platser**, skriv **Poolkod** som du har fått av din landsadmin och klicka på **Skicka förfrågan**. Se [Driv en rickshawpool](/sv/organisation/pools).
+- Din avdelnings standardplats går inte att ta bort. En annan plats kan arkiveras när dess rickshaws har flyttats.

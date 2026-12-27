@@ -1,0 +1,526 @@
+{
+  "applicationApproved": {
+    "cta": "Open Cycling Without Age",
+    "footer": "Je ontvangt deze e-mail omdat je hebt gevraagd om piloot te worden bij een afdeling van Cycling Without Age.",
+    "heading": "Welkom aan boord",
+    "intro": "{chapter} heeft je goedgekeurd als piloot. Hierna: de trainingsvideo's, een workshop met een van de captains — en dan je eerste rit.",
+    "introInPerson": "{chapter} heeft je goedgekeurd als piloot. Hierna: een workshop met een van de captains — en dan je eerste rit.",
+    "noteHeading": "Van je afdeling",
+    "preview": "Je afdeling zei ja",
+    "subject": "Je bent piloot bij {chapter}"
+  },
+  "applicationRejected": {
+    "cta": "Zoek een andere afdeling",
+    "footer": "Je ontvangt deze e-mail omdat je hebt gevraagd om piloot te worden bij een afdeling van Cycling Without Age.",
+    "heading": "Deze keer niet",
+    "intro": "{chapter} kan je op dit moment niet als piloot opnemen. Riksja's, captains en trainingsdata moeten allemaal op elkaar aansluiten — een andere afdeling in de buurt heeft misschien wel plek.",
+    "noteHeading": "Van je afdeling",
+    "preview": "Een antwoord van je afdeling",
+    "subject": "Over je pilootaanvraag bij {chapter}"
+  },
+  "applicationSubmitted": {
+    "anonymous": "Iemand",
+    "cta": "Bekijk de aanvraag",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien.",
+    "heading": "Een nieuwe pilootaanvraag",
+    "intro": "{name} heeft gevraagd om piloot te worden bij {chapter}. Kijk ernaar en antwoord ja, of deze keer niet.",
+    "preview": "Een nieuwe pilootaanvraag",
+    "subject": "{name} wil piloot worden bij {chapter}"
+  },
+  "calendarFeed": {
+    "cancelled": "Geannuleerd: {title}",
+    "description": "Je ritten met Cycling Without Age. Blijft vanzelf up-to-date.",
+    "descriptionCaretaker": "De ritten van de mensen voor wie je zorgt, en die van jezelf, met Cycling Without Age. Blijft vanzelf up-to-date.",
+    "destination": "Naar {place}",
+    "forRiders": "{title} · {names}",
+    "details": "Details in de app: {url}",
+    "models": {
+      "event": "Evenementrit",
+      "functional": "Functionele rit",
+      "pleasure": "Plezierrit"
+    },
+    "name": "Cycling Without Age",
+    "pilot": "Piloot · {model}",
+    "riders": "{count, plural, one {Passagier} other {Passagiers}}: {names}",
+    "trishaws": "Riksja: {names}"
+  },
+  "chatDigest": {
+    "cta": "Open het gesprek",
+    "footer": "Je ontvangt deze e-mail omdat pushmeldingen je niet bereiken.",
+    "heading": "Terwijl je weg was",
+    "intro": "{count, plural, one {# ongelezen bericht in {title}.} other {# ongelezen berichten in {title}.}}",
+    "more": "en nog {count}",
+    "preview": "De berichten die op je wachten",
+    "someone": "Iemand",
+    "subjectDirect": "{name} heeft je geschreven",
+    "subjectGroup": "{count, plural, one {# nieuw bericht in {title}} other {# nieuwe berichten in {title}}}"
+  },
+  "countryAdminAppointed": {
+    "cta": "Open het overzicht",
+    "footer": "Je ontvangt deze e-mail omdat je rol bij Cycling Without Age is gewijzigd.",
+    "heading": "Jij zorgt voor {country}",
+    "intro": "{actor} heeft je landbeheerder van {country} gemaakt. Vanaf nu ondersteun jij elke afdeling daar.",
+    "preview": "Een land om voor te zorgen",
+    "subject": "Jij zorgt nu voor {country}"
+  },
+  "countryAdminRemoved": {
+    "cta": "Open Cycling Without Age",
+    "footer": "Je ontvangt deze e-mail omdat je rol bij Cycling Without Age is gewijzigd.",
+    "heading": "Geen landbeheerder meer",
+    "intro": "{actor} heeft je rol als landbeheerder van {country} beëindigd. Wat je in je eigen afdelingen doet, blijft zoals het was.",
+    "preview": "Een wijziging in je rol",
+    "subject": "Je rol als landbeheerder van {country} is beëindigd"
+  },
+  "damageReported": {
+    "affected": "{count, plural, one {Hij is nog toegewezen aan 1 komende rit.} other {Hij is nog toegewezen aan # komende ritten.}}",
+    "anonymous": "Een piloot",
+    "cta": "Bekijk de riksja",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien die deze riksja gebruikt.",
+    "heading": "Schade gemeld aan {trishaw}",
+    "headingGrounded": "{trishaw} is buiten gebruik",
+    "intro": "{name} heeft een probleem met {trishaw} gemeld.",
+    "introGrounded": "{name} heeft een probleem met {trishaw} gemeld en de riksja buiten gebruik gesteld. Hij kan dus niet worden geboekt totdat een beheerder de schade heeft afgehandeld.",
+    "preview": "Een riksja moet worden nagekeken",
+    "subject": "Schade gemeld aan {trishaw}",
+    "subjectGrounded": "{trishaw} is buiten gebruik",
+    "unnamed": "de riksja"
+  },
+  "invite": {
+    "cta": "Accepteer de uitnodiging",
+    "footer": "Je ontvangt deze e-mail omdat een afdelingsbeheerder van Cycling Without Age jouw adres heeft uitgenodigd.",
+    "heading": "Je bent uitgenodigd",
+    "how": "Log in met dit e-mailadres en we sturen je een code — je hoeft geen wachtwoord te bedenken.",
+    "intro": "{inviter} heeft je uitgenodigd bij {chapter} als {role}.",
+    "preview": "Een afdeling wacht op je",
+    "subject": "Je bent uitgenodigd bij {chapter}"
+  },
+  "memberJoined": {
+    "anonymous": "Iemand",
+    "cta": "Open het lid",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien.",
+    "heading": "Een nieuwe passagier",
+    "intro": "{name} is nu passagier bij {chapter}.",
+    "preview": "Een nieuwe passagier",
+    "subject": "{name} is erbij gekomen bij {chapter}"
+  },
+  "memberRemoved": {
+    "cta": "Zoek een afdeling",
+    "footer": "Je ontvangt deze e-mail omdat je lidmaatschap van een afdeling van Cycling Without Age is gewijzigd.",
+    "heading": "Je hebt {chapter} verlaten",
+    "intro": "{actor} heeft je verwijderd uit {chapter}. Je account blijft van jou, en elke afdeling mag je weer opnemen.",
+    "preview": "Een wijziging in je lidmaatschap",
+    "subject": "Je hebt {chapter} verlaten"
+  },
+  "otp": {
+    "expiry": "De code verloopt over 10 minuten.",
+    "footer": "Je ontvangt deze e-mail omdat er een inlogcode is aangevraagd voor jouw adres.",
+    "heading": "Je inlogcode",
+    "ignore": "Niet aangevraagd? Dan kun je deze e-mail gerust negeren.",
+    "intro": "Voer deze code in om het inloggen af te ronden.",
+    "preview": "Je inlogcode voor Cycling Without Age",
+    "subject": "{otp} is je code voor Cycling Without Age"
+  },
+  "poolAccessDecided": {
+    "cta": "Open locaties",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien.",
+    "headingApproved": "Welkom bij {pool}",
+    "headingRejected": "Deze keer niet",
+    "introApproved": "Je afdeling kan de riksja's van {pool} nu aan haar ritten toewijzen.",
+    "introRejected": "De aanvraag van {chapter} om {pool} te gebruiken is afgewezen.",
+    "note": "Opmerking: {note}",
+    "preview": "Een antwoord op je poolaanvraag",
+    "subjectApproved": "{chapter} kan nu {pool} gebruiken",
+    "subjectRejected": "Je aanvraag om {pool} te gebruiken is afgewezen",
+    "unnamed": "de pool"
+  },
+  "poolAccessRequested": {
+    "cta": "Bekijk de aanvraag",
+    "footer": "Je ontvangt deze e-mail omdat je landbeheerder bent bij Cycling Without Age.",
+    "heading": "Een aanvraag voor pooltoegang",
+    "intro": "{chapter} heeft gevraagd om de riksja's van {pool} te mogen gebruiken. Keur de aanvraag goed of wijs hem af.",
+    "preview": "Een aanvraag voor pooltoegang",
+    "subject": "{chapter} wil {pool} gebruiken",
+    "unnamed": "de pool"
+  },
+  "rideAnnounced": {
+    "cta": "Bekijk het evenement",
+    "footer": "Je ontvangt deze e-mail omdat je voor een passagier zorgt bij een afdeling van Cycling Without Age. Je kunt deze e-mails uitzetten in je meldingsinstellingen.",
+    "heading": "Een nieuw evenement om mee te rijden",
+    "intro": "{chapter} nodigt je uit voor {ride} op {date}, {time}, bij {place}. Het aantal plaatsen is beperkt; je boekt er een in de app.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride} op {date}"
+  },
+  "rideAnnouncedPilot": {
+    "cta": "Bekijk het evenement",
+    "footer": "Je ontvangt deze e-mail omdat je piloot bent bij een afdeling van Cycling Without Age. Je kunt deze e-mails uitzetten in je meldingsinstellingen.",
+    "heading": "Een nieuw evenement in je afdeling",
+    "intro": "{chapter} houdt {ride} op {date}, {time}, bij {place}. De details staan in de app.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride} op {date}"
+  },
+  "rideBookingCancelled": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien.",
+    "heading": "Er is een plaats vrijgekomen",
+    "headingEmpty": "Er rijdt niemand meer mee",
+    "intro": "{rider} rijdt niet meer mee met de rit op {date}, {time}, bij {place}. Misschien is er nu plek voor iemand anders, of rijdt er niemand meer mee.",
+    "introBoth": "{rider} rijdt niet meer mee met de rit heen en terug op {date}, de heenrit om {time} vanaf {place}. Misschien is er nu plek voor iemand anders, of rijdt er niemand meer mee.",
+    "introEmpty": "{rider} heeft de laatste plaats opgegeven op de rit op {date}, {time}, bij {place}. Er rijdt niemand meer mee — misschien wil je de rit annuleren, zodat de piloten en de riksja weer vrij zijn.",
+    "introEmptyBoth": "{rider} heeft de laatste plaats opgegeven op de rit heen en terug op {date}, de heenrit om {time} vanaf {place}. Er rijdt in geen van beide richtingen nog iemand mee — misschien wil je de rit annuleren, zodat de piloten en de riksja weer vrij zijn.",
+    "introEmptyRemoved": "{rider} is van de rit op {date}, {time}, bij {place} gehaald, en er rijdt niemand meer mee. Misschien wil je de rit annuleren, zodat de piloten en de riksja weer vrij zijn.",
+    "preview": "{ride} · {time}",
+    "someone": "Een passagier",
+    "subject": "{rider} rijdt niet meer mee op {date}",
+    "subjectEmpty": "Er rijdt niemand meer mee op {date}"
+  },
+  "rideBookingConfirmed": {
+    "cta": "Bekijk de rit",
+    "footer": "Je ontvangt deze e-mail omdat je voor een passagier zorgt bij een afdeling van Cycling Without Age.",
+    "heading": "Er is een plaats geboekt",
+    "intro": "{rider} is geboekt voor een rit op {date}, {time}, met vertrek bij {place}. In de app zie je wie de piloot is zodra er een piloot is toegewezen.",
+    "introBoth": "{rider} is op {date} geboekt voor heen en terug: de rit vertrekt om {time} vanaf {place}. In de app zie je wie de piloot is zodra er een piloot is toegewezen.",
+    "preview": "{ride} · {time}",
+    "someone": "Je passagier",
+    "subject": "{rider} is geboekt voor {date}"
+  },
+  "rideCancelled": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je deelneemt aan deze rit bij een afdeling van Cycling Without Age.",
+    "heading": "Deze rit is geannuleerd",
+    "intro": "De rit op {date}, {time}, met vertrek bij {place}, gaat niet door. De reden: {reason}.",
+    "introBoth": "De rit op {date}, {time}, met vertrek bij {place}, en de terugrit gaan niet door. De reden: {reason}.",
+    "preview": "{time} · {place}",
+    "subject": "Geannuleerd: rit op {date}"
+  },
+  "rideCommon": {
+    "aRide": "Een rit",
+    "byTheChapter": "je afdeling",
+    "meetingPoint": "het gebruikelijke ontmoetingspunt",
+    "models": {
+      "event": "Evenementrit",
+      "functional": "Functionele rit",
+      "pleasure": "Plezierrit"
+    },
+    "reasons": {
+      "equipment": "een probleem met de riksja",
+      "facility": "een wijziging bij het zorgcentrum of de instelling",
+      "noRiders": "niemand had een plaats geboekt",
+      "other": "er kwam iets tussen",
+      "rider": "de passagier heeft afgezegd",
+      "volunteers": "er was geen piloot beschikbaar",
+      "weather": "het weer"
+    },
+    "soon": "datum volgt nog",
+    "theChapter": "je afdeling",
+    "theDestination": "de bestemming",
+    "timeToFollow": "tijd volgt nog"
+  },
+  "rideOpened": {
+    "cta": "Bekijk de rit",
+    "footer": "Je ontvangt deze e-mail omdat je piloot bent bij een afdeling van Cycling Without Age. Je kunt deze e-mails uitzetten in je meldingsinstellingen.",
+    "heading": "Een rit zoekt een piloot",
+    "intro": "{chapter} zoekt een piloot op {date}, {time}, met vertrek bij {place} ({ride}). Kun je? Meld je dan aan in de app.",
+    "introBoth": "{chapter} zoekt een piloot voor een rit heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna de terugrit. Kun je? Meld je dan aan in de app.",
+    "preview": "{ride} · {time}",
+    "subject": "Een rit op {date} zoekt een piloot"
+  },
+  "ridePilotAssigned": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je piloot bent bij een afdeling van Cycling Without Age.",
+    "heading": "Je bent ingedeeld op een rit",
+    "intro": "{actor} heeft je ingedeeld op een rit op {date}, {time}, met vertrek bij {place} ({ride}). De passagiers, de riksja en de notitie voor piloten staan in de app.",
+    "introBoth": "{actor} heeft je ingedeeld op een rit heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna de terugrit. De passagiers, de riksja en de notitie voor piloten staan in de app.",
+    "preview": "{ride} · {time}",
+    "subject": "Je rijdt als piloot op {date}"
+  },
+  "ridePilotFound": {
+    "cta": "Bekijk de rit",
+    "footer": "Je ontvangt deze e-mail omdat je voor een passagier zorgt bij een afdeling van Cycling Without Age.",
+    "heading": "Je rit heeft een piloot",
+    "intro": "{pilot} is de piloot van de rit op {date}, {time}, met vertrek bij {place} ({ride}). Het telefoonnummer van de piloot staat bij de rit in de app, net als een chat met iedereen die meegaat.",
+    "introBoth": "{pilot} is de piloot van de rit heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna de terugrit. Het telefoonnummer van de piloot staat bij de rit in de app, net als een chat met iedereen die meegaat.",
+    "preview": "{ride} · {time}",
+    "someone": "Een piloot",
+    "subject": "{pilot} is de piloot van je rit op {date}"
+  },
+  "ridePilotWithdrew": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien. Je kunt deze e-mails uitzetten in je meldingsinstellingen.",
+    "heading": "Een piloot heeft zich teruggetrokken",
+    "intro": "{pilot} is niet langer de piloot van de rit op {date}, {time}, bij {place} ({ride}). Misschien is er nu iemand anders nodig.",
+    "introBoth": "{pilot} is niet langer de piloot van de rit heen en terug op {date}: heen om {time}, bij {place} ({ride}), en de terugrit. Misschien is er nu voor beide ritten iemand anders nodig.",
+    "preview": "{ride} · {time}",
+    "someone": "Een piloot",
+    "subject": "{pilot} heeft zich teruggetrokken uit de rit op {date}"
+  },
+  "rideRescheduled": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je deelneemt aan deze rit bij een afdeling van Cycling Without Age.",
+    "heading": "Deze rit is gewijzigd",
+    "introDestination": "De rit op {date}, {time}, gaat nu naar {destination}.",
+    "introPlace": "De rit op {date}, {time}, vertrekt nu bij {place}.",
+    "introTime": "De rit vindt nu plaats op {date}, {time}, met vertrek bij {place}.",
+    "introTimeBoth": "De rit en de terugrit zijn verplaatst. De rit vertrekt nu op {date}, {time}, vanaf {place}.",
+    "preview": "Nu {time} · {place}",
+    "subject": "Gewijzigd: rit op {date}"
+  },
+  "rideSignedUp": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je piloot bent bij een afdeling van Cycling Without Age.",
+    "heading": "Je bent aangemeld",
+    "intro": "Je rijdt als piloot op {date}, {time}, met vertrek bij {place} ({ride}). De passagiers, hoe je ze bereikt en de chat van de rit staan in de app.",
+    "introBoth": "Je rijdt als piloot een rit heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna de terugrit. De passagiers, hoe je ze bereikt en de chat van de rit staan in de app.",
+    "preview": "{ride} · {time}",
+    "subject": "Je rijdt als piloot op {date}"
+  },
+  "rideUnderstaffed": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien.",
+    "heading": "Een rit komt nog piloten tekort",
+    "intro": "De rit op {date}, {time}, bij {place} ({ride}) heeft {assigned} van {required, plural, one {# piloot} other {# piloten}}. Zoek snel iemand, of laat het de passagiers op tijd weten.",
+    "introBoth": "De rit heen en terug op {date} komt in beide richtingen nog piloten tekort: de heenrit om {time}, vanaf {place} ({ride}), heeft {assigned} van {required, plural, one {# piloot} other {# piloten}}. Zoek snel iemand, of laat het de passagiers op tijd weten.",
+    "preview": "{ride} · {time}",
+    "subject": "Rit op {date} heeft te weinig piloten"
+  },
+  "roleDemoted": {
+    "cta": "Open Cycling Without Age",
+    "footer": "Je ontvangt deze e-mail omdat je rol in een afdeling van Cycling Without Age is gewijzigd.",
+    "heading": "Geen beheerder meer",
+    "intro": "{actor} heeft je beheerdersrol bij {chapter} beëindigd. Verder blijft alles zoals het was — je blijft meerijden met de afdeling.",
+    "preview": "Een wijziging in je rol",
+    "subject": "Je beheerdersrol bij {chapter} is beëindigd"
+  },
+  "rolePromoted": {
+    "cta": "Open de afdeling",
+    "footer": "Je ontvangt deze e-mail omdat je rol in een afdeling van Cycling Without Age is gewijzigd.",
+    "heading": "Je bent afdelingsbeheerder",
+    "intro": "{actor} heeft je beheerder van {chapter} gemaakt. Je kunt mensen uitnodigen, pilootaanvragen beantwoorden en de gegevens van de afdeling op orde houden.",
+    "preview": "Nieuwe verantwoordelijkheden in je afdeling",
+    "subject": "Je bent afdelingsbeheerder bij {chapter}"
+  },
+  "roles": {
+    "admin": "afdelingsbeheerder",
+    "passenger": "passagier",
+    "pilot": "piloot"
+  },
+  "welcomeCaretaker": {
+    "cta": "Boek hun eerste rit",
+    "footer": "Je ontvangt deze e-mail omdat er een account is aangemaakt voor jouw adres.",
+    "heading": "Wind in de haren, wanneer ze maar willen",
+    "how": {
+      "1": "Vraag een rit aan in de app — kies een dag en een tijd die hun past.",
+      "2": "Een vrijwillige piloot neemt de rit op zich en haalt je passagier op bij de deur.",
+      "3": "Je passagier zit vooraan. Alleen de wind tussen je passagier en de straat."
+    },
+    "howHeading": "Zo gaat een rit",
+    "intro": "Je account is klaar. Je kunt nu ritten boeken voor de mensen voor wie je zorgt, en bij {chapter} staat een piloot klaar om te trappen.",
+    "noteHeading": "Een bericht van {chapter}",
+    "preview": "Vooraan wacht een plaats op hen",
+    "subject": "Welkom bij Cycling Without Age",
+    "title": "Welkom bij {chapter}"
+  },
+  "welcomePassenger": {
+    "cta": "Vraag je eerste rit aan",
+    "footer": "Je ontvangt deze e-mail omdat er een account is aangemaakt voor jouw adres.",
+    "heading": "Wind in je haren, wanneer je maar wilt",
+    "how": {
+      "1": "Vraag in de app een rit aan — kies een dag en een tijd die jou uitkomen.",
+      "2": "Een vrijwillige piloot neemt de rit op zich en haalt je op bij de deur.",
+      "3": "Jij zit vooraan. Tussen jou en de straat alleen de wind."
+    },
+    "howHeading": "Zo gaat een rit",
+    "intro": "Je account staat klaar. {chapter} heeft je gegevens, en een piloot staat te wachten om te gaan trappen.",
+    "noteHeading": "Een berichtje van {chapter}",
+    "preview": "Je plek vooraan staat klaar",
+    "subject": "Welkom bij Cycling Without Age",
+    "title": "Welkom bij {chapter}"
+  },
+  "welcomePilot": {
+    "cta": "Open Cycling Without Age",
+    "footer": "Je ontvangt deze e-mail omdat je hebt gevraagd om piloot te worden bij een afdeling van Cycling Without Age.",
+    "heading": "Welkom aan boord",
+    "how": {
+      "1": "Bekijk de trainingsvideo's — ongeveer 20 minuten, gewoon in de app.",
+      "2": "Doe mee aan een praktische workshop met een van de captains.",
+      "3": "Pak je eerste rit — de eerste keer rijdt er een captain mee."
+    },
+    "howHeading": "Zo word je piloot",
+    "intro": "Je aanvraag om piloot te worden bij {chapter} is binnen. Een afdelingsbeheerder kijkt ernaar — meestal binnen een paar dagen.",
+    "noteHeading": "Een berichtje van {chapter}",
+    "preview": "Je pilotenaanvraag ligt bij de afdeling",
+    "subject": "Welkom aan boord — drie stappen naar je eerste rit",
+    "subjectInPerson": "Welkom aan boord — twee stappen naar je eerste rit",
+    "title": "Welkom bij {chapter}"
+  },
+  "careRequested": {
+    "subject": "{requester} vraagt je om voor {rider} te zorgen",
+    "preview": "Boek ritten voor {rider} bij {chapter}",
+    "heading": "Voor {rider} zorgen?",
+    "intro": "{requester} van {chapter} wil graag dat jij ritten boekt voor {rider}. Open het verzoek om ja of nee te zeggen – er verandert niets tot je antwoordt.",
+    "cta": "Open het verzoek",
+    "footer": "Je ontvangt deze e-mail omdat een afdelingsbeheerder van Cycling Without Age jouw adres heeft opgegeven als iemand die een passagier helpt.",
+    "someone": "iemand"
+  },
+  "careDecided": {
+    "subjectAccepted": "{caretaker} zorgt nu voor {rider}",
+    "subjectDeclined": "{caretaker} wil niet voor {rider} zorgen",
+    "headingAccepted": "{rider} doet mee",
+    "headingDeclined": "Nog geen begeleider voor {rider}",
+    "introAccepted": "{caretaker} heeft ja gezegd. {rider} is nu passagier, en {caretaker} kan ritten boeken.",
+    "introDeclined": "{caretaker} heeft nee gezegd, dus {rider} is niet toegevoegd. Voeg {rider} opnieuw toe met iemand anders die helpt.",
+    "cta": "Open passagiers",
+    "footer": "Je ontvangt deze e-mail omdat je iemand hebt gevraagd om voor een passagier te zorgen.",
+    "someone": "iemand"
+  },
+  "careLinked": {
+    "subject": "{caretaker} helpt je nu met je ritten",
+    "preview": "{caretaker} kan bij {chapter} ritten voor je boeken",
+    "heading": "{caretaker} helpt je nu met je ritten",
+    "intro": "{chapter} heeft {caretaker} gevraagd om voor je te zorgen, en {caretaker} heeft ja gezegd. Vanaf nu kan {caretaker} ritten voor je boeken, en je kunt nog steeds zelf je ritten boeken en bekijken. Klopt dit niet, laat het je afdeling dan weten.",
+    "cta": "Open je ritten",
+    "footer": "Je ontvangt deze e-mail omdat iemand nu ritten voor je boekt bij een afdeling van Cycling Without Age.",
+    "someone": "iemand"
+  },
+  "careInvited": {
+    "subject": "Boek ritten voor {rider} bij {chapter}",
+    "preview": "Er staat een account voor je klaar",
+    "heading": "Je bent uitgenodigd",
+    "intro": "{inviter} van {chapter} heeft een account voor je aangemaakt, zodat je ritten kunt boeken voor {rider}.",
+    "how": "Log in met dit e-mailadres en we sturen je een code – je hoeft geen wachtwoord te bedenken.",
+    "cta": "Inloggen",
+    "footer": "Je ontvangt deze e-mail omdat een afdelingsbeheerder van Cycling Without Age jouw adres heeft opgegeven als iemand die een passagier helpt.",
+    "someone": "iemand"
+  },
+  "legal": {
+    "imprint": "Colofon",
+    "privacy": "Privacyverklaring",
+    "terms": "Gebruiksvoorwaarden",
+    "help": "Hulp & ondersteuning"
+  },
+  "rideRequestCommon": {
+    "someone": "een passagier",
+    "someoneAsking": "Iemand"
+  },
+  "rideRequestSubmitted": {
+    "subject": "Ritaanvraag voor {riders} op {date}",
+    "preview": "{date} · {time}",
+    "heading": "Een nieuwe ritaanvraag",
+    "intro": "{requester} vraagt {chapter} om een rit voor {riders} op {date}, {time}, vanaf {place}. Plan de rit in, of laat weten dat het niet lukt.",
+    "introThere": "{requester} vraagt {chapter} om {riders} op {date}, {time}, van {place} naar {destination} te brengen. Plan de rit in, of laat weten dat het niet lukt.",
+    "introThereAndBack": "{requester} vraagt {chapter} om {riders} op {date}, {time}, van {place} naar {destination} en weer terug te brengen. Plan de rit in, of laat weten dat het niet lukt.",
+    "cta": "Open de aanvraag",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien."
+  },
+  "rideRequestWithdrawn": {
+    "subject": "{requester} heeft de aanvraag voor {date} ingetrokken",
+    "preview": "{date} · {time}",
+    "heading": "Een ritaanvraag is ingetrokken",
+    "intro": "{requester} heeft de rit voor {riders} op {date}, {time}, niet meer nodig. Je hoeft niets meer te doen.",
+    "cta": "Open de aanvraag",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien.",
+    "subjectClosed": "De ritaanvraag voor {date} is gesloten",
+    "headingClosed": "Een ritaanvraag is gesloten",
+    "introClosed": "De aanvraag voor {riders} op {date}, {time}, is gesloten omdat een passagier of de aanvrager is vertrokken. Je hoeft niets meer te doen."
+  },
+  "rideRequestDeclined": {
+    "subject": "{chapter} kan de rit op {date} niet aanbieden",
+    "preview": "{date} · {time}",
+    "heading": "Deze keer niet",
+    "intro": "{chapter} heeft je aanvraag voor {riders} op {date}, {time}, bekeken en kan die rit helaas niet laten doorgaan. Vraag gerust een andere dag aan.",
+    "noteHeading": "Een berichtje van {chapter}",
+    "cta": "Bekijk je aanvraag",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age om een rit hebt gevraagd."
+  },
+  "rideRequestScheduled": {
+    "subject": "Je rit op {date} is geboekt",
+    "preview": "{ride} · {time}",
+    "heading": "Je rit is geboekt",
+    "intro": "{chapter} heeft de rit voor {riders} geboekt: {date}, {time}, vanaf {place}. Zodra er een piloot is ingedeeld, zie je in de app wie er rijdt.",
+    "introBoth": "{chapter} heeft de rit heen en terug voor {riders} op {date} geboekt: heen {time} vanaf {place}, terug {back}. Zodra er een piloot is ingedeeld, zie je in de app wie er rijdt.",
+    "calendarHeading": "In je agenda",
+    "calendarText": "Open het bijgevoegde agendabestand om de rit in je agenda te zetten.",
+    "calendarSummary": "{ride} met {chapter}",
+    "calendarFile": "rit.ics",
+    "cta": "Bekijk de rit",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age om een rit hebt gevraagd."
+  },
+  "riderHandedOver": {
+    "subject": "Jij boekt nu de ritten voor {rider}",
+    "preview": "{chapter} heeft {rider} aan jou overgedragen",
+    "heading": "Jij zorgt nu voor {rider}",
+    "intro": "{chapter} heeft {rider} aan jou overgedragen. Vanaf nu vraag jij de ritten voor {rider} aan, en elke bevestiging komt bij jou terecht.",
+    "cta": "Bekijk je passagiers",
+    "footer": "Je ontvangt deze e-mail omdat een afdeling van Cycling Without Age heeft gewijzigd wie de ritten voor een passagier boekt."
+  },
+  "riderHandedAway": {
+    "subject": "{chapter} heeft {rider} overgedragen",
+    "preview": "Een nieuw contactpersoon voor {rider}",
+    "heading": "Een nieuw contactpersoon voor {rider}",
+    "intro": "{chapter} heeft {rider} aan iemand anders overgedragen. Je boekt geen ritten meer voor {rider}, en nieuws over de aanvragen en ritten van {rider} komt niet meer bij jou terecht.",
+    "cta": "Open de app",
+    "footer": "Je ontvangt deze e-mail omdat een afdeling van Cycling Without Age heeft gewijzigd wie de ritten voor een passagier boekt."
+  },
+  "rideReminder": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je ritten boekt bij een afdeling van Cycling Without Age.",
+    "heading": "Je rit komt eraan",
+    "intro": "Je rit op {date}, {time}, begint bij {place} ({ride}). Kun je niet, annuleer dan in de app, zodat de afdeling de plek aan iemand anders kan geven.",
+    "introBoth": "Je rit heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna weer terug. Kun je niet, annuleer dan in de app, zodat de afdeling de plek aan iemand anders kan geven.",
+    "preview": "{ride} · {time}",
+    "subject": "Je rit op {date}"
+  },
+  "pilotReminder": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je piloot bent bij een afdeling van Cycling Without Age.",
+    "heading": "Je rit gaat door",
+    "intro": "Er is niets veranderd: je rijdt op {date}, {time}, met vertrek bij {place} ({ride}). De passagiers, hoe je ze bereikt, de toegangscode en de chat van de rit staan in de app.",
+    "introBoth": "Er is niets veranderd: je rijdt heen en terug op {date}, heen om {time}, met vertrek bij {place} ({ride}). De passagiers, hoe je ze bereikt, de toegangscode en de chat van de rit staan in de app.",
+    "pickupAsk": "{trishaw} — vraag de afdeling waar die staat",
+    "pickupAt": "{trishaw} staat bij {place}",
+    "pickupHeading": "De riksja ophalen",
+    "preview": "{ride} · {time}",
+    "subject": "Herinnering: je rijdt op {date}"
+  },
+  "rideNoDemand": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien.",
+    "heading": "Er is nog niemand geboekt",
+    "intro": "Voor de rit op {date}, {time}, bij {place} ({ride}) staat nog niemand op de passagierslijst. Boek snel passagiers, of annuleer de rit met de reden “Geen passagiers”, zodat de piloten en de riksja weer vrij zijn.",
+    "introBoth": "Voor de rit heen en terug op {date} staat nog niemand op de passagierslijst, in geen van beide richtingen: heen om {time} vanaf {place} ({ride}). Boek snel passagiers, of annuleer de rit met de reden “Geen passagiers”, zodat de piloten en de riksja weer vrij zijn.",
+    "preview": "{ride} · {time}",
+    "subject": "Er is niemand geboekt voor {date}"
+  },
+  "rideRosterRefilled": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je een afdeling van Cycling Without Age helpt draaien.",
+    "heading": "Een passagier is er weer bij",
+    "intro": "{rider} heeft de plek weer ingenomen voor de rit op {date}, {time}, bij {place}. De rit heeft weer iemand die meerijdt.",
+    "preview": "{ride} · {time}",
+    "someone": "Een passagier",
+    "subject": "{rider} rijdt op {date} toch mee"
+  },
+  "adminInvite": {
+    "superadmin": {
+      "subject": "Je bent uitgenodigd om Cycling Without Age te helpen draaien",
+      "heading": "Help Cycling Without Age draaien",
+      "intro": "{inviter} heeft je uitgenodigd om superadmin te worden. Superadmins zorgen voor elk land, elke afdeling en elke instelling."
+    },
+    "countryAdmin": {
+      "subject": "Je bent uitgenodigd om voor {country} te zorgen",
+      "heading": "Zorg voor {country}",
+      "intro": "{inviter} heeft je uitgenodigd om landbeheerder voor {country} te worden. Jij ondersteunt dan elke afdeling daar."
+    },
+    "how": "Log in met dit e-mailadres en accepteer de uitnodiging. Je hebt daarvoor een passkey nodig, en we helpen je er een in te stellen. De uitnodiging verloopt na 7 dagen.",
+    "cta": "Open de uitnodiging",
+    "preview": "Een uitnodiging om mee te helpen",
+    "footer": "Je ontvangt deze e-mail omdat een superadmin van Cycling Without Age jouw adres heeft uitgenodigd."
+  },
+  "superadminRemoved": {
+    "subject": "Je bent geen superadmin meer",
+    "preview": "Je rol is gewijzigd",
+    "heading": "Je bent geen superadmin meer",
+    "intro": "{actor} heeft je rol als superadmin verwijderd. Je account blijft zoals het is. Bedankt voor alles wat je voor de beweging hebt gedaan.",
+    "cta": "Open Cycling Without Age",
+    "footer": "Je ontvangt deze e-mail omdat je rol bij Cycling Without Age is gewijzigd."
+  }
+}

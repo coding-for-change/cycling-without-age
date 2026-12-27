@@ -63,7 +63,7 @@ describe("parseServiceAccount", () => {
     expect(parseServiceAccount(raw)).toEqual(parsed);
   });
 
-  it("reads the base64 the deploy vault carries", () => {
+  it("reads the base64 the vault of infra-v2 carries", () => {
     expect(parseServiceAccount(Buffer.from(raw).toString("base64"))).toEqual(
       parsed,
     );

@@ -206,7 +206,7 @@ describe("type promotion", () => {
       scope: "chapter",
       chapter: { countryId: DE },
     });
-    const { Prisma } = jest.requireActual("@/generated/prisma");
+    const { Prisma } = jest.requireActual("@/generated/prisma/client");
     mocked(types.updateTypeById).mockRejectedValue(
       new Prisma.PrismaClientKnownRequestError("dup", {
         code: "P2002",

@@ -25,7 +25,7 @@ import { useFlow } from "../../_components/flow-state";
 import { AppleButton } from "./apple-button";
 import { GoogleButton } from "./google-button";
 import { PasskeyButton } from "./passkey-button";
-import { clearOfflineCaches } from "@/lib/offline-caches";
+import { finishSignIn } from "./finish-sign-in";
 
 const NEVER_CHANGES = () => () => {};
 
@@ -87,14 +87,13 @@ export function IdentifierStep({
         if (cancelled || result?.error) return;
 
         haptics.success();
-        await clearOfflineCaches().catch(() => {});
-        router.replace("/onboarding");
+        await finishSignIn();
       } catch {}
     })();
     return () => {
       cancelled = true;
     };
-  }, [router]);
+  }, []);
 
   const onChange = (next: string) => {
     setError(null);

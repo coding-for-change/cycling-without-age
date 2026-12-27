@@ -15,7 +15,7 @@ while read -r slug platform; do
   fi
 done < <(project_platform_pairs)
 
-heading "Public DSNs (copy into the vault / xcconfig — these are public, the auth token is not)"
+heading "Public DSNs (copy into infra-v2's vault, deploy.yml and the xcconfig — these are public, the auth token is not)"
 
 while read -r slug; do
   [ -n "$slug" ] || continue

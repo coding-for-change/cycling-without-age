@@ -1,6 +1,6 @@
 import { unstable_rethrow } from "next/navigation";
 import * as Sentry from "@sentry/nextjs";
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import { serializeError } from "@/lib/observability/errors";
 import { logger } from "@/lib/observability/logger";
 
@@ -18,6 +18,7 @@ export type DomainErrorCode =
   | "announcementOnly"
   | "beyondHorizon"
   | "cannotLeaveDirect"
+  | "cannotLeaveRide"
   | "capacityBelowRoster"
   | "capacityRequired"
   | "checkInClosed"
@@ -41,6 +42,7 @@ export type DomainErrorCode =
   | "inviteExpired"
   | "invalidPromotion"
   | "lastAdmin"
+  | "lastManager"
   | "lastSuperadmin"
   | "leadTime"
   | "legsOverlap"
@@ -48,6 +50,8 @@ export type DomainErrorCode =
   | "managesRiders"
   | "notAssigned"
   | "notChapterMember"
+  | "notEligible"
+  | "noSuccessor"
   | "notFound"
   | "notMember"
   | "notOwnAccount"
@@ -62,6 +66,7 @@ export type DomainErrorCode =
   | "passengerChapterMismatch"
   | "passkeyRequired"
   | "photosEventOnly"
+  | "pilotBooked"
   | "pilotNotReady"
   | "pilotsFull"
   | "pleasureLimit"
@@ -85,12 +90,15 @@ export type DomainErrorCode =
   | "rosterChanged"
   | "scopeAmbiguous"
   | "sameManager"
+  | "stillManaged"
   | "self"
   | "selfSignUpOff"
   | "selfChange"
   | "slugTaken"
   | "titleRequired"
   | "tooLong"
+  | "tooManyManagers"
+  | "tooManyMembers"
   | "tooManyPilots"
   | "tooManyRequests"
   | "tooLateToWithdraw"
