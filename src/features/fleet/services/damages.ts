@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 import { reachableLocationWhere } from "./locations";
 
 const person = { select: { id: true, name: true } } as const;

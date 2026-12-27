@@ -45,6 +45,7 @@ const conversation = (over: Partial<InboxItem> = {}): InboxItem => ({
   lastMessageAt: "2026-09-17T10:00:00.000Z",
   otherUserId: "u2",
   memberCount: 2,
+  followsRole: null,
   lastMessage: message(),
   me: { role: "member", lastReadSeq: 0, mutedUntil: null },
   display: { name: "Anna", avatarSvg: null },
@@ -212,6 +213,75 @@ describe("applyEvent", () => {
     applyEvent({ type: "member.left", conversationId: "c1", userId: "u2" });
 
     expect(snapshot().conversations.get("c1")?.memberCount).toBe(3);
+  });
+
+  it("makes the viewer a manager when they are handed the group", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    applyEvent({
+      type: "member.role",
+      conversationId: "c1",
+      userId: "me",
+      role: "owner",
+    });
+
+    expect(snapshot().conversations.get("c1")?.me.role).toBe("owner");
+  });
+
+  it("ignores someone else becoming a manager", () => {
+    setConversations([conversation({ kind: "group" })]);
+    const before = snapshot().conversations.get("c1");
+
+    applyEvent({
+      type: "member.role",
+      conversationId: "c1",
+      userId: "u2",
+      role: "owner",
+    });
+
+    expect(snapshot().conversations.get("c1")).toBe(before);
+  });
+
+  it("follows the role a group ties itself to", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    applyEvent({
+      type: "conversation.updated",
+      conversationId: "c1",
+      patch: { followsRole: "pilot" },
+    });
+
+    expect(snapshot().conversations.get("c1")?.followsRole).toBe("pilot");
+  });
+
+  it("marks the member list stale when roles or members change", () => {
+    setConversations([conversation({ kind: "group", memberCount: 4 })]);
+    const version = () => snapshot().rosters.get("c1") ?? 0;
+
+    applyEvent({
+      type: "member.role",
+      conversationId: "c1",
+      userId: "u2",
+      role: "owner",
+    });
+    expect(version()).toBe(1);
+
+    applyEvent({ type: "member.left", conversationId: "c1", userId: "u2" });
+    expect(version()).toBe(2);
+
+    applyEvent({
+      type: "conversation.updated",
+      conversationId: "c1",
+      patch: { memberCount: 5 },
+    });
+    expect(version()).toBe(3);
+
+    applyEvent({
+      type: "conversation.updated",
+      conversationId: "c1",
+      patch: { title: "Sunday crew" },
+    });
+    expect(version()).toBe(3);
   });
 
   it("patches only the fields the event carries", () => {

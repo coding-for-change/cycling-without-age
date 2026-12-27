@@ -252,3 +252,61 @@ describe("sendMail against Mailpit", () => {
     ]);
   });
 });
+
+describe("sendMail in a production build", () => {
+  const fetchMock = jest.fn();
+  const sandbox = {
+    NEXT_PUBLIC_TRANSLATOR_MODE: "1",
+    NEXT_PUBLIC_SENTRY_ENVIRONMENT: "staging",
+    SENTRY_ENVIRONMENT: "staging",
+    MAILPIT_URL: "http://mailpit.test/mailpit",
+  };
+
+  beforeEach(() => {
+    fetchMock.mockReset().mockResolvedValue({ ok: true });
+    global.fetch = fetchMock as unknown as typeof fetch;
+    answer(null);
+  });
+
+  it("delivers to Mailpit in the translation sandbox, never to Resend", async () => {
+    process.env = { ...process.env, ...sandbox };
+    const { sendMail } = await loadMailer();
+
+    await sendMail(message);
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      "http://mailpit.test/mailpit/api/v1/send",
+    );
+    expect(send).not.toHaveBeenCalled();
+  });
+
+  it("refuses to send in the sandbox when no Mailpit is configured", async () => {
+    process.env = {
+      ...process.env,
+      ...sandbox,
+      MAILPIT_URL: undefined,
+      RESEND_API_KEY: undefined,
+    };
+    const { sendMail } = await loadMailer();
+
+    await expect(sendMail(message)).rejects.toThrow(/RESEND_API_KEY/);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["the server runs as production", { SENTRY_ENVIRONMENT: "production" }],
+    [
+      "the build is a production build",
+      { NEXT_PUBLIC_SENTRY_ENVIRONMENT: "production" },
+    ],
+    ["translator mode was not built in", { NEXT_PUBLIC_TRANSLATOR_MODE: "" }],
+  ])("ignores MAILPIT_URL when %s", async (_, override) => {
+    process.env = { ...process.env, ...sandbox, ...override };
+    const { sendMail } = await loadMailer();
+
+    await sendMail(message);
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(send).toHaveBeenCalled();
+  });
+});

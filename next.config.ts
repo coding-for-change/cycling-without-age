@@ -6,8 +6,6 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["prom-client", "@sentry/core"],
   outputFileTracingExcludes: {
     "*": [
-      "decrypted.json",
-      "dump.yml",
       "Dockerfile",
       "docs/**/*",
       "docs-internal/**/*",
@@ -15,6 +13,7 @@ const nextConfig: NextConfig = {
       "scripts/**/*",
       "ios/**/*",
       "android/**/*",
+      "build/**/*",
       "coverage/**/*",
       "test-results/**/*",
       "playwright-report/**/*",
@@ -59,5 +58,5 @@ export default withSentryConfig(nextConfig, {
     finalize: false,
   },
   bundleSizeOptimizations: { excludeDebugStatements: true },
-  _experimental: { turbopackReactComponentAnnotation: { enabled: true } },
+  reactComponentAnnotation: { enabled: true },
 });

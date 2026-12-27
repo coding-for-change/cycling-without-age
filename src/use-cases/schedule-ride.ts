@@ -119,13 +119,26 @@ export const trishawChoicesForRide = (
   ride: Window & { id: string; chapterId: string },
 ) => trishawChoices(ride.chapterId, [ride], [ride.id]);
 
-/** What the scheduling drawer offers while the admin is still picking a time. */
-export async function freeTrishawsInWindow(query: TrishawWindowQuery) {
+async function windowsOf(query: TrishawWindowQuery) {
   const { chapterId, slot, roundTrip, stayMinutes } =
     trishawWindowQuery.parse(query);
   const outbound = slotWindow(slot, await chapterTimeZone(chapterId));
-  return trishawChoices(chapterId, [
-    outbound,
-    ...(roundTrip ? [returnWindow(outbound, stayMinutes)] : []),
-  ]);
+  return {
+    chapterId,
+    windows: [
+      outbound,
+      ...(roundTrip ? [returnWindow(outbound, stayMinutes)] : []),
+    ],
+  };
+}
+
+/** What the scheduling drawer offers while the admin is still picking a time. */
+export async function freeTrishawsInWindow(query: TrishawWindowQuery) {
+  const { chapterId, windows } = await windowsOf(query);
+  return trishawChoices(chapterId, windows);
+}
+
+export async function busyCrewInWindow(query: TrishawWindowQuery) {
+  const { chapterId, windows } = await windowsOf(query);
+  return rides.busyCrewIds(chapterId, windows);
 }

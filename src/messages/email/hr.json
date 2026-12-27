@@ -1,0 +1,526 @@
+{
+  "applicationApproved": {
+    "cta": "Otvori Cycling Without Age",
+    "footer": "Ovu e-poruku primaš zbog svog zahtjeva da postaneš pilot u jednom od ogranaka Cycling Without Age.",
+    "heading": "Srdačna dobrodošlica",
+    "intro": "Ogranak {chapter} prihvaća te kao pilota. Slijede: videozapisi obuke, radionica s jednim od kapetana — a zatim tvoja prva vožnja.",
+    "introInPerson": "Ogranak {chapter} prihvaća te kao pilota. Slijede: radionica s jednim od kapetana — a zatim tvoja prva vožnja.",
+    "noteHeading": "Poruka tvog ogranka",
+    "preview": "Tvoj ogranak kaže da",
+    "subject": "Pilot si u ogranku {chapter}"
+  },
+  "applicationRejected": {
+    "cta": "Pronađi drugi ogranak",
+    "footer": "Ovu e-poruku primaš zbog svog zahtjeva da postaneš pilot u jednom od ogranaka Cycling Without Age.",
+    "heading": "Ovaj put ne",
+    "intro": "Ogranak {chapter} trenutačno te ne može primiti kao pilota. Rikše, kapetani i termini obuke moraju se poklopiti — neki drugi ogranak u blizini možda ima mjesta.",
+    "noteHeading": "Poruka tvog ogranka",
+    "preview": "Odgovor tvog ogranka",
+    "subject": "O tvom zahtjevu za pilota u ogranku {chapter}"
+  },
+  "applicationSubmitted": {
+    "anonymous": "Netko",
+    "cta": "Pregledaj zahtjev",
+    "footer": "Ovu e-poruku primaš jer pomažeš voditi ogranak Cycling Without Age.",
+    "heading": "Novi zahtjev za pilota",
+    "intro": "{name} želi biti pilot u ogranku {chapter}. Pogledaj zahtjev i odgovori da, ili ovaj put ne.",
+    "preview": "Novi zahtjev za pilota",
+    "subject": "{name} želi biti pilot u ogranku {chapter}"
+  },
+  "calendarFeed": {
+    "cancelled": "Otkazano: {title}",
+    "description": "Tvoje vožnje s Cycling Without Age. Ažurira se samo.",
+    "descriptionCaretaker": "Vožnje osoba o kojima se brineš i tvoje vlastite, s Cycling Without Age. Ažurira se samo.",
+    "destination": "Odredište: {place}",
+    "forRiders": "{title} · {names}",
+    "details": "Pojedinosti u aplikaciji: {url}",
+    "models": {
+      "event": "Vožnja na događanju",
+      "functional": "Funkcionalna vožnja",
+      "pleasure": "Vožnja iz užitka"
+    },
+    "name": "Cycling Without Age",
+    "pilot": "Pilot · {model}",
+    "riders": "{count, plural, =1 {Putnik} one {Putnici} few {Putnici} other {Putnici}}: {names}",
+    "trishaws": "Rikša: {names}"
+  },
+  "chatDigest": {
+    "cta": "Otvori razgovor",
+    "footer": "Ovu e-poruku primaš jer push obavijesti ne stižu do tebe.",
+    "heading": "Dok te nije bilo",
+    "intro": "{count, plural, one {# nepročitana poruka u razgovoru {title}.} few {# nepročitane poruke u razgovoru {title}.} other {# nepročitanih poruka u razgovoru {title}.}}",
+    "more": "i još {count}",
+    "preview": "Poruke koje te čekaju",
+    "someone": "Netko",
+    "subjectDirect": "{name} ti piše",
+    "subjectGroup": "{count, plural, one {# nova poruka u razgovoru {title}} few {# nove poruke u razgovoru {title}} other {# novih poruka u razgovoru {title}}}"
+  },
+  "countryAdminAppointed": {
+    "cta": "Otvori pregled",
+    "footer": "Ovu e-poruku primaš jer se tvoja uloga u Cycling Without Age promijenila.",
+    "heading": "Brineš se za državu {country}",
+    "intro": "Od sada si administrator države {country} – ulogu ti dodjeljuje {actor}. Svaki tamošnji ogranak odsad računa na tvoju podršku.",
+    "preview": "Država o kojoj ćeš se brinuti",
+    "subject": "Od sada se brineš za državu {country}"
+  },
+  "countryAdminRemoved": {
+    "cta": "Otvori Cycling Without Age",
+    "footer": "Ovu e-poruku primaš jer se tvoja uloga u Cycling Without Age promijenila.",
+    "heading": "Više nisi administrator države",
+    "intro": "Tvoja uloga administratora države {country} završila je – odluku donosi {actor}. Ono što radiš u svojim ograncima ostaje nepromijenjeno.",
+    "preview": "Promjena tvoje uloge",
+    "subject": "Tvoja uloga administratora države {country} je završila"
+  },
+  "damageReported": {
+    "affected": "{count, plural, one {I dalje je dodijeljena za # nadolazeću vožnju.} few {I dalje je dodijeljena za # nadolazeće vožnje.} other {I dalje je dodijeljena za # nadolazećih vožnji.}}",
+    "anonymous": "Pilot",
+    "cta": "Pogledaj rikšu",
+    "footer": "Ovu e-poruku primaš jer pomažeš voditi ogranak Cycling Without Age koji koristi ovu rikšu.",
+    "heading": "Prijavljena šteta: {trishaw}",
+    "headingGrounded": "Izvan uporabe: {trishaw}",
+    "intro": "{name} prijavljuje problem. Rikša: {trishaw}.",
+    "introGrounded": "{name} prijavljuje problem i stavlja rikšu izvan uporabe ({trishaw}), pa je nije moguće rezervirati dok administrator ne zaključi štetu.",
+    "preview": "Jednu rikšu treba pregledati",
+    "subject": "Prijavljena šteta: {trishaw}",
+    "subjectGrounded": "Izvan uporabe: {trishaw}",
+    "unnamed": "rikša"
+  },
+  "invite": {
+    "cta": "Prihvati pozivnicu",
+    "footer": "Ovu e-poruku primaš jer je administrator ogranka Cycling Without Age pozvao tvoju adresu.",
+    "heading": "Stigla ti je pozivnica",
+    "how": "Prijavi se ovom adresom e-pošte i poslat ćemo ti kod — ne trebaš smišljati lozinku.",
+    "intro": "{inviter} te poziva u ogranak {chapter}. Tvoja uloga: {role}.",
+    "preview": "Jedan ogranak te čeka",
+    "subject": "Pozivnica u ogranak {chapter}"
+  },
+  "memberJoined": {
+    "anonymous": "Netko",
+    "cta": "Otvori člana",
+    "footer": "Ovu e-poruku primaš jer pomažeš voditi ogranak Cycling Without Age.",
+    "heading": "Novi putnik",
+    "intro": "{name} od sada je putnik u ogranku {chapter}.",
+    "preview": "Novi putnik",
+    "subject": "{name} je novi član ogranka {chapter}"
+  },
+  "memberRemoved": {
+    "cta": "Pronađi ogranak",
+    "footer": "Ovu e-poruku primaš jer se tvoje članstvo u ogranku Cycling Without Age promijenilo.",
+    "heading": "Više nisi u ogranku {chapter}",
+    "intro": "Više nisi član ogranka {chapter} – odluku donosi {actor}. Tvoj račun ostaje tvoj i svaki te ogranak može ponovno primiti.",
+    "preview": "Promjena tvog članstva",
+    "subject": "Više nisi u ogranku {chapter}"
+  },
+  "otp": {
+    "expiry": "Kod istječe za 10 minuta.",
+    "footer": "Ovu e-poruku primaš jer je za tvoju adresu zatražen kod za prijavu.",
+    "heading": "Tvoj kod za prijavu",
+    "ignore": "Zahtjev nije tvoj? Ovu e-poruku možeš mirno zanemariti.",
+    "intro": "Unesi ovaj kod da dovršiš prijavu.",
+    "preview": "Tvoj kod za prijavu u Cycling Without Age",
+    "subject": "{otp} je tvoj kod za Cycling Without Age"
+  },
+  "poolAccessDecided": {
+    "cta": "Otvori lokacije",
+    "footer": "Ovu e-poruku primaš jer pomažeš voditi ogranak Cycling Without Age.",
+    "headingApproved": "Pristup odobren: {pool}",
+    "headingRejected": "Ovaj put ne",
+    "introApproved": "Tvoj ogranak sada može svojim vožnjama dodjeljivati rikše koje nudi {pool}.",
+    "introRejected": "Zahtjev za pristup je odbijen. Ogranak: {chapter}. Pool: {pool}.",
+    "note": "Napomena: {note}",
+    "preview": "Odgovor na tvoj zahtjev za pool",
+    "subjectApproved": "Odobreno: {chapter} sada može koristiti {pool}",
+    "subjectRejected": "Odbijen zahtjev za pristup: {pool}",
+    "unnamed": "pool"
+  },
+  "poolAccessRequested": {
+    "cta": "Pregledaj zahtjev",
+    "footer": "Ovu e-poruku primaš jer si administrator države u Cycling Without Age.",
+    "heading": "Zahtjev za pristup poolu",
+    "intro": "{chapter} želi koristiti rikše koje nudi {pool}. Odobri ili odbij zahtjev.",
+    "preview": "Zahtjev za pristup poolu",
+    "subject": "{chapter} želi koristiti {pool}",
+    "unnamed": "pool"
+  },
+  "rideAnnounced": {
+    "cta": "Pogledaj događanje",
+    "footer": "Ovu e-poruku primaš jer se brineš za putnika u ogranku Cycling Without Age. Ove poruke možeš isključiti u postavkama obavijesti.",
+    "heading": "Novo događanje za vožnju",
+    "intro": "{chapter} te poziva: {ride}, {date}, {time}, mjesto: {place}. Broj mjesta je ograničen, a svoje možeš rezervirati u aplikaciji.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride}, {date}"
+  },
+  "rideAnnouncedPilot": {
+    "cta": "Pogledaj događanje",
+    "footer": "Ovu e-poruku primaš jer si pilot u ogranku Cycling Without Age. Ove poruke možeš isključiti u postavkama obavijesti.",
+    "heading": "Novo događanje u tvom ogranku",
+    "intro": "{chapter} organizira događanje: {ride}, {date}, {time}, mjesto: {place}. Pojedinosti su u aplikaciji.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride}, {date}"
+  },
+  "rideBookingCancelled": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu e-poruku primaš jer pomažeš voditi ogranak Cycling Without Age.",
+    "heading": "Oslobodilo se mjesto",
+    "headingEmpty": "Više se nitko ne vozi",
+    "intro": "{rider} više ne sudjeluje u vožnji {date}, {time}, mjesto: {place}. Možda sada ima mjesta za nekog drugog, ili se više nitko ne vozi.",
+    "introBoth": "{rider} više ne sudjeluje u vožnji u oba smjera {date}; odlazak je u {time}, polazište: {place}. Možda sada ima mjesta za nekog drugog, ili se više nitko ne vozi.",
+    "introEmpty": "{rider} više ne sudjeluje u vožnji {date}, {time}, mjesto: {place}, a to je bilo posljednje zauzeto mjesto. Više se nitko ne vozi — možda želiš otkazati vožnju, da piloti i rikša opet budu slobodni.",
+    "introEmptyBoth": "{rider} više ne sudjeluje u vožnji u oba smjera {date} (odlazak u {time}, polazište: {place}), a to je bilo posljednje zauzeto mjesto. Više se nitko ne vozi ni u jednom smjeru — možda želiš otkazati vožnju, da piloti i rikša opet budu slobodni.",
+    "introEmptyRemoved": "S vožnje {date}, {time}, mjesto: {place}, uklonjena je rezervacija ({rider}) i više se nitko ne vozi. Možda želiš otkazati vožnju, da piloti i rikša opet budu slobodni.",
+    "preview": "{ride} · {time}",
+    "someone": "Putnik",
+    "subject": "{rider} više ne sudjeluje u vožnji {date}",
+    "subjectEmpty": "U vožnji {date} više nema putnika"
+  },
+  "rideBookingConfirmed": {
+    "cta": "Pogledaj vožnju",
+    "footer": "Ovu e-poruku primaš jer se brineš za putnika u ogranku Cycling Without Age.",
+    "heading": "Mjesto je rezervirano",
+    "intro": "{rider} ima rezervirano mjesto u vožnji {date}, {time}, polazište: {place}. Aplikacija će pokazati tko vozi čim pilot bude dodijeljen.",
+    "introBoth": "{rider} ima rezervirano mjesto u oba smjera {date}: vožnja kreće u {time}, polazište: {place}. Aplikacija će pokazati tko vozi čim pilot bude dodijeljen.",
+    "preview": "{ride} · {time}",
+    "someone": "Tvoj putnik",
+    "subject": "{rider} ima rezervaciju za {date}"
+  },
+  "rideCancelled": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu e-poruku primaš jer sudjeluješ u ovoj vožnji ogranka Cycling Without Age.",
+    "heading": "Ova je vožnja otkazana",
+    "intro": "Vožnja {date}, {time}, polazište: {place}, neće se održati. Razlog: {reason}.",
+    "introBoth": "Vožnja {date}, {time}, polazište: {place}, i njezin povratak neće se održati. Razlog: {reason}.",
+    "preview": "{time} · {place}",
+    "subject": "Otkazano: vožnja {date}"
+  },
+  "rideCommon": {
+    "aRide": "Vožnja",
+    "byTheChapter": "tvoj ogranak",
+    "meetingPoint": "uobičajeno mjesto okupljanja",
+    "models": {
+      "event": "Vožnja na događanju",
+      "functional": "Funkcionalna vožnja",
+      "pleasure": "Vožnja iz užitka"
+    },
+    "reasons": {
+      "equipment": "problem s rikšom",
+      "facility": "promjena u domu za starije ili ustanovi",
+      "noRiders": "nitko nije rezervirao mjesto",
+      "other": "nešto je iskrsnulo",
+      "rider": "putnik je otkazao",
+      "volunteers": "nijedan pilot nije bio dostupan",
+      "weather": "vremenske prilike"
+    },
+    "soon": "datum naknadno",
+    "theChapter": "tvoj ogranak",
+    "theDestination": "odredište",
+    "timeToFollow": "vrijeme naknadno"
+  },
+  "rideOpened": {
+    "cta": "Pogledaj vožnju",
+    "footer": "Ovu e-poruku primaš jer si pilot u ogranku Cycling Without Age. Ove poruke možeš isključiti u postavkama obavijesti.",
+    "heading": "Vožnja treba pilota",
+    "intro": "{chapter} traži pilota za vožnju {date}, {time}, polazište: {place} ({ride}). Ako imaš vremena, prijavi se u aplikaciji.",
+    "introBoth": "{chapter} traži pilota za vožnju u oba smjera {date}: odlazak u {time}, polazište: {place} ({ride}), a zatim povratak. Ako imaš vremena, prijavi se u aplikaciji.",
+    "preview": "{ride} · {time}",
+    "subject": "Vožnja {date} treba pilota"
+  },
+  "ridePilotAssigned": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu e-poruku primaš jer si pilot u ogranku Cycling Without Age.",
+    "heading": "Imaš vožnju",
+    "intro": "{actor} te raspoređuje na vožnju {date}, {time}, polazište: {place} ({ride}). Putnici, rikša i napomena za pilote nalaze se u aplikaciji.",
+    "introBoth": "{actor} te raspoređuje na vožnju u oba smjera {date}: odlazak u {time}, polazište: {place} ({ride}), a zatim povratak. Putnici, rikša i napomena za pilote nalaze se u aplikaciji.",
+    "preview": "{ride} · {time}",
+    "subject": "Voziš kao pilot {date}"
+  },
+  "ridePilotFound": {
+    "cta": "Pogledaj vožnju",
+    "footer": "Ovu e-poruku primaš jer se brineš za putnika u ogranku Cycling Without Age.",
+    "heading": "Tvoja vožnja ima pilota",
+    "intro": "{pilot} vozi kao pilot vožnju {date}, {time}, polazište: {place} ({ride}). Pilotov broj telefona nalazi se uz vožnju u aplikaciji, kao i chat sa svima koji sudjeluju.",
+    "introBoth": "{pilot} vozi kao pilot vožnju u oba smjera {date}: odlazak u {time}, polazište: {place} ({ride}), a zatim povratak. Pilotov broj telefona nalazi se uz vožnju u aplikaciji, kao i chat sa svima koji sudjeluju.",
+    "preview": "{ride} · {time}",
+    "someone": "Pilot",
+    "subject": "{pilot} vozi tvoju vožnju {date}"
+  },
+  "ridePilotWithdrew": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu e-poruku primaš jer pomažeš voditi ogranak Cycling Without Age. Ove poruke možeš isključiti u postavkama obavijesti.",
+    "heading": "Pilot se povukao",
+    "intro": "{pilot} više ne vozi vožnju {date}, {time}, mjesto: {place} ({ride}). Možda sada treba nekog drugog.",
+    "introBoth": "{pilot} više ne vozi vožnju u oba smjera {date}: odlazak u {time}, mjesto: {place} ({ride}), ni povratak. Možda sada za obje dionice treba nekog drugog.",
+    "preview": "{ride} · {time}",
+    "someone": "Pilot",
+    "subject": "{pilot} odustaje od vožnje {date}"
+  },
+  "rideRescheduled": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu e-poruku primaš jer sudjeluješ u ovoj vožnji ogranka Cycling Without Age.",
+    "heading": "Ova se vožnja promijenila",
+    "introDestination": "Vožnja {date}, {time}, ima novo odredište: {destination}.",
+    "introPlace": "Vožnja {date}, {time}, ima novo polazište: {place}.",
+    "introTime": "Vožnja se sada održava {date}, {time}, polazište: {place}.",
+    "introTimeBoth": "Vožnja i njezin povratak su pomaknuti. Vožnja sada kreće {date}, {time}, polazište: {place}.",
+    "preview": "Sada {time} · {place}",
+    "subject": "Promijenjeno: vožnja {date}"
+  },
+  "rideSignedUp": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu e-poruku primaš jer si pilot u ogranku Cycling Without Age.",
+    "heading": "Prijava je potvrđena",
+    "intro": "Voziš kao pilot {date}, {time}, polazište: {place} ({ride}). Putnici, način da ih kontaktiraš i chat vožnje nalaze se u aplikaciji.",
+    "introBoth": "Voziš kao pilot u oba smjera {date}: odlazak u {time}, polazište: {place} ({ride}), a zatim povratak. Putnici, način da ih kontaktiraš i chat vožnje nalaze se u aplikaciji.",
+    "preview": "{ride} · {time}",
+    "subject": "Voziš kao pilot {date}"
+  },
+  "rideUnderstaffed": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu e-poruku primaš jer pomažeš voditi ogranak Cycling Without Age.",
+    "heading": "Vožnji još nedostaju piloti",
+    "intro": "Vožnja {date}, {time}, mjesto: {place} ({ride}), ima {assigned} od {required, plural, one {# pilota} few {# pilota} other {# pilota}}. Uskoro pronađi nekoga ili na vrijeme obavijesti putnike.",
+    "introBoth": "Vožnji u oba smjera {date} još nedostaju piloti u oba smjera: odlazak u {time}, polazište: {place} ({ride}), ima {assigned} od {required, plural, one {# pilota} few {# pilota} other {# pilota}}. Uskoro pronađi nekoga ili na vrijeme obavijesti putnike.",
+    "preview": "{ride} · {time}",
+    "subject": "Vožnji {date} nedostaju piloti"
+  },
+  "roleDemoted": {
+    "cta": "Otvori Cycling Without Age",
+    "footer": "Ovu e-poruku primaš jer se tvoja uloga u ogranku Cycling Without Age promijenila.",
+    "heading": "Više nisi administrator",
+    "intro": "Tvoja uloga administratora u ogranku {chapter} završila je – odluku donosi {actor}. Sve ostalo ostaje kako je bilo — i dalje voziš s ogrankom.",
+    "preview": "Promjena tvoje uloge",
+    "subject": "Tvoja uloga administratora u ogranku {chapter} je završila"
+  },
+  "rolePromoted": {
+    "cta": "Otvori ogranak",
+    "footer": "Ovu e-poruku primaš jer se tvoja uloga u ogranku Cycling Without Age promijenila.",
+    "heading": "Administrator si ogranka",
+    "intro": "Od sada si administrator ogranka {chapter} – ulogu ti dodjeljuje {actor}. Možeš pozivati ljude, odgovarati na zahtjeve za pilote i održavati podatke ogranka urednima.",
+    "preview": "Nove odgovornosti u tvom ogranku",
+    "subject": "Administrator si ogranka {chapter}"
+  },
+  "roles": {
+    "admin": "administrator ogranka",
+    "passenger": "putnik",
+    "pilot": "pilot"
+  },
+  "welcomeCaretaker": {
+    "cta": "Rezerviraj njihovu prvu vožnju",
+    "footer": "Ovu e-poruku primaš jer je za tvoju adresu izrađen račun.",
+    "heading": "Vjetar u kosi, kad god požele",
+    "how": {
+      "1": "Zatraži vožnju u aplikaciji — odaberi dan i vrijeme koji im odgovaraju.",
+      "2": "Pilot volonter preuzima vožnju i dočekuje tvog putnika na vratima.",
+      "3": "Tvoj putnik sjedi sprijeda. Između njega i ulice samo je povjetarac."
+    },
+    "howHeading": "Kako izgleda vožnja",
+    "intro": "Tvoj je račun spreman. Sada možeš rezervirati vožnje za osobe o kojima se brineš, a u ogranku {chapter} pilot već čeka da zavrti pedale.",
+    "noteHeading": "Poruka ogranka {chapter}",
+    "preview": "Čeka ih mjesto sprijeda",
+    "subject": "Dobrodošlica u Cycling Without Age",
+    "title": "Dobrodošlica u ogranak {chapter}"
+  },
+  "welcomePassenger": {
+    "cta": "Zatraži svoju prvu vožnju",
+    "footer": "Ovu poruku primaš jer je za tvoju adresu otvoren račun.",
+    "heading": "Vjetar u kosi, kad god poželiš",
+    "how": {
+      "1": "Zatraži vožnju u aplikaciji — odaberi dan i vrijeme koji ti odgovaraju.",
+      "2": "Pilot volonter preuzima vožnju i dočekuje te na vratima.",
+      "3": "Sjediš sprijeda. Između tebe i ulice samo povjetarac."
+    },
+    "howHeading": "Kako izgleda vožnja",
+    "intro": "Tvoj je račun spreman. Ogranak {chapter} ima tvoje podatke, a pilot jedva čeka da zavrti pedale.",
+    "noteHeading": "Poruka ogranka {chapter}",
+    "preview": "Tvoje mjesto sprijeda je spremno",
+    "subject": "Dobrodošlica u Cycling Without Age",
+    "title": "Dobrodošlica u ogranak {chapter}"
+  },
+  "welcomePilot": {
+    "cta": "Otvori Cycling Without Age",
+    "footer": "Ovu poruku primaš jer imaš zahtjev za pilotiranje u jednom ogranku Cycling Without Age.",
+    "heading": "Drago nam je što si s nama",
+    "how": {
+      "1": "Pogledaj videozapise obuke — oko 20 minuta, izravno u aplikaciji.",
+      "2": "Dođi na praktičnu radionicu s jednim od kapetana.",
+      "3": "Preuzmi svoju prvu vožnju — prvi put s tobom vozi kapetan."
+    },
+    "howHeading": "Kako postaješ pilot",
+    "intro": "Tvoj zahtjev za pilotiranje u ogranku {chapter} je stigao. Pregledat će ga administrator ogranka — obično u roku od nekoliko dana.",
+    "noteHeading": "Poruka ogranka {chapter}",
+    "preview": "Tvoj zahtjev za pilotiranje je kod ogranka",
+    "subject": "Drago nam je što si s nama — tri koraka do prve vožnje",
+    "subjectInPerson": "Drago nam je što si s nama — dva koraka do prve vožnje",
+    "title": "Dobrodošlica u ogranak {chapter}"
+  },
+  "careRequested": {
+    "subject": "{requester} te moli da brineš o putniku {rider}",
+    "preview": "Rezerviraj vožnje za putnika {rider} u ogranku {chapter}",
+    "heading": "Brinuti o putniku {rider}?",
+    "intro": "{requester} iz ogranka {chapter} moli te da rezerviraš vožnje za putnika {rider}. Otvori zahtjev i odgovori s da ili ne – ništa se ne mijenja dok ne odgovoriš.",
+    "cta": "Otvori zahtjev",
+    "footer": "Ovu poruku primaš jer je administrator ogranka Cycling Without Age unio tvoju adresu kao adresu osobe koja pomaže putniku.",
+    "someone": "netko"
+  },
+  "careDecided": {
+    "subjectAccepted": "{caretaker} sada brine o putniku {rider}",
+    "subjectDeclined": "{caretaker} neće brinuti o putniku {rider}",
+    "headingAccepted": "{rider} je s nama",
+    "headingDeclined": "Putnik {rider} još nema skrbnika",
+    "introAccepted": "{caretaker} pristaje. {rider} je sada na popisu putnika, a {caretaker} može rezervirati vožnje.",
+    "introDeclined": "{caretaker} ne pristaje, pa {rider} nije na popisu putnika. Dodaj putnika ponovno, uz neku drugu osobu koja pomaže.",
+    "cta": "Otvori putnike",
+    "footer": "Ovu poruku primaš jer je s tvojeg računa poslana molba nekome da brine o putniku.",
+    "someone": "netko"
+  },
+  "careLinked": {
+    "subject": "{caretaker} ti sada pomaže s vožnjama",
+    "preview": "{caretaker} može rezervirati vožnje za tebe u ogranku {chapter}",
+    "heading": "{caretaker} ti sada pomaže s vožnjama",
+    "intro": "Ogranak {chapter} poslao je molbu, a {caretaker} pristaje brinuti o tebi. Od sada {caretaker} može rezervirati vožnje za tebe, a ti i dalje možeš rezervirati i vidjeti svoje vožnje. Ako ovo nije u redu, javi svojem ogranku.",
+    "cta": "Otvori svoje vožnje",
+    "footer": "Ovu poruku primaš jer netko sada rezervira vožnje za tebe u jednom ogranku Cycling Without Age.",
+    "someone": "netko"
+  },
+  "careInvited": {
+    "subject": "Rezerviraj vožnje za putnika {rider} u ogranku {chapter}",
+    "preview": "Čeka te račun",
+    "heading": "Stigla ti je pozivnica",
+    "intro": "Račun za tebe otvara {inviter} iz ogranka {chapter}, tako da možeš rezervirati vožnje za putnika {rider}.",
+    "how": "Prijavi se ovom adresom e-pošte i poslat ćemo ti kôd – ne trebaš smišljati lozinku.",
+    "cta": "Prijava",
+    "footer": "Ovu poruku primaš jer je administrator ogranka Cycling Without Age unio tvoju adresu kao adresu osobe koja pomaže putniku.",
+    "someone": "netko"
+  },
+  "legal": {
+    "imprint": "Impresum",
+    "privacy": "Obavijest o privatnosti",
+    "terms": "Uvjeti korištenja",
+    "help": "Pomoć i podrška"
+  },
+  "rideRequestCommon": {
+    "someone": "putnik",
+    "someoneAsking": "Netko"
+  },
+  "rideRequestSubmitted": {
+    "subject": "Zahtjev za vožnju {date} – {riders}",
+    "preview": "{date} · {time}",
+    "heading": "Novi zahtjev za vožnju",
+    "intro": "{requester} moli ogranak {chapter} za vožnju {date}, {time}, polazište: {place}. Putnici: {riders}. Uvrsti vožnju u raspored ili javi da nije moguća.",
+    "introThere": "{requester} moli ogranak {chapter} za prijevoz {date}, {time}: polazište {place}, odredište {destination}. Putnici: {riders}. Uvrsti vožnju u raspored ili javi da nije moguća.",
+    "introThereAndBack": "{requester} moli ogranak {chapter} za prijevoz i povratak {date}, {time}: polazište {place}, odredište {destination}. Putnici: {riders}. Uvrsti vožnju u raspored ili javi da nije moguća.",
+    "cta": "Otvori zahtjev",
+    "footer": "Ovu poruku primaš jer pomažeš voditi jedan ogranak Cycling Without Age."
+  },
+  "rideRequestWithdrawn": {
+    "subject": "{requester} povlači zahtjev za {date}",
+    "preview": "{date} · {time}",
+    "heading": "Zahtjev za vožnju je povučen",
+    "intro": "{requester} više ne treba vožnju {date}, {time} (putnici: {riders}). Ne trebaš ništa poduzimati.",
+    "cta": "Otvori zahtjev",
+    "footer": "Ovu poruku primaš jer pomažeš voditi jedan ogranak Cycling Without Age.",
+    "subjectClosed": "Zahtjev za vožnju {date} je zatvoren",
+    "headingClosed": "Zahtjev za vožnju je zatvoren",
+    "introClosed": "Zahtjev za {date}, {time} (putnici: {riders}) zatvoren je jer putnik ili osoba koja je poslala zahtjev više nije s nama. Ne trebaš ništa poduzimati."
+  },
+  "rideRequestDeclined": {
+    "subject": "Ogranak {chapter} ne može ponuditi vožnju {date}",
+    "preview": "{date} · {time}",
+    "heading": "Ovaj put ne",
+    "intro": "Ogranak {chapter} pregledao je tvoj zahtjev za {date}, {time} (putnici: {riders}) i ne može organizirati tu vožnju. Slobodno zatraži neki drugi dan.",
+    "noteHeading": "Poruka ogranka {chapter}",
+    "cta": "Pogledaj svoj zahtjev",
+    "footer": "Ovu poruku primaš jer imaš zahtjev za vožnju u jednom ogranku Cycling Without Age."
+  },
+  "rideRequestScheduled": {
+    "subject": "Tvoja vožnja {date} je rezervirana",
+    "preview": "{ride} · {time}",
+    "heading": "Tvoja vožnja je rezervirana",
+    "intro": "Ogranak {chapter} rezervirao je vožnju: {date}, {time}, polazište {place}. Putnici: {riders}. Aplikacija će pokazati tko pilotira čim pilot bude dodijeljen.",
+    "introBoth": "Ogranak {chapter} rezervirao je vožnju u oba smjera {date}: odlazak {time}, polazište {place}, povratak {back}. Putnici: {riders}. Aplikacija će pokazati tko pilotira čim pilot bude dodijeljen.",
+    "calendarHeading": "U tvojem kalendaru",
+    "calendarText": "Otvori priloženu kalendarsku datoteku i dodaj vožnju u svoj kalendar.",
+    "calendarSummary": "{ride} – ogranak {chapter}",
+    "calendarFile": "voznja.ics",
+    "cta": "Pogledaj vožnju",
+    "footer": "Ovu poruku primaš jer imaš zahtjev za vožnju u jednom ogranku Cycling Without Age."
+  },
+  "riderHandedOver": {
+    "subject": "Sada ti rezerviraš vožnje za putnika {rider}",
+    "preview": "Ogranak {chapter} predao ti je putnika {rider}",
+    "heading": "Sada ti brineš o putniku {rider}",
+    "intro": "Ogranak {chapter} predao ti je putnika {rider}. Od sada ti tražiš vožnje za putnika {rider} i sve potvrde stižu tebi.",
+    "cta": "Pogledaj svoje putnike",
+    "footer": "Ovu poruku primaš jer je jedan ogranak Cycling Without Age promijenio tko rezervira vožnje za putnika."
+  },
+  "riderHandedAway": {
+    "subject": "Ogranak {chapter} predao je putnika {rider}",
+    "preview": "Nova kontakt-osoba za putnika {rider}",
+    "heading": "Nova kontakt-osoba za putnika {rider}",
+    "intro": "Ogranak {chapter} predao je putnika {rider} nekom drugom. Više ne rezerviraš vožnje za putnika {rider}, a novosti o njegovim zahtjevima i vožnjama više ti ne stižu.",
+    "cta": "Otvori aplikaciju",
+    "footer": "Ovu poruku primaš jer je jedan ogranak Cycling Without Age promijenio tko rezervira vožnje za putnika."
+  },
+  "rideReminder": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu poruku primaš jer rezerviraš vožnje u jednom ogranku Cycling Without Age.",
+    "heading": "Tvoja vožnja se bliži",
+    "intro": "Tvoja vožnja {date}, {time}, kreće s polazišta {place} ({ride}). Ako ne možeš doći, otkaži u aplikaciji kako bi ogranak mogao ponuditi mjesto nekom drugom.",
+    "introBoth": "Tvoja vožnja u oba smjera {date}: odlazak u {time}, polazište {place} ({ride}), a zatim povratak. Ako ne možeš doći, otkaži u aplikaciji kako bi ogranak mogao ponuditi mjesto nekom drugom.",
+    "preview": "{ride} · {time}",
+    "subject": "Tvoja vožnja {date}"
+  },
+  "pilotReminder": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu poruku primaš jer pilotiraš u jednom ogranku Cycling Without Age.",
+    "heading": "Tvoja vožnja se održava",
+    "intro": "Ništa se nije promijenilo: pilotiraš {date}, {time}, polazište {place} ({ride}). Putnici, kako do njih doći, pristupni kôd i chat vožnje nalaze se u aplikaciji.",
+    "introBoth": "Ništa se nije promijenilo: pilotiraš u oba smjera {date}, odlazak u {time}, polazište {place} ({ride}). Putnici, kako do njih doći, pristupni kôd i chat vožnje nalaze se u aplikaciji.",
+    "pickupAsk": "{trishaw} — pitaj ogranak gdje čeka",
+    "pickupAt": "{trishaw} čeka na lokaciji {place}",
+    "pickupHeading": "Preuzimanje rikše",
+    "preview": "{ride} · {time}",
+    "subject": "Podsjetnik: pilotiraš {date}"
+  },
+  "rideNoDemand": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu poruku primaš jer pomažeš voditi jedan ogranak Cycling Without Age.",
+    "heading": "Još nitko nije rezerviran",
+    "intro": "Vožnja {date}, {time}, lokacija {place} ({ride}), još nema nikoga na popisu putnika. Uskoro rezerviraj putnike ili je otkaži uz razlog „Nema putnika“ kako bi piloti i rikša opet bili slobodni.",
+    "introBoth": "Vožnja u oba smjera {date} još nema nikoga na popisu putnika ni u jednom smjeru: odlazak u {time}, polazište {place} ({ride}). Uskoro rezerviraj putnike ili je otkaži uz razlog „Nema putnika“ kako bi piloti i rikša opet bili slobodni.",
+    "preview": "{ride} · {time}",
+    "subject": "Nitko nije rezerviran za {date}"
+  },
+  "rideRosterRefilled": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu poruku primaš jer pomažeš voditi jedan ogranak Cycling Without Age.",
+    "heading": "Putnik se vratio",
+    "intro": "{rider} ponovno ima mjesto na vožnji {date}, {time}, lokacija {place}. Vožnja opet ima putnika.",
+    "preview": "{ride} · {time}",
+    "someone": "Putnik",
+    "subject": "{rider} ipak ide na vožnju {date}"
+  },
+  "adminInvite": {
+    "superadmin": {
+      "subject": "Poziv: pomozi voditi Cycling Without Age",
+      "heading": "Pomozi voditi Cycling Without Age",
+      "intro": "{inviter} te poziva da postaneš superadministrator. Superadministratori brinu o svakoj državi, svakom ogranku i svakoj postavci."
+    },
+    "countryAdmin": {
+      "subject": "Poziv: preuzmi brigu o državi {country}",
+      "heading": "Brini o državi {country}",
+      "intro": "{inviter} te poziva da postaneš administrator države {country}. Svaki tamošnji ogranak mogao bi računati na tvoju podršku."
+    },
+    "how": "Prijavi se ovom adresom e-pošte i prihvati pozivnicu. Za to ti treba pristupni ključ (passkey), a mi ćemo ti pomoći da ga postaviš. Pozivnica istječe nakon 7 dana.",
+    "cta": "Otvori pozivnicu",
+    "preview": "Pozivnica za pomoć u vođenju",
+    "footer": "Ovu poruku primaš jer je superadministrator Cycling Without Age pozvao tvoju adresu."
+  },
+  "superadminRemoved": {
+    "subject": "Više nemaš ulogu superadministratora",
+    "preview": "Tvoja se uloga promijenila",
+    "heading": "Više nemaš ulogu superadministratora",
+    "intro": "Tvoju ulogu superadministratora uklanja {actor}. Tvoj račun ostaje kakav jest. Hvala ti na svemu učinjenom za pokret.",
+    "cta": "Otvori Cycling Without Age",
+    "footer": "Ovu poruku primaš jer se tvoja uloga u Cycling Without Age promijenila."
+  }
+}

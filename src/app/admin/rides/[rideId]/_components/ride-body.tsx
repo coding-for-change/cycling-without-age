@@ -23,6 +23,7 @@ import {
   rideHistoryStrings,
 } from "@/features/rides/components/strings";
 import { trishawOptions } from "@/features/rides/components/trishaw-options";
+import { withBusy } from "@/features/rides/components/busy-choices";
 import { RIDE_NOTE_MAX } from "@/features/rides/schemas";
 import { requireChapterAdmin } from "@/lib/auth-guards";
 import { trishawChoicesForRide } from "@/use-cases/schedule-ride";
@@ -115,6 +116,7 @@ export async function RideBody({
     chapterMembers,
     allocation,
     debriefs,
+    busy,
   ] = await Promise.all([
     rides.listRideLog(ride.id, shown),
     rides.countRideLog(ride.id),
@@ -126,6 +128,7 @@ export async function RideBody({
       : Promise.resolve([]),
     editable ? trishawChoicesForRide(ride) : Promise.resolve(null),
     started ? rides.listDebriefs(ride.id) : Promise.resolve([]),
+    editable ? rides.busyCrewIds(ride.chapterId, [ride], [ride.id]) : null,
   ]);
 
   const notation = resolveLocale(head.get("accept-language"));
@@ -193,11 +196,15 @@ export async function RideBody({
   const seated = seatedPilots(ride).length;
   const onRide = new Set(pilots.map((assignment) => assignment.user.id));
 
-  const riderChoices = chapterPassengers
-    .filter((passenger) => !booked.has(passenger.id))
-    .map((passenger) =>
-      toPassengerChoice(passenger, dict.calendar.pickupCareHome),
-    );
+  const riderChoices = withBusy(
+    chapterPassengers
+      .filter((passenger) => !booked.has(passenger.id))
+      .map((passenger) =>
+        toPassengerChoice(passenger, dict.calendar.pickupCareHome),
+      ),
+    busy?.passengerIds ?? new Set(),
+    dict.rides.people.busy,
+  );
   const limits = modelLimits(ride.model, ride.capacity, ride.requiredPilots);
   const candidates = chapterMembers.filter(
     (member) => isPilot(member) && !onRide.has(member.userId),
@@ -207,10 +214,14 @@ export async function RideBody({
     ride.chapterId,
     language,
   );
-  const pilotChoices = withReadiness(
-    candidates.map(toPilotChoice),
-    (choice) => readiness.get(choice.id),
-    dict.admin.training.picker,
+  const pilotChoices = withBusy(
+    withReadiness(
+      candidates.map(toPilotChoice),
+      (choice) => readiness.get(choice.id),
+      dict.admin.training.picker,
+    ),
+    busy?.pilotIds ?? new Set(),
+    dict.rides.people.busy,
   );
   const people = {
     search: dict.rides.people.search,

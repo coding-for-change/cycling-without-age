@@ -7,14 +7,34 @@ import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 import { usePortalContainer } from "@/components/portal-container";
 import { cn } from "@/lib/utils";
 
+const MenuOpenContext = React.createContext({
+  open: false,
+  openMenu: () => {},
+});
+
 function DropdownMenu({
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
+  const open = openProp ?? uncontrolledOpen;
+
+  const setOpen = (next: boolean) => {
+    setUncontrolledOpen(next);
+    onOpenChange?.(next);
+  };
+
   return (
-    <DropdownMenuPrimitive.Root
-      data-slot="dropdown-menu"
-      {...props}
-    />
+    <MenuOpenContext value={{ open, openMenu: () => setOpen(true) }}>
+      <DropdownMenuPrimitive.Root
+        data-slot="dropdown-menu"
+        open={open}
+        onOpenChange={setOpen}
+        {...props}
+      />
+    </MenuOpenContext>
   );
 }
 
@@ -32,11 +52,29 @@ function DropdownMenuPortal({
 }
 
 function DropdownMenuTrigger({
+  onPointerDown,
+  onClick,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
+  const { open, openMenu } = React.useContext(MenuOpenContext);
+  const openOnClick = React.useRef(false);
+
   return (
     <DropdownMenuPrimitive.Trigger
       data-slot="dropdown-menu-trigger"
+      onPointerDown={(event) => {
+        onPointerDown?.(event);
+        const isMouse = event.pointerType === "mouse";
+        openOnClick.current = !isMouse && !open;
+        if (!isMouse) event.preventDefault();
+      }}
+      onClick={(event) => {
+        onClick?.(event);
+        const shouldOpen =
+          openOnClick.current && !event.defaultPrevented && !props.disabled;
+        openOnClick.current = false;
+        if (shouldOpen) openMenu();
+      }}
       {...props}
     />
   );

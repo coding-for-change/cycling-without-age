@@ -41,6 +41,7 @@ jest.mock("@/lib/storage", () => ({
 jest.mock("@/use-cases/book-rider", () => ({ bookRider: jest.fn() }));
 jest.mock("@/use-cases/schedule-ride", () => ({
   allocateTrishaws: jest.fn(),
+  busyCrewInWindow: jest.fn(),
   freeTrishawsInWindow: jest.fn(),
   scheduleRideAt: jest.fn(),
 }));

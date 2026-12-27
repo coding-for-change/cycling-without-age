@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import { useCharacter } from "@/components/character";
@@ -36,12 +30,10 @@ export function WelcomeCarousel({
   strings,
   locale,
   chapterCoords,
-  legal,
 }: {
   strings: Strings;
   locale: Locale;
   chapterCoords: [number, number][];
-  legal: ReactNode;
 }) {
   const [emblaRef, embla] = useEmblaCarousel({ loop: false, align: "start" });
   const [current, setCurrent] = useState(0);
@@ -94,11 +86,13 @@ export function WelcomeCarousel({
               {}
               {index === 0 && videoDrivesStory ? (
                 <span
+                  key="video"
                   ref={videoBar}
                   className="block h-full origin-left scale-x-0 rounded-full bg-ink"
                 />
               ) : (
                 <span
+                  key="fill"
                   data-filled={index <= current}
                   className="block h-full origin-left scale-x-0 rounded-full bg-ink data-[filled=true]:scale-x-100"
                 />
@@ -234,7 +228,6 @@ export function WelcomeCarousel({
             </div>
           </div>
         </div>
-        {legal}
       </div>
     </div>
   );

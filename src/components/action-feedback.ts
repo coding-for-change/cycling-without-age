@@ -22,8 +22,8 @@ export function notify(result: ActionResult, labels: NotifyLabels) {
 
 export type SaveLabels = {
   saved: string;
-  undo: string;
-  undone: string;
+  undo?: string;
+  undone?: string;
   errors: { generic: string } & Record<string, string>;
 };
 
@@ -49,8 +49,9 @@ export function reportSave(
   }
   report("saved");
   haptics.success();
-  toast.success(undoing ? labels.undone : labels.saved, {
-    action: undo ? { label: labels.undo, onClick: undo } : undefined,
+  toast.success(undoing && labels.undone ? labels.undone : labels.saved, {
+    action:
+      undo && labels.undo ? { label: labels.undo, onClick: undo } : undefined,
   });
   return true;
 }

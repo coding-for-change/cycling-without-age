@@ -1,6 +1,6 @@
 import { DomainError } from "@/lib/domain-error";
 import { transaction } from "@/lib/events";
-import type { $Enums } from "@/generated/prisma";
+import type { $Enums } from "@/generated/prisma/client";
 import { newRideRequest, type NewRideRequest } from "./schemas";
 import {
   claimPendingRequest,

@@ -11,6 +11,7 @@ import {
 } from "@/lib/access";
 import type { Access } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
+import { mayRunGroups } from "./group-scope";
 
 export type ContactPerson = { userId: string; name: string; email: string };
 
@@ -138,15 +139,35 @@ export type SearchInput = {
   viewerUserId: string;
   viewerAccess: Access;
   query: string;
+  chapterId?: string;
 };
+
+async function searchChapter({
+  viewerUserId,
+  query,
+  chapterId,
+}: SearchInput & { chapterId: string }): Promise<PersonMatch[]> {
+  if (query.length < PEOPLE_SEARCH_MIN_CHARS) return [];
+  if (!(await mayRunGroups([chapterId], [viewerUserId])).has(viewerUserId))
+    return [];
+  return withChapterNames(
+    await membership.searchMembersByName([chapterId], query, {
+      limit: PEOPLE_SEARCH_LIMIT,
+      excludeUserId: viewerUserId,
+    }),
+  );
+}
 
 export async function searchPeople({
   viewerUserId,
   viewerAccess,
   query,
+  chapterId,
 }: SearchInput): Promise<PersonMatch[]> {
   const trimmed = query.trim();
   const viewer = { viewerUserId, viewerAccess };
+  if (chapterId !== undefined)
+    return searchChapter({ ...viewer, query: trimmed, chapterId });
 
   if (contactSchema.safeParse(trimmed).success) {
     try {

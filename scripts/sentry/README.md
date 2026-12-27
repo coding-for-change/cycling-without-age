@@ -64,9 +64,9 @@ Copy the DSNs into:
 
 | Where | Key |
 |---|---|
-| deploy vault | `SENTRY_DSN_WEB` (= `NEXT_PUBLIC_SENTRY_DSN`) |
-| deploy vault | `SENTRY_DSN_WORKER` |
-| deploy vault | `SENTRY_AUTH_TOKEN` (org auth token, created by hand) |
+| vault of infra-v2, role `cycling_without_age` | `SENTRY_DSN_WEB`, `SENTRY_DSN_WORKER` (runtime) |
+| `env:` in `.github/workflows/deploy.yml` | `NEXT_PUBLIC_SENTRY_DSN` (= `SENTRY_DSN_WEB`, public, baked into the bundle) |
+| vault of infra-v2, `github_cwa_sentry_auth_token` | `SENTRY_AUTH_TOKEN` (org auth token, created by hand; infra-v2 sets it as a repo secret here) |
 | `ios/App/Config/Sentry.xcconfig` (gitignored) | `SENTRY_DSN_IOS` |
 | Android env → `manifestPlaceholders` | `sentryDsn` |
 

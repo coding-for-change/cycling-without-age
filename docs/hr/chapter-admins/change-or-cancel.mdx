@@ -1,0 +1,49 @@
+---
+title: "Promijeni ili otkaži vožnju"
+description: "Uredi vožnju, otkaži je uz razlog ili je izbriši da oslobodiš termin."
+audience: ["chapter-admin", "country-admin", "superadmin"]
+public: true
+mode: "wide"
+---
+
+Planovi se mijenjaju. Vožnju uređuješ na njezinoj stranici, otkazuješ je kad se ne može održati, a otkazanu vožnju brišeš ako ti treba termin.
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl border border-gray-200 dark:border-gray-800" src="/videos/admin-cancel-ride.mp4" />
+
+## Promijeni vožnju
+
+Klikni vožnju u kalendaru. Na njezinoj stranici klikni bilo koje polje i promijeni ga: datum, početak, trajanje, mjesto, rikše, putnike, pilote ili polje **Napomena za pilote**. Svaka se promjena sprema odmah, uz **Poništi** u kratkoj obavijesti. Pogledaj [Radi brže u administraciji](/hr/chapter-admins/working-faster).
+
+## Otkaži vožnju
+
+1. Otvori vožnju i klikni **Otkaži vožnju** na desnom kraju zaglavlja.
+2. Pod **Zašto se otkazuje?** odaberi razlog: **Vremenske prilike**, **Putnik je otkazao**, **Dom za starije ili ustanova**, **Nema dostupnog pilota**, **Problem s rikšom**, **Nema putnika** ili **Nešto drugo**.
+3. Dodaj tekst u polje **Bilješka**, na primjer „Najavljeno grmljavinsko nevrijeme“.
+4. Kod povratne vožnje označi **Otkaži i povratak** ako se ni on ne održava.
+5. Klikni **Otkaži vožnju**.
+
+Vožnja ostaje u kalendaru, prekrižena. Njezine su rikše ponovno slobodne za druge vožnje. Razlozi se pojavljuju pod **Otkazivanja** u [Izvješćima](/hr/chapter-admins/reports).
+
+<Note>
+Obavijest dobivaju svi na vožnji: putnici, piloti i ostali administratori. Otkazivanje se uvijek šalje i e-poštom.
+</Note>
+
+## Izbriši otkazanu vožnju
+
+<video autoPlay muted loop playsInline className="w-full rounded-xl border border-gray-200 dark:border-gray-800" src="/videos/admin-delete-ride.mp4" />
+
+1. Otvori otkazanu vožnju i klikni **Izbriši vožnju** u zaglavlju.
+2. Pročitaj crveni okvir. Navodi što se briše zajedno s vožnjom, na primjer „1 rezervacija putnika“.
+3. Upiši prikazanu riječ, na primjer `DELETE-17-10-2026`.
+4. Klikni **Izbriši vožnju**.
+
+Vožnja nestaje iz kalendara i iz svih izvješća. Putnici, piloti i rikše ostaju.
+
+<Warning>
+Izbrisana vožnja ne može se vratiti. Kod povratne vožnje najprije otkaži drugu dionicu. Brisanje je blokirano dok se ona još održava.
+</Warning>
+
+## Dobro je znati
+
+- Izbrisati se može samo otkazana vožnja.
+- Otkazana vožnja više se ne može mijenjati. Komentare još prima samo njezina **Povijest**.

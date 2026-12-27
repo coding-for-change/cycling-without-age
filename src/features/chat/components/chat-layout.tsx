@@ -42,7 +42,6 @@ export function ChatLayout({
   language,
   notation,
   renderedAt,
-  illustrations = false,
   children,
 }: {
   home: string;
@@ -53,7 +52,6 @@ export function ChatLayout({
   language: string;
   notation: Locale;
   renderedAt: string;
-  illustrations?: boolean;
   children: ReactNode;
 }) {
   const segment = useSelectedLayoutSegment();
@@ -126,7 +124,6 @@ export function ChatLayout({
             strings={strings}
             language={language}
             notation={notation}
-            illustrations={illustrations}
           />
         </div>
 

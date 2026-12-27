@@ -35,6 +35,7 @@ services:
       RUSTFS_ACCESS_KEY: minioadmin
       RUSTFS_SECRET_KEY: minioadmin
       RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_REGION: eu-central-1
     volumes:
       - rustfs:/data
 

@@ -1,6 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
-import { NATIVE_UA } from "@/lib/device";
 import { NEXT_COOKIE, NEXT_MAX_AGE, safeNextPath } from "@/lib/redirects";
 import { hasLocale, LOCALE_COOKIE, LOCALE_PARAM } from "@/lib/i18n/locales";
 
@@ -28,9 +27,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (pathname === "/") {
-    const isNative = request.headers.get("user-agent")?.includes(NATIVE_UA);
-
-    const path = signedIn ? "/onboarding" : isNative ? "/welcome" : "/sign-in";
+    const path = signedIn ? "/onboarding" : "/welcome";
     const destination = new URL(path, request.url);
 
     destination.search = request.nextUrl.search;

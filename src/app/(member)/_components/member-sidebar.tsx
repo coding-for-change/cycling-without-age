@@ -2,6 +2,7 @@ import Link from "next/link";
 import { headers } from "next/headers";
 import { LogIn } from "lucide-react";
 import { loadAccount } from "@/components/account/load-account";
+import { CollapseSidebarOn } from "@/components/collapse-sidebar-on";
 import { chat } from "@/features/chat";
 import { ICONS } from "@/components/icons";
 import { UserMenu } from "@/components/user-menu";
@@ -68,6 +69,7 @@ export async function MemberSidebar({
       variant="inset"
       collapsible="icon"
     >
+      <CollapseSidebarOn prefix={`${PERSPECTIVE_HOME[perspective]}/chat`} />
       <SidebarHeader className="pt-safe">
         <PerspectiveSwitcher
           perspectives={session ? perspectiveChoices(session.access, dict) : []}

@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 
 export const insertCountry = (data: { name: string; code: string }) =>
   prisma.country.create({ data });
@@ -32,9 +32,6 @@ const footprintSelect = {
     },
   },
 } as const;
-
-export const findCountryFootprint = (id: string) =>
-  prisma.country.findUnique({ where: { id }, select: footprintSelect });
 
 export const findCountryFootprints = (ids: string[]) =>
   prisma.country.findMany({

@@ -1,6 +1,5 @@
 import { Suspense, type ReactNode } from "react";
 import { AccountPanel } from "@/components/account/account-panel";
-import { CollapseSidebarOn } from "@/components/collapse-sidebar-on";
 import { NotificationBellSkeleton } from "@/components/notifications/notification-bell-skeleton";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,9 +12,6 @@ import { AdminUploadTray } from "./_components/admin-upload-tray";
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <SidebarProvider className="min-h-dvh">
-      <Suspense fallback={null}>
-        <CollapseSidebarOn prefix="/admin/chat" />
-      </Suspense>
       <Suspense fallback={<AdminSidebarSkeleton />}>
         <AdminSidebar />
       </Suspense>

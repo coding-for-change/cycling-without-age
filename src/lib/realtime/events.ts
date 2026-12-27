@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { chapterRole } from "@/lib/access";
 
 export const reactionView = z.object({
   emoji: z.string().min(1),
@@ -14,6 +15,10 @@ export const systemMeta = z.object({
     "announcementOff",
     "joined",
     "departed",
+    "renamed",
+    "roleChanged",
+    "madeManager",
+    "unmadeManager",
   ]),
   actorUserId: z.string().min(1).nullable(),
 });
@@ -49,6 +54,7 @@ export const conversationPatch = z
     announcementOnly: z.boolean(),
     frozenAt: z.string().nullable(),
     memberCount: z.number().int(),
+    followsRole: chapterRole.nullable(),
   })
   .partial();
 export type ConversationPatch = z.infer<typeof conversationPatch>;
@@ -83,6 +89,12 @@ export const realtimeEvent = z.discriminatedUnion("type", [
     type: z.literal("member.left"),
     conversationId: z.string().min(1),
     userId: z.string().min(1),
+  }),
+  z.object({
+    type: z.literal("member.role"),
+    conversationId: z.string().min(1),
+    userId: z.string().min(1),
+    role: z.enum(["owner", "member"]),
   }),
   z.object({
     type: z.literal("read"),

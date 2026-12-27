@@ -1,8 +1,8 @@
 import { useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { haptics } from "@/lib/native/haptics";
 import { clearOfflineCaches } from "@/lib/offline-caches";
+import { finishSignIn } from "./finish-sign-in";
 import type { SignInOutcome } from "./provider-sign-in";
 
 /**
@@ -13,7 +13,6 @@ import type { SignInOutcome } from "./provider-sign-in";
  * transition the error would otherwise replace the page with the error screen.
  */
 export function useSignInAttempt(failedMessage: string) {
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
 
   const attempt = (signIn: () => Promise<SignInOutcome>) =>
@@ -26,7 +25,7 @@ export function useSignInAttempt(failedMessage: string) {
         toast.error(failedMessage);
       } else if (outcome === "signedIn") {
         haptics.success();
-        router.replace("/onboarding");
+        await finishSignIn();
       }
     });
 

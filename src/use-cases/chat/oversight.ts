@@ -18,7 +18,7 @@ export type OversightItem = ScopedConversation & {
   participants: { userId: string; name: string }[];
 };
 
-export type OversightMember = MemberView & {
+export type OversightMember = Omit<MemberView, "mutedUntil"> & {
   name: string;
   avatarSvg: string | null;
 };
@@ -106,7 +106,11 @@ export async function readConversationAsAdmin(
     members: thread.members.map((member) => {
       const person = people.get(member.userId);
       return {
-        ...member,
+        userId: member.userId,
+        role: member.role,
+        lastReadSeq: member.lastReadSeq,
+        joinedAt: member.joinedAt,
+        viaRole: member.viaRole,
         name: person?.name ?? "",
         avatarSvg: person ? avatarSvg(avatarSeed(person.email)) : null,
       };

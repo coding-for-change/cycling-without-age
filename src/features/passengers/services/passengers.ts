@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 
 export const insertPassenger = (data: Prisma.PassengerUncheckedCreateInput) =>
   prisma.passenger.create({ data });
@@ -151,9 +151,6 @@ export const findBookingAccountsOfChapters = (chapterIds: string[]) =>
     select: { managedByUserId: true },
     distinct: ["managedByUserId"],
   });
-
-export const countPassengersManagedBy = (managedByUserId: string) =>
-  prisma.passenger.count({ where: { managedByUserId } });
 
 export const updatePassengerOfUser = (
   userId: string,

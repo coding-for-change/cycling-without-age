@@ -10,6 +10,9 @@ const VIDEO_LOCALE: Record<Locale, "en" | "de"> = {
   en: "en",
   de: "de",
   da: "en",
+  sv: "en",
+  nl: "en",
+  hr: "en",
 };
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";

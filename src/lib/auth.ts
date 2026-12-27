@@ -32,6 +32,7 @@ import { authEventKind } from "@/lib/auth-events";
 import { isBlockedOverHttp } from "@/lib/auth-blocked-paths";
 import { expireAccess, expirePasskeys } from "@/lib/cache-tags";
 import { logDomainEvent } from "@/lib/observability/logger";
+import { authLog } from "@/lib/observability/auth-log";
 import { web } from "@/lib/observability/metrics";
 
 const devTrustedOrigins =
@@ -85,6 +86,7 @@ const bodyId = (body: unknown, key: string) => {
 
 export const auth = betterAuth({
   appName: ORG_NAME,
+  logger: { log: authLog },
   database: prismaAdapter(prisma, { provider: "mysql" }),
   // Apple returns from its sign-in page with a POST from its own origin.
   trustedOrigins: [

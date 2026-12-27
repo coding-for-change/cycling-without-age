@@ -1,3 +1,4 @@
+import { admins } from "@/features/admins";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
@@ -10,11 +11,15 @@ import {
   startDirectChatWithUser,
 } from "@/use-cases/chat/start-direct-chat";
 
+jest.mock("@/features/admins", () => ({
+  admins: { superadminsAmong: jest.fn(async () => new Set()) },
+}));
 jest.mock("@/features/chapters", () => ({
   chapters: {
     getChapterCountryId: jest.fn(),
     getChapters: jest.fn(),
     listChapters: jest.fn(),
+    listCountryAdmins: jest.fn(async () => []),
   },
 }));
 jest.mock("@/features/chat", () => ({
@@ -24,6 +29,7 @@ jest.mock("@/features/membership", () => ({
   membership: {
     listMembershipsOfUser: jest.fn(),
     searchMembersByName: jest.fn(),
+    getMembersRoles: jest.fn(async () => new Map()),
   },
 }));
 jest.mock("@/features/profile", () => ({
@@ -313,6 +319,63 @@ describe("searchPeople", () => {
       expect.objectContaining({ userId: TARGET, chapterId: null }),
     ]);
     expect(searchMembersByName).not.toHaveBeenCalled();
+  });
+
+  describe("inside one chapter", () => {
+    const getMembersRoles = membership.getMembersRoles as jest.Mock;
+    const superadminsAmong = admins.superadminsAmong as jest.Mock;
+    const inChapter = (query: string) =>
+      searchPeople({
+        viewerUserId: VIEWER,
+        viewerAccess: access(),
+        query,
+        chapterId: MUENCHEN,
+      });
+    const holds = (roles: string[]) =>
+      getMembersRoles.mockResolvedValue(new Map([[VIEWER, roles]]));
+
+    it("searches only the chosen chapter", async () => {
+      holds(["pilot"]);
+
+      await inChapter("Ma");
+
+      expect(searchMembersByName).toHaveBeenCalledWith([MUENCHEN], "Ma", {
+        limit: 5,
+        excludeUserId: VIEWER,
+      });
+      expect(listMembershipsOfUser).not.toHaveBeenCalled();
+    });
+
+    it("keeps a superadmin to the chosen chapter too", async () => {
+      getMembersRoles.mockResolvedValue(new Map());
+      superadminsAmong.mockResolvedValueOnce(new Set([VIEWER]));
+
+      await inChapter("Ma");
+
+      expect(searchProfilesByName).not.toHaveBeenCalled();
+      expect(searchMembersByName).toHaveBeenCalledWith(
+        [MUENCHEN],
+        "Ma",
+        expect.anything(),
+      );
+    });
+
+    it("finds nothing for a passenger there or someone outside it", async () => {
+      holds(["passenger"]);
+      await expect(inChapter("Ma")).resolves.toEqual([]);
+
+      getMembersRoles.mockResolvedValue(new Map());
+      await expect(inChapter("Ma")).resolves.toEqual([]);
+
+      expect(searchMembersByName).not.toHaveBeenCalled();
+    });
+
+    it("asks nothing below two characters", async () => {
+      holds(["pilot"]);
+
+      await expect(inChapter("M")).resolves.toEqual([]);
+      expect(getMembersRoles).not.toHaveBeenCalled();
+    });
   });
 
   it("treats an email as an exact lookup", async () => {

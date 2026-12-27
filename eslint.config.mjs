@@ -25,6 +25,8 @@ const OBSERVABILITY_IMPORTS = {
   message: "Log and measure through @/lib/observability/*.",
 };
 
+const SAME_FEATURE = { feature: "{{ from.element.captured.feature }}" };
+
 const NATIVE_FILES = "src/lib/native/**/*.{ts,tsx}";
 const PUSH_FILES = "src/lib/push.ts";
 const OBSERVABILITY_FILES = "src/lib/observability/**/*.{ts,tsx}";
@@ -67,16 +69,42 @@ const eslintConfig = defineConfig([
       boundaries: boundariesPlugin,
     },
     settings: {
+      "boundaries/ignore": ["**/*.test.{ts,tsx}"],
       "boundaries/elements": [
-        { type: "app", pattern: "src/app/**/*" },
-        { type: "use-cases", pattern: "src/use-cases/**/*" },
-        { type: "worker", pattern: "src/worker/**/*" },
+        { type: "app", mode: "full", pattern: "src/app/**" },
+        { type: "use-cases", mode: "full", pattern: "src/use-cases/**" },
+        { type: "worker", mode: "full", pattern: "src/worker/**" },
+        {
+          type: "feature-services",
+          mode: "full",
+          pattern: "src/features/(*)/services/**",
+          capture: ["feature"],
+        },
         {
           type: "feature-facade",
-          pattern: "src/features/*/{facade,index,commands}.ts",
+          mode: "full",
+          pattern: ["src/features/(*)/facade.ts", "src/features/(*)/facade/**"],
+          capture: ["feature"],
         },
-        { type: "feature-internal", pattern: "src/features/*/services/**/*" },
-        { type: "shared", pattern: "src/components/ui/**/*" },
+        {
+          type: "feature-public",
+          mode: "full",
+          pattern: "src/features/(*)/index.ts",
+          capture: ["feature"],
+        },
+        {
+          type: "feature-surface",
+          mode: "full",
+          pattern: "src/features/(*)/**",
+          capture: ["feature"],
+        },
+        {
+          type: "lib-auth",
+          mode: "full",
+          pattern: "src/lib/{auth,auth-guards}.ts",
+        },
+        { type: "lib", mode: "full", pattern: "src/lib/**" },
+        { type: "shared", mode: "full", pattern: "src/components/ui/**" },
       ],
     },
     rules: {
@@ -85,35 +113,161 @@ const eslintConfig = defineConfig([
         2, // Error
         {
           default: "disallow",
-          rules: [
+          policies: [
             {
-              from: { type: "app" },
+              from: { element: { type: "app" } },
               allow: [
-                { to: { type: "use-cases" } },
-                { to: { type: "feature-facade" } },
-                { to: { type: "shared" } },
+                { to: { element: { type: "app" } } },
+                { to: { element: { type: "use-cases" } } },
+                { to: { element: { type: "feature-public" } } },
+                { to: { element: { type: "feature-surface" } } },
+                { to: { element: { type: "lib" } } },
+                { to: { element: { type: "lib-auth" } } },
+                { to: { element: { type: "shared" } } },
               ],
             },
             {
-              from: { type: "use-cases" },
-              allow: [{ to: { type: "feature-facade" } }],
+              from: { element: { type: "use-cases" } },
+              allow: [
+                { to: { element: { type: "use-cases" } } },
+                { to: { element: { type: "feature-public" } } },
+                { to: { element: { type: "feature-surface" } } },
+                { to: { element: { type: "lib" } } },
+                { to: { element: { type: "lib-auth" } } },
+              ],
             },
             {
               // The worker is a boundary layer like actions.ts: it carries no
               // session and calls inwards, never sideways into services.
-              from: { type: "worker" },
+              from: { element: { type: "worker" } },
               allow: [
-                { to: { type: "use-cases" } },
-                { to: { type: "feature-facade" } },
+                { to: { element: { type: "worker" } } },
+                { to: { element: { type: "use-cases" } } },
+                { to: { element: { type: "feature-public" } } },
+                { to: { element: { type: "lib" } } },
               ],
             },
             {
-              from: { type: "feature-facade" },
-              allow: [{ to: { type: "feature-internal" } }],
+              from: { element: { type: "feature-public" } },
+              allow: [
+                {
+                  to: {
+                    element: { type: "feature-facade", captured: SAME_FEATURE },
+                  },
+                },
+                {
+                  to: {
+                    element: {
+                      type: "feature-surface",
+                      captured: SAME_FEATURE,
+                    },
+                  },
+                },
+              ],
             },
             {
-              from: { type: "feature-internal" },
-              allow: [{ to: { type: "shared" } }],
+              from: { element: { type: "feature-facade" } },
+              allow: [
+                {
+                  to: {
+                    element: { type: "feature-facade", captured: SAME_FEATURE },
+                  },
+                },
+                {
+                  to: {
+                    element: {
+                      type: "feature-services",
+                      captured: SAME_FEATURE,
+                    },
+                  },
+                },
+                {
+                  to: {
+                    element: {
+                      type: "feature-surface",
+                      captured: SAME_FEATURE,
+                    },
+                  },
+                },
+                { to: { element: { type: "lib" } } },
+              ],
+            },
+            {
+              from: { element: { type: "feature-services" } },
+              allow: [
+                {
+                  to: {
+                    element: {
+                      type: "feature-services",
+                      captured: SAME_FEATURE,
+                    },
+                  },
+                },
+                {
+                  to: {
+                    element: {
+                      type: "feature-surface",
+                      captured: SAME_FEATURE,
+                    },
+                  },
+                },
+                { to: { element: { type: "lib" } } },
+              ],
+            },
+            {
+              // Creating a user goes through better-auth's own API, which
+              // only `lib/auth` holds.
+              from: {
+                element: {
+                  type: "feature-services",
+                  captured: { feature: "accounts" },
+                },
+              },
+              allow: [{ to: { element: { type: "lib-auth" } } }],
+            },
+            {
+              // Actions, components, schemas and pure modules of a slice. They
+              // may read another slice's surface directly: its index.ts also
+              // exports the facade, which must stay out of client bundles.
+              from: { element: { type: "feature-surface" } },
+              allow: [
+                { to: { element: { type: "feature-surface" } } },
+                {
+                  to: {
+                    element: { type: "feature-facade", captured: SAME_FEATURE },
+                  },
+                },
+                { to: { element: { type: "feature-public" } } },
+                { to: { element: { type: "use-cases" } } },
+                { to: { element: { type: "lib" } } },
+                { to: { element: { type: "lib-auth" } } },
+                { to: { element: { type: "shared" } } },
+              ],
+            },
+            {
+              from: { element: { type: "lib" } },
+              allow: [
+                { to: { element: { type: "lib" } } },
+                { to: { element: { type: "lib-auth" } } },
+              ],
+            },
+            {
+              // Session assembly is the one place infrastructure reads
+              // features: the access object comes from their facades.
+              from: { element: { type: "lib-auth" } },
+              allow: [
+                { to: { element: { type: "lib" } } },
+                { to: { element: { type: "lib-auth" } } },
+                { to: { element: { type: "feature-public" } } },
+                { to: { element: { type: "use-cases" } } },
+              ],
+            },
+            {
+              from: { element: { type: "shared" } },
+              allow: [
+                { to: { element: { type: "shared" } } },
+                { to: { element: { type: "lib" } } },
+              ],
             },
           ],
         },

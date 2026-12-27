@@ -22,13 +22,22 @@ You must strictly adhere to these four layers. Imports may only flow downward.
 ### 4. The Data Access Layer (`src/features/*/services/`)
 - **Role**: Infrastructure-specific code (Drizzle/Prisma queries, external API fetches).
 - **Law**: "Dumb" and reusable. Does not know about the user session or complex business workflows.
+- **Client**: Prisma 7 with the `prisma-client` generator (`src/generated/prisma`, imported as
+  `@/generated/prisma/client`). There is no Rust engine: `lib/prisma` connects through
+  `@prisma/adapter-mariadb`, and the connection URL for the CLI lives in `prisma.config.ts`, not
+  in the schema. The `mariadb` driver reads the clock when it takes a connection, which Cache
+  Components rejects during prerendering, so `lib/prisma` awaits `io()` (`next/cache`) before every
+  driver call: a query outside `"use cache"` never runs in a prerender, and in the worker `io()`
+  resolves at once. `migrate dev` and `db push` no longer generate the client or seed;
+  `npm run db:migrate` and `npm run db:push` run `prisma generate` themselves.
 
 ### 5. The Worker (`src/worker/`)
 
 - **Role**: Runs domain events off the request path. A boundary layer like `actions.ts`:
   no session, no HTTP, calls Use Cases and Facades but never Services.
-- **Law**: Ships in the same Docker image as the app, started with `node worker.js`
-  instead of `node server.js`. Never runs inside the Next.js server process.
+- **Law**: Ships in the same Docker image as the app, started with `worker.js` instead of
+  `server.js` (the command is in infra-v2's compose template; transcoding has its own image,
+  see "Worker role split"). Never runs inside the Next.js server process.
 
 Business writes announce themselves by emitting a domain event inside their own
 transaction (`lib/events`, the transactional outbox), and listeners registered in
@@ -41,7 +50,7 @@ listener), and two delivery queues — `email`, rate limited to Resend's budget 
 behind it. A fifth queue, `media`, carries the training-video transcodes and is consumed by
 a separate container (see Training → Worker role split).
 
-Sentry is loaded into the worker by preload (`node --require ./worker-instrument.js`), never
+Sentry is loaded into the worker by preload (`node --import ./worker-instrument.js`), never
 by an import in `index.ts`.
 
 ## Folder Structure Definition
@@ -61,7 +70,7 @@ src/
 │       ├── facade.ts     # FEATURE BRAIN: Internal orchestration.
 │       ├── actions.ts    # Server Actions for this feature.
 │       ├── commands.ts   # ⌘K entries this slice contributes to the admin palette.
-│       ├── index.ts      # PUBLIC API: Export ONLY the Facade and Components.
+│       ├── index.ts      # PUBLIC API: the Facade, plus schemas, types and pure modules.
 │       └── schemas.ts    # Contracts: Zod schemas and TS types.
 ├── components/           # SHARED UI: cross-route components over `lib` infra.
 │   ├── account/          # The account surface (dialog + sheet) and its sections.
@@ -77,6 +86,32 @@ src/
 ## Manifesto Rules
 - **Deep-linking into a feature's `/services` folder is a build-breaking offense.**
 - **Every Feature MUST expose its logic through a single `facade.ts`.**
+
+### What the linter enforces
+
+`boundaries/dependencies` in `eslint.config.mjs` is `default: "disallow"` over these
+elements, matched on the full path (`mode: "full"`) with the slice name captured:
+
+| Element | Files | May import |
+| --- | --- | --- |
+| `app` | `src/app/**` | `app`, `use-cases`, a slice's `index.ts` and surface, `lib`, `components/ui` |
+| `use-cases` | `src/use-cases/**` | `use-cases`, a slice's `index.ts` and surface, `lib` |
+| `worker` | `src/worker/**` | `worker`, `use-cases`, a slice's `index.ts`, `lib` (not `lib/auth*`) |
+| `feature-public` | `src/features/*/index.ts` | its own facade and surface |
+| `feature-facade` | `src/features/*/facade.ts`, `facade/**` | its own services and surface, `lib` (not `lib/auth*`) |
+| `feature-services` | `src/features/*/services/**` | its own services and surface, `lib` (not `lib/auth*`) |
+| `feature-surface` | everything else in a slice: actions, components, schemas, commands, pure modules | any slice's surface and `index.ts`, its own facade, `use-cases`, `lib`, `components/ui` |
+| `lib` | `src/lib/**` | `lib` |
+| `lib-auth` | `src/lib/auth.ts`, `src/lib/auth-guards.ts` | `lib`, a slice's `index.ts`, `use-cases` |
+
+So nothing outside a slice reaches its `services/`, a facade reaches no other slice and no
+use case, and `lib` stays below the features. Two deliberate openings: `lib-auth` reads
+features because the session's `access` object is assembled from their facades, and
+`accounts/services` may import `lib/auth` because creating a user goes through better-auth's
+own API. A slice's surface may be imported directly across slices (`@/features/rides/schemas`)
+because `index.ts` also exports the facade, which must stay out of client bundles. Test files
+are not checked. A file that matches no element (`src/components/**` outside `ui`,
+`src/hooks`, `src/emails`) is not checked either.
 
 ## Native Shell (Capacitor)
 
@@ -115,8 +150,9 @@ the operational rules.
   service worker above answers first once it is installed, so this page covers a fresh
   install, an evicted worker, a gateway error and a hung load. `scripts/build-native-offline-page.mjs`
   runs as the `capacitor:copy:before` hook and inlines the page's stylesheet and script, the
-  `nativeOffline` messages for every locale, the colour tokens from `globals.css` and the logos
-  into one self-contained `native/build/index.html` (the gitignored `webDir`), so the page never
+  `nativeOffline` messages for every locale, the colour tokens from `globals.css`, the logos and
+  its icons (written as `<i data-icon="WifiOff"></i>`, rendered from `lucide-react` like every
+  icon in the app) into one self-contained `native/build/index.html` (the gitignored `webDir`), so the page never
   drifts from the app. It has to be one file: with a remote `server.url`, Android's
   `WebViewLocalServer` serves only the exact error URL locally and sends every other request to
   the network, which is gone. A main-frame 502–599 shows the page (4xx, 500 and 501
@@ -133,9 +169,11 @@ the operational rules.
   thread pane. Under `data-shell="ios"` push/pop slide like `UINavigationController`;
   elsewhere they fade. `AppViewController` keeps WKWebView's edge swipe-back off and re-enables the rubber band that
   Capacitor disables; `NativeSwipeBack` switches the gesture on only below a tab root (chat
-  thread, ride finish, training) via the in-app `SwipeBackPlugin`, and
-  `NativeBootstrap` suppresses the React transition after a popstate that WebKit already
-  animated (`hasUAVisualTransition`) until the next pointer interaction.
+  thread, ride finish, training) and only while no overlay is open, via the in-app
+  `SwipeBackPlugin`, and `NativeBootstrap` suppresses the React transition after a popstate that
+  WebKit already animated (`hasUAVisualTransition`) until the next pointer interaction. Inside the
+  account sheet the same edge swipe (`useEdgeSwipe`) closes the open legal text, then the sheet,
+  in the order Android's back button does.
 
 ### Member homes and top-bar navigation
 
@@ -188,11 +226,13 @@ of one per layer it passed through.
 
 `actionFailure` in `lib/domain-error.ts` is the only door from a thrown error to a returned
 result: it `unstable_rethrow`s framework errors first, turns a `DomainError` into the error
-string the UI expects, and logs plus captures everything else.
+string the UI expects, and logs plus captures everything else. `createAttempt(codes, refresh)`
+in the same file wraps it for the common action shape: `attempt(run)` runs the work, calls
+`refresh` on success and returns `{ ok: true, ...result }`, or the mapped failure.
 
 Every log line carries `trace_id` and `span_id` read from the active Sentry span, so a line and
 the issue it belongs to meet without an id of our own. Sentry is initialised in the worker by
-preload (`node --require ./worker-instrument.js worker.js`) rather than a first import, because
+preload (`node --import ./worker-instrument.js worker.js`) rather than a first import, because
 the SDK must instrument pino, Prisma and ioredis before they load.
 
 Session Replay records on error only and never on `/chat` or `/admin/passengers`
@@ -216,6 +256,7 @@ one Tolgee namespace per folder — `app` (UI), `email` (mail, push, inbox, cale
 truth; Tolgee Cloud is where people edit, synced with `npm run i18n:push` / `i18n:pull`.
 Production never calls Tolgee.
 
+- **Languages**: `en`, `da`, `de`, `sv`, `nl`, `hr` (`locales` in `src/lib/i18n/locales.ts`).
 - **Locale**: `getLocale()` in `src/lib/i18n` — `NEXT_LOCALE` cookie, then Accept-Language.
   No locale in the URL. `User.locale` drives email, push and the calendar feed only.
 - **Loading**: `loadMessages(locale)` in `src/lib/i18n/messages.ts` is the one loader.
@@ -227,13 +268,17 @@ Production never calls Tolgee.
   its own categories.
 - **Emails**: `getEmailStrings(locale)` in `src/emails/strings` over `messages/email`, the
   same `formatMessage` for interpolation; the worker bundle inlines the JSON.
-- **Translator mode**: a feature-branch build with `NEXT_PUBLIC_TRANSLATOR_MODE=1` makes
+- **Translator mode**: a non-production build with `NEXT_PUBLIC_TRANSLATOR_MODE=1` makes
   `loadMessages` fetch live translations from Tolgee (server-side `TOLGEE_READ_KEY`, `translations.view` only) and append
   Tolgee's invisible key marker to every `app` message; `<TranslatorTools />` in the root
   layout starts Tolgee's observer so Alt+click opens the in-context editor. The translator's
   own key comes from the Tolgee Tools browser extension, never from the bundle. Production
   builds compile the path away (`translatorModeBuilt` is false) and the server refuses it
-  when `SENTRY_ENVIRONMENT=production`.
+  when `SENTRY_ENVIRONMENT=production`. The mode runs on the translate sandbox, a web-only
+  deployment with seeded demo data, and `isTranslatorMode()` is also the one switch for what
+  the sandbox loosens: `sendMail` and `sendSms` deliver to its Mailpit inbox, and the admin
+  passkey gate and step-up in `lib/auth-guards` let demo admins through. See
+  `TRANSLATION.md` → Translator mode.
 
 ### Legal texts are versioned documents, not Tolgee messages
 
@@ -593,11 +638,10 @@ owns instead of inventing a second wording for the same row, which is also what 
 sidebar label and the palette label from drifting apart.
 
 `commands.ts` is now part of a slice's public surface, alongside `facade.ts` and
-`index.ts`: the `feature-facade` element pattern in `eslint.config.mjs` is
-`src/features/*/{facade,index,commands}.ts`, which is what lets `src/app` import it without
-tripping `boundaries/dependencies`. Do **not** re-export it through `index.ts` — that file
-stays the facade's door ("export ONLY the Facade and Components"), and a presentation
-registry has no business behind it.
+`index.ts`: it is a `feature-surface` file in `eslint.config.mjs`, which is what lets `src/app`
+import it without tripping `boundaries/dependencies`. Do **not** re-export it through
+`index.ts` — that file stays the facade's door, and a presentation registry has no business
+behind it.
 
 ### How the shell assembles them
 
@@ -941,8 +985,8 @@ and keeps the token only if the code's `sub` is the signed-in user's Apple ID.
 
 better-auth's web redirect with the Services ID stays configured on the server, though no screen
 starts it: Apple answers with a `form_post` from `https://appleid.apple.com` (hence the
-`trustedOrigins` entry and the Caddy `log_skip` for the callback, whose query carries the name and
-email), and better-auth stores the refresh token on the `account` row itself. Offering Apple on
+`trustedOrigins` entry; the callback's query carries the name and email, so the proxy in
+infra-v2 must keep it out of its access log), and better-auth stores the refresh token on the `account` row itself. Offering Apple on
 the website again is only a matter of showing the button there.
 
 Apple requires a deleted account's tokens to be revoked. `deleteAccount` calls
@@ -1239,6 +1283,27 @@ always rides, then trishaws. Rescheduling **replaces** the reservation set rathe
 into it, and moving a ride re-reserves its trishaws for the new window under the same lock.
 Cancelling **releases** the equipment by status alone — the conflict check skips cancelled
 rides — so the `RideTrishaw` rows stay as history.
+
+### One person, one ride at a time
+
+A pilot or a passenger is held like a trishaw: nobody may be on two live rides whose windows
+overlap. `refuseDoubleBooking` in the rides facade runs inside the same transaction as the
+write, locks the `user` rows of the pilots and the `passenger` rows of the riders being put on
+the ride `FOR UPDATE` (each set in id order; the lock order is rides, trishaws, users,
+passengers), then asks `findPilotCommitments` / `findRiderCommitments` for any other
+non-cancelled ride in the window, and throws `pilotBooked` or `riderBooked`. Windows only
+touching (one ends as the next starts) do not overlap. Every path that puts a person on a ride
+asks it: `scheduleRide` (both legs of a round trip), `assignVolunteer`, `selfAssign`,
+`bookRider`, `bookSeats`, and `rescheduleRide`, which re-checks everyone already on each moving
+leg against its new window, leaving out the legs that move together. `selfAssign` refuses when
+the chosen leg clashes and leaves out the other leg of a round trip when only that one does.
+`listOpenRidesForPilot` hides rides that overlap one the pilot is already on.
+
+The pickers show the same rule before submit: `rides.busyCrewIds(chapterId, windows)` names
+the chapter's own pilots and passengers who are on a ride in the window (in any chapter), read
+by the ride page and, through `busyCrewInWindow` and `availableTrishawsAction`, by the
+scheduling drawer each time its window changes. They are listed last with "Already on a ride at
+this time" and cannot be added.
 
 ### Writing a ride
 
@@ -1731,10 +1796,15 @@ needs no migration later; nothing writes the contact columns yet.
 - **Changing a booked ride.** "Change time" opens the request form with `?from=<rideId>`,
   prefilled on the server through the account's own riders and opened at the "when" step.
   `rescheduleRideAction` → `use-cases/reschedule-ride.ts` submits the new request first
-  (`submitRideRequest(…, { replacesRideIds })`, so the old legs don't count as an overlap) and
-  only then gives up the account's held seats on both legs. A seat that cannot be given up is
-  reported as `oldSeatsKept` and the passenger is asked to cancel it on its page; nothing is
-  rolled back. "Cancel ride" is `cancelRideSeats` under the same ownership read.
+  (`submitRideRequest(…, { replacesRideIds, releaseSeats })`, so the old legs don't count as an
+  overlap). When the chapter schedules automatically and a trishaw is free, the seats move in one
+  write: `rides.scheduleRide` gives up the held seats on both old legs (`releaseSeats`) in the
+  transaction that books the new ride, so a rider never holds both, and a seat that cannot be
+  given up leaves the request on the list with the old seat standing. When the request only
+  waits on the list, the held seats are given up afterwards (`rides.cancelSeat`); one that cannot
+  be is reported as `oldSeatsKept` and the passenger is asked to cancel it on its page. No new
+  ride exists then, and scheduling the request later is refused while the old seat stands.
+  "Cancel ride" is `cancelRideSeats` under the same ownership read.
 - **Changing a pending request.** "Change request" opens the request form with
   `?fromRequest=<requestId>`, prefilled from `rideRequests.getChangeable` (requester, or the
   account booking for every rider; pending and not lapsed) and opened at "review" when the
@@ -1781,9 +1851,9 @@ own gate, like `/api/chat/stream`. What makes the address safe to keep showing:
   `captureRequestError`, messages, breadcrumbs, logs. Responses are `private, no-cache`,
   `no-referrer`, `noindex`. Session Replay masks everything but translated copy and records link `href`s as
   they are, and the subscribe buttons carry the address in theirs — so the whole feed block
-  in `calendar-section.tsx` is `data-sentry-block`. The one place the path still lands is the reverse proxy's access
-  log (`Caddyfile` → `import access_log`), which is worth a `log_skip /api/calendar/*` on the
-  server.
+  in `calendar-section.tsx` is `data-sentry-block`. The one place the path could still land is the reverse proxy's access
+  log: Caddy is configured in infra-v2, and any access log added there needs a
+  `log_skip /api/calendar/*`.
 
 **What a feed may contain** is the union of `/pilot` and `/passenger`, under the same rules.
 Piloted rides follow `/pilot` exactly: the reader must hold the pilot role in some chapter
@@ -1981,8 +2051,9 @@ CRC32 on presigned `UploadPart` URLs is something a browser PUT cannot satisfy.
 `WORKER_ROLE` (`events` · `media` · `all`, default `all`) decides which queues a worker
 process consumes. Production runs two containers from two images: `worker`
 (`WORKER_ROLE=events`, the app image) and `media-worker` (`WORKER_ROLE=media`, the
-`media-worker` Docker target with a pinned static ffmpeg/ffprobe, `cpus: 2`,
-`mem_limit: 1536m`, a scratch volume, concurrency 1, 5-minute lock). A transcode can take
+`media-worker` Docker target with a pinned static ffmpeg/ffprobe, concurrency 1, 5-minute
+lock; its CPU and memory limits and the scratch volume are set in infra-v2, role
+`cycling_without_age`). A transcode can take
 minutes of CPU; on its own container it can neither starve mail and push delivery nor the
 web app. Only the events role registers the maintenance schedulers and the queue gauges.
 Local development runs `all`, using the ffmpeg on `PATH` (`FFMPEG_PATH`/`FFPROBE_PATH`).

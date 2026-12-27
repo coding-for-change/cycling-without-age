@@ -1,5 +1,8 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import { icons } from "lucide-react";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 
 const SOURCE_DIR = "native/offline-page";
 const WEB_DIR = process.env.CAPACITOR_WEB_DIR ?? "native/build";
@@ -135,10 +138,41 @@ function inlining(name, content) {
   return { reference: `="${name}"`, inlined: `="${content}"` };
 }
 
+const ICON_PLACEHOLDER = /<i\s([^>]*)><\/i>/g;
+const ATTRIBUTE = /([\w-]+)="([^"]*)"/g;
+
+function lucideIcon(attributes) {
+  const {
+    "data-icon": name,
+    class: className,
+    ...props
+  } = Object.fromEntries(
+    [...attributes.matchAll(ATTRIBUTE)].map(([, key, value]) => [key, value]),
+  );
+  if (!Object.hasOwn(icons, name ?? ""))
+    fail(
+      `${SOURCE_DIR}/index.html asks for the icon "${name}", which lucide-react does not have.`,
+    );
+  return renderToStaticMarkup(
+    createElement(icons[name], { className, ...props }),
+  );
+}
+
+function withIcons(html) {
+  const page = html.replaceAll(ICON_PLACEHOLDER, (_, attributes) =>
+    lucideIcon(attributes),
+  );
+  if (page.includes("data-icon="))
+    fail(
+      `${SOURCE_DIR}/index.html has an icon that is not written as <i data-icon="…"></i>.`,
+    );
+  return page;
+}
+
 const EXTERNAL_REFERENCES = ['rel="stylesheet"', "<script src=", '.png"'];
 
 function inlineEverything(html, files) {
-  let page = html;
+  let page = withIcons(html);
   for (const [name, content] of Object.entries(files)) {
     const { reference, inlined } = inlining(name, content);
     if (!page.includes(reference))

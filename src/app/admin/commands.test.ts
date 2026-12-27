@@ -254,6 +254,9 @@ describe("account group", () => {
     expect(ids).toEqual([
       "locale:en",
       "locale:de",
+      "locale:sv",
+      "locale:nl",
+      "locale:hr",
       "theme:light",
       "theme:dark",
       "theme:system",
