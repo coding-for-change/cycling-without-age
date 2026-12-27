@@ -3,6 +3,7 @@ import { chapters } from "@/features/chapters";
 import { DEFAULT_CHAPTER_SETTINGS } from "@/features/chapters/schemas";
 import { membership } from "@/features/membership";
 import { fleet } from "@/features/fleet";
+import { moderation } from "@/features/moderation";
 import { passengers } from "@/features/passengers";
 import { profile } from "@/features/profile";
 import { rideRequests } from "@/features/ride-requests";
@@ -39,6 +40,9 @@ jest.mock("@/features/membership", () => ({
     getMemberRoles: jest.fn(),
     listPilotMembers: jest.fn(),
   },
+}));
+jest.mock("@/features/moderation", () => ({
+  moderation: { getReportRouting: jest.fn(), getDecisionNote: jest.fn() },
 }));
 jest.mock("@/features/rides", () => ({
   ...jest.requireActual("@/features/rides/schemas"),
@@ -81,6 +85,7 @@ beforeAll(() => {
 afterAll(() => jest.useRealTimers());
 
 const getChapter = chapters.getChapter as jest.Mock;
+const getReportRouting = moderation.getReportRouting as jest.Mock;
 const getCountry = chapters.getCountry as jest.Mock;
 const getSettings = chapters.getSettings as jest.Mock;
 const listChapterAdmins = membership.listChapterAdmins as jest.Mock;
@@ -464,6 +469,21 @@ const EVENTS: Record<EventType, DomainEvent> = {
     toUserId: "user-new",
     invited: false,
   },
+  "report.submitted": {
+    type: "report.submitted",
+    reportId: "report-1",
+    chapterId: CHAPTER,
+    actorUserId: SUBJECT,
+  },
+  "report.decided": {
+    type: "report.decided",
+    reportId: "report-1",
+    outcome: "removed",
+    chapterId: CHAPTER,
+    actorUserId: ACTOR,
+    tellReporter: true,
+    tellReported: true,
+  },
 };
 
 const VARIANTS: Partial<Record<EventType, DomainEvent[]>> = {
@@ -511,6 +531,7 @@ const eventsOf = (kind: AnyKind) => [
 ];
 
 const AUDIENCES: Partial<Record<EventType, string[]>> = {
+  "report.decided": ["reporter", "reported"],
   "ride.announced": ["pilot"],
 };
 
@@ -562,6 +583,14 @@ const lines = (message: Message): string[] =>
   ].filter((line): line is string => typeof line === "string");
 
 const known = () => {
+  getReportRouting.mockResolvedValue({
+    status: "open",
+    kind: "message",
+    reason: "harassment",
+    managerUserId: null,
+    answerableUserId: "user-new",
+    involvedUserIds: [],
+  });
   getChapter.mockResolvedValue({ name: "München" });
   getCountry.mockResolvedValue({ name: "Deutschland" });
   getProfile.mockResolvedValue({ name: "Anke Weiss" });
@@ -625,6 +654,7 @@ const known = () => {
 };
 
 const unknown = () => {
+  getReportRouting.mockResolvedValue(null);
   getChapter.mockResolvedValue(null);
   getCountry.mockResolvedValue(null);
   getProfile.mockResolvedValue(null);
@@ -671,7 +701,8 @@ describe.each(kinds.map((kind) => [kind.event, kind] as const))(
           expect(line).not.toMatch(/\b(null|undefined)\b/);
           expect(line.trim()).not.toBe("");
         }
-        expect(message.template).toEqual(expect.any(String));
+        if (!kind.confidential)
+          expect(message.template).toEqual(expect.any(String));
       }
     });
 

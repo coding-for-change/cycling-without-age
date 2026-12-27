@@ -580,7 +580,8 @@
       "reports": "Berichte",
       "rides": "Ausfahrten",
       "myChapter": "Meine Ortsgruppe",
-      "training": "Training"
+      "training": "Training",
+      "moderation": "Moderation"
     },
     "navGroups": {
       "footer": "Konto",
@@ -1839,6 +1840,97 @@
         "inviteClosed": "Diese Einladung wurde schon angenommen oder zurückgezogen.",
         "stepUpFailed": "Dein Passkey wurde nicht bestätigt, es hat sich nichts geändert."
       }
+    },
+    "moderation": {
+      "title": "Moderation",
+      "alerts": {
+        "open": "Benachrichtigungen",
+        "title": "Wenn eine Meldung eingeht",
+        "push": {
+          "label": "Benachrichtigungen",
+          "hint": "Bei der Glocke und auf dem Handy."
+        },
+        "email": {
+          "label": "E-Mail",
+          "hint": "Eine Mail pro Meldung."
+        },
+        "footer": "Die Zahl neben Moderation zeigt so oder so, wie viele offen sind."
+      },
+      "filter": {
+        "label": "Meldungen anzeigen",
+        "open": "Offen",
+        "decided": "Entschieden"
+      },
+      "empty": {
+        "open": "Nichts zu prüfen. Neue Meldungen landen hier.",
+        "decided": "Keine entschiedenen Meldungen. Sie werden nach 60 Tagen gelöscht."
+      },
+      "columns": {
+        "about": "Über",
+        "reason": "Grund",
+        "chapter": "Ortsgruppe",
+        "reported": "Gemeldet",
+        "status": "Status"
+      },
+      "kinds": {
+        "message": "Nachricht",
+        "person": "Person"
+      },
+      "statuses": {
+        "open": "Offen",
+        "kept": "Nichts entfernt",
+        "removed": "Entfernt"
+      },
+      "someone": "Ein ehemaliges Mitglied",
+      "detail": {
+        "reported": "{when} gemeldet",
+        "aboutAdmin": "Hier geht es um einen Admin. Deshalb sehen die Admins der Ortsgruppe die Meldung nicht.",
+        "message": "Die Nachricht",
+        "messageGone": "Sie wurde inzwischen aus dem Chat gelöscht.",
+        "person": "Die Person",
+        "openProfile": "Profil von {name} öffnen",
+        "why": "Warum gemeldet wurde",
+        "noNote": "Mehr wurde nicht dazu geschrieben.",
+        "reporter": "Gemeldet von",
+        "reporterHint": "Behalte das für dich. Die andere Person erfährt es nicht.",
+        "decision": "Entscheidung",
+        "write": "{name} schreiben",
+        "writeFailed": "Der Chat ließ sich nicht öffnen. Versuch es nochmal.",
+        "decided": {
+          "kept": "{name} hat die Meldung {when} geschlossen. Nichts wurde entfernt.",
+          "removed": "{name} hat den Inhalt {when} entfernt."
+        },
+        "retention": "Diese Meldung wird 60 Tage nach der Entscheidung gelöscht."
+      },
+      "keep": {
+        "open": "Schließen, nichts entfernen…",
+        "title": "Meldung schließen",
+        "body": "Nichts wird entfernt. Wer gemeldet hat, erfährt, dass du es dir angesehen hast, aber nicht deine Entscheidung.",
+        "note": "Notiz für die anderen Admins (optional)",
+        "submit": "Meldung schließen",
+        "done": "Meldung geschlossen"
+      },
+      "removeMessage": {
+        "open": "Nachricht entfernen…",
+        "title": "Nachricht entfernen",
+        "body": "Sie verschwindet für alle im Chat und lässt sich nicht zurückholen. {name} erfährt den Grund, aber nicht, wer gemeldet hat.",
+        "note": "Notiz für {name} (optional)",
+        "submit": "Nachricht entfernen",
+        "done": "Nachricht entfernt"
+      },
+      "clearProfile": {
+        "open": "Profil leeren…",
+        "title": "Profil leeren",
+        "body": "Das Foto und alle Texte im Profil werden gelöscht und lassen sich nicht zurückholen. {name} erfährt den Grund, aber nicht, wer gemeldet hat.",
+        "note": "Notiz für {name} (optional)",
+        "submit": "Profil leeren",
+        "done": "Profil geleert"
+      },
+      "errors": {
+        "alreadyDecided": "Über diese Meldung wurde schon entschieden. Lade neu, um zu sehen, was passiert ist.",
+        "contentGone": "Es gibt nichts mehr zu entfernen. Du kannst die Meldung schließen.",
+        "unknownReport": "Diese Meldung gibt es nicht mehr."
+      }
     }
   },
   "calendar": {
@@ -1974,7 +2066,8 @@
       "unmanagedHint": "Admins der Ortsgruppe, die in der Gruppe sind, können die Verwaltung übernehmen.",
       "unmute": "Wieder einschalten",
       "viaRole": "Automatisch dabei",
-      "you": "Du"
+      "you": "Du",
+      "openDirect": "Chat-Info"
     },
     "list": {
       "empty": {
@@ -2081,6 +2174,15 @@
       "typingOne": "{name} schreibt …",
       "typingTwo": "{first} und {second} schreiben …",
       "yesterday": "Gestern"
+    },
+    "message": {
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "report": "Melden…",
+      "delete": "Löschen…",
+      "deleteTitle": "Diese Nachricht löschen?",
+      "deleteBody": "Sie verschwindet für alle in diesem Chat und lässt sich nicht zurückholen.",
+      "deleteConfirm": "Löschen"
     }
   },
   "common": {
@@ -2918,7 +3020,8 @@
       "membership": "Mitgliedschaft",
       "ride": "Fahrt",
       "welcome": "Willkommen",
-      "request": "Fahrtanfrage"
+      "request": "Fahrtanfrage",
+      "moderation": "Meldung"
     },
     "empty": {
       "body": "Sobald etwas passiert — eine Ortsgruppe antwortet, eine Ausfahrt wird gebucht — landet es genau hier.",
@@ -4347,6 +4450,34 @@
       "passkeyRequired": "Leg zuerst einen Passkey an und nimm dann an.",
       "inviteClosed": "Diese Einladung wurde schon angenommen oder zurückgezogen.",
       "inviteExpired": "Diese Einladung ist abgelaufen. Bitte um eine neue."
+    }
+  },
+  "moderation": {
+    "reasons": {
+      "spam": "Spam oder Betrug",
+      "harassment": "Mobbing oder Belästigung",
+      "inappropriate": "Hass, sexuelle Inhalte oder Gewalt",
+      "safety": "Jemand ist vielleicht in Gefahr",
+      "other": "Etwas anderes"
+    },
+    "report": {
+      "open": "{name} melden",
+      "messageTitle": "Diese Nachricht melden",
+      "body": "Ein Admin sieht sich das an und sieht, dass die Meldung von dir kommt. Die gemeldete Person erfährt das nicht.",
+      "reason": "Was stimmt nicht?",
+      "emergency": "Ist gerade jemand in Gefahr, ruf zuerst den Notruf an.",
+      "note": "Sollten wir noch etwas wissen? (optional)",
+      "cancel": "Abbrechen",
+      "submit": "Meldung senden",
+      "done": "Danke. Ein Admin sieht sich das an.",
+      "errors": {
+        "alreadyReported": "Das hast du schon gemeldet. Ein Admin sieht sich das an.",
+        "self": "Das ist von dir selbst.",
+        "unknownMessage": "Diese Nachricht gibt es nicht mehr.",
+        "unknownPerson": "Diese Person ist nicht mehr hier.",
+        "rateLimited": "Das waren viele Meldungen auf einmal. Versuch es in einer Stunde nochmal.",
+        "generic": "Das hat nicht geklappt. Versuch es nochmal."
+      }
     }
   }
 }

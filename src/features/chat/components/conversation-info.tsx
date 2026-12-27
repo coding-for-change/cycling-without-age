@@ -760,7 +760,7 @@ function SettingsSection({
   );
 }
 
-function MuteSection({
+export function MuteSection({
   conversation,
   strings,
   language,

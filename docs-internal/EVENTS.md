@@ -121,6 +121,11 @@ type DeliveryPolicy = {
 - `deliverEmail` looks up `replyToEmail` for the event's chapter and sets the mail's
   `Reply-To` when the chapter named one, so a reply reaches the chapter rather than the
   platform sender. An event with no chapter keeps the platform sender.
+- `switches` gives a kind its own push and email switch on the recipient's account, in place of
+  the general two; `opted-out.ts` decides which ones count. With its push switch off the row
+  still lands in the bell, but already seen. `reportSubmitted` is the only kind with its own.
+- `confidential: true` is for mail the chapter must not notice: no chapter `Reply-To`, no
+  `activity` line. Only the report kinds set it.
 - All three read `features/chapters`' `ChapterSettings` row through the facade, which
   answers with the defaults while the chapter has no row. See
   [ARCHITECTURE.md](ARCHITECTURE.md) → *Chapter settings*.
@@ -165,6 +170,7 @@ can never be mistaken for an event id:
 | `prune-devices` | `0 4 * * *` (04:00 UTC) | deletes `Device` rows whose `lastSeenAt` is older than `STALE_DEVICE_DAYS` (270) |
 | `prune-chat`    | `0 3 * * *` (03:00 UTC) | deletes `chat_message` rows older than 12 months in 1,000-row batches, then conversations with no members left |
 | `prune-training-uploads` | `30 3 * * *` (03:30 UTC) | aborts multipart uploads of training videos still `uploading` after 24 h and deletes their rows |
+| `prune-reports` | `30 4 * * *` (04:30 UTC) | deletes reports decided more than `DECIDED_REPORT_RETENTION_DAYS` (60) ago |
 
 `notifications.registerDevice` bumps `lastSeenAt` on every app open, so the cutoff means
 "no sign of this install for nine months", not "no push has been sent to it". 270 days is
@@ -413,6 +419,23 @@ and a `moveRequests` listener (`use-cases/move-handed-over-requests`) that
 moves the rider's open requests to the new manager should the hand-over have stopped before it
 did — only while the rider is still with that manager, so a hand-over undone in the meantime
 keeps its requests; a second run finds nothing left to move.
+
+## Reports about messages and people (T-13)
+
+| Event | Payload | Emitted by |
+| --- | --- | --- |
+| `report.submitted` | `reportId`, `chapterId`, `actorUserId` (the reporter) | `moderation.submit` |
+| `report.decided` | `reportId`, `outcome`, `chapterId`, `actorUserId`, `tellReporter`, `tellReported` (`false` when another report about the same message already tells them); who they are is read from the report | `moderation.decide` |
+
+| Kind | Event | Who hears it | Policy | Link |
+| --- | --- | --- | --- | --- |
+| `reportSubmitted` | `report.submitted` | the closest admins: the chapter's, else the country's, else the superadmins. A report about an admin starts at the country; nobody involved in the report is asked | push and mail, each with a switch on `/admin/moderation` (`notifyReportPush`, `notifyReportEmail`) | `/admin/moderation/{id}` |
+| `reportDecided` | `report.decided` | the reporter ("we looked at it") and, when something was removed, the person answerable for it (why, with the admin's note) | push, mail always | `/legal/terms` |
+
+Both kinds are `confidential`: `deliverEmail` leaves the chapter's `Reply-To` off and writes no
+`activity` line, because both would show the chapter's admins that the mail went out. No payload
+carries reported text. The admin's note is read from the report when the mail or the bell is
+rendered (`hydrate`), so it is gone when the report is.
 
 ## Training videos: events that start media jobs
 

@@ -3,9 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useTransition } from "react";
 import { haptics } from "@/lib/native/haptics";
-import { Segmented } from "../../../_components/segmented";
+import { Segmented } from "./segmented";
 
-export function RequestStatusSwitch<T extends string>({
+export function StatusSwitch<T extends string>({
   value,
   label,
   options,

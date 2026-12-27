@@ -161,13 +161,15 @@ export async function setNotificationPreferences(
   userId: string,
   prefs: NotificationPreferences,
 ) {
-  const { push, email, chatPush, chatEmail } =
+  const { push, email, chatPush, chatEmail, reportPush, reportEmail } =
     notificationPreferencesSchema.parse(prefs);
   return updateProfile(userId, {
     ...(push === undefined ? {} : { notifyPush: push }),
     ...(email === undefined ? {} : { notifyEmail: email }),
     ...(chatPush === undefined ? {} : { notifyChatPush: chatPush }),
     ...(chatEmail === undefined ? {} : { notifyChatEmail: chatEmail }),
+    ...(reportPush === undefined ? {} : { notifyReportPush: reportPush }),
+    ...(reportEmail === undefined ? {} : { notifyReportEmail: reportEmail }),
   });
 }
 

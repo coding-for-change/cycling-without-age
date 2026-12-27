@@ -522,5 +522,46 @@
     "intro": "{actor} heeft je rol als superadmin verwijderd. Je account blijft zoals het is. Bedankt voor alles wat je voor de beweging hebt gedaan.",
     "cta": "Open Cycling Without Age",
     "footer": "Je ontvangt deze e-mail omdat je rol bij Cycling Without Age is gewijzigd."
+  },
+  "reportReasons": {
+    "spam": "Spam of oplichting",
+    "harassment": "Pesten of intimidatie",
+    "inappropriate": "Haatdragende, seksuele of gewelddadige inhoud",
+    "safety": "Iemand is misschien niet veilig",
+    "other": "Iets anders"
+  },
+  "reportSubmitted": {
+    "cta": "Bekijk de melding",
+    "footer": "Je ontvangt deze e-mail omdat je beheerder bent bij Cycling Without Age.",
+    "headingMessage": "Er is een bericht gemeld",
+    "headingPerson": "Er is een persoon gemeld",
+    "intro": "Iemand in {chapter} vraagt een beheerder ergens naar te kijken. Reden: {reason}. Kijk ernaar zodra je kunt.",
+    "preview": "Er wacht een melding op je",
+    "subject": "Een nieuwe melding in {chapter}"
+  },
+  "reportReviewed": {
+    "body": "Bedankt dat je het ons hebt laten weten. Een beheerder heeft naar je melding gekeken en besloten wat er gebeurt. Om iedereen te beschermen delen we de details niet.",
+    "cta": "Lees de voorwaarden",
+    "footer": "Je ontvangt deze e-mail omdat je iets hebt gemeld bij Cycling Without Age.",
+    "heading": "We hebben naar je melding gekeken",
+    "preview": "Bedankt dat je het liet weten",
+    "subject": "We hebben naar je melding gekeken"
+  },
+  "contentRemoved": {
+    "cta": "Lees de voorwaarden",
+    "footer": "Je ontvangt deze e-mail omdat je een account hebt bij Cycling Without Age.",
+    "intro": {
+      "message": "Een beheerder heeft een bericht verwijderd dat je in {chapter} schreef. Reden: {reason}.",
+      "ownProfile": "Een beheerder in {chapter} heeft de foto en de teksten van je profiel verwijderd. Reden: {reason}.",
+      "managedProfile": "Een beheerder in {chapter} heeft de foto en de teksten verwijderd van een profiel dat jij beheert. Reden: {reason}."
+    },
+    "noteHeading": "Van de beheerder",
+    "objection": "Denk je dat dit een vergissing is, schrijf ons dan. Het adres staat in de voorwaarden en we kijken er opnieuw naar.",
+    "preview": "Wat er gebeurde en waarom",
+    "subject": {
+      "message": "We hebben een van je berichten verwijderd",
+      "ownProfile": "We hebben inhoud van je profiel verwijderd",
+      "managedProfile": "We hebben inhoud verwijderd van een profiel dat jij beheert"
+    }
   }
 }

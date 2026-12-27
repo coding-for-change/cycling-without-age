@@ -580,7 +580,8 @@
       "reports": "Rapporter",
       "rides": "Ture",
       "myChapter": "Min afdeling",
-      "training": "Træning"
+      "training": "Træning",
+      "moderation": "Moderering"
     },
     "navGroups": {
       "footer": "Konto",
@@ -1839,6 +1840,97 @@
         "inviteClosed": "Invitationen er allerede accepteret eller trukket tilbage.",
         "stepUpFailed": "Din adgangsnøgle blev ikke bekræftet, så intet er ændret."
       }
+    },
+    "moderation": {
+      "title": "Moderering",
+      "alerts": {
+        "open": "Notifikationer",
+        "title": "Når der kommer en anmeldelse",
+        "push": {
+          "label": "Notifikationer",
+          "hint": "Ved klokken og på din telefon."
+        },
+        "email": {
+          "label": "E-mail",
+          "hint": "Én mail for hver anmeldelse."
+        },
+        "footer": "Tallet ved siden af Moderering viser uanset hvad, hvor mange der er åbne."
+      },
+      "filter": {
+        "label": "Vis anmeldelser",
+        "open": "Åbne",
+        "decided": "Afgjorte"
+      },
+      "empty": {
+        "open": "Der er ikke noget at se på. Nye anmeldelser lander her.",
+        "decided": "Ingen afgjorte anmeldelser. De slettes efter 60 dage."
+      },
+      "columns": {
+        "about": "Om",
+        "reason": "Årsag",
+        "chapter": "Afdeling",
+        "reported": "Anmeldt",
+        "status": "Status"
+      },
+      "kinds": {
+        "message": "Besked",
+        "person": "Person"
+      },
+      "statuses": {
+        "open": "Åben",
+        "kept": "Intet fjernet",
+        "removed": "Fjernet"
+      },
+      "someone": "Et tidligere medlem",
+      "detail": {
+        "reported": "Anmeldt {when}",
+        "aboutAdmin": "Det handler om en admin, så afdelingens egne admins ser det ikke.",
+        "message": "Beskeden",
+        "messageGone": "Den er siden blevet slettet fra chatten.",
+        "person": "Personen",
+        "openProfile": "Åbn profilen for {name}",
+        "why": "Hvorfor det blev anmeldt",
+        "noNote": "Der blev ikke skrevet mere.",
+        "reporter": "Anmeldt af",
+        "reporterHint": "Hold det for dig selv. Den anden får det ikke at vide.",
+        "decision": "Afgørelse",
+        "write": "Skriv til {name}",
+        "writeFailed": "Chatten kunne ikke åbnes. Prøv igen.",
+        "decided": {
+          "kept": "{name} lukkede den {when}. Intet blev fjernet.",
+          "removed": "{name} fjernede indholdet {when}."
+        },
+        "retention": "Anmeldelsen slettes 60 dage efter afgørelsen."
+      },
+      "keep": {
+        "open": "Luk, fjern intet…",
+        "title": "Luk anmeldelsen",
+        "body": "Intet fjernes. Den, der anmeldte det, får at vide, at du har set på det, men ikke hvad du besluttede.",
+        "note": "Note til de andre admins (valgfri)",
+        "submit": "Luk anmeldelse",
+        "done": "Anmeldelse lukket"
+      },
+      "removeMessage": {
+        "open": "Fjern beskeden…",
+        "title": "Fjern beskeden",
+        "body": "Den forsvinder for alle i chatten og kan ikke hentes tilbage. {name} får at vide hvorfor, men ikke hvem der anmeldte den.",
+        "note": "Note til {name} (valgfri)",
+        "submit": "Fjern besked",
+        "done": "Besked fjernet"
+      },
+      "clearProfile": {
+        "open": "Ryd profilen…",
+        "title": "Ryd profilen",
+        "body": "Billedet og alt, der er skrevet på profilen, slettes og kan ikke hentes tilbage. {name} får at vide hvorfor, men ikke hvem der anmeldte det.",
+        "note": "Note til {name} (valgfri)",
+        "submit": "Ryd profil",
+        "done": "Profil ryddet"
+      },
+      "errors": {
+        "alreadyDecided": "Der er allerede taget stilling til anmeldelsen. Genindlæs for at se, hvad der skete.",
+        "contentGone": "Der er ikke mere at fjerne. Du kan lukke anmeldelsen.",
+        "unknownReport": "Denne anmeldelse findes ikke længere."
+      }
     }
   },
   "calendar": {
@@ -1974,7 +2066,8 @@
       "unmanagedHint": "Afdelingens admins, der er med i gruppen, kan overtage administrationen.",
       "unmute": "Slå lyd til",
       "viaRole": "Automatisk med",
-      "you": "Dig"
+      "you": "Dig",
+      "openDirect": "Chatinfo"
     },
     "list": {
       "empty": {
@@ -2081,6 +2174,15 @@
       "typingOne": "{name} skriver …",
       "typingTwo": "{first} og {second} skriver …",
       "yesterday": "I går"
+    },
+    "message": {
+      "copy": "Kopiér",
+      "copied": "Kopieret",
+      "report": "Anmeld…",
+      "delete": "Slet…",
+      "deleteTitle": "Slet denne besked?",
+      "deleteBody": "Den forsvinder for alle i chatten, og du kan ikke få den tilbage.",
+      "deleteConfirm": "Slet"
     }
   },
   "common": {
@@ -2918,7 +3020,8 @@
       "membership": "Medlemskab",
       "ride": "Tur",
       "welcome": "Velkommen",
-      "request": "Turønske"
+      "request": "Turønske",
+      "moderation": "Anmeldelse"
     },
     "empty": {
       "body": "I samme øjeblik der sker noget — en afdeling svarer, en tur bliver booket — lander det her.",
@@ -4347,6 +4450,34 @@
       "passkeyRequired": "Opret først en adgangsnøgle, og accepter så.",
       "inviteClosed": "Invitationen er allerede accepteret eller trukket tilbage.",
       "inviteExpired": "Invitationen er udløbet. Bed om en ny."
+    }
+  },
+  "moderation": {
+    "reasons": {
+      "spam": "Spam eller svindel",
+      "harassment": "Mobning eller chikane",
+      "inappropriate": "Hadefuldt, seksuelt eller voldeligt indhold",
+      "safety": "Nogen er måske ikke i sikkerhed",
+      "other": "Noget andet"
+    },
+    "report": {
+      "open": "Anmeld {name}",
+      "messageTitle": "Anmeld denne besked",
+      "body": "En admin ser på det. De kan se, at det kommer fra dig, men det kan den, du anmelder, ikke.",
+      "reason": "Hvad er der galt?",
+      "emergency": "Er nogen i fare lige nu, så ring til alarmcentralen først.",
+      "note": "Er der noget, vi skal vide? (valgfrit)",
+      "cancel": "Annuller",
+      "submit": "Send anmeldelse",
+      "done": "Tak. En admin ser på det.",
+      "errors": {
+        "alreadyReported": "Du har allerede anmeldt det. En admin ser på det.",
+        "self": "Det er dit eget.",
+        "unknownMessage": "Beskeden er allerede væk.",
+        "unknownPerson": "Denne person er her ikke længere.",
+        "rateLimited": "Det var mange anmeldelser på én gang. Prøv igen om en time.",
+        "generic": "Det virkede ikke. Prøv igen."
+      }
     }
   }
 }

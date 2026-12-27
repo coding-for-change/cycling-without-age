@@ -522,5 +522,46 @@
     "intro": "{actor} har fjernet din superadmin-rolle. Din konto bliver, som den er. Tak for alt, hvad du har gjort for bevægelsen.",
     "cta": "Åbn Cycling Without Age",
     "footer": "Du modtager denne mail, fordi din rolle hos Cycling Without Age er ændret."
+  },
+  "reportReasons": {
+    "spam": "Spam eller svindel",
+    "harassment": "Mobning eller chikane",
+    "inappropriate": "Hadefuldt, seksuelt eller voldeligt indhold",
+    "safety": "Nogen er måske ikke i sikkerhed",
+    "other": "Noget andet"
+  },
+  "reportSubmitted": {
+    "cta": "Se anmeldelsen",
+    "footer": "Du modtager denne e-mail, fordi du er admin i Cycling Without Age.",
+    "headingMessage": "En besked er blevet anmeldt",
+    "headingPerson": "En person er blevet anmeldt",
+    "intro": "Nogen i {chapter} har bedt en admin om at se på noget. Årsag: {reason}. Se på det, så snart du kan.",
+    "preview": "En anmeldelse venter på dig",
+    "subject": "En ny anmeldelse i {chapter}"
+  },
+  "reportReviewed": {
+    "body": "Tak, fordi du sagde det. En admin har set på din anmeldelse og besluttet, hvad der skal ske. For at beskytte alle involverede deler vi ikke detaljerne.",
+    "cta": "Læs vilkårene",
+    "footer": "Du modtager denne e-mail, fordi du har sendt en anmeldelse hos Cycling Without Age.",
+    "heading": "Vi har set på din anmeldelse",
+    "preview": "Tak, fordi du sagde det",
+    "subject": "Vi har set på din anmeldelse"
+  },
+  "contentRemoved": {
+    "cta": "Læs vilkårene",
+    "footer": "Du modtager denne e-mail, fordi du har en konto hos Cycling Without Age.",
+    "intro": {
+      "message": "En admin har fjernet en besked, du skrev i {chapter}. Årsag: {reason}.",
+      "ownProfile": "En admin i {chapter} har fjernet billedet og teksterne fra din profil. Årsag: {reason}.",
+      "managedProfile": "En admin i {chapter} har fjernet billedet og teksterne fra en profil, du passer. Årsag: {reason}."
+    },
+    "noteHeading": "Fra adminen",
+    "objection": "Hvis du mener, det er en fejl, så skriv til os. Adressen står i vilkårene, og vi ser på det igen.",
+    "preview": "Hvad der skete og hvorfor",
+    "subject": {
+      "message": "Vi har fjernet en af dine beskeder",
+      "ownProfile": "Vi har fjernet indhold fra din profil",
+      "managedProfile": "Vi har fjernet indhold fra en profil, du passer"
+    }
   }
 }

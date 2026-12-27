@@ -10,6 +10,7 @@ import { memberRoleChanged } from "./member-role-changed";
 import { pilotApplicationDecided } from "./pilot-application-decided";
 import { pilotApplicationSubmitted } from "./pilot-application-submitted";
 import { poolAccessDecided, poolAccessRequested } from "./pool-access";
+import { reportDecided, reportSubmitted } from "./reports";
 import {
   rideNoDemand,
   ridePilotReminder,
@@ -54,6 +55,8 @@ export const kinds: AnyKind[] = [
   pilotApplicationSubmitted,
   poolAccessDecided,
   poolAccessRequested,
+  reportDecided,
+  reportSubmitted,
   rideAnnounced,
   rideBookingCancelled,
   rideBookingConfirmed,

@@ -580,7 +580,8 @@
       "reports": "Rapporten",
       "rides": "Ritten",
       "myChapter": "Mijn afdeling",
-      "training": "Training"
+      "training": "Training",
+      "moderation": "Moderatie"
     },
     "navGroups": {
       "footer": "Account",
@@ -1839,6 +1840,97 @@
         "inviteClosed": "Die uitnodiging is al geaccepteerd of ingetrokken.",
         "stepUpFailed": "Je passkey is niet bevestigd, dus er is niets gewijzigd."
       }
+    },
+    "moderation": {
+      "title": "Moderatie",
+      "alerts": {
+        "open": "Notificaties",
+        "title": "Als er een melding binnenkomt",
+        "push": {
+          "label": "Notificaties",
+          "hint": "Bij de bel en op je telefoon."
+        },
+        "email": {
+          "label": "E-mail",
+          "hint": "Eén mail per melding."
+        },
+        "footer": "Het getal naast Moderatie laat hoe dan ook zien hoeveel er openstaan."
+      },
+      "filter": {
+        "label": "Meldingen tonen",
+        "open": "Open",
+        "decided": "Afgehandeld"
+      },
+      "empty": {
+        "open": "Niets om naar te kijken. Nieuwe meldingen komen hier terecht.",
+        "decided": "Geen afgehandelde meldingen. Ze worden na 60 dagen verwijderd."
+      },
+      "columns": {
+        "about": "Over",
+        "reason": "Reden",
+        "chapter": "Afdeling",
+        "reported": "Gemeld",
+        "status": "Status"
+      },
+      "kinds": {
+        "message": "Bericht",
+        "person": "Persoon"
+      },
+      "statuses": {
+        "open": "Open",
+        "kept": "Niets verwijderd",
+        "removed": "Verwijderd"
+      },
+      "someone": "Een voormalig lid",
+      "detail": {
+        "reported": "{when} gemeld",
+        "aboutAdmin": "Dit gaat over een beheerder, dus de beheerders van de afdeling zien dit niet.",
+        "message": "Het bericht",
+        "messageGone": "Het is inmiddels uit de chat verwijderd.",
+        "person": "De persoon",
+        "openProfile": "Profiel van {name} openen",
+        "why": "Waarom het is gemeld",
+        "noNote": "Er is verder niets bij geschreven.",
+        "reporter": "Gemeld door",
+        "reporterHint": "Houd dit voor jezelf. De ander krijgt het niet te horen.",
+        "decision": "Beslissing",
+        "write": "{name} een bericht sturen",
+        "writeFailed": "De chat kon niet worden geopend. Probeer het opnieuw.",
+        "decided": {
+          "kept": "{name} heeft dit {when} gesloten. Er is niets verwijderd.",
+          "removed": "{name} heeft de inhoud {when} verwijderd."
+        },
+        "retention": "Deze melding wordt 60 dagen na de beslissing verwijderd."
+      },
+      "keep": {
+        "open": "Sluiten, niets verwijderen…",
+        "title": "Melding sluiten",
+        "body": "Er wordt niets verwijderd. Degene die het meldde, hoort dat je ernaar hebt gekeken, niet wat je hebt besloten.",
+        "note": "Notitie voor de andere beheerders (optioneel)",
+        "submit": "Melding sluiten",
+        "done": "Melding gesloten"
+      },
+      "removeMessage": {
+        "open": "Bericht verwijderen…",
+        "title": "Bericht verwijderen",
+        "body": "Het verdwijnt voor iedereen in de chat en kan niet worden teruggehaald. {name} hoort waarom, maar niet wie het meldde.",
+        "note": "Notitie voor {name} (optioneel)",
+        "submit": "Bericht verwijderen",
+        "done": "Bericht verwijderd"
+      },
+      "clearProfile": {
+        "open": "Profiel leegmaken…",
+        "title": "Profiel leegmaken",
+        "body": "De foto en alles wat op het profiel staat, worden verwijderd en kunnen niet worden teruggehaald. {name} hoort waarom, maar niet wie het meldde.",
+        "note": "Notitie voor {name} (optioneel)",
+        "submit": "Profiel leegmaken",
+        "done": "Profiel leeggemaakt"
+      },
+      "errors": {
+        "alreadyDecided": "Iemand heeft al over deze melding beslist. Laad opnieuw om te zien wat er is gebeurd.",
+        "contentGone": "Er is niets meer om te verwijderen. Je kunt de melding sluiten.",
+        "unknownReport": "Deze melding bestaat niet meer."
+      }
     }
   },
   "calendar": {
@@ -1974,7 +2066,8 @@
       "unmanagedHint": "Beheerders van de afdeling die in de groep zitten, kunnen het overnemen.",
       "unmute": "Dempen opheffen",
       "viaRole": "Automatisch toegevoegd",
-      "you": "Jij"
+      "you": "Jij",
+      "openDirect": "Chatinfo"
     },
     "list": {
       "empty": {
@@ -2081,6 +2174,15 @@
       "typingOne": "{name} typt…",
       "typingTwo": "{first} en {second} typen…",
       "yesterday": "Gisteren"
+    },
+    "message": {
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd",
+      "report": "Melden…",
+      "delete": "Verwijderen…",
+      "deleteTitle": "Dit bericht verwijderen?",
+      "deleteBody": "Het verdwijnt voor iedereen in deze chat en je kunt het niet terughalen.",
+      "deleteConfirm": "Verwijderen"
     }
   },
   "common": {
@@ -2918,7 +3020,8 @@
       "membership": "Lidmaatschap",
       "ride": "Rit",
       "welcome": "Welkom",
-      "request": "Ritaanvraag"
+      "request": "Ritaanvraag",
+      "moderation": "Melding"
     },
     "empty": {
       "body": "Zodra er iets gebeurt — een afdeling reageert, een rit wordt geboekt — komt het hier binnen.",
@@ -4347,6 +4450,34 @@
       "passkeyRequired": "Maak eerst een passkey aan en accepteer daarna.",
       "inviteClosed": "Deze uitnodiging is al geaccepteerd of ingetrokken.",
       "inviteExpired": "Deze uitnodiging is verlopen. Vraag om een nieuwe."
+    }
+  },
+  "moderation": {
+    "reasons": {
+      "spam": "Spam of oplichting",
+      "harassment": "Pesten of intimidatie",
+      "inappropriate": "Haatdragende, seksuele of gewelddadige inhoud",
+      "safety": "Iemand is misschien niet veilig",
+      "other": "Iets anders"
+    },
+    "report": {
+      "open": "{name} melden",
+      "messageTitle": "Dit bericht melden",
+      "body": "Een beheerder kijkt ernaar en ziet dat het van jou komt. Degene die je meldt, ziet dat niet.",
+      "reason": "Wat is er mis?",
+      "emergency": "Is iemand nu in gevaar, bel dan eerst het alarmnummer.",
+      "note": "Moeten we nog iets weten? (optioneel)",
+      "cancel": "Annuleren",
+      "submit": "Melding versturen",
+      "done": "Dank je. Een beheerder kijkt ernaar.",
+      "errors": {
+        "alreadyReported": "Je hebt dit al gemeld. Een beheerder kijkt ernaar.",
+        "self": "Dit is van jezelf.",
+        "unknownMessage": "Dit bericht is al weg.",
+        "unknownPerson": "Deze persoon is hier niet meer.",
+        "rateLimited": "Dat waren veel meldingen tegelijk. Probeer het over een uur opnieuw.",
+        "generic": "Dat is niet gelukt. Probeer het opnieuw."
+      }
     }
   }
 }

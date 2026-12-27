@@ -75,6 +75,7 @@ export async function AdminChatThread({
       view={view}
       home={HOME}
       strings={dict.chat}
+      reportStrings={dict.moderation}
       markdown={markdownToolLabels(dict)}
       language={language}
       notation={resolveLocale(head.get("accept-language"))}

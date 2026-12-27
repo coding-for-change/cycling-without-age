@@ -18,6 +18,7 @@ import { cn } from "@/lib/utils";
 import type { ChatMessageView } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { LocalTime } from "./local-time";
+import { MessageMenu, type MessageActions } from "./message-menu";
 import { stripPreview } from "./preview";
 import type { ChatStrings } from "./strings";
 
@@ -38,10 +39,12 @@ export function MessageRow({
   failed,
   replyName,
   onReply,
+  onReport,
+  onDelete,
   onRetry,
   strings,
   notation,
-}: {
+}: MessageActions & {
   message: ChatMessageView;
   own: boolean;
   senderName: string | null;
@@ -53,7 +56,6 @@ export function MessageRow({
   seenByEveryone: boolean;
   failed: boolean;
   replyName: string | null;
-  onReply: (message: ChatMessageView) => void;
   onRetry: (message: ChatMessageView) => void;
   strings: ChatStrings;
   notation: Locale;
@@ -95,12 +97,16 @@ export function MessageRow({
     if (next < SWIPE_ARM_PX) armed.current = false;
   };
 
-  const onPointerEnd = () => {
-    if (armed.current) onReply(message);
+  const resetSwipe = () => {
     armed.current = false;
     horizontal.current = false;
     origin.current = null;
     setOffset(0);
+  };
+
+  const onPointerEnd = () => {
+    if (armed.current) onReply(message);
+    resetSwipe();
   };
 
   const deleted = message.deletedAt !== null;
@@ -144,73 +150,85 @@ export function MessageRow({
               <MessageHeader>{senderName}</MessageHeader>
             ) : null}
 
-            <Bubble
-              variant={own ? "default" : "secondary"}
-              className={cn(
-                own
-                  ? "*:data-[slot=bubble-content]:bg-mint-deep *:data-[slot=bubble-content]:text-white"
-                  : "*:data-[slot=bubble-content]:bg-canvas-deep *:data-[slot=bubble-content]:text-ink",
-                pending && "opacity-70",
-              )}
+            <MessageMenu
+              message={message}
+              own={own}
+              disabled={deleted || pending || failed}
+              onOpen={resetSwipe}
+              onReply={onReply}
+              onReport={onReport}
+              onDelete={onDelete}
+              strings={strings}
             >
-              <BubbleContent
+              <Bubble
+                variant={own ? "default" : "secondary"}
                 className={cn(
-                  "rounded-[1.25rem] px-3 py-1.5 leading-normal",
-                  own && "[&_a]:text-white [&_a]:underline",
-                  "[&_code]:bg-current/10",
+                  "pointer-coarse:select-none",
+                  own
+                    ? "*:data-[slot=bubble-content]:bg-mint-deep *:data-[slot=bubble-content]:text-white"
+                    : "*:data-[slot=bubble-content]:bg-canvas-deep *:data-[slot=bubble-content]:text-ink",
+                  pending && "opacity-70",
                 )}
               >
-                {quoted ? (
-                  <button
-                    type="button"
-                    onClick={() => scrollToMessage(quoted.id)}
-                    className="mb-1 block w-full border-l-2 border-current/40 pl-2 text-left text-2sm opacity-80"
-                  >
-                    <span className="block font-medium">{replyName}</span>
-                    <span className="block truncate">
-                      {stripPreview(quoted.text, 80)}
-                    </span>
-                  </button>
-                ) : null}
+                <BubbleContent
+                  className={cn(
+                    "rounded-[1.25rem] px-3 py-1.5 leading-normal",
+                    own && "[&_a]:text-white [&_a]:underline",
+                    "[&_code]:bg-current/10",
+                  )}
+                >
+                  {quoted ? (
+                    <button
+                      type="button"
+                      onClick={() => scrollToMessage(quoted.id)}
+                      className="mb-1 block w-full border-l-2 border-current/40 pl-2 text-left text-2sm opacity-80"
+                    >
+                      <span className="block font-medium">{replyName}</span>
+                      <span className="block truncate">
+                        {stripPreview(quoted.text, 80)}
+                      </span>
+                    </button>
+                  ) : null}
 
-                <div className="flex flex-wrap items-end justify-end gap-x-2">
-                  <div className="min-w-0">
-                    {deleted ? (
-                      <span className="italic opacity-70">
-                        {strings.thread.deleted}
-                      </span>
-                    ) : (
-                      <RichText
-                        text={message.text}
-                        variant="chat"
+                  <div className="flex flex-wrap items-end justify-end gap-x-2">
+                    <div className="min-w-0">
+                      {deleted ? (
+                        <span className="italic opacity-70">
+                          {strings.thread.deleted}
+                        </span>
+                      ) : (
+                        <RichText
+                          text={message.text}
+                          variant="chat"
+                        />
+                      )}
+                    </div>
+                    <span className="ml-auto flex shrink-0 items-center gap-1 text-xs leading-4 opacity-70 select-none">
+                      {message.editedAt ? (
+                        <span>{strings.thread.edited}</span>
+                      ) : null}
+                      <LocalTime
+                        value={message.createdAt}
+                        notation={notation}
                       />
-                    )}
+                      {own && !pending && !failed ? (
+                        <span
+                          title={receipt ?? undefined}
+                          aria-label={receipt ?? undefined}
+                          className="inline-flex"
+                        >
+                          {seenByEveryone ? (
+                            <CheckCheck className="size-3.5" />
+                          ) : (
+                            <Check className="size-3.5" />
+                          )}
+                        </span>
+                      ) : null}
+                    </span>
                   </div>
-                  <span className="ml-auto flex shrink-0 items-center gap-1 text-xs leading-4 opacity-70 select-none">
-                    {message.editedAt ? (
-                      <span>{strings.thread.edited}</span>
-                    ) : null}
-                    <LocalTime
-                      value={message.createdAt}
-                      notation={notation}
-                    />
-                    {own && !pending && !failed ? (
-                      <span
-                        title={receipt ?? undefined}
-                        aria-label={receipt ?? undefined}
-                        className="inline-flex"
-                      >
-                        {seenByEveryone ? (
-                          <CheckCheck className="size-3.5" />
-                        ) : (
-                          <Check className="size-3.5" />
-                        )}
-                      </span>
-                    ) : null}
-                  </span>
-                </div>
-              </BubbleContent>
-            </Bubble>
+                </BubbleContent>
+              </Bubble>
+            </MessageMenu>
 
             {failed ? (
               <MessageFooter className="gap-1.5 text-ink-faint">

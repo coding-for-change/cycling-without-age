@@ -10,7 +10,13 @@ import { renderIcs } from "@/lib/ics";
 import { MailRateLimitedError, sendMail } from "@/lib/mailer";
 import { worker as workerMetrics } from "@/lib/observability/metrics";
 import { kindOf, renderMail } from "./kinds";
-import type { CalendarAttachment, Message } from "./kinds/types";
+import type {
+  AnyKind,
+  CalendarAttachment,
+  Message,
+  NotificationSwitch,
+} from "./kinds/types";
+import { optedOut } from "./opted-out";
 
 const CHANNEL = "email";
 
@@ -52,7 +58,7 @@ export async function deliverEmail(notificationId: string) {
     return;
   }
 
-  const skip = await reasonToSkip(notification, kind.policy, account);
+  const skip = await reasonToSkip(notification, kind, account);
   if (skip) {
     await notifications.deliverySkipped(delivery.id, skip);
     recordSkipped(skip);
@@ -67,7 +73,9 @@ export async function deliverEmail(notificationId: string) {
       locale,
     );
     const href = `${APP_URL}${notification.href}`;
-    const replyTo = await replyToOf(notification.event.chapterId);
+    const replyTo = kind.confidential
+      ? null
+      : await replyToOf(notification.event.chapterId);
 
     await sendMail({
       to: account.email,
@@ -81,6 +89,7 @@ export async function deliverEmail(notificationId: string) {
     });
     await notifications.deliverySent(delivery.id, null);
     recordSent(notification.event.createdAt);
+    if (kind.confidential) return;
     await activity.record({
       userId: notification.recipientUserId,
       actorUserId: notification.event.actorUserId ?? undefined,
@@ -102,11 +111,12 @@ export async function deliverEmail(notificationId: string) {
 
 async function reasonToSkip(
   notification: { id: string; readAt: Date | null },
-  policy: { email: "always" | "ifNoPush" | "never"; optional: boolean },
-  account: { notifyEmail: boolean },
+  kind: AnyKind,
+  account: Record<NotificationSwitch, boolean>,
 ) {
+  const { policy } = kind;
   if (policy.email === "never") return "email disabled for kind";
-  if (policy.optional && !account.notifyEmail) return "opted out";
+  if (optedOut(kind, account, "email")) return "opted out";
   if (policy.email !== "ifNoPush") return null;
 
   if (notification.readAt) return "already read";

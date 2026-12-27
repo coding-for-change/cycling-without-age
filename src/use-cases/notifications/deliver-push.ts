@@ -5,6 +5,7 @@ import { devConsole } from "@/lib/observability/logger";
 import { worker as workerMetrics } from "@/lib/observability/metrics";
 import { isPushConfigured, sendPush } from "@/lib/push";
 import { kindOf, renderMessage } from "./kinds";
+import { optedOut } from "./opted-out";
 
 const CHANNEL = "push";
 
@@ -53,7 +54,7 @@ export async function deliverPush(notificationId: string) {
     recordSkipped("no account");
     return;
   }
-  if (kind.policy.optional && !account.notifyPush) {
+  if (optedOut(kind, account, "push")) {
     await notifications.deliverySkipped(delivery.id, "opted out");
     recordSkipped("opted out");
     return;

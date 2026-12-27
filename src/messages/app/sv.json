@@ -580,7 +580,8 @@
       "reports": "Rapporter",
       "rides": "Turer",
       "myChapter": "Min avdelning",
-      "training": "Utbildning"
+      "training": "Utbildning",
+      "moderation": "Moderering"
     },
     "navGroups": {
       "footer": "Konto",
@@ -1839,6 +1840,97 @@
         "inviteClosed": "Den inbjudan har redan accepterats eller dragits tillbaka.",
         "stepUpFailed": "Din passkey bekräftades inte, så inget har ändrats."
       }
+    },
+    "moderation": {
+      "title": "Moderering",
+      "alerts": {
+        "open": "Aviseringar",
+        "title": "När en anmälan kommer in",
+        "push": {
+          "label": "Aviseringar",
+          "hint": "Vid klockan och på din telefon."
+        },
+        "email": {
+          "label": "E-post",
+          "hint": "Ett mejl för varje anmälan."
+        },
+        "footer": "Siffran bredvid Moderering visar ändå hur många som är öppna."
+      },
+      "filter": {
+        "label": "Visa anmälningar",
+        "open": "Öppna",
+        "decided": "Avgjorda"
+      },
+      "empty": {
+        "open": "Inget att titta på. Nya anmälningar hamnar här.",
+        "decided": "Inga avgjorda anmälningar. De raderas efter 60 dagar."
+      },
+      "columns": {
+        "about": "Om",
+        "reason": "Orsak",
+        "chapter": "Avdelning",
+        "reported": "Anmäld",
+        "status": "Status"
+      },
+      "kinds": {
+        "message": "Meddelande",
+        "person": "Person"
+      },
+      "statuses": {
+        "open": "Öppen",
+        "kept": "Inget borttaget",
+        "removed": "Borttaget"
+      },
+      "someone": "En tidigare medlem",
+      "detail": {
+        "reported": "Anmäld {when}",
+        "aboutAdmin": "Det gäller en admin, så avdelningens egna admins ser den inte.",
+        "message": "Meddelandet",
+        "messageGone": "Det har sedan dess raderats från chatten.",
+        "person": "Personen",
+        "openProfile": "Öppna profilen för {name}",
+        "why": "Varför det anmäldes",
+        "noNote": "Inget mer skrevs.",
+        "reporter": "Anmäld av",
+        "reporterHint": "Behåll det för dig själv. Den andra får inte veta det.",
+        "decision": "Beslut",
+        "write": "Skriv till {name}",
+        "writeFailed": "Chatten gick inte att öppna. Försök igen.",
+        "decided": {
+          "kept": "{name} stängde den {when}. Inget togs bort.",
+          "removed": "{name} tog bort innehållet {when}."
+        },
+        "retention": "Anmälan raderas 60 dagar efter beslutet."
+      },
+      "keep": {
+        "open": "Stäng, ta inte bort något…",
+        "title": "Stäng anmälan",
+        "body": "Inget tas bort. Den som anmälde får veta att du har tittat på det, men inte vad du beslutade.",
+        "note": "Anteckning till de andra admins (valfritt)",
+        "submit": "Stäng anmälan",
+        "done": "Anmälan stängd"
+      },
+      "removeMessage": {
+        "open": "Ta bort meddelandet…",
+        "title": "Ta bort meddelandet",
+        "body": "Det försvinner för alla i chatten och går inte att få tillbaka. {name} får veta varför, men inte vem som anmälde.",
+        "note": "Meddelande till {name} (valfritt)",
+        "submit": "Ta bort meddelandet",
+        "done": "Meddelandet borttaget"
+      },
+      "clearProfile": {
+        "open": "Rensa profilen…",
+        "title": "Rensa profilen",
+        "body": "Bilden och allt som skrivits på profilen raderas och går inte att få tillbaka. {name} får veta varför, men inte vem som anmälde.",
+        "note": "Meddelande till {name} (valfritt)",
+        "submit": "Rensa profilen",
+        "done": "Profilen rensad"
+      },
+      "errors": {
+        "alreadyDecided": "Någon har redan fattat beslut om anmälan. Ladda om för att se vad som hände.",
+        "contentGone": "Det finns inget kvar att ta bort. Du kan stänga anmälan.",
+        "unknownReport": "Den här anmälan finns inte längre."
+      }
     }
   },
   "calendar": {
@@ -1974,7 +2066,8 @@
       "unmanagedHint": "Avdelningens admins som är med i gruppen kan ta över den.",
       "unmute": "Slå på ljudet",
       "viaRole": "Tillagd automatiskt",
-      "you": "Du"
+      "you": "Du",
+      "openDirect": "Chattinfo"
     },
     "list": {
       "empty": {
@@ -2081,6 +2174,15 @@
       "typingOne": "{name} skriver…",
       "typingTwo": "{first} och {second} skriver…",
       "yesterday": "I går"
+    },
+    "message": {
+      "copy": "Kopiera",
+      "copied": "Kopierat",
+      "report": "Anmäl…",
+      "delete": "Radera…",
+      "deleteTitle": "Radera meddelandet?",
+      "deleteBody": "Det försvinner för alla i chatten och går inte att få tillbaka.",
+      "deleteConfirm": "Radera"
     }
   },
   "common": {
@@ -2918,7 +3020,8 @@
       "membership": "Medlemskap",
       "ride": "Tur",
       "welcome": "Välkommen",
-      "request": "Turförfrågan"
+      "request": "Turförfrågan",
+      "moderation": "Anmälan"
     },
     "empty": {
       "body": "Så fort något händer — en avdelning svarar, en tur bokas — hamnar det just här.",
@@ -4347,6 +4450,34 @@
       "passkeyRequired": "Skapa en passkey först och tacka sedan ja.",
       "inviteClosed": "Den här inbjudan har redan accepterats eller dragits tillbaka.",
       "inviteExpired": "Den här inbjudan har gått ut. Be om en ny."
+    }
+  },
+  "moderation": {
+    "reasons": {
+      "spam": "Skräp eller bedrägeri",
+      "harassment": "Mobbning eller trakasserier",
+      "inappropriate": "Hatiskt, sexuellt eller våldsamt innehåll",
+      "safety": "Någon kan vara i fara",
+      "other": "Något annat"
+    },
+    "report": {
+      "open": "Anmäl {name}",
+      "messageTitle": "Anmäl det här meddelandet",
+      "body": "En admin tittar på det och ser att det kommer från dig. Den du anmäler ser det inte.",
+      "reason": "Vad är fel?",
+      "emergency": "Är någon i fara just nu, ring nödnumret först.",
+      "note": "Något vi bör veta? (valfritt)",
+      "cancel": "Avbryt",
+      "submit": "Skicka anmälan",
+      "done": "Tack. En admin tittar på det.",
+      "errors": {
+        "alreadyReported": "Du har redan anmält det här. En admin tittar på det.",
+        "self": "Det här är ditt eget.",
+        "unknownMessage": "Meddelandet är redan borta.",
+        "unknownPerson": "Den här personen finns inte kvar här.",
+        "rateLimited": "Det var många anmälningar på en gång. Försök igen om en timme.",
+        "generic": "Det gick inte. Försök igen."
+      }
     }
   }
 }

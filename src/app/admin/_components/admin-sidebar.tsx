@@ -13,6 +13,8 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { chat } from "@/features/chat";
+import { moderation, reviewReachOf } from "@/features/moderation";
+import { scopeChapters } from "@/lib/access";
 import { requireAdminScope } from "@/lib/auth-guards";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { loadAccount } from "@/components/account/load-account";
@@ -34,9 +36,15 @@ export async function AdminSidebar() {
     getLocale(),
   ]);
 
-  const [unread, stored] = await Promise.all([
+  const stored = await storedActiveScope(scope);
+  const [unread, openReports] = await Promise.all([
     chat.countUnreadConversations(session.user.id),
-    storedActiveScope(scope),
+    moderation.countOpenReports(
+      reviewReachOf(session.user.id, scope),
+      stored.kind === "all"
+        ? null
+        : scopeChapters(scope, stored).map((chapter) => chapter.id),
+    ),
   ]);
   const items = resolveNav(scope, dict.admin.nav, stored);
   const inGroup = (group: string) => items.filter((i) => i.group === group);
@@ -87,6 +95,7 @@ export async function AdminSidebar() {
           items={inGroup("organisation")}
           label={dict.admin.navGroups.organisation}
           groupLabel={dict.admin.navGroups.organisation}
+          badges={{ moderation: openReports }}
         />
       </SidebarContent>
 

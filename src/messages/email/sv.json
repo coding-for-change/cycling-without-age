@@ -522,5 +522,46 @@
     "intro": "{actor} har tagit bort din roll som superadmin. Ditt konto är kvar som det är. Tack för allt du har gjort för rörelsen.",
     "cta": "Öppna Cycling Without Age",
     "footer": "Du får det här mejlet eftersom din roll i Cycling Without Age har ändrats."
+  },
+  "reportReasons": {
+    "spam": "Skräp eller bedrägeri",
+    "harassment": "Mobbning eller trakasserier",
+    "inappropriate": "Hatiskt, sexuellt eller våldsamt innehåll",
+    "safety": "Någon kan vara i fara",
+    "other": "Något annat"
+  },
+  "reportSubmitted": {
+    "cta": "Se anmälan",
+    "footer": "Du får det här mejlet eftersom du är admin i Cycling Without Age.",
+    "headingMessage": "Ett meddelande har anmälts",
+    "headingPerson": "En person har anmälts",
+    "intro": "Någon i {chapter} har bett en admin titta på något. Orsak: {reason}. Titta på det så snart du kan.",
+    "preview": "En anmälan väntar på dig",
+    "subject": "En ny anmälan i {chapter}"
+  },
+  "reportReviewed": {
+    "body": "Tack för att du berättade. En admin har tittat på din anmälan och bestämt vad som ska göras. För att skydda alla inblandade delar vi inte detaljerna.",
+    "cta": "Läs villkoren",
+    "footer": "Du får det här mejlet eftersom du skickat en anmälan hos Cycling Without Age.",
+    "heading": "Vi har tittat på din anmälan",
+    "preview": "Tack för att du berättade",
+    "subject": "Vi har tittat på din anmälan"
+  },
+  "contentRemoved": {
+    "cta": "Läs villkoren",
+    "footer": "Du får det här mejlet eftersom du har ett konto hos Cycling Without Age.",
+    "intro": {
+      "message": "En admin har tagit bort ett meddelande som du skrev i {chapter}. Orsak: {reason}.",
+      "ownProfile": "En admin i {chapter} har tagit bort bilden och texterna från din profil. Orsak: {reason}.",
+      "managedProfile": "En admin i {chapter} har tagit bort bilden och texterna från en profil du sköter. Orsak: {reason}."
+    },
+    "noteHeading": "Från admin",
+    "objection": "Om du tycker att det är fel, skriv till oss. Adressen finns i villkoren, och vi tittar på det igen.",
+    "preview": "Vad som hände och varför",
+    "subject": {
+      "message": "Vi har tagit bort ett av dina meddelanden",
+      "ownProfile": "Vi har tagit bort innehåll från din profil",
+      "managedProfile": "Vi har tagit bort innehåll från en profil du sköter"
+    }
   }
 }

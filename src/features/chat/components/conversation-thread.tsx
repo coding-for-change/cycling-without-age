@@ -11,6 +11,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ChevronLeft, Info, Megaphone } from "lucide-react";
 import type { MarkdownToolLabels } from "@/components/markdown-editor";
+import {
+  ReportDrawer,
+  type Reportable,
+  type ReportStrings,
+} from "@/features/moderation/components/report-drawer";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
 import {
   MessageScroller,
@@ -31,6 +36,8 @@ import { ChatAvatar } from "./chat-avatar";
 import { ChatComposer } from "./chat-composer";
 import { followsLabels } from "./group-picks";
 import { ConversationInfo, useInfoParam } from "./conversation-info";
+import { DeleteMessageDialog } from "./delete-message-dialog";
+import { DirectInfo } from "./direct-info";
 import { RelativeTime } from "./local-time";
 import { formatMessageDay, messageDayKey } from "./message-day";
 import {
@@ -86,6 +93,7 @@ export function ConversationThread({
   view,
   home,
   strings,
+  reportStrings,
   markdown,
   language,
   notation,
@@ -93,6 +101,7 @@ export function ConversationThread({
   view: ConversationView;
   home: string;
   strings: ChatStrings;
+  reportStrings: ReportStrings;
   markdown: MarkdownToolLabels;
   language: string;
   notation: Locale;
@@ -136,6 +145,9 @@ export function ConversationThread({
   );
 
   const [replyTo, setReplyTo] = useState<ChatMessageView | null>(null);
+  const [reportable, setReportable] = useState<Reportable | null>(null);
+  const [reporting, setReporting] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
 
@@ -214,9 +226,32 @@ export function ConversationThread({
     };
   };
 
+  const report = (next: Reportable) => {
+    setReportable(next);
+    setReporting(true);
+  };
+
+  const reportMessage = (message: ChatMessageView) =>
+    report({
+      target: { kind: "message", messageId: message.id },
+      title: reportStrings.report.messageTitle,
+      quote: message.text,
+    });
+
+  const otherUserId = conversation.otherUserId;
+  const otherName = view.display.name || strings.deletedAccount;
+  const reportOtherLabel = formatMessage(
+    reportStrings.report.open,
+    { name: otherName },
+    language,
+  );
+
   const typingNames = typingUserIds
     .filter((userId) => userId !== viewerId)
     .map((userId) => nameOf(userId));
+
+  const infoLabel =
+    conversation.kind === "group" ? strings.info.open : strings.info.openDirect;
 
   const frozenAt = conversation.frozenAt;
   const locked =
@@ -268,18 +303,16 @@ export function ConversationThread({
           </span>
         </div>
 
-        {conversation.kind === "group" ? (
-          <Link
-            href={infoPanel.openHref}
-            scroll={false}
-            replace
-            aria-label={strings.info.open}
-            title={strings.info.open}
-            className="-mr-2 grid size-9 place-items-center rounded-full text-ink-soft hover:bg-canvas-deep hover:text-ink"
-          >
-            <Info className="size-5" />
-          </Link>
-        ) : null}
+        <Link
+          href={infoPanel.openHref}
+          scroll={false}
+          replace
+          aria-label={infoLabel}
+          title={infoLabel}
+          className="-mr-2 grid size-9 place-items-center rounded-full text-ink-soft hover:bg-canvas-deep hover:text-ink"
+        >
+          <Info className="size-5" />
+        </Link>
       </header>
 
       {conversation.kind === "group" ? (
@@ -292,7 +325,41 @@ export function ConversationThread({
           strings={strings}
           language={language}
         />
+      ) : (
+        <DirectInfo
+          conversation={conversation}
+          name={otherName}
+          reportLabel={reportOtherLabel}
+          onReport={
+            otherUserId
+              ? () =>
+                  report({
+                    target: {
+                      kind: "person",
+                      subject: { kind: "user", id: otherUserId },
+                    },
+                    title: reportOtherLabel,
+                  })
+              : null
+          }
+          strings={strings}
+          language={language}
+        />
+      )}
+
+      {reportable ? (
+        <ReportDrawer
+          open={reporting}
+          onOpenChange={setReporting}
+          reportable={reportable}
+          strings={reportStrings}
+        />
       ) : null}
+      <DeleteMessageDialog
+        messageId={deletingId}
+        onClose={() => setDeletingId(null)}
+        strings={strings}
+      />
 
       {!connected ? (
         <Marker className="shrink-0 bg-canvas-deep px-4 py-1.5 text-2sm">
@@ -424,6 +491,8 @@ export function ConversationThread({
                           : null
                       }
                       onReply={setReplyTo}
+                      onReport={reportMessage}
+                      onDelete={(message) => setDeletingId(message.id)}
                       onRetry={(failedMessage) =>
                         void resendChatMessage(failedMessage, viewerId)
                       }

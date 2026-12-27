@@ -60,6 +60,8 @@ export const notificationPreferences = z
     email: z.boolean().optional(),
     chatPush: z.boolean().optional(),
     chatEmail: z.boolean().optional(),
+    reportPush: z.boolean().optional(),
+    reportEmail: z.boolean().optional(),
   })
   .refine(nonEmpty);
 export type NotificationPreferences = z.infer<typeof notificationPreferences>;

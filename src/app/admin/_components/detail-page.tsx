@@ -84,16 +84,24 @@ export function DetailSection({
 export function DetailLayout({
   header,
   sidebar,
+  contentFirst = false,
   children,
 }: {
   header: ReactNode;
   sidebar: ReactNode;
+  /** On a phone the content comes before the sidebar, not after it. */
+  contentFirst?: boolean;
   children: ReactNode;
 }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-x-12">
       {header}
-      <aside className="grid content-start gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+      <aside
+        className={cn(
+          "grid content-start gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1",
+          contentFirst && "max-lg:order-last",
+        )}
+      >
         {sidebar}
       </aside>
       <div className="grid content-start gap-6 lg:col-start-1">{children}</div>

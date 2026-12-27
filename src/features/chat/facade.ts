@@ -298,10 +298,16 @@ const readSummary = async (conversationId: string, userId: string) => {
   return summary;
 };
 
+const directKeyOf = (userIds: string[]) => [...userIds].sort().join("_");
+
+export const haveDirectChat = async (userId: string, otherUserId: string) =>
+  (await findConversationByDirectKey(directKeyOf([userId, otherUserId]))) !==
+  null;
+
 export async function getOrCreateDirect(input: GetOrCreateDirectInput) {
   const { userIds, chapterId, createdByUserId } =
     getOrCreateDirectInput.parse(input);
-  const directKey = [...userIds].sort().join("_");
+  const directKey = directKeyOf(userIds);
 
   const existing = await findConversationByDirectKey(directKey);
   if (existing) {
@@ -857,6 +863,20 @@ export async function editMessage(
   return message;
 }
 
+type StoredMessage = NonNullable<Awaited<ReturnType<typeof findMessageById>>>;
+
+async function blankMessage(row: StoredMessage): Promise<ChatMessageView> {
+  const updated = await stampMessageDeleted(row.id, EMPTY_BODY, new Date());
+  const message = toMessageView(updated, dekOf(row.conversation));
+
+  await publishToUsers(await findMemberUserIds(row.conversationId), {
+    type: "message.updated",
+    conversationId: row.conversationId,
+    message,
+  });
+  return message;
+}
+
 export async function deleteMessage(
   input: DeleteMessageInput,
 ): Promise<ChatMessageView> {
@@ -867,15 +887,14 @@ export async function deleteMessage(
   if (row.senderId !== userId) throw new DomainError("notSender");
   await requireMembership(row.conversationId, userId);
 
-  const updated = await stampMessageDeleted(messageId, EMPTY_BODY, new Date());
-  const message = toMessageView(updated, dekOf(row.conversation));
+  return blankMessage(row);
+}
 
-  await publishToUsers(await findMemberUserIds(row.conversationId), {
-    type: "message.updated",
-    conversationId: row.conversationId,
-    message,
-  });
-  return message;
+/** Whether the moderator may do this is the caller's to check. */
+export async function removeMessageAsModerator(messageId: string) {
+  const row = await findMessageById(messageId);
+  if (!row || row.deletedAt !== null) throw new DomainError("contentGone");
+  await blankMessage(row);
 }
 
 export async function toggleReaction(

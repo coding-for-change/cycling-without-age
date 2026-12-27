@@ -715,6 +715,43 @@ describe("reaching past a conversation", () => {
     expect(db.chatMessage.update).not.toHaveBeenCalled();
   });
 
+  it("lets a moderator remove a message of a conversation they are not in", async () => {
+    db.chatMessage.findUnique.mockResolvedValue({
+      ...foreign(),
+      deletedAt: null,
+    });
+    db.chatMessage.update.mockResolvedValue({
+      ...foreign(),
+      deletedAt: new Date(),
+    });
+    db.conversationMember.findUnique.mockResolvedValue(null);
+
+    await chat.removeMessageAsModerator(MESSAGE);
+
+    expect(db.chatMessage.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: MESSAGE },
+        data: { body: Buffer.alloc(0), deletedAt: expect.any(Date) },
+      }),
+    );
+  });
+
+  it("says so when the message is already deleted or gone", async () => {
+    db.chatMessage.findUnique.mockResolvedValue({
+      ...foreign(),
+      deletedAt: new Date(),
+    });
+    await expect(chat.removeMessageAsModerator(MESSAGE)).rejects.toMatchObject({
+      code: "contentGone",
+    });
+
+    db.chatMessage.findUnique.mockResolvedValue(null);
+    await expect(chat.removeMessageAsModerator(MESSAGE)).rejects.toMatchObject({
+      code: "contentGone",
+    });
+    expect(db.chatMessage.update).not.toHaveBeenCalled();
+  });
+
   it("refuses to react to a message of a conversation one is not in", async () => {
     db.chatMessage.findUnique.mockResolvedValue(foreign());
     db.conversationMember.findUnique.mockResolvedValue(null);

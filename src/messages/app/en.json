@@ -580,7 +580,8 @@
       "reports": "Reports",
       "rides": "Rides",
       "myChapter": "My chapter",
-      "training": "Training"
+      "training": "Training",
+      "moderation": "Moderation"
     },
     "navGroups": {
       "footer": "Account",
@@ -1839,6 +1840,97 @@
         "inviteClosed": "That invitation was already accepted or withdrawn.",
         "stepUpFailed": "Your passkey wasn't confirmed, so nothing changed."
       }
+    },
+    "moderation": {
+      "title": "Moderation",
+      "alerts": {
+        "open": "Notifications",
+        "title": "When a report comes in",
+        "push": {
+          "label": "Notifications",
+          "hint": "Under the bell and on your phone."
+        },
+        "email": {
+          "label": "Email",
+          "hint": "One mail for each report."
+        },
+        "footer": "Either way, the number next to Moderation shows how many are open."
+      },
+      "filter": {
+        "label": "Show reports",
+        "open": "Open",
+        "decided": "Decided"
+      },
+      "empty": {
+        "open": "Nothing to look at. New reports land here.",
+        "decided": "No decided reports. They are deleted after 60 days."
+      },
+      "columns": {
+        "about": "About",
+        "reason": "Reason",
+        "chapter": "Chapter",
+        "reported": "Reported",
+        "status": "Status"
+      },
+      "kinds": {
+        "message": "Message",
+        "person": "Person"
+      },
+      "statuses": {
+        "open": "Open",
+        "kept": "Nothing removed",
+        "removed": "Removed"
+      },
+      "someone": "A former member",
+      "detail": {
+        "reported": "Reported {when}",
+        "aboutAdmin": "This is about an admin, so the chapter's own admins don't see it.",
+        "message": "The message",
+        "messageGone": "It has since been deleted from the chat.",
+        "person": "The person",
+        "openProfile": "Open the profile of {name}",
+        "why": "Why it was reported",
+        "noNote": "No further details were given.",
+        "reporter": "Reported by",
+        "reporterHint": "Keep this to yourself. The other person isn't told.",
+        "decision": "Decision",
+        "write": "Write to {name}",
+        "writeFailed": "The chat couldn't be opened. Try again.",
+        "decided": {
+          "kept": "{name} closed this {when}. Nothing was removed.",
+          "removed": "{name} removed the content {when}."
+        },
+        "retention": "This report is deleted 60 days after the decision."
+      },
+      "keep": {
+        "open": "Close, remove nothing…",
+        "title": "Close the report",
+        "body": "Nothing is removed. The person who reported it hears that you looked at it, not what you decided.",
+        "note": "Note for the other admins (optional)",
+        "submit": "Close report",
+        "done": "Report closed"
+      },
+      "removeMessage": {
+        "open": "Remove the message…",
+        "title": "Remove the message",
+        "body": "It disappears for everyone in the chat and can't be brought back. {name} is told why, but not who reported it.",
+        "note": "Note for {name} (optional)",
+        "submit": "Remove message",
+        "done": "Message removed"
+      },
+      "clearProfile": {
+        "open": "Clear the profile…",
+        "title": "Clear the profile",
+        "body": "The photo and everything written on the profile are deleted and can't be brought back. {name} is told why, but not who reported it.",
+        "note": "Note for {name} (optional)",
+        "submit": "Clear profile",
+        "done": "Profile cleared"
+      },
+      "errors": {
+        "alreadyDecided": "Someone already decided on this report. Reload to see what happened.",
+        "contentGone": "There is nothing left to remove. You can close the report.",
+        "unknownReport": "This report no longer exists."
+      }
     }
   },
   "calendar": {
@@ -1974,7 +2066,8 @@
       "unmanagedHint": "Admins of the chapter who are in the group can take it over.",
       "unmute": "Unmute",
       "viaRole": "Added automatically",
-      "you": "You"
+      "you": "You",
+      "openDirect": "Chat info"
     },
     "list": {
       "empty": {
@@ -2081,6 +2174,15 @@
       "typingOne": "{name} is typing…",
       "typingTwo": "{first} and {second} are typing…",
       "yesterday": "Yesterday"
+    },
+    "message": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "report": "Report…",
+      "delete": "Delete…",
+      "deleteTitle": "Delete this message?",
+      "deleteBody": "It disappears for everyone in this chat, and you can't bring it back.",
+      "deleteConfirm": "Delete"
     }
   },
   "common": {
@@ -2918,7 +3020,8 @@
       "membership": "Membership",
       "ride": "Ride",
       "welcome": "Welcome",
-      "request": "Ride request"
+      "request": "Ride request",
+      "moderation": "Report"
     },
     "empty": {
       "body": "The moment something happens — a chapter answers, a ride is booked — it lands right here.",
@@ -4347,6 +4450,34 @@
       "passkeyRequired": "Create a passkey first, then accept.",
       "inviteClosed": "This invitation was already accepted or withdrawn.",
       "inviteExpired": "This invitation ran out. Ask for a new one."
+    }
+  },
+  "moderation": {
+    "reasons": {
+      "spam": "Spam or a scam",
+      "harassment": "Bullying or harassment",
+      "inappropriate": "Hateful, sexual or violent content",
+      "safety": "Someone may not be safe",
+      "other": "Something else"
+    },
+    "report": {
+      "open": "Report {name}",
+      "messageTitle": "Report this message",
+      "body": "An admin looks into it. They see it came from you, the person you report doesn't.",
+      "reason": "What's wrong?",
+      "emergency": "If someone is in danger right now, call the emergency services first.",
+      "note": "Anything we should know? (optional)",
+      "cancel": "Cancel",
+      "submit": "Send report",
+      "done": "Thank you. An admin will look at it.",
+      "errors": {
+        "alreadyReported": "You've already reported this. An admin will look at it.",
+        "self": "This is your own.",
+        "unknownMessage": "This message is already gone.",
+        "unknownPerson": "This person isn't here any more.",
+        "rateLimited": "That was a lot of reports at once. Try again in an hour.",
+        "generic": "That didn't work. Try again."
+      }
     }
   }
 }

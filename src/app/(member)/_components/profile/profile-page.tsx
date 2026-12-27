@@ -16,6 +16,7 @@ import {
 } from "@/features/person-profiles";
 import { AddRiderDrawer } from "@/features/passengers/components/add-rider-drawer";
 import { ManagedRiderNeeds } from "@/features/passengers/components/managed-rider-needs";
+import { ReportPerson } from "@/features/moderation/components/report-person";
 import { ProfileEditor } from "@/features/person-profiles/components/profile-editor";
 import {
   ProfileSection,
@@ -177,6 +178,14 @@ async function ProfileBody({
             />
           </Suspense>
         ) : null}
+        <div className="flex justify-center pt-6">
+          <ReportPerson
+            subject={target.subject}
+            name={target.name}
+            strings={dict.moderation}
+            language={language}
+          />
+        </div>
       </>
     );
 

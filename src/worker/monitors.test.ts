@@ -8,6 +8,7 @@ describe("worker monitors", () => {
       "prune-devices",
       "prune-chat",
       "prune-training-uploads",
+      "prune-reports",
     ]);
   });
 

@@ -580,7 +580,8 @@
       "reports": "Izvješća",
       "rides": "Vožnje",
       "myChapter": "Moj ogranak",
-      "training": "Obuka"
+      "training": "Obuka",
+      "moderation": "Moderiranje"
     },
     "navGroups": {
       "footer": "Račun",
@@ -1839,6 +1840,97 @@
         "inviteClosed": "Ta je pozivnica već prihvaćena ili povučena.",
         "stepUpFailed": "Tvoj pristupni ključ nije potvrđen, pa se ništa nije promijenilo."
       }
+    },
+    "moderation": {
+      "title": "Moderiranje",
+      "alerts": {
+        "open": "Obavijesti",
+        "title": "Kad stigne prijava",
+        "push": {
+          "label": "Obavijesti",
+          "hint": "Kod zvona i na tvom mobitelu."
+        },
+        "email": {
+          "label": "E-pošta",
+          "hint": "Jedna e-poruka za svaku prijavu."
+        },
+        "footer": "Broj pokraj stavke Moderiranje u svakom slučaju pokazuje koliko ih je otvoreno."
+      },
+      "filter": {
+        "label": "Prikaži prijave",
+        "open": "Otvorene",
+        "decided": "Riješene"
+      },
+      "empty": {
+        "open": "Nema ničega za pregled. Nove prijave stižu ovdje.",
+        "decided": "Nema riješenih prijava. Brišu se nakon 60 dana."
+      },
+      "columns": {
+        "about": "O kome",
+        "reason": "Razlog",
+        "chapter": "Ogranak",
+        "reported": "Prijavljeno",
+        "status": "Status"
+      },
+      "kinds": {
+        "message": "Poruka",
+        "person": "Osoba"
+      },
+      "statuses": {
+        "open": "Otvoreno",
+        "kept": "Ništa uklonjeno",
+        "removed": "Uklonjeno"
+      },
+      "someone": "Bivši član",
+      "detail": {
+        "reported": "Prijavljeno {when}",
+        "aboutAdmin": "Radi se o administratoru, pa administratori ogranka ovo ne vide.",
+        "message": "Poruka",
+        "messageGone": "U međuvremenu je izbrisana iz chata.",
+        "person": "Osoba",
+        "openProfile": "Otvori profil: {name}",
+        "why": "Zašto je prijavljeno",
+        "noNote": "Nema dodatnih podataka.",
+        "reporter": "Prijavio/la",
+        "reporterHint": "Zadrži ovo za sebe. Druga osoba to ne saznaje.",
+        "decision": "Odluka",
+        "write": "Piši: {name}",
+        "writeFailed": "Chat se nije mogao otvoriti. Pokušaj ponovno.",
+        "decided": {
+          "kept": "Zatvoreno {when}, odluku donosi: {name}. Ništa nije uklonjeno.",
+          "removed": "Sadržaj uklonjen {when}, odluku donosi: {name}."
+        },
+        "retention": "Ova se prijava briše 60 dana nakon odluke."
+      },
+      "keep": {
+        "open": "Zatvori, ne uklanjaj ništa…",
+        "title": "Zatvori prijavu",
+        "body": "Ništa se ne uklanja. Osoba koja je prijavila saznaje da si to pogledao/la, ali ne i što si odlučio/la.",
+        "note": "Bilješka za ostale administratore (neobavezno)",
+        "submit": "Zatvori prijavu",
+        "done": "Prijava zatvorena"
+      },
+      "removeMessage": {
+        "open": "Ukloni poruku…",
+        "title": "Ukloni poruku",
+        "body": "Nestaje za sve u chatu i ne može se vratiti. Razlog se javlja osobi {name}, ali ne i tko je prijavio.",
+        "note": "Napomena za: {name} (neobavezno)",
+        "submit": "Ukloni poruku",
+        "done": "Poruka uklonjena"
+      },
+      "clearProfile": {
+        "open": "Isprazni profil…",
+        "title": "Isprazni profil",
+        "body": "Fotografija i sve što piše na profilu brišu se i ne mogu se vratiti. Razlog se javlja osobi {name}, ali ne i tko je prijavio.",
+        "note": "Napomena za: {name} (neobavezno)",
+        "submit": "Isprazni profil",
+        "done": "Profil ispražnjen"
+      },
+      "errors": {
+        "alreadyDecided": "O ovoj je prijavi netko već odlučio. Učitaj ponovno da vidiš što se dogodilo.",
+        "contentGone": "Više nema ničega za ukloniti. Možeš zatvoriti prijavu.",
+        "unknownReport": "Ova prijava više ne postoji."
+      }
     }
   },
   "calendar": {
@@ -1974,7 +2066,8 @@
       "unmanagedHint": "Administratori ogranka koji su u grupi mogu je preuzeti.",
       "unmute": "Uključi zvuk",
       "viaRole": "Dodano automatski",
-      "you": "Ti"
+      "you": "Ti",
+      "openDirect": "O chatu"
     },
     "list": {
       "empty": {
@@ -2081,6 +2174,15 @@
       "typingOne": "{name} piše…",
       "typingTwo": "{first} i {second} pišu…",
       "yesterday": "Jučer"
+    },
+    "message": {
+      "copy": "Kopiraj",
+      "copied": "Kopirano",
+      "report": "Prijavi…",
+      "delete": "Izbriši…",
+      "deleteTitle": "Izbrisati ovu poruku?",
+      "deleteBody": "Nestaje za sve u ovom chatu i ne možeš je vratiti.",
+      "deleteConfirm": "Izbriši"
     }
   },
   "common": {
@@ -2918,7 +3020,8 @@
       "membership": "Članstvo",
       "ride": "Vožnja",
       "welcome": "Dobrodošlica",
-      "request": "Zahtjev za vožnju"
+      "request": "Zahtjev za vožnju",
+      "moderation": "Prijava"
     },
     "empty": {
       "body": "Čim se nešto dogodi — ogranak odgovori, vožnja se rezervira — stiže upravo ovamo.",
@@ -4347,6 +4450,34 @@
       "passkeyRequired": "Prvo izradi pristupni ključ (passkey), a zatim prihvati.",
       "inviteClosed": "Ova je pozivnica već prihvaćena ili povučena.",
       "inviteExpired": "Ova je pozivnica istekla. Zatraži novu."
+    }
+  },
+  "moderation": {
+    "reasons": {
+      "spam": "Neželjena pošta ili prijevara",
+      "harassment": "Zlostavljanje ili uznemiravanje",
+      "inappropriate": "Mržnja, seksualni ili nasilni sadržaj",
+      "safety": "Netko možda nije na sigurnom",
+      "other": "Nešto drugo"
+    },
+    "report": {
+      "open": "Prijavi: {name}",
+      "messageTitle": "Prijavi ovu poruku",
+      "body": "Pogledat će je administrator i vidjeti da je prijava tvoja. Osoba koju prijavljuješ to ne vidi.",
+      "reason": "Što nije u redu?",
+      "emergency": "Ako je netko sada u opasnosti, najprije nazovi hitne službe.",
+      "note": "Trebamo li još nešto znati? (neobavezno)",
+      "cancel": "Odustani",
+      "submit": "Pošalji prijavu",
+      "done": "Hvala. Administrator će to pogledati.",
+      "errors": {
+        "alreadyReported": "Ovo si već prijavio/la. Administrator će to pogledati.",
+        "self": "Ovo je tvoje.",
+        "unknownMessage": "Ova poruka više ne postoji.",
+        "unknownPerson": "Ove osobe više nema ovdje.",
+        "rateLimited": "To je bilo puno prijava odjednom. Pokušaj ponovno za sat vremena.",
+        "generic": "To nije uspjelo. Pokušaj ponovno."
+      }
     }
   }
 }

@@ -9,6 +9,7 @@ export const notificationCategory = z.enum([
   "fleet",
   "ride",
   "request",
+  "moderation",
 ]);
 export type NotificationCategory = z.infer<typeof notificationCategory>;
 
@@ -28,6 +29,8 @@ export const createNotificationInput = z.object({
   payload: notificationPayload,
   href: z.string().refine(isAppPath, "href must be an app-relative path"),
   collapseKey: z.string().min(1).max(191).optional(),
+  /** Lands in the bell without raising its number. */
+  seen: z.boolean().optional(),
 });
 export type CreateNotificationInput = z.infer<typeof createNotificationInput>;
 

@@ -100,6 +100,7 @@ export async function MemberChatThread({
       view={view}
       home={PERSPECTIVE_HOME[perspective]}
       strings={dict.chat}
+      reportStrings={dict.moderation}
       markdown={markdownToolLabels(dict)}
       language={language}
       notation={resolveLocale(head.get("accept-language"))}

@@ -21,6 +21,8 @@ export const findProfile = (userId: string) =>
       notifyPush: true,
       notifyChatPush: true,
       notifyChatEmail: true,
+      notifyReportPush: true,
+      notifyReportEmail: true,
       consentSafetyAt: true,
       privacyReadAt: true,
       termsVersion: true,

@@ -1,9 +1,19 @@
 import { notifications } from "@/features/notifications";
+import { profile } from "@/features/profile";
 import type { Envelope } from "@/lib/events/catalog";
 import { QUEUE, queue } from "@/lib/events/queues";
 import { kindOf } from "./kinds";
+import type { AnyKind } from "./kinds/types";
+import { optedOut } from "./opted-out";
 
 export const EMAIL_FALLBACK_DELAY_MS = 120_000;
+
+/** Whoever switched a kind's notifications off finds it in the bell, already seen. */
+async function wantsItQuiet(kind: AnyKind, recipientUserId: string) {
+  if (!kind.switches) return false;
+  const account = await profile.getProfile(recipientUserId);
+  return account !== null && optedOut(kind, account, "push");
+}
 
 export async function notify({ id, event }: Envelope) {
   const kind = kindOf(event.type);
@@ -38,6 +48,7 @@ export async function notify({ id, event }: Envelope) {
           : payload,
         href: kind.href(event, audience),
         ...(collapseKey ? { collapseKey } : {}),
+        ...((await wantsItQuiet(kind, recipientUserId)) ? { seen: true } : {}),
       });
 
       const data = { notificationId: notification.id };
