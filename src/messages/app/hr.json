@@ -2933,6 +2933,19 @@
     "retry": "Pokušaj ponovno",
     "title": "Trenutačno nema veze"
   },
+  "nativeOffline": {
+    "checking": "Provjeravamo…",
+    "notYet": "Još ne. Nastavljamo pokušavati.",
+    "offline": {
+      "description": "Cycling Without Age treba internet da bi se otvorio. Čim se veza vrati, aplikacija će se otvoriti sama.",
+      "title": "Trenutačno nema veze"
+    },
+    "retry": "Pokušaj ponovno",
+    "unreachable": {
+      "description": "Cycling Without Age trenutačno ne odgovara. Nastavljamo pokušavati u pozadini, a aplikacija će se otvoriti sama čim ponovno bude dostupna.",
+      "title": "Uskoro se vraćamo"
+    }
+  },
   "passenger": {
     "browsing": "Razgledavaš ogranak {chapter}",
     "noChapter": "Ogranak još nije odabran",

@@ -2933,6 +2933,19 @@
     "retry": "Försök igen",
     "title": "Ingen anslutning just nu"
   },
+  "nativeOffline": {
+    "checking": "Kontrollerar…",
+    "notYet": "Inte än. Vi fortsätter försöka.",
+    "offline": {
+      "description": "Cycling Without Age behöver internet för att öppnas. Så fort du är online igen öppnas appen av sig själv.",
+      "title": "Ingen anslutning just nu"
+    },
+    "retry": "Försök igen",
+    "unreachable": {
+      "description": "Cycling Without Age svarar inte just nu. Vi fortsätter försöka i bakgrunden, och appen öppnas av sig själv så fort den är tillbaka.",
+      "title": "Vi är snart tillbaka"
+    }
+  },
   "passenger": {
     "browsing": "Du tittar på {chapter}",
     "noChapter": "Ingen avdelning vald ännu",

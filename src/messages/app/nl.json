@@ -2933,6 +2933,19 @@
     "retry": "Opnieuw proberen",
     "title": "Nu even geen verbinding"
   },
+  "nativeOffline": {
+    "checking": "Controleren…",
+    "notYet": "Nog niet. We blijven het proberen.",
+    "offline": {
+      "description": "Cycling Without Age heeft internet nodig om te openen. Zodra je weer online bent, opent de app vanzelf.",
+      "title": "Nu even geen verbinding"
+    },
+    "retry": "Opnieuw proberen",
+    "unreachable": {
+      "description": "Cycling Without Age reageert nu even niet. We blijven het op de achtergrond proberen, en de app opent vanzelf zodra alles weer werkt.",
+      "title": "We zijn zo terug"
+    }
+  },
   "passenger": {
     "browsing": "Je bekijkt {chapter}",
     "noChapter": "Nog geen afdeling gekozen",
