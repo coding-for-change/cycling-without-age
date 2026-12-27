@@ -1,7 +1,13 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { THEME_COOKIE, isTheme, type ResolvedTheme, type Theme } from ".";
+import {
+  THEME_COLOR,
+  THEME_COOKIE,
+  isTheme,
+  type ResolvedTheme,
+  type Theme,
+} from ".";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 const DARK_QUERY = "(prefers-color-scheme: dark)";
@@ -37,6 +43,9 @@ function apply(theme: Theme) {
   root.dataset.theme = theme;
   root.classList.toggle("dark", dark);
   root.style.colorScheme = dark ? "dark" : "light";
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", dark ? THEME_COLOR.dark : THEME_COLOR.light);
 }
 
 export function setTheme(theme: Theme) {
