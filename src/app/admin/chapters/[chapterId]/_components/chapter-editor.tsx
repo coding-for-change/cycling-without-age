@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { AddressSearchStrings } from "@/components/address-search";
 import type { Locale } from "@/lib/format";
+import type { Locale as Language } from "@/lib/i18n/locales";
 import type { Coords } from "@/lib/geo";
 import { DetailTitle } from "../../../_components/detail-title";
 import {
@@ -19,15 +20,20 @@ import {
   PropertyValue,
 } from "../../../_components/properties";
 import { SidePanel } from "../../../_components/side-panel";
+import { CHAPTER_DESCRIPTION_MAX } from "@/features/chapters/schemas";
 import {
-  CHAPTER_DESCRIPTION_MAX,
-  isHttpUrl,
-} from "@/features/chapters/schemas";
+  PhotoGallery,
+  type PhotoGalleryLabels,
+} from "@/components/photo-gallery/photo-gallery";
 import { InlineField, type InlineFieldLabels } from "@/components/inline-field";
 import { cn } from "@/lib/utils";
 import type { MapPin } from "../../_components/chapter-map";
 import { ChapterLogo } from "../../_components/chapter-logo";
-import { updateChapterAction } from "../../actions";
+import {
+  commitChapterBannerUploadAction,
+  requestChapterBannerUploadAction,
+  updateChapterAction,
+} from "../../actions";
 import { ChapterLocation } from "./chapter-location";
 import { ChapterTimeZone } from "./chapter-time-zone";
 
@@ -38,12 +44,13 @@ export type ChapterLabels = {
     name: string;
     careHomeName: string;
     description: string;
-    logo: string;
+    descriptionHint: string;
+    banner: string;
+    bannerHint: string;
   };
   placeholders: {
     careHome: string;
     description: string;
-    logo: string;
   };
   properties: string;
   slug: string;
@@ -51,6 +58,7 @@ export type ChapterLabels = {
   createdLabel: string;
   location: string;
   about: string;
+  gallery: PhotoGalleryLabels;
   address: AddressSearchStrings;
   map: { label: string; unavailable: string };
   radius: string;
@@ -68,7 +76,7 @@ export type ChapterEditorProps = {
   careHomeName: string | null;
   address: string | null;
   description: string | null;
-  logo: string | null;
+  bannerFileId: string | null;
   countryName: string;
   created: string;
   coords: Coords;
@@ -78,7 +86,7 @@ export type ChapterEditorProps = {
   others: MapPin[];
   mapEnabled: boolean;
   editable: boolean;
-  language: string;
+  language: Language;
   notation: Locale;
   labels: ChapterLabels;
   trash: ReactNode;
@@ -96,7 +104,7 @@ export function ChapterEditor({
   careHomeName,
   address,
   description,
-  logo,
+  bannerFileId,
   countryName,
   created,
   coords,
@@ -124,7 +132,7 @@ export function ChapterEditor({
         <DetailHeader
           media={
             <ChapterLogo
-              logo={logo}
+              fileId={bannerFileId}
               name={name}
               className={cn(DETAIL_MEDIA, "text-lg")}
             />
@@ -180,32 +188,6 @@ export function ChapterEditor({
                 )}
               </PropertyRow>
               <PropertyRow
-                label={labels.fields.logo}
-                align="start"
-              >
-                {save ? (
-                  <InlineField
-                    compact
-                    type="url"
-                    inputMode="url"
-                    value={logo}
-                    label={labels.fields.logo}
-                    placeholder={labels.placeholders.logo}
-                    validate={isHttpUrl}
-                    onSave={(next) => save({ logo: next })}
-                    labels={labels.field}
-                    className="min-w-0 font-mono text-2sm break-all"
-                  />
-                ) : (
-                  <PropertyValue
-                    muted={!logo}
-                    className="font-mono"
-                  >
-                    {logo ?? EMPTY}
-                  </PropertyValue>
-                )}
-              </PropertyRow>
-              <PropertyRow
                 label={labels.timeZone}
                 htmlFor={save ? `time-zone-${id}` : undefined}
               >
@@ -244,32 +226,62 @@ export function ChapterEditor({
         </>
       }
     >
-      <DetailSection
-        title={labels.about}
-        bordered={false}
-      >
-        {save ? (
-          <InlineField
-            multiline
-            maxLength={CHAPTER_DESCRIPTION_MAX}
-            value={description}
-            label={labels.fields.description}
-            placeholder={labels.placeholders.description}
-            onSave={(next) => save({ description: next })}
-            labels={labels.field}
-            className="text-sm"
-          />
-        ) : (
-          <p
-            className={cn(
-              "max-w-prose text-sm whitespace-pre-line",
-              !description && "text-ink-faint",
-            )}
+      <div className="grid gap-x-12 gap-y-6 xl:grid-cols-2">
+        <DetailSection
+          title={labels.about}
+          description={labels.fields.descriptionHint}
+          bordered={false}
+          className="content-start"
+        >
+          {save ? (
+            <InlineField
+              multiline
+              maxLength={CHAPTER_DESCRIPTION_MAX}
+              value={description}
+              label={labels.fields.description}
+              placeholder={labels.placeholders.description}
+              onSave={(next) => save({ description: next })}
+              labels={labels.field}
+              className="text-sm"
+            />
+          ) : (
+            <p
+              className={cn(
+                "max-w-prose text-sm whitespace-pre-line",
+                !description && "text-ink-faint",
+              )}
+            >
+              {description ?? EMPTY}
+            </p>
+          )}
+        </DetailSection>
+
+        {save || bannerFileId ? (
+          <DetailSection
+            title={labels.fields.banner}
+            description={save ? labels.fields.bannerHint : undefined}
+            bordered={false}
+            className="content-start"
           >
-            {description ?? EMPTY}
-          </p>
-        )}
-      </DetailSection>
+            <PhotoGallery
+              kind="chapterBanner"
+              upload={{
+                request: (file) => requestChapterBannerUploadAction(id, file),
+                commit: (staged) => commitChapterBannerUploadAction(id, staged),
+              }}
+              locale={language}
+              max={1}
+              readOnly={!save}
+              value={bannerFileId ? [bannerFileId] : []}
+              alt={labels.fields.banner}
+              labels={labels.gallery}
+              onChange={(fileIds) =>
+                updateChapterAction(id, { bannerFileId: fileIds[0] ?? null })
+              }
+            />
+          </DetailSection>
+        ) : null}
+      </div>
 
       {children}
     </DetailEditorShell>

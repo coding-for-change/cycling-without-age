@@ -1,6 +1,7 @@
-import { NextResponse, type NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 import { chapters } from "@/features/chapters";
 import { getSession } from "@/lib/auth-guards";
+import { redirectTo } from "@/lib/redirect-response";
 import {
   encodeJoinPreset,
   JOIN_PRESET_COOKIE,
@@ -14,14 +15,9 @@ export async function GET(
   const [{ slug }, session] = await Promise.all([params, getSession()]);
   const chapter = await chapters.getChapterBySlug(slug);
 
-  if (!chapter) {
-    return NextResponse.redirect(
-      new URL(`/join/${encodeURIComponent(slug)}`, request.url),
-    );
-  }
+  if (!chapter) return redirectTo(`/join/${encodeURIComponent(slug)}`);
 
-  const destination = session ? "/onboarding" : "/sign-in";
-  const response = NextResponse.redirect(new URL(destination, request.url));
+  const response = redirectTo(session ? "/onboarding" : "/sign-in");
 
   const dest = request.headers.get("sec-fetch-dest");
   if (dest && dest !== "document") return response;

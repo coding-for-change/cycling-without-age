@@ -192,7 +192,6 @@
         },
         "dragHint": "Versleep de speld om het precies goed te zetten. Het adres volgt.",
         "intro": "Een naam en een adres zijn genoeg. Al het andere kan later.",
-        "logoPreview": "Zo komt het eruit te zien",
         "needCountryAdmin": "Vraag een superadmin om eerst {country} toe te voegen.",
         "optional": "Optioneel",
         "overlap": "Overlapt met {name}, op {distance} afstand.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} staat op de kaart.",
       "detail": {
-        "about": "Over de afdeling",
+        "about": "Openbare beschrijving",
         "back": "Terug naar afdelingen",
         "country": "Land",
         "createdLabel": "Gestart",
@@ -235,8 +234,7 @@
         "people": "Mensen",
         "placeholders": {
           "careHome": "Voeg het zorgcentrum toe",
-          "description": "Vertel waar de afdeling om draait",
-          "logo": "Plak het webadres van een logo"
+          "description": "Vertel waar de afdeling om draait. Iedereen kan dit lezen."
         },
         "properties": "Eigenschappen",
         "radius": "Hoe ver ze rijdt",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Adres",
+        "banner": "Foto",
+        "bannerHint": "Staat bovenaan de openbare aanmeldpagina. Een brede liggende foto werkt het best, ongeveer 3:1 (bijvoorbeeld 1800 × 600 px). Alles wat hoger is, wordt boven en onder afgesneden.",
         "careHomeName": "Zorgcentrum",
         "city": "Plaats",
         "country": "Land",
-        "description": "Beschrijving",
+        "description": "Openbare beschrijving",
+        "descriptionHint": "Staat op de openbare aanmeldpagina die iedereen met de link of QR-code kan openen. Zet hier geen deurcodes, sleutelkastcodes of andere interne info.",
         "latitude": "Breedtegraad",
         "location": "Locatie",
-        "logo": "Webadres van het logo",
         "longitude": "Lengtegraad",
         "name": "Naam van de afdeling",
         "serviceRadiusKm": "Hoe ver ze rijdt (km)",
@@ -405,11 +405,11 @@
       "countryDeleted": "{actor} heeft het land {name} verwijderd",
       "emailSent": "Er is een e-mail verstuurd — {template}",
       "fields": {
+        "bannerFileId": "de foto",
         "careHomeName": "het zorgcentrum",
         "city": "de plaats",
         "description": "de beschrijving",
         "location": "de locatie",
-        "logo": "het logo",
         "name": "de naam",
         "serviceRadiusKm": "het bereik"
       },

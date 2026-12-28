@@ -192,7 +192,6 @@
         },
         "dragHint": "Zieh den Pin, um nachzujustieren. Die Adresse folgt.",
         "intro": "Ein Name und eine Adresse reichen. Alles andere kann später kommen.",
-        "logoPreview": "So wird es aussehen",
         "needCountryAdmin": "Bitte einen Superadmin, zuerst {country} anzulegen.",
         "optional": "Optional",
         "overlap": "Überschneidet sich mit {name}, {distance} entfernt.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} steht auf der Karte.",
       "detail": {
-        "about": "Über die Ortsgruppe",
+        "about": "Öffentliche Beschreibung",
         "back": "Zurück zu den Ortsgruppen",
         "country": "Land",
         "createdLabel": "Gegründet",
@@ -235,8 +234,7 @@
         "people": "Menschen",
         "placeholders": {
           "careHome": "Pflegeheim ergänzen",
-          "description": "Erzähl, worum es in der Ortsgruppe geht",
-          "logo": "Webadresse eines Logos einfügen"
+          "description": "Erzähl, worum es in der Ortsgruppe geht. Das kann jeder lesen."
         },
         "properties": "Eigenschaften",
         "radius": "Wie weit sie fährt",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Adresse",
+        "banner": "Bild",
+        "bannerHint": "Steht oben auf der öffentlichen Beitrittsseite. Am besten passt ein breites Querformat, etwa 3:1 (zum Beispiel 1800 × 600 px). Alles, was höher ist, wird oben und unten abgeschnitten.",
         "careHomeName": "Pflegeheim",
         "city": "Stadt",
         "country": "Land",
-        "description": "Beschreibung",
+        "description": "Öffentliche Beschreibung",
+        "descriptionHint": "Steht auf der öffentlichen Beitrittsseite, die jeder mit dem Link oder QR-Code öffnen kann. Schreib hier keine Türcodes, Schlüsselkasten-Codes oder andere interne Infos rein.",
         "latitude": "Breitengrad",
         "location": "Standort",
-        "logo": "Webadresse des Logos",
         "longitude": "Längengrad",
         "name": "Name der Ortsgruppe",
         "serviceRadiusKm": "Wie weit sie fährt (km)",
@@ -405,11 +405,11 @@
       "countryDeleted": "{actor} hat das Land {name} gelöscht",
       "emailSent": "Eine E-Mail ist raus — {template}",
       "fields": {
+        "bannerFileId": "das Bild",
         "careHomeName": "das Pflegeheim",
         "city": "den Ort",
         "description": "die Beschreibung",
         "location": "den Standort",
-        "logo": "das Logo",
         "name": "den Namen",
         "serviceRadiusKm": "die Reichweite"
       },

@@ -192,7 +192,6 @@
         },
         "dragHint": "Træk i nålen for at finjustere. Adressen følger med.",
         "intro": "Et navn og en adresse er alt, der skal til. Resten kan komme senere.",
-        "logoPreview": "Sådan kommer det til at se ud",
         "needCountryAdmin": "Bed en superadmin om at tilføje {country} først.",
         "optional": "Valgfrit",
         "overlap": "Overlapper med {name}, {distance} væk.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} er på kortet.",
       "detail": {
-        "about": "Om afdelingen",
+        "about": "Offentlig beskrivelse",
         "back": "Tilbage til afdelinger",
         "country": "Land",
         "createdLabel": "Startet",
@@ -235,8 +234,7 @@
         "people": "Mennesker",
         "placeholders": {
           "careHome": "Tilføj plejehjemmet",
-          "description": "Fortæl, hvad afdelingen handler om",
-          "logo": "Indsæt webadressen til et logo"
+          "description": "Fortæl, hvad afdelingen handler om. Alle kan læse det."
         },
         "properties": "Egenskaber",
         "radius": "Hvor langt den kører",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Adresse",
+        "banner": "Billede",
+        "bannerHint": "Vises øverst på den offentlige tilmeldingsside. Et bredt billede i liggende format fungerer bedst, cirka 3:1 (for eksempel 1800 × 600 px). Alt, der er højere, bliver beskåret foroven og forneden.",
         "careHomeName": "Plejehjem",
         "city": "By",
         "country": "Land",
-        "description": "Beskrivelse",
+        "description": "Offentlig beskrivelse",
+        "descriptionHint": "Vises på den offentlige tilmeldingsside, som alle med linket eller QR-koden kan åbne. Skriv ikke dørkoder, nøglebokskoder eller andre interne oplysninger her.",
         "latitude": "Breddegrad",
         "location": "Placering",
-        "logo": "Logoets webadresse",
         "longitude": "Længdegrad",
         "name": "Afdelingens navn",
         "serviceRadiusKm": "Hvor langt den kører (km)",
@@ -405,11 +405,11 @@
       "countryDeleted": "{actor} slettede landet {name}",
       "emailSent": "Der gik en e-mail ud — {template}",
       "fields": {
+        "bannerFileId": "billedet",
         "careHomeName": "plejehjemmet",
         "city": "byen",
         "description": "beskrivelsen",
         "location": "placeringen",
-        "logo": "logoet",
         "name": "navnet",
         "serviceRadiusKm": "rækkevidden"
       },
