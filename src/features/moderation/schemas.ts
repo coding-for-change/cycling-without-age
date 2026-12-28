@@ -47,4 +47,7 @@ export const reviewInput = z.object({
 });
 export type ReviewInput = z.infer<typeof reviewInput>;
 
+export const suspendInput = z.object({ userId: id, note });
+export const reinstateInput = z.object({ userId: id });
+
 export const reportId = id;

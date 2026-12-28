@@ -26,7 +26,12 @@ import {
 } from "./index";
 
 export type PersonProfileError =
-  "invalid" | "generic" | "rateLimited" | "consentRequired" | "uploadRejected";
+  | "invalid"
+  | "generic"
+  | "rateLimited"
+  | "consentRequired"
+  | "uploadRejected"
+  | "flaggedWord";
 
 export type PersonProfileResult<T = object> =
   ({ ok: true } & T) | { ok: false; error: PersonProfileError };
@@ -58,6 +63,7 @@ async function attempt<T extends object>(
   } catch (error) {
     return actionFailure(error, {
       healthConsentRequired: "consentRequired",
+      flaggedWord: "flaggedWord",
       uploadRejected: "uploadRejected",
     });
   }

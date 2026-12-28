@@ -49,6 +49,7 @@ export function conversationPreview(
     return strings.thread.blockedPreview;
 
   const mine = message.senderId === viewerId;
+  if (message.flagged && !mine) return strings.thread.flagged;
   const prefix = mine
     ? strings.list.you
     : item.kind === "group"

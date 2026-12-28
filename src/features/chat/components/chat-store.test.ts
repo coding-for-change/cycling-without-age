@@ -23,6 +23,7 @@ const message = (over: Partial<ChatMessageView> = {}): ChatMessageView => ({
   senderId: "u1",
   kind: "text",
   text: "hello",
+  flagged: false,
   meta: null,
   replyTo: null,
   clientId: null,

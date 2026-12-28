@@ -36,6 +36,7 @@ jest.mock("@/lib/prisma", () => ({
     member: { findMany: jest.fn() },
     countryAdmin: { findMany: jest.fn() },
     organization: { findUnique: jest.fn() },
+    user: { findFirst: async () => null },
     // The admin passkey gate in auth-guards reads the enrolled count. Not a
     // jest.fn() so `clearAllMocks` cannot strip the return value.
     passkey: { count: async () => 1 },

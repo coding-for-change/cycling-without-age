@@ -4,8 +4,10 @@ import {
   authorizeWithApple,
   type AppleAuthorization,
 } from "@/lib/native/apple-sign-in";
+import { SUSPENDED_CODE } from "./suspended";
 
-export type AppleSignInOutcome = "signedIn" | "canceled" | "failed";
+export type AppleSignInOutcome =
+  "signedIn" | "canceled" | "suspended" | "failed";
 
 const sha256Hex = async (value: string) => {
   const digest = await crypto.subtle.digest(
@@ -43,7 +45,7 @@ export async function signInWithApple(): Promise<AppleSignInOutcome> {
         : {}),
     },
   });
-  if (error) return "failed";
+  if (error) return error.code === SUSPENDED_CODE ? "suspended" : "failed";
 
   // Already signed in: without the refresh token only the revoke at account deletion is missing.
   await keepNativeAppleRefreshTokenAction(

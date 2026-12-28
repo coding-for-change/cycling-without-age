@@ -133,6 +133,15 @@ describe("toPublicProfile", () => {
 });
 
 describe("updateProfile", () => {
+  it.each([
+    ["bio", { bio: "What a cunt" }],
+    ["interest", { customInterests: ["Cunts"] }],
+    ["answer", { prompts: [{ key: "grewUp" as const, answer: "cunt" }] }],
+  ])("takes no flagged word as %s", async (_label, patch) => {
+    await expect(updateProfile(KARL, patch)).rejects.toThrow("flaggedWord");
+    expect(db.upsertProfile).not.toHaveBeenCalled();
+  });
+
   it("rejects interests outside the curated list", async () => {
     await expect(
       updateProfile(KARL, { interests: ["skydiving" as never] }),

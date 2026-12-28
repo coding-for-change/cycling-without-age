@@ -81,6 +81,11 @@ describe("signing in with Apple in the iOS app", () => {
     await expect(signInWithApple()).resolves.toBe("failed");
   });
 
+  it("says so when the account is suspended", async () => {
+    social.mockResolvedValue({ error: { status: 403, code: "BANNED_USER" } });
+    await expect(signInWithApple()).resolves.toBe("suspended");
+  });
+
   it("fails when better-auth refuses the identity token", async () => {
     social.mockResolvedValue({ error: { status: 401 } });
 

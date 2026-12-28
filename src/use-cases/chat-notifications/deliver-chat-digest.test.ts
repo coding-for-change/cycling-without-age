@@ -16,7 +16,11 @@ jest.mock("@/features/notifications", () => ({
   notifications: { listDeviceTokens: jest.fn() },
 }));
 jest.mock("@/features/profile", () => ({
-  profile: { getProfile: jest.fn(), getProfiles: jest.fn() },
+  profile: {
+    getProfile: jest.fn(),
+    getProfiles: jest.fn(),
+    isSuspended: jest.fn(async () => false),
+  },
 }));
 jest.mock("@/lib/mailer", () => {
   const actual = jest.requireActual("@/lib/mailer");
@@ -64,6 +68,7 @@ const message = (seq: number, senderId: string | null, text: string) => ({
 const rendered = () =>
   mail.mock.calls[0][0].react.props.message as ChatDigestMessage;
 
+const isSuspended = profile.isSuspended as jest.Mock;
 const listBlocked = blocks.listBlocked as jest.Mock;
 
 beforeEach(() => {
@@ -90,6 +95,26 @@ beforeEach(() => {
 });
 
 describe("deliverChatDigest", () => {
+  it("sends nothing to a suspended account", async () => {
+    isSuspended.mockResolvedValueOnce(true);
+
+    await expect(deliverChatDigest(job)).resolves.toBe("suspended");
+    expect(mail).not.toHaveBeenCalled();
+  });
+
+  it("says that a message was flagged instead of what it says", async () => {
+    listMessages.mockResolvedValue([
+      { ...message(1, ANNA, "a flagged word"), flagged: true },
+    ]);
+
+    await deliverChatDigest(job);
+
+    expect(rendered().groups[0].lines[0].text).toBe(
+      "Message was automatically flagged",
+    );
+    expect(mail.mock.calls[0][0].text).not.toContain("a flagged word");
+  });
+
   it("never even loads what someone blocked wrote, so others are not crowded out", async () => {
     listBlocked.mockResolvedValue([{ id: ANNA, name: "Anna Berg" }]);
 

@@ -463,14 +463,18 @@
         "rideNoDemand": "Niemand gebucht",
         "rideRosterRefilled": "Fahrgast wieder dabei",
         "adminInvite": "Admin-Einladung",
-        "superadminRemoved": "Superadmin ausgeschieden"
+        "superadminRemoved": "Superadmin ausgeschieden",
+        "accountSuspended": "Konto gesperrt",
+        "accountReinstated": "Sperre aufgehoben"
       },
       "you": "Du",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Du hast} other {{actor} hat}} {riderGone, select, yes {einen ehemaligen Fahrgast} other {{rider}}} von {previousGone, select, yes {einem ehemaligen Mitglied} other {{previous}}} an dieses Konto übergeben} other {{self, select, yes {Du hast} other {{actor} hat}} {riderGone, select, yes {einen ehemaligen Fahrgast} other {{rider}}} an {nextGone, select, yes {ein ehemaliges Mitglied} other {{next}}} übergeben}}",
       "trainingPassed": "{actor} hat den Kurs {name} bestanden",
       "trainingExemptionGranted": "{actor} hat diese Person von {scope, select, all {allen Schulungen} other {dem Kurs {name}}} befreit",
       "trainingExemptionRevoked": "{actor} hat die Befreiung von {scope, select, all {allen Schulungen} other {dem Kurs {name}}} zurückgenommen",
-      "inPersonTrainingConfirmed": "{actor} hat die Präsenzschulung bestätigt"
+      "inPersonTrainingConfirmed": "{actor} hat die Präsenzschulung bestätigt",
+      "accountSuspended": "{actor}: Konto gesperrt",
+      "accountReinstated": "{actor}: Sperre aufgehoben"
     },
     "members": {
       "actions": "Aktionen für {name}",
@@ -1935,6 +1939,25 @@
         "contentGone": "Es gibt nichts mehr zu entfernen. Du kannst die Meldung schließen.",
         "unknownReport": "Diese Meldung gibt es nicht mehr."
       }
+    },
+    "suspension": {
+      "title": "Konto",
+      "active": "{name} ist gesperrt: überall abgemeldet und kann sich nicht anmelden.",
+      "suspend": {
+        "open": "Konto sperren…",
+        "title": "{name} sperren?",
+        "body": "{name} wird überall abgemeldet und kann sich nicht mehr anmelden, bis du die Sperre aufhebst. Geplante Ausfahrten bleiben bestehen, sieh sie dir also an. {name} bekommt eine E-Mail mit deiner Notiz.",
+        "note": "Notiz für {name} (optional)",
+        "submit": "Konto sperren",
+        "done": "Konto gesperrt"
+      },
+      "reinstate": {
+        "open": "Sperre aufheben",
+        "done": "Sperre aufgehoben"
+      },
+      "errors": {
+        "unknownPerson": "Dieses Konto kannst du nicht ändern."
+      }
     }
   },
   "calendar": {
@@ -2000,7 +2023,8 @@
       "notMember": "Dieses Gespräch gehört nicht dir.",
       "rateLimited": "Einen Moment, dann nochmal senden.",
       "tooLong": "Das sind mehr als 4.000 Zeichen.",
-      "unavailable": "Diese Nachricht kann nicht zugestellt werden."
+      "unavailable": "Diese Nachricht kann nicht zugestellt werden.",
+      "flaggedWord": "Hier steht ein Wort von unserer Liste verletzender Wörter. Bitte wähle ein anderes."
     },
     "info": {
       "aboveThreshold": "Ab 100 Leuten schreibst nur noch du.",
@@ -2182,7 +2206,8 @@
       "yesterday": "Gestern",
       "blockedMessage": "Nachricht von {name}, blockiert",
       "blockedPreview": "Nachricht von jemandem, den du blockiert hast",
-      "blockedShow": "Anzeigen"
+      "flagged": "Automatisch markiert",
+      "foldedShow": "Anzeigen"
     },
     "message": {
       "copy": "Kopieren",
@@ -2192,6 +2217,12 @@
       "deleteTitle": "Diese Nachricht löschen?",
       "deleteBody": "Sie verschwindet für alle in diesem Chat und lässt sich nicht zurückholen.",
       "deleteConfirm": "Löschen"
+    },
+    "flagged": {
+      "title": "Diese Nachricht wurde automatisch markiert",
+      "body": "„{word}“ steht auf unserer Liste verletzender Wörter. Wenn du sie trotzdem sendest, sehen die anderen die Nachricht zuerst eingeklappt.",
+      "edit": "Bearbeiten",
+      "sendAnyway": "Trotzdem senden"
     }
   },
   "common": {
@@ -4161,7 +4192,8 @@
       "passkey": "Passkey verwenden",
       "placeholder": "sie@beispiel.de",
       "separator": "oder",
-      "title": "Wie lautet deine E-Mail-Adresse oder Telefonnummer?"
+      "title": "Wie lautet deine E-Mail-Adresse oder Telefonnummer?",
+      "suspended": "Dieses Konto ist gesperrt, deshalb kannst du dich nicht anmelden. Wenn du das für einen Fehler hältst, schreib an support@cyklingudenalder.dk."
     },
     "role": {
       "passenger": {
@@ -4334,7 +4366,8 @@
       "invalid": "Das sieht nicht richtig aus.",
       "rateLimited": "Etwas langsamer – in einer Minute noch einmal versuchen.",
       "consentRequired": "Zuerst dem Teilen der Gesundheitsangaben zustimmen.",
-      "uploadRejected": "Das Foto hat nicht geklappt. Bitte ein JPG, PNG oder WebP unter 10 MB nehmen."
+      "uploadRejected": "Das Foto hat nicht geklappt. Bitte ein JPG, PNG oder WebP unter 10 MB nehmen.",
+      "flaggedWord": "Hier steht ein Wort von unserer Liste verletzender Wörter. Bitte wähle ein anderes."
     }
   },
   "setupChecklist": {

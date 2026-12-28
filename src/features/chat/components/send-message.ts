@@ -1,13 +1,27 @@
 "use client";
 
-import { sendMessageAction, type ChatActionError } from "../actions";
+import { sendMessageAction, type SendFailure } from "../actions";
 import type { ChatMessageView } from "../schemas";
-import { addOptimistic, markFailed, reconcile } from "./chat-store";
+import {
+  addOptimistic,
+  dropOptimistic,
+  markFailed,
+  reconcile,
+} from "./chat-store";
 
 const newClientId = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
     ? crypto.randomUUID()
     : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+export type MessageDraft = {
+  conversationId: string;
+  senderId: string;
+  text: string;
+  replyTo: ChatMessageView["replyTo"];
+  clientId?: string;
+  anyway?: boolean;
+};
 
 export async function sendChatMessage({
   conversationId,
@@ -15,13 +29,8 @@ export async function sendChatMessage({
   text,
   replyTo,
   clientId = newClientId(),
-}: {
-  conversationId: string;
-  senderId: string;
-  text: string;
-  replyTo: ChatMessageView["replyTo"];
-  clientId?: string;
-}): Promise<ChatActionError | null> {
+  anyway = false,
+}: MessageDraft): Promise<SendFailure | null> {
   addOptimistic({
     conversationId,
     clientId,
@@ -36,25 +45,25 @@ export async function sendChatMessage({
     text,
     clientId,
     replyToId: replyTo?.id,
+    anyway,
   });
 
-  if (!result.ok) {
-    markFailed(clientId);
-    return result.error;
+  if (result.ok) {
+    reconcile(clientId, result.message);
+    return null;
   }
-
-  reconcile(clientId, result.message);
-  return null;
+  if (result.error === "flagged") dropOptimistic(conversationId, clientId);
+  else markFailed(clientId);
+  return result;
 }
 
-export const resendChatMessage = (
-  message: ChatMessageView,
-  senderId: string,
-): Promise<ChatActionError | null> =>
+/** Goes out without the question about a flagged word; readers see it folded all the same. */
+export const resendChatMessage = (message: ChatMessageView, senderId: string) =>
   sendChatMessage({
     conversationId: message.conversationId,
     senderId,
     text: message.text,
     replyTo: message.replyTo,
     clientId: message.clientId ?? undefined,
+    anyway: true,
   });

@@ -1,6 +1,6 @@
 import { connection } from "next/server";
 import { chat } from "@/features/chat";
-import { auth } from "@/lib/auth";
+import { getSession } from "@/lib/auth-guards";
 import { web } from "@/lib/observability/metrics";
 import {
   createChatStream,
@@ -13,7 +13,7 @@ import { watchableContactIds } from "@/use-cases/chat/online-status";
 export async function GET(request: Request) {
   await connection();
 
-  const session = await auth.api.getSession({ headers: request.headers });
+  const session = await getSession();
   if (!session) return new Response("Unauthorized", { status: 401 });
 
   if (request.headers.get("last-event-id")) web.sseReconnects.inc();

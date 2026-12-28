@@ -37,10 +37,13 @@ import {
   ridePilotWithdrew,
   rideUnderstaffed,
 } from "./staffing";
+import { accountReinstated, accountSuspended } from "./suspension";
 import { trishawDamageReported } from "./trishaw-damage-reported";
 import { userOnboarded } from "./user-onboarded";
 
 export const kinds: AnyKind[] = [
+  accountReinstated,
+  accountSuspended,
   adminInvited,
   careDecided,
   careInvited,

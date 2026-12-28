@@ -53,7 +53,11 @@ jest.mock("@/lib/auth", () => ({
   auth: { api: { getSession: jest.fn() } },
 }));
 jest.mock("@/features/profile", () => ({
-  profile: { countPasskeys: jest.fn(), sessionPasskeyVerifiedAt: jest.fn() },
+  profile: {
+    countPasskeys: jest.fn(),
+    sessionPasskeyVerifiedAt: jest.fn(),
+    isSuspended: jest.fn(async () => false),
+  },
 }));
 jest.mock("@/lib/i18n/translator-mode", () => ({
   isTranslatorMode: jest.fn(() => false),
@@ -172,6 +176,22 @@ describe("a visitor who is not signed in", () => {
     await sentToSignIn(() => requireCountryAdmin(DE));
     await sentToSignIn(() => requireChapterAdmin(BERLIN));
     await sentToSignIn(() => requireChapterRole(BERLIN, "passenger"));
+    await sentToSignIn(requireAdminScope);
+  });
+});
+
+describe("someone suspended whose cookie is still valid", () => {
+  const isSuspended = profile.isSuspended as jest.Mock;
+  beforeEach(() => {
+    signedInAs({ role: "superadmin" });
+    isSuspended.mockResolvedValue(true);
+  });
+  afterEach(() => isSuspended.mockResolvedValue(false));
+
+  it("counts as signed out behind every guard", async () => {
+    await expect(getSession()).resolves.toBeNull();
+    await sentToSignIn(requireAuth);
+    await sentToSignIn(requireSuperAdmin);
     await sentToSignIn(requireAdminScope);
   });
 });

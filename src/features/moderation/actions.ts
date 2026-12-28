@@ -2,12 +2,22 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdminScope, requireAuth } from "@/lib/auth-guards";
+import { invalidateAccess } from "@/lib/cache-tags";
 import { createAttempt, type ActionResult } from "@/lib/domain-error";
 import { withinRateLimit } from "@/lib/rate-limit";
 import { reportContent } from "@/use-cases/moderation/report-content";
 import { reviewReport } from "@/use-cases/moderation/review-report";
+import {
+  reinstateAccount,
+  suspendAccount,
+} from "@/use-cases/moderation/suspend-account";
 import { reviewReachOf } from "./reach";
-import { reportInput, reviewInput } from "./schemas";
+import {
+  reinstateInput,
+  reportInput,
+  reviewInput,
+  suspendInput,
+} from "./schemas";
 
 const REPORT_ERRORS = [
   "alreadyReported",
@@ -62,4 +72,37 @@ export async function reviewReportAction(
   return attemptReview(() =>
     reviewReport(reviewReachOf(session.user.id, scope), parsed.data),
   );
+}
+
+const { attempt: attemptSuspension } = createAttempt(["unknownPerson"], () =>
+  revalidatePath("/admin", "layout"),
+);
+
+export type SuspensionResult = ActionResult<"unknownPerson" | "generic">;
+
+export async function suspendAccountAction(
+  input: unknown,
+): Promise<SuspensionResult> {
+  const { session, scope } = await requireAdminScope();
+  const parsed = suspendInput.safeParse(input);
+  if (!parsed.success) return INVALID;
+
+  return attemptSuspension(async () => {
+    await suspendAccount({ userId: session.user.id, scope }, parsed.data);
+    invalidateAccess({ userIds: [parsed.data.userId] });
+  });
+}
+
+export async function reinstateAccountAction(
+  input: unknown,
+): Promise<SuspensionResult> {
+  const { session, scope } = await requireAdminScope();
+  const parsed = reinstateInput.safeParse(input);
+  if (!parsed.success) return INVALID;
+
+  const { userId } = parsed.data;
+  return attemptSuspension(async () => {
+    await reinstateAccount({ userId: session.user.id, scope }, userId);
+    invalidateAccess({ userIds: [userId] });
+  });
 }

@@ -57,8 +57,15 @@ export type ChatMessageView = {
   senderId: string | null;
   kind: ChatMessageKind;
   text: string;
+  /** Holds a flagged word, so others see it folded away at first. */
+  flagged: boolean;
   meta: SystemMeta | null;
-  replyTo: { id: string; senderId: string | null; text: string } | null;
+  replyTo: {
+    id: string;
+    senderId: string | null;
+    text: string;
+    flagged: boolean;
+  } | null;
   clientId: string | null;
   editedAt: string | null;
   deletedAt: string | null;

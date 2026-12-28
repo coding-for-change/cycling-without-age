@@ -18,7 +18,7 @@ import {
   isSuperAdmin,
   resolveAdminScope,
 } from "@/lib/access";
-import { ADMIN_SCOPES_TAG, passkeysTag } from "@/lib/cache-tags";
+import { accessTag, ADMIN_SCOPES_TAG, passkeysTag } from "@/lib/cache-tags";
 import { isTranslatorMode } from "@/lib/i18n/translator-mode";
 import { HOME_BY_ROLE, NEXT_COOKIE, safeNextPath } from "@/lib/redirects";
 import type { MemberPerspective } from "@/lib/redirects";
@@ -34,12 +34,23 @@ import type {
 
 export type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>;
 
+async function isSuspended(userId: string) {
+  "use cache";
+  cacheLife({ stale: 300, revalidate: 60, expire: 300 });
+  cacheTag(accessTag(userId));
+  return profile.isSuspended(userId);
+}
+
+/**
+ * Suspending ends every session, but better-auth trusts its cookie for minutes
+ * more. Asking here shuts a suspended person out of every page and action.
+ */
 export const getSession = cache(async () => {
   const session = await auth.api.getSession({ headers: await headers() });
-  if (session) {
-    setUser({ id: session.user.id });
-    setTag("role", highestRole(session.access) ?? "none");
-  }
+  if (!session || (await isSuspended(session.user.id))) return null;
+
+  setUser({ id: session.user.id });
+  setTag("role", highestRole(session.access) ?? "none");
   return session;
 });
 

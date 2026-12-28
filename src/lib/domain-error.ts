@@ -34,6 +34,7 @@ export type DomainErrorCode =
   | "editWindowClosed"
   | "elementKindMismatch"
   | "familyNotAllowed"
+  | "flaggedWord"
   | "eventsOnly"
   | "frameNumberLocked"
   | "frameNumberTaken"

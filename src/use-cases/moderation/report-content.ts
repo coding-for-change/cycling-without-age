@@ -1,11 +1,9 @@
-import { admins } from "@/features/admins";
-import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
-import { membership } from "@/features/membership";
 import { moderation, type ReportInput } from "@/features/moderation";
 import type { SubjectRef } from "@/features/person-profiles";
 import { DomainError } from "@/lib/domain-error";
 import { knowsPerson } from "@/use-cases/knows-person";
+import { runsSomething } from "@/use-cases/runs-something";
 import {
   canEdit,
   relationTo,
@@ -66,19 +64,6 @@ function sharedChapterOf(viewer: Viewer, target: PersonTarget | null) {
   const own = viewer.access.memberships.map((m) => m.chapterId);
   const theirs = target?.chapterIds ?? [];
   return own.find((id) => theirs.includes(id)) ?? theirs[0] ?? own[0] ?? null;
-}
-
-async function runsSomething(userId: string) {
-  const [memberships, countryIds, superadmin] = await Promise.all([
-    membership.listMembershipsOfUser(userId),
-    chapters.listCountriesAdministeredBy(userId),
-    admins.isSuperadmin(userId),
-  ]);
-  return (
-    superadmin ||
-    countryIds.length > 0 ||
-    memberships.some((m) => m.roles.includes("admin"))
-  );
 }
 
 /**

@@ -13,6 +13,8 @@ export const activityType = z.enum([
   "accountCreated",
   "invited",
   "accountClaimed",
+  "accountSuspended",
+  "accountReinstated",
   "chapterCreated",
   "chapterUpdated",
   "chapterDeleted",

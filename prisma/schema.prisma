@@ -19,6 +19,8 @@ model User {
   phoneNumber          String?
   phoneNumberVerified  Boolean?
   role                 String?                  @db.Text
+  /// Suspended: signs in nowhere until an admin takes it back. The reason is
+  /// the note the admin wrote for this person.
   banned               Boolean?                 @default(false)
   banReason            String?                  @db.Text
   banExpires           DateTime?
@@ -585,6 +587,8 @@ enum ActivityType {
   riderHandedOver
   superadminGranted
   superadminRemoved
+  accountSuspended
+  accountReinstated
 }
 
 model ActivityEvent {

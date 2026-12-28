@@ -19,6 +19,7 @@ export function GoogleButton({ label }: { label: string }) {
           await authClient.signIn.social({
             provider: "google",
             callbackURL: "/onboarding",
+            errorCallbackURL: "/sign-in",
           });
         })
       }

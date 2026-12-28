@@ -7,6 +7,7 @@ import { profile } from "@/features/profile";
 import { activity } from "@/lib/activity";
 import { APP_URL } from "@/lib/app-url";
 import { renderIcs } from "@/lib/ics";
+import { isPhoneTempEmail } from "@/lib/identity";
 import { MailRateLimitedError, sendMail } from "@/lib/mailer";
 import { worker as workerMetrics } from "@/lib/observability/metrics";
 import { kindOf, renderMail } from "./kinds";
@@ -52,7 +53,7 @@ export async function deliverEmail(notificationId: string) {
   if (!delivery) return;
 
   const account = await profile.getProfile(notification.recipientUserId);
-  if (!account?.email) {
+  if (!account?.email || isPhoneTempEmail(account.email)) {
     await notifications.deliverySkipped(delivery.id, "no email address");
     recordSkipped("no email address");
     return;

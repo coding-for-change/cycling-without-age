@@ -92,11 +92,13 @@ export function NewChatDrawer({
             ? strings.tooFew
             : error === "tooMany"
               ? strings.tooMany
-              : error === "unavailable"
-                ? strings.unavailable
-                : error === "rateLimited"
-                  ? errors.rateLimited
-                  : strings.generic;
+              : error === "flaggedWord"
+                ? errors.flaggedWord
+                : error === "unavailable"
+                  ? strings.unavailable
+                  : error === "rateLimited"
+                    ? errors.rateLimited
+                    : strings.generic;
 
   const onSearchError = useCallback(
     (error: PeopleSearchError) =>

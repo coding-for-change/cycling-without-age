@@ -26,6 +26,7 @@ import { AppleButton } from "./apple-button";
 import { GoogleButton } from "./google-button";
 import { PasskeyButton } from "./passkey-button";
 import { finishSignIn } from "./finish-sign-in";
+import { SUSPENDED_CODE, SUSPENDED_HREF } from "./suspended";
 
 const NEVER_CHANGES = () => () => {};
 
@@ -39,12 +40,14 @@ type Strings = {
   google: string;
   passkey: string;
   separator: string;
+  suspended: string;
   errors: Record<string, string>;
 };
 
 export function IdentifierStep({
   strings,
   common,
+  suspended,
   language,
   defaultCountry,
   googleEnabled,
@@ -53,6 +56,7 @@ export function IdentifierStep({
 }: {
   strings: Strings;
   common: { continue: string };
+  suspended: boolean;
   language: Locale;
   defaultCountry: CountryCode;
   googleEnabled: boolean;
@@ -84,7 +88,11 @@ export function IdentifierStep({
           return;
         if (cancelled) return;
         const result = await authClient.signIn.passkey({ autoFill: true });
-        if (cancelled || result?.error) return;
+        if (cancelled) return;
+        const error = result?.error;
+        if (error && "code" in error && error.code === SUSPENDED_CODE)
+          return router.replace(SUSPENDED_HREF);
+        if (error) return;
 
         haptics.success();
         await finishSignIn();
@@ -93,7 +101,7 @@ export function IdentifierStep({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [router]);
 
   const onChange = (next: string) => {
     setError(null);
@@ -180,6 +188,14 @@ export function IdentifierStep({
         </div>
       }
     >
+      {suspended ? (
+        <p
+          role="status"
+          className="mb-6 rounded-2xl bg-mint-tint p-4 text-sm"
+        >
+          {strings.suspended}
+        </p>
+      ) : null}
       <div className="flex items-baseline gap-3">
         {isPhone && (
           <button

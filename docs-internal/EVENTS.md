@@ -437,6 +437,16 @@ Both kinds are `confidential`: `deliverEmail` leaves the chapter's `Reply-To` of
 carries reported text. The admin's note is read from the report when the mail or the bell is
 rendered (`hydrate`), so it is gone when the report is.
 
+## Suspended accounts (T-13)
+
+| Event | Payload | Emitted by | Who hears it |
+| --- | --- | --- | --- |
+| `account.suspended` | `userId`, `actorUserId` | `profile.suspend` | the person, by mail: the admin's note and how to object, link `/legal/terms` |
+| `account.reinstated` | `userId`, `actorUserId` | `profile.reinstate` | the person, by mail, link `/sign-in` |
+
+Mail always and never push, because the account is shut and its devices are forgotten. The note is
+read from the account when the mail is written (`hydrate`); the event does not carry it.
+
 ## Training videos: events that start media jobs
 
 | Event | Payload | Listener → `media` job |

@@ -89,6 +89,22 @@ const signedInAs = (userId: string) =>
 beforeEach(() => jest.clearAllMocks());
 
 describe("sendMessageAction", () => {
+  it("asks once about a flagged word, naming it, and then lets it through", async () => {
+    const draft = { conversationId: "c1", text: "You CUNT", clientId: "k1" };
+
+    await expect(sendMessageAction(draft)).resolves.toEqual({
+      ok: false,
+      error: "flagged",
+      word: "CUNT",
+    });
+    expect(sendMessage).not.toHaveBeenCalled();
+
+    await expect(
+      sendMessageAction({ ...draft, anyway: true }),
+    ).resolves.toMatchObject({ ok: true });
+    expect(sendMessage).toHaveBeenCalledWith({ ...draft, senderId: "user-bo" });
+  });
+
   it("refuses a message of only spaces before it goes any further", async () => {
     await expect(
       sendMessageAction({ conversationId: "c1", text: "   ", clientId: "k1" }),

@@ -53,7 +53,8 @@
     "preview": "The messages waiting for you",
     "someone": "Someone",
     "subjectDirect": "{name} wrote to you",
-    "subjectGroup": "{count, plural, one {# new message in {title}} other {# new messages in {title}}}"
+    "subjectGroup": "{count, plural, one {# new message in {title}} other {# new messages in {title}}}",
+    "flagged": "Message was automatically flagged"
   },
   "countryAdminAppointed": {
     "cta": "Open the dashboard",
@@ -563,5 +564,21 @@
       "ownProfile": "We removed content from your profile",
       "managedProfile": "We removed content from a profile you look after"
     }
+  },
+  "accountSuspended": {
+    "subject": "Your account is suspended",
+    "heading": "Your account is suspended",
+    "intro": "An admin suspended your Cycling Without Age account. You can't sign in for now.",
+    "preview": "What happened and what you can do",
+    "cta": "Read the terms",
+    "footer": "You received this email because you have an account at Cycling Without Age."
+  },
+  "accountReinstated": {
+    "subject": "Your account is open again",
+    "heading": "Your account is open again",
+    "preview": "You can sign in again",
+    "cta": "Sign in",
+    "footer": "You received this email because you have an account at Cycling Without Age.",
+    "body": "The suspension was taken back. You can sign in as before."
   }
 }

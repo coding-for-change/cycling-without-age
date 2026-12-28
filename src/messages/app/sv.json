@@ -463,14 +463,18 @@
         "rideNoDemand": "Ingen har bokat",
         "rideRosterRefilled": "Passagerare med igen",
         "adminInvite": "Admininbjudan",
-        "superadminRemoved": "Superadmin har slutat"
+        "superadminRemoved": "Superadmin har slutat",
+        "accountSuspended": "Konto avstängt",
+        "accountReinstated": "Avstängning hävd"
       },
       "you": "Du",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Du} other {{actor}}} lämnade över {riderGone, select, yes {en tidigare passagerare} other {{rider}}} till det här kontot från {previousGone, select, yes {en tidigare medlem} other {{previous}}}} other {{self, select, yes {Du} other {{actor}}} lämnade över {riderGone, select, yes {en tidigare passagerare} other {{rider}}} till {nextGone, select, yes {en tidigare medlem} other {{next}}}}}",
       "trainingPassed": "{actor} klarade kursen {name}",
       "trainingExemptionGranted": "{actor} befriade personen från {scope, select, all {alla kurser} other {kursen {name}}}",
       "trainingExemptionRevoked": "{actor} tog tillbaka befrielsen från {scope, select, all {alla kurser} other {kursen {name}}}",
-      "inPersonTrainingConfirmed": "{actor} bekräftade utbildningen på plats"
+      "inPersonTrainingConfirmed": "{actor} bekräftade utbildningen på plats",
+      "accountSuspended": "{actor} stängde av kontot",
+      "accountReinstated": "{actor} hävde avstängningen"
     },
     "members": {
       "actions": "Åtgärder för {name}",
@@ -1935,6 +1939,25 @@
         "contentGone": "Det finns inget kvar att ta bort. Du kan stänga anmälan.",
         "unknownReport": "Den här anmälan finns inte längre."
       }
+    },
+    "suspension": {
+      "title": "Konto",
+      "active": "{name} är avstängd: utloggad överallt och kan inte logga in.",
+      "suspend": {
+        "open": "Stäng av kontot…",
+        "title": "Stänga av {name}?",
+        "body": "{name} loggas ut överallt och kan inte logga in förrän du häver avstängningen. Planerade turer ligger kvar, så gå igenom dem. {name} får ett mejl med din anteckning.",
+        "note": "Anteckning till {name} (valfritt)",
+        "submit": "Stäng av konto",
+        "done": "Kontot är avstängt"
+      },
+      "reinstate": {
+        "open": "Häv avstängningen",
+        "done": "Avstängningen är hävd"
+      },
+      "errors": {
+        "unknownPerson": "Du kan inte ändra det här kontot."
+      }
     }
   },
   "calendar": {
@@ -2000,7 +2023,8 @@
       "notMember": "Den här konversationen kan du inte öppna.",
       "rateLimited": "Vänta en liten stund och skicka sedan igen.",
       "tooLong": "Det är längre än 4 000 tecken.",
-      "unavailable": "Meddelandet kan inte levereras."
+      "unavailable": "Meddelandet kan inte levereras.",
+      "flaggedWord": "Här finns ett ord från vår lista över kränkande ord. Välj ett annat."
     },
     "info": {
       "aboveThreshold": "Över 100 personer kan bara du skriva.",
@@ -2182,7 +2206,8 @@
       "yesterday": "I går",
       "blockedMessage": "Meddelande från {name}, blockerad",
       "blockedPreview": "Meddelande från någon du har blockerat",
-      "blockedShow": "Visa"
+      "flagged": "Automatiskt flaggat",
+      "foldedShow": "Visa"
     },
     "message": {
       "copy": "Kopiera",
@@ -2192,6 +2217,12 @@
       "deleteTitle": "Radera meddelandet?",
       "deleteBody": "Det försvinner för alla i chatten och går inte att få tillbaka.",
       "deleteConfirm": "Radera"
+    },
+    "flagged": {
+      "title": "Meddelandet flaggades automatiskt",
+      "body": "”{word}” står på vår lista över kränkande ord. Om du skickar det ändå ser de andra först meddelandet hopfällt.",
+      "edit": "Redigera",
+      "sendAnyway": "Skicka ändå"
     }
   },
   "common": {
@@ -4161,7 +4192,8 @@
       "passkey": "Använd en passkey",
       "placeholder": "du@exempel.se",
       "separator": "eller",
-      "title": "Vad är din e-postadress eller ditt telefonnummer?"
+      "title": "Vad är din e-postadress eller ditt telefonnummer?",
+      "suspended": "Det här kontot är avstängt, så du kan inte logga in. Om du tror att det är ett misstag, skriv till support@cyklingudenalder.dk."
     },
     "role": {
       "passenger": {
@@ -4334,7 +4366,8 @@
       "invalid": "Det där ser inte rätt ut.",
       "rateLimited": "Ta det lite lugnare och försök igen om en minut.",
       "consentRequired": "Samtyck först till att dela hälsouppgifter.",
-      "uploadRejected": "Det fotot fungerade inte. Prova en JPG, PNG eller WebP under 10 MB."
+      "uploadRejected": "Det fotot fungerade inte. Prova en JPG, PNG eller WebP under 10 MB.",
+      "flaggedWord": "Här finns ett ord från vår lista över kränkande ord. Välj ett annat."
     }
   },
   "setupChecklist": {

@@ -643,6 +643,25 @@ describe("createGroup", () => {
     });
   });
 
+  it("takes no flagged word as a title", async () => {
+    await expect(
+      chat.createGroup({
+        title: "All cunts",
+        chapterId: CHAPTER,
+        createdByUserId: ME,
+        memberUserIds: [OTHER],
+      }),
+    ).rejects.toThrow("flaggedWord");
+    await expect(
+      chat.renameGroup({
+        conversationId: CONVERSATION,
+        userId: ME,
+        title: "All cunts",
+      }),
+    ).rejects.toThrow("flaggedWord");
+    expect(db.conversation.create).not.toHaveBeenCalled();
+  });
+
   it("lets the creator choose to be the only one who writes", async () => {
     await create([OTHER], true);
 
@@ -692,6 +711,22 @@ describe("privatePeerOf", () => {
 
   it("is nobody for someone who is not in the chat", async () => {
     expect(await peerIn("manual", PEER, "user-third")).toBeNull();
+  });
+});
+
+describe("a flagged word in a message", () => {
+  const send = (text: string) =>
+    chat.sendMessage({
+      conversationId: CONVERSATION,
+      senderId: ME,
+      text,
+      clientId: "client-flag",
+    });
+
+  it("marks the message for everyone who reads it", async () => {
+    db.chatMessage.findUnique.mockResolvedValue(null);
+    expect((await send("You cunt")).flagged).toBe(true);
+    expect((await send("You count")).flagged).toBe(false);
   });
 });
 

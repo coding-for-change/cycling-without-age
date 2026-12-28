@@ -371,6 +371,16 @@ export const eventSchema = z.discriminatedUnion("type", [
     tellReporter: z.boolean(),
     tellReported: z.boolean(),
   }),
+  z.object({
+    type: z.literal("account.suspended"),
+    userId: z.string().min(1),
+    actorUserId: z.string().min(1),
+  }),
+  z.object({
+    type: z.literal("account.reinstated"),
+    userId: z.string().min(1),
+    actorUserId: z.string().min(1),
+  }),
 ]);
 
 export type DomainEvent = z.infer<typeof eventSchema>;

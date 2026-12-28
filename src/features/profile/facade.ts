@@ -34,6 +34,11 @@ import {
   findPasskeyVerifiedAt,
   stampPasskeyVerified,
 } from "./services/sessions";
+import {
+  deleteSessionsOf,
+  findSuspension,
+  setSuspended,
+} from "./services/suspension";
 
 export type Profile = NonNullable<Awaited<ReturnType<typeof findProfile>>>;
 
@@ -172,6 +177,49 @@ export async function setNotificationPreferences(
     ...(reportEmail === undefined ? {} : { notifyReportEmail: reportEmail }),
   });
 }
+
+type SuspensionChange = { userId: string; actorUserId: string };
+
+/**
+ * Signs the person out everywhere; better-auth lets nobody suspended back in.
+ * Answers whether anything changed, so a second click is not a second event.
+ */
+export const suspend = ({
+  userId,
+  actorUserId,
+  note,
+}: SuspensionChange & { note: string | null }): Promise<boolean> =>
+  transaction(async (tx, emit) => {
+    const { count } = await setSuspended(userId, { suspended: true, note }, tx);
+    if (count === 0) return false;
+    await deleteSessionsOf(userId, tx);
+    await emit({ type: "account.suspended", userId, actorUserId });
+    return true;
+  });
+
+export const reinstate = ({
+  userId,
+  actorUserId,
+}: SuspensionChange): Promise<boolean> =>
+  transaction(async (tx, emit) => {
+    const { count } = await setSuspended(
+      userId,
+      { suspended: false, note: null },
+      tx,
+    );
+    if (count === 0) return false;
+    await emit({ type: "account.reinstated", userId, actorUserId });
+    return true;
+  });
+
+/** Null when the account is not suspended. The note is for the person. */
+export async function getSuspension(userId: string) {
+  const row = await findSuspension(userId);
+  return row ? { note: row.banReason } : null;
+}
+
+export const isSuspended = async (userId: string) =>
+  (await findSuspension(userId)) !== null;
 
 export const markManagesOthers = (
   userId: string,

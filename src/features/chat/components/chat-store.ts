@@ -243,6 +243,7 @@ export function addOptimistic(draft: OptimisticDraft): void {
     senderId: draft.senderId,
     kind: "text",
     text: draft.text,
+    flagged: false,
     meta: null,
     replyTo: draft.replyTo,
     clientId: draft.clientId,

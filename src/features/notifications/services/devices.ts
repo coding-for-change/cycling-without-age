@@ -19,6 +19,9 @@ export const upsertDevice = ({
 export const deleteDeviceOfUser = (userId: string, token: string) =>
   prisma.device.deleteMany({ where: { userId, token } });
 
+export const deleteDevicesOfUser = (userId: string) =>
+  prisma.device.deleteMany({ where: { userId } });
+
 export const findTokensOfUser = (userId: string) =>
   prisma.device.findMany({ where: { userId }, select: { token: true } });
 

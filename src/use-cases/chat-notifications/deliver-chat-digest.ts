@@ -37,13 +37,14 @@ export type ChatDigestJob = {
 
 const groupBySender = (
   messages: ChatMessageView[],
+  textOf: (message: ChatMessageView) => string,
   nameOf: (senderId: string | null) => string,
   timeOf: (iso: string) => string,
 ): ChatDigestGroup[] =>
   messages.reduce<ChatDigestGroup[]>((groups, message) => {
     const sender = nameOf(message.senderId);
     const line = {
-      text: stripMarkdown(message.text),
+      text: textOf(message),
       time: timeOf(message.createdAt),
     };
     const open = groups.at(-1);
@@ -73,6 +74,7 @@ export type ChatDigestOutcome =
   | "email disabled for chat"
   | "no email address"
   | "push available"
+  | "suspended"
   | "nothing unread";
 
 export async function deliverChatDigest({
@@ -87,6 +89,7 @@ export async function deliverChatDigest({
   if (conversation.lastSeq <= conversation.me.lastReadSeq)
     return "already read";
   if (isMuted(conversation.me.mutedUntil)) return "muted";
+  if (await profile.isSuspended(recipientUserId)) return "suspended";
 
   const account = await profile.getProfile(recipientUserId);
   if (!account?.notifyChatEmail) return "email disabled for chat";
@@ -145,6 +148,7 @@ export async function deliverChatDigest({
     footer: strings.footer,
     groups: groupBySender(
       unread,
+      ({ flagged, text }) => (flagged ? strings.flagged : stripMarkdown(text)),
       (senderId) => (senderId ? names.get(senderId) : null) ?? strings.someone,
       (iso) => formatTime(iso, notation, timeZone),
     ),

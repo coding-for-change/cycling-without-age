@@ -21,6 +21,7 @@ import { formatMessage } from "@/lib/i18n/format";
 import { typingAction, type ChatActionError } from "../actions";
 import { MAX_MESSAGE_CHARS, type ChatMessageView } from "../schemas";
 import { getDraft, setDraft } from "./chat-store";
+import { FlaggedDialog } from "./flagged-dialog";
 import {
   HighlightedTextarea,
   MarkdownToolbar,
@@ -29,7 +30,11 @@ import {
 } from "@/components/markdown-editor";
 import { stripPreview } from "./preview";
 import { sendChatMessage } from "./send-message";
-import type { ChatComposerStrings, ChatErrorStrings } from "./strings";
+import type {
+  ChatComposerStrings,
+  ChatErrorStrings,
+  ChatStrings,
+} from "./strings";
 
 const TYPING_INTERVAL_MS = 3_000;
 const FIELD_CLASS =
@@ -50,14 +55,18 @@ const usePointerFine = () =>
     () => false,
   );
 
+type Draft = { text: string; replyTo: ChatMessageView | null };
+type FlaggedDraft = Draft & { word: string };
+
 export function ChatComposer({
   conversationId,
   senderId,
   replyTo,
   replyName,
-  onCancelReply,
+  onReplyChange,
   disabled = false,
   strings,
+  flaggedStrings,
   markdown,
   errors,
   language,
@@ -66,9 +75,10 @@ export function ChatComposer({
   senderId: string;
   replyTo: ChatMessageView | null;
   replyName: string | null;
-  onCancelReply: () => void;
+  onReplyChange: (message: ChatMessageView | null) => void;
   disabled?: boolean;
   strings: ChatComposerStrings;
+  flaggedStrings: ChatStrings["flagged"];
   markdown: MarkdownToolLabels;
   errors: ChatErrorStrings;
   language: string;
@@ -77,6 +87,8 @@ export function ChatComposer({
   const lastTyping = useRef(0);
   const fine = usePointerFine();
   const [value, setValue] = useState(() => getDraft(conversationId));
+  const [flagged, setFlagged] = useState<FlaggedDraft[]>([]);
+  const question = flagged[0];
 
   useEffect(
     () => () => {
@@ -117,7 +129,40 @@ export function ChatComposer({
                 ? errors.unavailable
                 : errors.generic;
 
-  const send = async () => {
+  const deliver = async (draft: Draft, anyway: boolean) => {
+    const failure = await sendChatMessage({
+      conversationId,
+      senderId,
+      text: draft.text,
+      replyTo: draft.replyTo,
+      anyway,
+    });
+    if (!failure) return;
+    if (failure.error !== "flagged") {
+      toast.error(errorMessage(failure.error));
+      return;
+    }
+    if (!field.current) {
+      // The chat was left before the answer came: the text waits as a draft.
+      setDraft(conversationId, draft.text);
+      return;
+    }
+    haptics.warning();
+    setFlagged((waiting) => [...waiting, { ...draft, word: failure.word }]);
+  };
+
+  const editFlagged = ({ text, replyTo }: FlaggedDraft) => {
+    setFlagged((waiting) => waiting.slice(1));
+    setValue((typed) => [text, typed].filter(Boolean).join("\n"));
+    onReplyChange(replyTo);
+  };
+
+  const sendFlagged = (draft: FlaggedDraft) => {
+    setFlagged((waiting) => waiting.slice(1));
+    void deliver(draft, true);
+  };
+
+  const send = () => {
     const text = value.trim();
     if (!text || disabled) return;
 
@@ -125,17 +170,8 @@ export function ChatComposer({
     setValue("");
     lastTyping.current = 0;
     void typingAction({ conversationId, typing: false });
-    onCancelReply();
-
-    const error = await sendChatMessage({
-      conversationId,
-      senderId,
-      text,
-      replyTo: replyTo
-        ? { id: replyTo.id, senderId: replyTo.senderId, text: replyTo.text }
-        : null,
-    });
-    if (error) toast.error(errorMessage(error));
+    onReplyChange(null);
+    void deliver({ text, replyTo }, false);
   };
 
   const { run: runTool, shortcut } = useMarkdownTools(
@@ -149,7 +185,7 @@ export function ChatComposer({
     if (shortcut(event)) return;
     if (event.key === "Enter" && !event.shiftKey && fine) {
       event.preventDefault();
-      void send();
+      send();
     }
   };
 
@@ -171,7 +207,7 @@ export function ChatComposer({
           </span>
           <button
             type="button"
-            onClick={onCancelReply}
+            onClick={() => onReplyChange(null)}
             aria-label={strings.cancelReply}
             className="grid size-6 shrink-0 place-items-center rounded-full text-ink-soft hover:bg-canvas-deeper hover:text-ink"
           >
@@ -215,13 +251,23 @@ export function ChatComposer({
             size="icon"
             aria-label={strings.send}
             disabled={disabled || value.trim().length === 0}
-            onClick={() => void send()}
+            onClick={send}
             className="ml-auto rounded-full"
           >
             <SendHorizontal aria-hidden />
           </Button>
         </InputGroupAddon>
       </InputGroup>
+
+      {question ? (
+        <FlaggedDialog
+          word={question.word}
+          onEdit={() => editFlagged(question)}
+          onSendAnyway={() => sendFlagged(question)}
+          strings={flaggedStrings}
+          language={language}
+        />
+      ) : null}
     </div>
   );
 }

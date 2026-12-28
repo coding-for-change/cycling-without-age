@@ -16,6 +16,7 @@ import {
 import { Step } from "../../_components/step";
 import { useFlow } from "../../_components/flow-state";
 import { finishSignIn } from "./finish-sign-in";
+import { SUSPENDED_CODE, SUSPENDED_HREF } from "./suspended";
 
 const RESEND_AFTER_MS = 30_000;
 
@@ -79,6 +80,8 @@ export function CodeStep({
               code: value,
             });
 
+      if (verifyError?.code === SUSPENDED_CODE)
+        return router.replace(SUSPENDED_HREF);
       if (verifyError) {
         return failWith(
           verifyError.status === 429

@@ -36,6 +36,7 @@ import {
   MetaBadge,
 } from "../../../_components/detail-page";
 import { SidePanel } from "../../../_components/side-panel";
+import { SuspensionPanel } from "../../../_components/suspension-panel";
 import { RelativeTime, TimelineBubble } from "../../../_components/timeline";
 import { readActiveScope, type AdminSearchParams } from "../../../active-scope";
 import { DecideReport } from "./decide-report";
@@ -71,6 +72,7 @@ export async function ReportBody({
   const now = new Date();
   const name = reportedName(report, strings.someone);
   const { reporter } = report;
+  const answerable = report.manager ?? report.reportedUser;
 
   return (
     <>
@@ -134,6 +136,12 @@ export async function ReportBody({
                 </div>
               )}
             </SidePanel>
+            {answerable ? (
+              <SuspensionPanel
+                person={answerable}
+                offer
+              />
+            ) : null}
             <SidePanel title={detail.reporter}>
               <div className="grid gap-1 text-2sm">
                 {reporter ? (

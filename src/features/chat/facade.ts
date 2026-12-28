@@ -1,4 +1,5 @@
 import type { Prisma } from "@/generated/prisma/client";
+import { hasFlaggedWord } from "@/lib/content-filter";
 import { DomainError, isUniqueViolation } from "@/lib/domain-error";
 import { transaction } from "@/lib/events";
 import {
@@ -148,19 +149,25 @@ const toReactions = (
 
 const toMessageView = (row: MessageRow, dek: Buffer): ChatMessageView => {
   const meta = systemMeta.safeParse(row.meta);
+  const text = bodyText(row, dek, row.conversationId);
+  const quoted = row.replyTo
+    ? bodyText(row.replyTo, dek, row.conversationId)
+    : "";
   return {
     id: row.id,
     conversationId: row.conversationId,
     seq: row.seq,
     senderId: row.senderId,
     kind: row.kind,
-    text: bodyText(row, dek, row.conversationId),
+    text,
+    flagged: row.kind === "text" && hasFlaggedWord(text),
     meta: meta.success ? meta.data : null,
     replyTo: row.replyTo
       ? {
           id: row.replyTo.id,
           senderId: row.replyTo.senderId,
-          text: bodyText(row.replyTo, dek, row.conversationId),
+          text: quoted,
+          flagged: hasFlaggedWord(quoted),
         }
       : null,
     clientId: row.clientId,
@@ -364,6 +371,11 @@ export async function getOrCreateDirect(input: GetOrCreateDirectInput) {
   }
 }
 
+/** A title shows in everyone's list, where nothing can be folded away. */
+const assertCleanTitle = (title: string) => {
+  if (hasFlaggedWord(title)) throw new DomainError("flaggedWord");
+};
+
 export async function createGroup(input: CreateGroupInput) {
   const {
     title,
@@ -374,6 +386,7 @@ export async function createGroup(input: CreateGroupInput) {
     roleMemberUserIds,
     announcementOnly,
   } = createGroupInput.parse(input);
+  assertCleanTitle(title);
   const { wrapped, keyVersion } = wrapDek(generateDek());
   const viaRole = new Set(roleMemberUserIds);
 
@@ -1303,6 +1316,7 @@ export async function renameGroup({
   title: string;
 }): Promise<{ title: string }> {
   const next = groupTitle.parse(title);
+  assertCleanTitle(next);
   const message = await transaction(async (tx) => {
     const conversation = await requireOwnedGroup(conversationId, userId, tx);
     if (conversation.title === next) return null;

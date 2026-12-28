@@ -225,6 +225,7 @@ const groupErrors = (strings: ChatStrings, language: string) => ({
   stillManaged: strings.info.stillManaged,
   notReachable: strings.info.notReachable,
   aboveThreshold: strings.info.aboveThreshold,
+  flaggedWord: strings.errors.flaggedWord,
   rateLimited: strings.errors.rateLimited,
 });
 

@@ -463,14 +463,18 @@
         "rideNoDemand": "Niemand geboekt",
         "rideRosterRefilled": "Passagier doet weer mee",
         "adminInvite": "Uitnodiging voor beheerder",
-        "superadminRemoved": "Superadmin gestopt"
+        "superadminRemoved": "Superadmin gestopt",
+        "accountSuspended": "Account geschorst",
+        "accountReinstated": "Schorsing opgeheven"
       },
       "you": "Jij",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Je hebt} other {{actor} heeft}} {riderGone, select, yes {een voormalige passagier} other {{rider}}} van {previousGone, select, yes {een voormalig lid} other {{previous}}} aan dit account overgedragen} other {{self, select, yes {Je hebt} other {{actor} heeft}} {riderGone, select, yes {een voormalige passagier} other {{rider}}} overgedragen aan {nextGone, select, yes {een voormalig lid} other {{next}}}}}",
       "trainingPassed": "{actor} heeft de cursus {name} gehaald",
       "trainingExemptionGranted": "{actor} heeft deze persoon vrijgesteld van {scope, select, all {alle cursussen} other {de cursus {name}}}",
       "trainingExemptionRevoked": "{actor} heeft de vrijstelling van {scope, select, all {alle cursussen} other {de cursus {name}}} ingetrokken",
-      "inPersonTrainingConfirmed": "{actor} heeft de praktijktraining bevestigd"
+      "inPersonTrainingConfirmed": "{actor} heeft de praktijktraining bevestigd",
+      "accountSuspended": "{actor} heeft dit account geschorst",
+      "accountReinstated": "{actor} heeft de schorsing opgeheven"
     },
     "members": {
       "actions": "Acties voor {name}",
@@ -1935,6 +1939,25 @@
         "contentGone": "Er is niets meer om te verwijderen. Je kunt de melding sluiten.",
         "unknownReport": "Deze melding bestaat niet meer."
       }
+    },
+    "suspension": {
+      "title": "Account",
+      "active": "{name} is geschorst: overal uitgelogd en kan niet inloggen.",
+      "suspend": {
+        "open": "Account schorsen…",
+        "title": "{name} schorsen?",
+        "body": "{name} wordt overal uitgelogd en kan niet inloggen tot je de schorsing opheft. Geplande ritten blijven staan, dus kijk ze na. {name} krijgt een e-mail met je notitie.",
+        "note": "Notitie voor {name} (optioneel)",
+        "submit": "Account schorsen",
+        "done": "Account geschorst"
+      },
+      "reinstate": {
+        "open": "Schorsing opheffen",
+        "done": "Schorsing opgeheven"
+      },
+      "errors": {
+        "unknownPerson": "Je kunt dit account niet wijzigen."
+      }
     }
   },
   "calendar": {
@@ -2000,7 +2023,8 @@
       "notMember": "Dit gesprek kun jij niet openen.",
       "rateLimited": "Wacht even en verstuur het dan opnieuw.",
       "tooLong": "Dat is langer dan 4.000 tekens.",
-      "unavailable": "Dit bericht kan niet worden bezorgd."
+      "unavailable": "Dit bericht kan niet worden bezorgd.",
+      "flaggedWord": "Hier staat een woord van onze lijst met kwetsende woorden. Kies een ander woord."
     },
     "info": {
       "aboveThreshold": "Boven de 100 mensen kun alleen jij schrijven.",
@@ -2182,7 +2206,8 @@
       "yesterday": "Gisteren",
       "blockedMessage": "Bericht van {name}, geblokkeerd",
       "blockedPreview": "Bericht van iemand die je hebt geblokkeerd",
-      "blockedShow": "Tonen"
+      "flagged": "Automatisch gemarkeerd",
+      "foldedShow": "Tonen"
     },
     "message": {
       "copy": "Kopiëren",
@@ -2192,6 +2217,12 @@
       "deleteTitle": "Dit bericht verwijderen?",
       "deleteBody": "Het verdwijnt voor iedereen in deze chat en je kunt het niet terughalen.",
       "deleteConfirm": "Verwijderen"
+    },
+    "flagged": {
+      "title": "Dit bericht is automatisch gemarkeerd",
+      "body": "“{word}” staat op onze lijst met kwetsende woorden. Als je het toch verstuurt, zien de anderen het bericht eerst ingeklapt.",
+      "edit": "Bewerken",
+      "sendAnyway": "Toch versturen"
     }
   },
   "common": {
@@ -4161,7 +4192,8 @@
       "passkey": "Een passkey gebruiken",
       "placeholder": "jij@voorbeeld.nl",
       "separator": "of",
-      "title": "Wat is je e-mailadres of telefoonnummer?"
+      "title": "Wat is je e-mailadres of telefoonnummer?",
+      "suspended": "Dit account is geschorst, dus je kunt niet inloggen. Denk je dat dit een vergissing is, schrijf dan naar support@cyklingudenalder.dk."
     },
     "role": {
       "passenger": {
@@ -4334,7 +4366,8 @@
       "invalid": "Dat lijkt niet te kloppen.",
       "rateLimited": "Doe het even rustig aan en probeer het over een minuut opnieuw.",
       "consentRequired": "Geef eerst toestemming om gezondheidsgegevens te delen.",
-      "uploadRejected": "Die foto is niet gelukt. Probeer een JPG, PNG of WebP kleiner dan 10 MB."
+      "uploadRejected": "Die foto is niet gelukt. Probeer een JPG, PNG of WebP kleiner dan 10 MB.",
+      "flaggedWord": "Hier staat een woord van onze lijst met kwetsende woorden. Kies een ander woord."
     }
   },
   "setupChecklist": {

@@ -463,14 +463,18 @@
         "rideNoDemand": "Nobody booked",
         "rideRosterRefilled": "Rider back",
         "adminInvite": "Admin invitation",
-        "superadminRemoved": "Superadmin stepped down"
+        "superadminRemoved": "Superadmin stepped down",
+        "accountSuspended": "Account suspended",
+        "accountReinstated": "Suspension taken back"
       },
       "you": "You",
       "riderHandedOver": "{direction, select, in {{self, select, yes {You} other {{actor}}} handed {riderGone, select, yes {a former rider} other {{rider}}} over to this account from {previousGone, select, yes {a former member} other {{previous}}}} other {{self, select, yes {You} other {{actor}}} handed {riderGone, select, yes {a former rider} other {{rider}}} over to {nextGone, select, yes {a former member} other {{next}}}}}",
       "trainingPassed": "{actor} passed the course {name}",
       "trainingExemptionGranted": "{actor} exempted this person from {scope, select, all {all training courses} other {the course {name}}}",
       "trainingExemptionRevoked": "{actor} took back the exemption from {scope, select, all {all training courses} other {the course {name}}}",
-      "inPersonTrainingConfirmed": "{actor} confirmed the in-person training"
+      "inPersonTrainingConfirmed": "{actor} confirmed the in-person training",
+      "accountSuspended": "{actor} suspended this account",
+      "accountReinstated": "{actor} took back the suspension"
     },
     "members": {
       "actions": "Actions for {name}",
@@ -1935,6 +1939,25 @@
         "contentGone": "There is nothing left to remove. You can close the report.",
         "unknownReport": "This report no longer exists."
       }
+    },
+    "suspension": {
+      "title": "Account",
+      "active": "{name} is suspended: signed out everywhere, and can't sign in.",
+      "suspend": {
+        "open": "Suspend the account…",
+        "title": "Suspend {name}?",
+        "body": "{name} is signed out everywhere and can't sign in until you take it back. Planned rides stay as they are, so check them. {name} gets an email with your note.",
+        "note": "Note for {name} (optional)",
+        "submit": "Suspend account",
+        "done": "Account suspended"
+      },
+      "reinstate": {
+        "open": "Take back the suspension",
+        "done": "Suspension taken back"
+      },
+      "errors": {
+        "unknownPerson": "You can't change this account."
+      }
     }
   },
   "calendar": {
@@ -2000,7 +2023,8 @@
       "notMember": "This conversation isn't yours to open.",
       "rateLimited": "Give it a moment, then send again.",
       "tooLong": "That is longer than 4,000 characters.",
-      "unavailable": "This message can't be delivered."
+      "unavailable": "This message can't be delivered.",
+      "flaggedWord": "This contains a word on our list of harmful words. Please choose another one."
     },
     "info": {
       "aboveThreshold": "Above 100 people only you can write.",
@@ -2182,7 +2206,8 @@
       "yesterday": "Yesterday",
       "blockedMessage": "Message from {name}, blocked",
       "blockedPreview": "Message from someone you blocked",
-      "blockedShow": "Show"
+      "flagged": "Automatically flagged",
+      "foldedShow": "Show"
     },
     "message": {
       "copy": "Copy",
@@ -2192,6 +2217,12 @@
       "deleteTitle": "Delete this message?",
       "deleteBody": "It disappears for everyone in this chat, and you can't bring it back.",
       "deleteConfirm": "Delete"
+    },
+    "flagged": {
+      "title": "This message was automatically flagged",
+      "body": "“{word}” is on our list of harmful words. If you send it anyway, the others see the message folded away at first.",
+      "edit": "Edit",
+      "sendAnyway": "Send anyway"
     }
   },
   "common": {
@@ -4161,7 +4192,8 @@
       "passkey": "Use a passkey",
       "placeholder": "you@example.com",
       "separator": "or",
-      "title": "What's your email or phone number?"
+      "title": "What's your email or phone number?",
+      "suspended": "This account is suspended, so you can't sign in. If you think this is a mistake, write to support@cyklingudenalder.dk."
     },
     "role": {
       "passenger": {
@@ -4334,7 +4366,8 @@
       "invalid": "That doesn't look right.",
       "rateLimited": "Slow down a little and try again in a minute.",
       "consentRequired": "Agree to sharing health details first.",
-      "uploadRejected": "That photo didn't work. Try a JPG, PNG or WebP under 10 MB."
+      "uploadRejected": "That photo didn't work. Try a JPG, PNG or WebP under 10 MB.",
+      "flaggedWord": "This contains a word on our list of harmful words. Please choose another one."
     }
   },
   "setupChecklist": {

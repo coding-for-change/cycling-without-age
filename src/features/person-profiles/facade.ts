@@ -1,3 +1,4 @@
+import { hasFlaggedWord } from "@/lib/content-filter";
 import { DomainError } from "@/lib/domain-error";
 import { commitUpload, deleteObject, requestUpload } from "@/lib/storage";
 import {
@@ -161,6 +162,13 @@ export async function updateProfile(
 ) {
   const { bio, interests, customInterests, prompts, hideAge } =
     profilePatch.parse(patch);
+  const texts = [
+    bio ?? "",
+    ...(customInterests ?? []),
+    ...(prompts ?? []).map((prompt) => prompt.answer),
+  ];
+  if (texts.some(hasFlaggedWord)) throw new DomainError("flaggedWord");
+
   return toProfile(
     await upsertProfile(subject, {
       ...(bio === undefined ? {} : { bio }),

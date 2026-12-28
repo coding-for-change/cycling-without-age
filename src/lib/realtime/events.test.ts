@@ -13,6 +13,7 @@ const message: ChatMessageView = {
   senderId: "u1",
   kind: "text",
   text: "See you at **six**",
+  flagged: false,
   meta: null,
   replyTo: null,
   clientId: "draft-1",

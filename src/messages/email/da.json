@@ -53,7 +53,8 @@
     "preview": "Beskederne, der venter på dig",
     "someone": "Nogen",
     "subjectDirect": "{name} har skrevet til dig",
-    "subjectGroup": "{count, plural, one {# ny besked i {title}} other {# nye beskeder i {title}}}"
+    "subjectGroup": "{count, plural, one {# ny besked i {title}} other {# nye beskeder i {title}}}",
+    "flagged": "Beskeden blev automatisk markeret"
   },
   "countryAdminAppointed": {
     "cta": "Åbn dashboardet",
@@ -563,5 +564,21 @@
       "ownProfile": "Vi har fjernet indhold fra din profil",
       "managedProfile": "Vi har fjernet indhold fra en profil, du passer"
     }
+  },
+  "accountSuspended": {
+    "subject": "Din konto er suspenderet",
+    "heading": "Din konto er suspenderet",
+    "intro": "En admin har suspenderet din konto hos Cycling Without Age. Du kan ikke logge ind indtil videre.",
+    "preview": "Hvad der er sket, og hvad du kan gøre",
+    "cta": "Læs vilkårene",
+    "footer": "Du modtager denne e-mail, fordi du har en konto hos Cycling Without Age."
+  },
+  "accountReinstated": {
+    "subject": "Din konto er åben igen",
+    "heading": "Din konto er åben igen",
+    "preview": "Du kan logge ind igen",
+    "cta": "Log ind",
+    "footer": "Du modtager denne e-mail, fordi du har en konto hos Cycling Without Age.",
+    "body": "Suspenderingen er ophævet. Du kan logge ind som før."
   }
 }

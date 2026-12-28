@@ -35,6 +35,20 @@ describe("better-auth's admin endpoints", () => {
     expect(isBlockedOverHttp(path, true)).toBe(true);
   });
 
+  it.each(["/update-user", "/email-otp/verify-email"])(
+    "refuses %s, which would keep an ended session alive",
+    (path) => {
+      expect(isBlockedOverHttp(path, true)).toBe(true);
+    },
+  );
+
+  it("leaves signing in by email code alone", () => {
+    expect(isBlockedOverHttp("/sign-in/email-otp", true)).toBe(false);
+    expect(isBlockedOverHttp("/email-otp/send-verification-otp", true)).toBe(
+      false,
+    );
+  });
+
   it("still lets the server reach the organization plugin through auth.api", () => {
     expect(isBlockedOverHttp("/organization/list-members", false)).toBe(false);
   });
