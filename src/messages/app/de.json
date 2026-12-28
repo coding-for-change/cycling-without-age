@@ -35,6 +35,7 @@
       "link": "Dein Kalender-Link",
       "otherApps": "Andere App? Kopier den Link und such nach „Kalender abonnieren“ oder „Per URL hinzufügen“.",
       "private": "Wer diesen Link hat, sieht, wann und wo deine Fahrten sind. Behalte ihn für dich – und erstell einen neuen, falls er doch mal in Umlauf gerät.",
+      "providerCopy": "Dein Kalenderanbieter, zum Beispiel Google, Apple oder Microsoft, bekommt eine Kopie deiner Fahrten: Zeit, Ort und einen Link zur App. Namen und Abholadressen der Fahrgäste bleiben in der App.",
       "reset": {
         "body": "Der aktuelle Link funktioniert sofort nicht mehr. Kalender, die ihn nutzen, bleiben stehen, bis du den neuen hinzufügst.",
         "confirm": "Neuen Link erstellen",

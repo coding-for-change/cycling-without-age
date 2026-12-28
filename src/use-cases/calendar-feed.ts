@@ -5,7 +5,7 @@ import {
 } from "@/emails/strings";
 import { calendarFeeds } from "@/features/calendar-feeds";
 import { membership } from "@/features/membership";
-import { passengers, pickupOf } from "@/features/passengers";
+import { passengers } from "@/features/passengers";
 import { rides } from "@/features/rides";
 import { APP_URL } from "@/lib/app-url";
 import { renderIcs, rideUid, type IcsEvent } from "@/lib/ics";
@@ -33,98 +33,56 @@ const place = (name: string | null, address: string | null) =>
   [name, address].filter(Boolean).join(", ") || null;
 
 /**
- * Each of a caretaker's riders keeps one colour for as long as they are
- * looked after: handed out in the order the riders were added, so adding a
- * new rider never repaints the ones already on the wall.
+ * `/pilot`'s own rule: a ride is a pilot's to read only while they hold the
+ * pilot role in its chapter. A demoted or departed pilot keeps their
+ * `RideAssignment` rows, so this — not the assignment — decides.
  */
-const RIDER_COLORS = [
-  "teal",
-  "darkorange",
-  "mediumpurple",
-  "royalblue",
-  "crimson",
-  "goldenrod",
-  "seagreen",
-  "hotpink",
-  "sienna",
-  "slategray",
-] as const;
-
-type NamedRider = { firstName: string; color: string };
-
-type Audience = rides.FeedAudience & {
-  /** Only for a caretaker: the riders they look after, never themself. */
-  named: Map<string, NamedRider> | null;
-};
-
-/**
- * `/pilot`'s own rule: the pilot role somewhere lets a member in, and only the
- * chapters they still belong to are theirs to read. A demoted or departed pilot
- * keeps their `RideAssignment` rows, so this — not the assignment — decides.
- */
-async function audienceOf(userId: string): Promise<Audience> {
+async function audienceOf(userId: string): Promise<rides.FeedAudience> {
   const [memberships, managed, own] = await Promise.all([
     membership.listMembershipsOfUser(userId),
     passengers.listPassengersManagedBy(userId),
     passengers.getOwnPassenger(userId),
   ]);
-  const pilots = memberships.some(({ roles }) => roles.includes("pilot"));
-  const others = managed.filter((rider) => rider.userId !== userId);
+  const riders = own ? [...managed, own] : managed;
   return {
-    pilotChapterIds: pilots
-      ? memberships.map(({ chapterId }) => chapterId)
-      : [],
-    passengerIds: [
-      ...new Set([...managed, ...(own ? [own] : [])].map(({ id }) => id)),
-    ],
-    named: others.length
-      ? new Map(
-          others.map((rider, index) => [
-            rider.id,
-            {
-              firstName: rider.firstName,
-              color: RIDER_COLORS[index % RIDER_COLORS.length],
-            },
-          ]),
-        )
-      : null,
+    pilotChapterIds: memberships
+      .filter(({ roles }) => roles.includes("pilot"))
+      .map(({ chapterId }) => chapterId),
+    passengerIds: [...new Set(riders.map(({ id }) => id))],
   };
 }
 
-function ridersOn(ride: rides.RideFeedRow, named: Audience["named"]) {
-  if (!named) return [];
-  return ride.roster.flatMap(({ passenger }) => {
-    const rider = passenger ? named.get(passenger.id) : undefined;
-    return rider && passenger
-      ? [{ ...rider, pickup: pickupOf(passenger) }]
-      : [];
-  });
+/**
+ * An announced event shows its meeting point, which every rider of the chapter
+ * can already see. Any other ride may start at a rider's front door, and
+ * nothing on the ride says so, so those show the chapter's own place instead.
+ */
+function locationOf({
+  model,
+  announced,
+  locationName,
+  locationAddress,
+  chapter,
+}: rides.RideFeedRow) {
+  const meetingPoint =
+    model === "event" && announced
+      ? place(locationName, locationAddress)
+      : null;
+  return (
+    meetingPoint ?? place(chapter.careHomeName, chapter.address) ?? chapter.name
+  );
 }
 
 function toEvent(
   ride: rides.RideFeedRow,
   strings: FeedStrings,
-  audience: Audience,
+  pilotChapterIds: string[],
   locale: Locale,
 ): IcsEvent {
   const piloting =
-    ride.assignments.length > 0 &&
-    audience.pilotChapterIds.includes(ride.chapterId);
-  const model = strings.models[ride.model];
-  const role = piloting
-    ? formatMessage(strings.pilot, { model }, locale)
-    : model;
-  const riders = ridersOn(ride, audience.named);
-  const names = riders.map(({ firstName }) => firstName).join(", ");
-  const title = riders.length
-    ? formatMessage(strings.forRiders, { title: role, names }, locale)
-    : role;
+    ride.assignments.length > 0 && pilotChapterIds.includes(ride.chapterId);
+  const url = `${APP_URL}/${piloting ? "pilot" : "passenger"}/rides/${ride.id}`;
   const cancelled = ride.status === "cancelled";
-  const destination = place(ride.destinationName, ride.destinationAddress);
-  const trishaws = ride.trishaws.map(({ trishaw }) => trishaw.name);
-  const href = `${APP_URL}/${piloting ? "pilot" : "passenger"}`;
-  const [only] = riders.length === 1 ? riders : [];
-  const home = only?.pickup?.residence === "home" ? only.pickup.address : null;
 
   return {
     uid: rideUid(ride.id),
@@ -132,29 +90,12 @@ function toEvent(
     end: ride.endsAt,
     stamp: ride.updatedAt,
     summary: cancelled
-      ? formatMessage(strings.cancelled, { title }, locale)
-      : title,
-    location: home ?? place(ride.locationName, ride.locationAddress),
-    description: [
-      ride.chapter.name,
-      riders.length > 0 &&
-        formatMessage(strings.riders, { count: riders.length, names }, locale),
-      destination &&
-        formatMessage(strings.destination, { place: destination }, locale),
-      trishaws.length > 0 &&
-        formatMessage(strings.trishaws, { names: trishaws.join(", ") }, locale),
-      formatMessage(strings.details, { url: href }, locale),
-    ]
-      .filter(Boolean)
-      .join("\n"),
-    url: href,
+      ? formatMessage(strings.cancelled, { title: strings.title }, locale)
+      : strings.title,
+    location: locationOf(ride),
+    description: formatMessage(strings.details, { url }, locale),
+    url,
     status: cancelled ? "CANCELLED" : "CONFIRMED",
-    ...(riders.length
-      ? {
-          color: riders[0].color,
-          categories: riders.map(({ firstName }) => firstName),
-        }
-      : {}),
   };
 }
 
@@ -174,10 +115,7 @@ export async function renderCalendarFeed(
   const [list] = await Promise.all([
     rides.listRidesForCalendarFeed(
       feed.userId,
-      {
-        pilotChapterIds: audience.pilotChapterIds,
-        passengerIds: audience.passengerIds,
-      },
+      audience,
       new Date(now.getTime() - PAST_DAYS * DAY_MS),
       new Date(now.getTime() + FUTURE_DAYS * DAY_MS),
       now,
@@ -198,10 +136,10 @@ export async function renderCalendarFeed(
   return renderIcs({
     prodId: PROD_ID,
     name: strings.name,
-    description: audience.named
-      ? strings.descriptionCaretaker
-      : strings.description,
+    description: strings.description,
     refreshMinutes: REFRESH_MINUTES,
-    events: list.map((ride) => toEvent(ride, strings, audience, locale)),
+    events: list.map((ride) =>
+      toEvent(ride, strings, audience.pilotChapterIds, locale),
+    ),
   });
 }

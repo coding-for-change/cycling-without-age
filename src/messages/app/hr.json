@@ -35,6 +35,7 @@
       "link": "Tvoja poveznica na kalendar",
       "otherApps": "Neka druga aplikacija? Kopiraj poveznicu i potraži „Pretplati se na kalendar“ ili „Dodaj putem URL-a“.",
       "private": "Svatko tko ima ovu poveznicu može vidjeti kada su i gdje tvoje vožnje. Zadrži je za sebe i izradi novu ako ipak dospije u tuđe ruke.",
+      "providerCopy": "Tvoj pružatelj kalendara, primjerice Google, Apple ili Microsoft, dobiva kopiju tvojih vožnji: vrijeme, mjesto i poveznicu na aplikaciju. Imena putnika i adrese preuzimanja ostaju u aplikaciji.",
       "reset": {
         "body": "Trenutačna poveznica odmah prestaje raditi. Kalendari koji je koriste ne ažuriraju se dok ne dodaš novu.",
         "confirm": "Izradi novu poveznicu",

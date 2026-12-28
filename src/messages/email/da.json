@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Aflyst: {title}",
     "description": "Dine ture med Cykling uden alder. Holder sig selv opdateret.",
-    "descriptionCaretaker": "Turene for de mennesker, du tager dig af, og dine egne, med Cykling uden alder. Holder sig selv opdateret.",
-    "destination": "Til {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Detaljer i appen: {url}",
+    "details": "Mødested og detaljer i appen: {url}",
     "models": {
       "event": "Fællestur",
       "functional": "Ærindetur",
       "pleasure": "Fornøjelsestur"
     },
     "name": "Cykling uden alder",
-    "pilot": "Pilot · {model}",
-    "riders": "{count, plural, one {Passager} other {Passagerer}}: {names}",
-    "trishaws": "Rickshaw: {names}"
+    "title": "Tur med Cykling uden alder"
   },
   "chatDigest": {
     "cta": "Åbn samtalen",

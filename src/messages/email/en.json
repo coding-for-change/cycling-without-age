@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Cancelled: {title}",
     "description": "Your rides with Cycling Without Age. Keeps itself up to date.",
-    "descriptionCaretaker": "The rides of the people you look after, and your own, with Cycling Without Age. Keeps itself up to date.",
-    "destination": "To {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Details in the app: {url}",
+    "details": "Meeting point and details in the app: {url}",
     "models": {
       "event": "Event ride",
       "functional": "Functional ride",
       "pleasure": "Pleasure ride"
     },
     "name": "Cycling Without Age",
-    "pilot": "Pilot · {model}",
-    "riders": "{count, plural, one {Rider} other {Riders}}: {names}",
-    "trishaws": "Trishaw: {names}"
+    "title": "Cycling Without Age ride"
   },
   "chatDigest": {
     "cta": "Open the conversation",

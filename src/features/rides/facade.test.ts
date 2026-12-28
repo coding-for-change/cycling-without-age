@@ -1851,7 +1851,7 @@ describe("who may read a rider's name", () => {
   });
 
   // A feed leaves the app for someone else's calendar servers.
-  it("gives a calendar feed only the reader's own riders, and no count", async () => {
+  it("gives a calendar feed no rider, destination, trishaw or note", async () => {
     await rides.listRidesForCalendarFeed(
       "user-1",
       { pilotChapterIds: [], passengerIds: ["passenger-1"] },
@@ -1859,19 +1859,19 @@ describe("who may read a rider's name", () => {
       TO,
       FROM,
     );
-    const select = selectOf();
-    expect(select.roster.where).toEqual({
-      passengerId: { in: ["passenger-1"] },
-      attendance: { not: "cancelled" },
-    });
-    expect(Object.keys(select.roster.select.passenger.select)).not.toContain(
-      "lastName",
-    );
-    expect(select._count).toBeUndefined();
-    expect(select.chapter).toEqual({ select: { name: true } });
-    expect(select.assignments).toEqual({
-      where: { userId: "user-1" },
-      select: { role: true },
+    expect(selectOf()).toEqual({
+      id: true,
+      chapterId: true,
+      model: true,
+      announced: true,
+      status: true,
+      startsAt: true,
+      endsAt: true,
+      updatedAt: true,
+      locationName: true,
+      locationAddress: true,
+      chapter: { select: { name: true, careHomeName: true, address: true } },
+      assignments: { where: { userId: "user-1" }, select: { role: true } },
     });
   });
 });

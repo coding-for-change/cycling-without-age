@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Abgesagt: {title}",
     "description": "Fahrten mit Radeln ohne Alter. Hält sich von selbst aktuell.",
-    "descriptionCaretaker": "Die Fahrten der Menschen, die du begleitest, und deine eigenen, mit Radeln ohne Alter. Hält sich von selbst aktuell.",
-    "destination": "Nach {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Details in der App: {url}",
+    "details": "Treffpunkt und Details in der App: {url}",
     "models": {
       "event": "Gruppenfahrt",
       "functional": "Zweckfahrt",
       "pleasure": "Ausfahrt"
     },
     "name": "Radeln ohne Alter",
-    "pilot": "Pilot · {model}",
-    "riders": "{count, plural, one {Fahrgast} other {Fahrgäste}}: {names}",
-    "trishaws": "Rikscha: {names}"
+    "title": "Fahrt mit Radeln ohne Alter"
   },
   "chatDigest": {
     "cta": "Unterhaltung öffnen",

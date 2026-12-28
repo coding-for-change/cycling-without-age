@@ -144,7 +144,6 @@ const scheduledRequest = () => ({
     returnLegId: "ride-2",
     returnStartsAt: "2026-10-27T09:45:00.000Z",
     returnEndsAt: "2026-10-27T10:30:00.000Z",
-    returnPlace: "Hausarzt Dr. Weber",
     riderIds: "mother",
   },
   event: {

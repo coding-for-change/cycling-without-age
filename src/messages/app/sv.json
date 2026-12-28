@@ -35,6 +35,7 @@
       "link": "Din kalenderlänk",
       "otherApps": "En annan app? Kopiera länken och leta efter ”Prenumerera på kalender” eller ”Lägg till från URL”.",
       "private": "Alla som har den här länken kan se när och var dina turer är. Behåll den för dig själv, och skapa en ny om den skulle komma på avvägar.",
+      "providerCopy": "Din kalenderleverantör, till exempel Google, Apple eller Microsoft, får en kopia av dina turer: tid, plats och en länk till appen. Passagerarnas namn och upphämtningsadresser stannar i appen.",
       "reset": {
         "body": "Den nuvarande länken slutar fungera direkt. Kalendrar som använder den slutar uppdateras tills du lägger till den nya.",
         "confirm": "Skapa ny länk",

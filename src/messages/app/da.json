@@ -35,6 +35,7 @@
       "link": "Dit kalenderlink",
       "otherApps": "En anden app? Kopiér linket, og kig efter “Abonnér på kalender” eller “Tilføj fra URL”.",
       "private": "Alle med dette link kan se, hvornår og hvor dine ture er. Hold det for dig selv, og lav et nyt, hvis det slipper ud.",
+      "providerCopy": "Din kalenderudbyder, for eksempel Google, Apple eller Microsoft, får en kopi af dine ture: tid, sted og et link til appen. Passagerernes navne og afhentningsadresser bliver i appen.",
       "reset": {
         "body": "Det nuværende link holder op med at virke med det samme. Kalendere, der bruger det, opdateres ikke, før du tilføjer det nye.",
         "confirm": "Lav nyt link",

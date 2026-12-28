@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Inställd: {title}",
     "description": "Dina turer med Cycling Without Age. Håller sig uppdaterad av sig själv.",
-    "descriptionCaretaker": "Turerna för de personer du tar hand om, och dina egna, med Cycling Without Age. Håller sig uppdaterad av sig själv.",
-    "destination": "Till {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Detaljer i appen: {url}",
+    "details": "Mötesplats och detaljer i appen: {url}",
     "models": {
       "event": "Evenemangstur",
       "functional": "Nyttotur",
       "pleasure": "Nöjestur"
     },
     "name": "Cycling Without Age",
-    "pilot": "Pilot · {model}",
-    "riders": "{count, plural, one {Passagerare} other {Passagerare}}: {names}",
-    "trishaws": "Rickshaw: {names}"
+    "title": "Tur med Cycling Without Age"
   },
   "chatDigest": {
     "cta": "Öppna konversationen",

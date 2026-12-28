@@ -14,10 +14,7 @@ jest.mock("@/features/passengers", () => ({
   passengers: {
     listPassengersManagedBy: jest.fn(),
     getOwnPassenger: jest.fn(),
-    othersOf: <Rider extends { userId: string | null }>(riders: Rider[]) =>
-      riders.filter((rider) => rider.userId === null),
   },
-  pickupOf: jest.requireActual("@/features/passengers/pickup").pickupOf,
 }));
 jest.mock("@/features/rides", () => ({
   rides: { listRidesForCalendarFeed: jest.fn() },
@@ -40,36 +37,24 @@ const ride = (over: Record<string, unknown> = {}) => ({
   id: "ride-1",
   chapterId: "chapter-muenchen",
   model: "event",
+  announced: true,
   status: "scheduled",
   startsAt: new Date("2026-10-03T08:00:00Z"),
   endsAt: new Date("2026-10-03T09:30:00Z"),
   updatedAt: new Date("2026-09-20T12:00:00Z"),
   locationName: "Seniorenheim Sonnenhof",
   locationAddress: "Hauptstraße 1, München",
-  destinationName: null,
-  destinationAddress: null,
-  chapter: { name: "CWA München" },
-  trishaws: [{ trishaw: { name: "Sonnenstrahl" } }],
+  chapter: {
+    name: "CWA München",
+    careHomeName: "Haus Abendrot",
+    address: "Ringstraße 9, München",
+  },
   assignments: [],
-  roster: [],
   ...over,
 });
 
-const noPickup = {
-  residence: null,
-  address: null,
-  latitude: null,
-  longitude: null,
-  user: null,
-};
-
-const rider = (id: string, firstName: string, over = {}) => ({
-  passenger: { id, firstName, ...noPickup, ...over },
-});
-
-const SELF = { id: "passenger-1", userId: "user-1", firstName: "Jakob" };
-const ERNA = { id: "passenger-2", userId: null, firstName: "Erna" };
-const HANS = { id: "passenger-3", userId: null, firstName: "Hans" };
+const SELF = { id: "passenger-1", userId: "user-1" };
+const ERNA = { id: "passenger-2", userId: null };
 
 const lines = (ics: string | null) =>
   (ics ?? "").replace(/\r\n /g, "").split("\r\n");
@@ -103,7 +88,7 @@ describe("renderCalendarFeed", () => {
     expect(feedRides).toHaveBeenCalledWith(
       "user-1",
       {
-        pilotChapterIds: ["chapter-muenchen", "chapter-hamburg"],
+        pilotChapterIds: ["chapter-muenchen"],
         passengerIds: ["passenger-1"],
       },
       new Date("2026-06-25T10:00:00Z"),
@@ -113,36 +98,80 @@ describe("renderCalendarFeed", () => {
     expect(recordFetch).toHaveBeenCalledWith("feed-1", NOW);
   });
 
-  it("writes a rider's ride with where, when and which bike", async () => {
+  it("writes an event with a neutral title, its time, its place and a link", async () => {
     const out = lines(await renderCalendarFeed("token", NOW));
     expect(out).toContain("UID:ride-ride-1@cwa.example");
-    expect(out).toContain("SUMMARY:Event ride");
+    expect(out).toContain("SUMMARY:Cycling Without Age ride");
     expect(out).toContain("DTSTART:20261003T080000Z");
+    expect(out).toContain("DTEND:20261003T093000Z");
     expect(out).toContain(
       "LOCATION:Seniorenheim Sonnenhof\\, Hauptstraße 1\\, München",
     );
     expect(out).toContain(
-      "DESCRIPTION:CWA München\\nTrishaw: Sonnenstrahl\\nDetails in the app: https://cwa.example/passenger",
+      "DESCRIPTION:Meeting point and details in the app: https://cwa.example/passenger/rides/ride-1",
     );
+    expect(out).toContain("URL:https://cwa.example/passenger/rides/ride-1");
     expect(out).toContain("STATUS:CONFIRMED");
   });
 
-  it("tells a pilot it is their shift and links them to their side", async () => {
+  it.each([
+    { model: "pleasure", announced: false },
+    { model: "functional", announced: false },
+    { model: "pleasure", announced: true },
+    { model: "event", announced: false },
+  ])(
+    "shows the chapter's place for a ride that may start at a rider's home: $model, announced $announced",
+    async (kind) => {
+      feedRides.mockResolvedValue([
+        ride({
+          ...kind,
+          locationName: "Lindenweg 4",
+          locationAddress: "Lindenweg 4, 80331 München",
+        }),
+      ]);
+      const ics = await renderCalendarFeed("token", NOW);
+      expect(ics).not.toContain("Lindenweg");
+      expect(lines(ics)).toContain(
+        "LOCATION:Haus Abendrot\\, Ringstraße 9\\, München",
+      );
+    },
+  );
+
+  it("falls back to the chapter's name when it has no address", async () => {
+    feedRides.mockResolvedValue([
+      ride({
+        model: "pleasure",
+        chapter: { name: "CWA München", careHomeName: null, address: null },
+      }),
+    ]);
+    const out = lines(await renderCalendarFeed("token", NOW));
+    expect(out).toContain("LOCATION:CWA München");
+  });
+
+  it("shows the chapter's place for an announced event without one", async () => {
+    feedRides.mockResolvedValue([
+      ride({ locationName: null, locationAddress: null }),
+    ]);
+    const out = lines(await renderCalendarFeed("token", NOW));
+    expect(out).toContain("LOCATION:Haus Abendrot\\, Ringstraße 9\\, München");
+  });
+
+  it("links a pilot to their side of the ride", async () => {
     feedRides.mockResolvedValue([ride({ assignments: [{ role: "pilot" }] })]);
     const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Pilot · Event ride");
-    expect(out).toContain("URL:https://cwa.example/pilot");
+    expect(out).toContain("SUMMARY:Cycling Without Age ride");
+    expect(out).toContain("URL:https://cwa.example/pilot/rides/ride-1");
   });
 
   // Rides a removed pilot still has an assignment on only reach the feed
   // through a rider they manage — and then they are not the pilot.
-  it("does not call someone the pilot once they have left the chapter", async () => {
+  it("does not link to the pilot side once they have left the chapter", async () => {
     memberships.mockResolvedValue([
       { chapterId: "chapter-hamburg", roles: ["pilot"] },
     ]);
     feedRides.mockResolvedValue([ride({ assignments: [{ role: "pilot" }] })]);
     const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Event ride");
+    expect(out).toContain("URL:https://cwa.example/passenger/rides/ride-1");
   });
 
   // `/pilot` turns away anyone without the pilot role, assignments or not.
@@ -163,21 +192,8 @@ describe("renderCalendarFeed", () => {
   it("keeps a cancelled ride on the calendar, marked as cancelled", async () => {
     feedRides.mockResolvedValue([ride({ status: "cancelled" })]);
     const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Cancelled: Event ride");
+    expect(out).toContain("SUMMARY:Cancelled: Cycling Without Age ride");
     expect(out).toContain("STATUS:CANCELLED");
-  });
-
-  it("gives a functional ride its destination", async () => {
-    feedRides.mockResolvedValue([
-      ride({
-        model: "functional",
-        destinationName: "Klinikum",
-        destinationAddress: null,
-      }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Functional ride");
-    expect(out.join("\n")).toContain("To Klinikum");
   });
 
   it("speaks the reader's language, not the server's", async () => {
@@ -188,27 +204,14 @@ describe("renderCalendarFeed", () => {
     });
     const out = lines(await renderCalendarFeed("token", NOW));
     expect(out).toContain("X-WR-CALNAME:Radeln ohne Alter");
-    expect(out).toContain("SUMMARY:Gruppenfahrt");
-  });
-
-  it("names nobody on a rider's own feed — not even themself", async () => {
-    feedRides.mockResolvedValue([
-      ride({ roster: [rider("passenger-1", "Jakob")] }),
-    ]);
-    const ics = await renderCalendarFeed("token", NOW);
-    expect(ics).not.toContain("Jakob");
-    expect(ics).not.toContain("COLOR:");
-    expect(ics).not.toContain("CATEGORIES:");
-    expect(lines(ics)).toContain(
-      "X-WR-CALDESC:Your rides with Cycling Without Age. Keeps itself up to date.",
-    );
+    expect(out).toContain("SUMMARY:Fahrt mit Radeln ohne Alter");
   });
 
   // "Last picked up" is a courtesy to the reader; it must never cost them the feed.
   it("still serves the rides when recording the fetch fails", async () => {
     recordFetch.mockRejectedValue(new Error("Lock wait timeout exceeded"));
     const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Event ride");
+    expect(out).toContain("SUMMARY:Cycling Without Age ride");
   });
 
   it("is still a valid, empty calendar when there is nothing to ride", async () => {
@@ -220,153 +223,21 @@ describe("renderCalendarFeed", () => {
 });
 
 describe("renderCalendarFeed for a caretaker", () => {
-  beforeEach(() => {
-    managedBy.mockResolvedValue([SELF, ERNA, HANS]);
-    ownPassenger.mockResolvedValue(SELF);
-    memberships.mockResolvedValue([
-      { chapterId: "chapter-muenchen", roles: ["passenger"] },
+  it("asks for their own rider even when someone else manages it", async () => {
+    managedBy.mockResolvedValue([ERNA]);
+    await renderCalendarFeed("token", NOW);
+    expect(feedRides.mock.calls[0][1].passengerIds).toEqual([
+      "passenger-2",
+      "passenger-1",
     ]);
   });
 
-  it("asks for their own rider even when someone else manages it", async () => {
-    managedBy.mockResolvedValue([ERNA]);
-    ownPassenger.mockResolvedValue({ ...SELF, managedByUserId: "user-9" });
-    await renderCalendarFeed("token", NOW);
-    expect(feedRides).toHaveBeenCalledWith(
-      "user-1",
-      { pilotChapterIds: [], passengerIds: ["passenger-2", "passenger-1"] },
-      expect.any(Date),
-      expect.any(Date),
-      NOW,
-    );
-  });
-
   it("asks for each rider once", async () => {
+    managedBy.mockResolvedValue([SELF, ERNA]);
     await renderCalendarFeed("token", NOW);
     expect(feedRides.mock.calls[0][1].passengerIds).toEqual([
       "passenger-1",
       "passenger-2",
-      "passenger-3",
     ]);
-  });
-
-  it("names the rider in the title, the description and a category", async () => {
-    feedRides.mockResolvedValue([
-      ride({ roster: [rider("passenger-2", "Erna")] }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Event ride · Erna");
-    expect(out).toContain(
-      "DESCRIPTION:CWA München\\nRider: Erna\\nTrishaw: Sonnenstrahl\\nDetails in the app: https://cwa.example/passenger",
-    );
-    expect(out).toContain("CATEGORIES:Erna");
-    expect(out).toContain("COLOR:teal");
-    expect(out).toContain(
-      "X-WR-CALDESC:The rides of the people you look after\\, and your own\\, with Cycling Without Age. Keeps itself up to date.",
-    );
-  });
-
-  it("keeps each rider's colour however the rides come in", async () => {
-    feedRides.mockResolvedValue([
-      ride({ id: "ride-1", roster: [rider("passenger-3", "Hans")] }),
-      ride({ id: "ride-2", roster: [rider("passenger-2", "Erna")] }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out.filter((line) => line.startsWith("COLOR:"))).toEqual([
-      "COLOR:darkorange",
-      "COLOR:teal",
-    ]);
-  });
-
-  it("names every one of their riders on a shared ride, in the first one's colour", async () => {
-    feedRides.mockResolvedValue([
-      ride({
-        roster: [rider("passenger-3", "Hans"), rider("passenger-2", "Erna")],
-      }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Event ride · Hans\\, Erna");
-    expect(out.join("\n")).toContain("Riders: Hans\\, Erna");
-    expect(out).toContain("CATEGORIES:Hans,Erna");
-    expect(out).toContain("COLOR:darkorange");
-  });
-
-  it("never names someone else's rider on the same ride", async () => {
-    feedRides.mockResolvedValue([
-      ride({
-        roster: [rider("passenger-2", "Erna"), rider("passenger-x", "Hilde")],
-      }),
-    ]);
-    const ics = await renderCalendarFeed("token", NOW);
-    expect(ics).not.toContain("Hilde");
-    expect(lines(ics)).toContain("SUMMARY:Event ride · Erna");
-  });
-
-  it("does not name the caretaker when they ride themself", async () => {
-    feedRides.mockResolvedValue([
-      ride({ roster: [rider("passenger-1", "Jakob")] }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Event ride");
-    expect(out.some((line) => line.startsWith("COLOR:"))).toBe(false);
-  });
-
-  it("sends the calendar to the rider's door when one rider lives at home", async () => {
-    feedRides.mockResolvedValue([
-      ride({
-        roster: [
-          rider("passenger-2", "Erna", {
-            residence: "home",
-            address: "Lindenweg 4, 80331 München",
-          }),
-        ],
-      }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("LOCATION:Lindenweg 4\\, 80331 München");
-  });
-
-  it("keeps the ride's own place for a care home or for two riders", async () => {
-    const home = { residence: "home", address: "Lindenweg 4" };
-    feedRides.mockResolvedValue([
-      ride({
-        id: "ride-1",
-        roster: [rider("passenger-2", "Erna", { residence: "careHome" })],
-      }),
-      ride({
-        id: "ride-2",
-        roster: [
-          rider("passenger-2", "Erna", home),
-          rider("passenger-3", "Hans", home),
-        ],
-      }),
-    ]);
-    const ics = await renderCalendarFeed("token", NOW);
-    expect(ics).not.toContain("Lindenweg");
-    expect(
-      lines(ics).filter((line) => line.startsWith("LOCATION:")),
-    ).toHaveLength(2);
-  });
-
-  it("keeps the pilot title and adds their rider's name", async () => {
-    memberships.mockResolvedValue([
-      { chapterId: "chapter-muenchen", roles: ["pilot"] },
-    ]);
-    feedRides.mockResolvedValue([
-      ride({
-        assignments: [{ role: "pilot" }],
-        roster: [rider("passenger-2", "Erna")],
-      }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Pilot · Event ride · Erna");
-  });
-
-  it("marks a cancelled ride with the rider's name kept", async () => {
-    feedRides.mockResolvedValue([
-      ride({ status: "cancelled", roster: [rider("passenger-2", "Erna")] }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("SUMMARY:Cancelled: Event ride · Erna");
   });
 });
