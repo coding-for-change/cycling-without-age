@@ -30,6 +30,12 @@ In order to have valid reporting and also to track user behavior, important aspe
 | <a id="rep-19"></a>**19** | Invoicing overview | Prepare invoices end of month | Post-paid trips (functional only) per payer per month |
 | <a id="rep-20"></a>**20** | Pilot payout overview | Prepare payout end of month | Trips (functional only, if pilot requests the payout) per pilot per month |
 
+> **Dropped on purpose (COD-273): rider no-shows in Reports [1](#rep-1) and [2](#rep-2).** The app has no
+> check-in and no roster closure ([05 · 6D](05-ride-lifecycle.md#6-ride-execution)), so nothing records
+> that a rider did not come, and "completed" means the ride has ended and was not cancelled. Pilot
+> no-shows (Report 1) stay: an admin marks them. A rider who gives up the seat beforehand still counts
+> as signed up. No-shows recorded before the change are kept.
+
 ## Data the reports imply must be captured
 
 Work backwards from this list — it is the cheapest specification of the write model:
@@ -37,7 +43,7 @@ Work backwards from this list — it is the cheapest specification of the write 
 | Report needs | So the system must record |
 | --- | --- |
 | [1](#rep-1), [4](#rep-4) | Per volunteer per shift: **signed up / completed / no-showed**, and shifts that stayed **unstaffed on non-cancelled rides**, by role |
-| [2](#rep-2) | Per rider: signed up / completed / no-showed |
+| [2](#rep-2) | Per rider: signed up / completed / no-showed (rider no-shows dropped on purpose, see above) |
 | [3](#rep-3) | Rides **scheduled** vs **actually completed** per site, plus cancellation reason codes bucketed as **Weather / Rider / Facility / CWA (volunteers or equipment)** |
 | [5](#rep-5), [7](#rep-7) | Waiver completion **per ride season**, per Care Center/site |
 | [6](#rep-6), [9](#rep-9) | Volunteer roster with roles and contact info |
@@ -69,4 +75,5 @@ Work backwards from this list — it is the cheapest specification of the write 
    Data for usage and CWA International Level Reports.* Cross-chapter reporting must not move personal
    data out of the chapter partition ([NFR 5](08-non-functional-requirements.md#nfr-5),
    [NFR 10](08-non-functional-requirements.md#nfr-10)).
-8. **The tally happens at roster closure** ([05 · 6D](05-ride-lifecycle.md#6-ride-execution)).
+8. **The RFP tallies at roster closure** ([05 · 6D](05-ride-lifecycle.md#6-ride-execution)); **the app
+   does not.** A ride counts once it has ended and was not cancelled (COD-273).

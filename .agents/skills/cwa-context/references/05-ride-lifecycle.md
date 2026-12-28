@@ -151,11 +151,18 @@ Everything at the Ride Location.
   trishaw hours become real (see [09](09-reporting-and-statistics.md)).
 - **E. Ride complete.**
 
+> **Dropped on purpose (COD-273): 6B check-in and 6D roster closure.** The text above is what the RFP
+> asks for, not what the app does. Nobody checks riders in and nobody closes a ride: every ride that
+> has ended and was not cancelled counts, with everyone booked on it. Riders are no longer marked as
+> no-shows. Walk-ups are still added on the spot, an admin can still mark a pilot as a no-show, and an
+> admin cancels a past ride that did not happen so it stops counting. Do not build either step again
+> without asking.
+
 ---
 
 ## 7. Post-Ride Execution
 
-- **A. Assumptions.** Ride complete, roster closed.
+- **A. Assumptions.** Ride complete, roster closed (in the app: the ride has ended, see the note under 6).
 - **C. Storage.** Resources parked at their Storage Location: on-site for co-located rides, remote for
   transported rides.
 - **D. Return tow vehicle.** If borrowed or rented, the Transporter returns it.
@@ -174,4 +181,4 @@ Everything at the Ride Location.
 | Notifications | 2D, 3C, 3D, 4B, 4D, 5B, 5C — every one has a configurable interval and audience |
 | Cancellation | Reachable from 4C/4D (no demand), 5C (weather/equipment/anything), and partially mid-ride (ID 42) |
 | Chapter configuration | 1A, 1C, 1D, 2B, 2D, 4B, 5B, 7E — configuration is not a feature, it is the substrate |
-| Statistics tally | Triggered by roster closure at 6D |
+| Statistics tally | RFP: triggered by roster closure at 6D. In the app: by the ride's end time, closure was dropped on purpose (COD-273) |
