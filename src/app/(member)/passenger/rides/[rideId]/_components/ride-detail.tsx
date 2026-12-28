@@ -7,6 +7,7 @@ import { membership } from "@/features/membership";
 import { passengers } from "@/features/passengers";
 import { rides, type PassengerRideDetailRow } from "@/features/rides";
 import { perspectiveViewerSession } from "@/lib/auth-guards";
+import { chapterContact } from "@/lib/chapter-contact";
 import { signInHref } from "@/lib/redirects";
 import { resolveLocale, wordsLocale } from "@/lib/format";
 import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
@@ -196,9 +197,12 @@ async function PassengerRide({ rideId }: { rideId: string }) {
       phones={phones}
       chatId={chatId}
       chapterEmail={settings.replyToEmail?.trim() || null}
-      adminPhones={adminPhones.filter(
-        (phone) => phone.userId !== session.user.id,
-      )}
+      contact={chapterContact({
+        chapterName: ride.chapter.name,
+        phoneNumber: settings.phoneNumber,
+        adminPhones,
+        viewerId: session.user.id,
+      })}
       wayThereOpen={wayThereOpen}
       wayBackOpen={wayBackOpen}
       holdsSeat={holdsSeat}

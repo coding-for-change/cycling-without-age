@@ -31,7 +31,6 @@ export function ConversationList({
   strings,
   language,
   notation,
-  illustrations = false,
 }: {
   initial: InboxItem[];
   viewerId: string;
@@ -42,7 +41,6 @@ export function ConversationList({
   strings: ChatStrings;
   language: string;
   notation: Locale;
-  illustrations?: boolean;
 }) {
   const conversations = useConversations(initial);
   const rows = filterConversations(conversations, { query, unreadsOnly });
@@ -50,20 +48,14 @@ export function ConversationList({
   if (conversations.length === 0)
     return (
       <div className="flex min-h-0 flex-1 items-start justify-center px-3 pt-8">
-        <ChatEmptyList
-          strings={strings.list}
-          illustrations={illustrations}
-        />
+        <ChatEmptyList strings={strings.list} />
       </div>
     );
 
   if (rows.length === 0)
     return (
       <div className="flex min-h-0 flex-1 items-start justify-center px-3 pt-8">
-        <ChatSearchEmpty
-          strings={strings.list}
-          illustrations={illustrations}
-        />
+        <ChatSearchEmpty strings={strings.list} />
       </div>
     );
 

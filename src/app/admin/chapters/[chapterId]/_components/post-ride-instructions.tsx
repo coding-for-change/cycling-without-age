@@ -26,6 +26,7 @@ export function PostRideInstructions({
   return (
     <div className="grid gap-2">
       <InlineField
+        boxed
         multiline
         maxLength={CHAPTER_POST_RIDE_MAX}
         value={value}

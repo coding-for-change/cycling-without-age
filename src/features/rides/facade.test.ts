@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { rideInput, rides, type RideInput } from "@/features/rides";
 import { domainCode } from "@/lib/domain-error";
 import { transaction } from "@/lib/events";
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@/generated/prisma/client";
 
 const emitted: { type: string }[] = [];
 

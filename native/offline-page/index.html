@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Cycling Without Age</title>
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="offline.css" />
+  </head>
+  <body data-reason="offline">
+    <main class="screen">
+      <picture class="logo">
+        <source
+          srcset="logo-dark.png"
+          media="(prefers-color-scheme: dark)"
+        />
+        <img
+          src="logo.png"
+          alt="Cycling Without Age"
+          width="140"
+          height="50"
+        />
+      </picture>
+
+      <section class="message">
+        <div class="badge" aria-hidden="true">
+          <i data-icon="WifiOff" class="badge-icon" data-shown-when="offline"></i>
+          <i
+            data-icon="CloudOff"
+            class="badge-icon"
+            data-shown-when="unreachable"
+          ></i>
+        </div>
+        <h1 data-text="title"></h1>
+        <p class="description" data-text="description"></p>
+      </section>
+
+      <footer class="actions">
+        <button type="button" class="retry" data-action="retry">
+          <i data-icon="RotateCw" class="retry-icon"></i>
+          <span data-text="retry"></span>
+        </button>
+        <p class="status" role="status" data-text="status"></p>
+      </footer>
+    </main>
+
+    <script src="offline-config.js"></script>
+    <script src="offline.js"></script>
+  </body>
+</html>

@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 
 export const insertChapter = (data: Prisma.OrganizationUncheckedCreateInput) =>
   prisma.organization.create({ data });

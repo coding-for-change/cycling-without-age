@@ -1,7 +1,7 @@
 import { DomainError, mapping } from "@/lib/domain-error";
 import { transaction, type DomainEvent } from "@/lib/events";
 import type { FileReadRule } from "@/lib/access";
-import type { $Enums, Prisma } from "@/generated/prisma";
+import type { $Enums, Prisma } from "@/generated/prisma/client";
 import {
   CHECK_IN_LEAD_MINUTES,
   OPEN_RIDES_DAYS,

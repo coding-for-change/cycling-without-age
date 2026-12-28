@@ -14,10 +14,10 @@ import {
 import { GuestLocked } from "./guest-locked";
 import { resolveLocale } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
-import { mayRunChatGroups } from "@/lib/access";
 import { PERSPECTIVE_HOME } from "@/lib/redirects";
 import { getInbox } from "@/use-cases/chat/chat-inbox";
 import { getConversationView } from "@/use-cases/chat/conversation-view";
+import { mayRunGroups } from "@/use-cases/chat/group-scope";
 import type { MemberPerspective } from "../nav";
 
 export async function MemberChatShell({
@@ -39,16 +39,13 @@ export async function MemberChatShell({
     membership.listMembershipsOfUser(userId),
   ]);
 
-  const rolesIn = new Map(memberships.map((row) => [row.chapterId, row.roles]));
-  const rooms = (
-    await chapters.getChapters(memberships.map((row) => row.chapterId))
-  ).filter((chapter) =>
-    mayRunChatGroups(session.access, {
-      chapterId: chapter.id,
-      countryId: chapter.countryId,
-      roles: rolesIn.get(chapter.id) ?? [],
-    }),
+  const joined = await chapters.getChapters(
+    memberships.map((row) => row.chapterId),
   );
+  const runs = await Promise.all(
+    joined.map((chapter) => mayRunGroups([chapter.id], [userId])),
+  );
+  const rooms = joined.filter((_, index) => runs[index].has(userId));
 
   return (
     <ChatLayout

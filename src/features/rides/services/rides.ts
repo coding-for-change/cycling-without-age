@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { fullName } from "@/lib/utils";
-import { Prisma, type $Enums } from "@/generated/prisma";
+import { Prisma, type $Enums } from "@/generated/prisma/client";
 
 const pickupColumns = {
   residence: true,
@@ -1203,7 +1203,7 @@ export const findLatestRideForPilot = (userId: string, now: Date) =>
     where: {
       ...runningPilotWhere(userId),
       ...finishableAt(now),
-      status: { not: "cancelled" },
+      status: "scheduled",
       startsAt: { lte: now },
     },
     orderBy: [{ startsAt: "desc" }, { id: "desc" }],

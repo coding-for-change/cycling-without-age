@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cacheLife } from "next/cache";
 import { headers } from "next/headers";
-import { BenchIllustration } from "@/components/illustrations";
+import Image from "next/image";
 import { rides } from "@/features/rides";
 import { PastRides } from "@/features/rides/components/past-rides";
 import { RideAgenda } from "@/features/rides/components/ride-agenda";
@@ -40,7 +40,13 @@ export async function PilotRides() {
       <>
         <h1 className="text-2xl tracking-tight md:text-3xl">{page.title}</h1>
         <section className="flex flex-col items-center gap-3 pt-4 text-center">
-          <BenchIllustration className="w-48" />
+          <Image
+            src="/illustrations/bench.svg"
+            alt=""
+            width={440}
+            height={326}
+            className="w-64"
+          />
           <h2 className="text-xl tracking-tight">{strings.list.emptyTitle}</h2>
           <p className="max-w-sm text-ink-soft">{page.pilot.body}</p>
         </section>

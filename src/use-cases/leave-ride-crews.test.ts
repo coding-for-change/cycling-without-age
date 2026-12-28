@@ -5,11 +5,7 @@ import { leaveRideCrews } from "./leave-ride-crews";
 import { syncRideChat } from "./ride-chat";
 
 jest.mock("@/features/chat", () => ({
-  chat: {
-    listRideChatsOf: jest.fn(),
-    listGroupChatsOf: jest.fn(),
-    leaveGroup: jest.fn(),
-  },
+  chat: { listRideChatsOf: jest.fn() },
 }));
 jest.mock("@/features/rides", () => ({
   rides: { vacatePilotSeats: jest.fn() },
@@ -31,7 +27,6 @@ const change = (
 beforeEach(() => {
   jest.clearAllMocks();
   (chat.listRideChatsOf as jest.Mock).mockResolvedValue(["ride-1", "ride-2"]);
-  (chat.listGroupChatsOf as jest.Mock).mockResolvedValue(["group-1"]);
 });
 
 describe("leaveRideCrews", () => {
@@ -47,18 +42,13 @@ describe("leaveRideCrews", () => {
       ["ride-1"],
       ["ride-2"],
     ]);
-    expect(chat.leaveGroup).not.toHaveBeenCalled();
   });
 
-  it("takes someone removed out of the chapter's groups before noting their rides", async () => {
+  it("brings the chats of someone removed in step before noting their rides", async () => {
     await leaveRideCrews(change({ change: "remove", roles: [] }));
-    expect(chat.listGroupChatsOf).toHaveBeenCalledWith("user-1", "chapter-1");
-    expect(chat.leaveGroup).toHaveBeenCalledWith({
-      conversationId: "group-1",
-      userId: "user-1",
-    });
+    expect(syncRideChat).toHaveBeenCalledTimes(2);
     expect(
-      (chat.leaveGroup as jest.Mock).mock.invocationCallOrder[0],
+      (syncRideChat as jest.Mock).mock.invocationCallOrder[1],
     ).toBeLessThan(
       (rides.vacatePilotSeats as jest.Mock).mock.invocationCallOrder[0],
     );
@@ -67,7 +57,6 @@ describe("leaveRideCrews", () => {
   it("leaves the seats of someone who still pilots", async () => {
     await leaveRideCrews(change({ roles: ["pilot"] }));
     expect(rides.vacatePilotSeats).not.toHaveBeenCalled();
-    expect(chat.leaveGroup).not.toHaveBeenCalled();
     expect(syncRideChat).toHaveBeenCalledTimes(2);
   });
 
