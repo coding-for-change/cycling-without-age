@@ -3097,19 +3097,59 @@ describe("the staffing check", () => {
     expect(db.ride.update).toHaveBeenCalledWith(
       expect.objectContaining({ data: { staffingCheckedAt: null } }),
     );
+  });
 
-    db.ride.updateMany.mockResolvedValue({ count: 2 });
-    expect(await rides.reopenStaffingChecksOf("p", CHAPTER, NOW)).toBe(2);
+  it("notes in each ride ahead that its pilot left the chapter and checks it again", async () => {
+    db.ride.findMany.mockResolvedValue([
+      { id: "ride-1", returnLegOfId: null },
+      { id: "ride-2", returnLegOfId: "ride-1" },
+    ]);
+    expect(await rides.vacatePilotSeats("p", CHAPTER, ADMIN, NOW)).toBe(2);
+    expect(db.ride.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          chapterId: CHAPTER,
+          status: "scheduled",
+          startsAt: { gt: NOW },
+          assignments: { some: { userId: "p", role: "pilot" } },
+        },
+      }),
+    );
     expect(db.ride.updateMany).toHaveBeenCalledWith({
       where: {
-        chapterId: CHAPTER,
-        status: "scheduled",
-        startsAt: { gt: NOW },
+        id: { in: ["ride-1", "ride-2"] },
         staffingCheckedAt: { not: null },
-        assignments: { some: { userId: "p", role: "pilot" } },
       },
       data: { staffingCheckedAt: null },
     });
+    expect(db.rideLogEntry.createMany).toHaveBeenCalledWith({
+      data: ["ride-1", "ride-2"].map((rideId) => ({
+        rideId,
+        actorUserId: ADMIN,
+        type: "pilotUnassigned",
+        payload: { userId: "p", role: "pilot", leftChapter: true },
+      })),
+    });
+  });
+
+  it("writes nothing when the pilot had no ride ahead", async () => {
+    db.ride.findMany.mockResolvedValue([]);
+    expect(await rides.vacatePilotSeats("p", CHAPTER, ADMIN, NOW)).toBe(0);
+    expect(db.rideLogEntry.createMany).not.toHaveBeenCalled();
+    expect(db.ride.updateMany).not.toHaveBeenCalled();
+  });
+
+  it("counts a round trip as one outing", () => {
+    expect(
+      rides.outingsOf([
+        { id: "there", returnLegOfId: null },
+        { id: "back", returnLegOfId: "there" },
+        { id: "lone-back", returnLegOfId: "elsewhere" },
+      ]),
+    ).toEqual([
+      { id: "there", returnLegOfId: null },
+      { id: "lone-back", returnLegOfId: "elsewhere" },
+    ]);
   });
 
   it("checks a moved ride again", async () => {

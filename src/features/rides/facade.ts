@@ -108,7 +108,9 @@ import {
   findOpenRidesFor,
   findChaptersWithUncheckedRides,
   findStaffingCandidates,
-  clearStaffingChecksOfPilot,
+  clearStaffingChecks,
+  findUpcomingPilotSeats,
+  findVacatedSeat,
   deleteRosterEntryById,
   findChaptersWithRidesDue,
   findDebrief,
@@ -2051,11 +2053,62 @@ export const listStaffingCandidates = async (
  * upcoming rides they were on are checked again: the next sweep warns about
  * those now short and quietly stamps the rest.
  */
-export const reopenStaffingChecksOf = async (
+export const listUpcomingPilotSeats = (
   userId: string,
   chapterId: string,
   now = new Date(),
-) => (await clearStaffingChecksOfPilot(userId, chapterId, now)).count;
+) => findUpcomingPilotSeats(userId, chapterId, now);
+
+export const outingsOf = <
+  T extends { id: string; returnLegOfId: string | null },
+>(
+  seats: T[],
+) => {
+  const ids = new Set(seats.map((seat) => seat.id));
+  return seats.filter(
+    (seat) => !seat.returnLegOfId || !ids.has(seat.returnLegOfId),
+  );
+};
+
+export const countUpcomingPilotOutings = async (
+  userId: string,
+  chapterId: string,
+  now = new Date(),
+) => outingsOf(await findUpcomingPilotSeats(userId, chapterId, now)).length;
+
+export const leftCrewOf = async (rideId: string, userId: string) =>
+  (await findVacatedSeat(rideId, userId)) !== null;
+
+/**
+ * Someone who no longer pilots in the chapter keeps their rows on its rides,
+ * but each ride still ahead says so in its history and is checked for pilots
+ * once more.
+ */
+export async function vacatePilotSeats(
+  userId: string,
+  chapterId: string,
+  actorUserId: Actor,
+  now = new Date(),
+) {
+  return rideWrite(async (tx) => {
+    const rideIds = (
+      await findUpcomingPilotSeats(userId, chapterId, now, tx)
+    ).map((seat) => seat.id);
+    if (!rideIds.length) return 0;
+    await lockRides(tx, rideIds);
+    await clearStaffingChecks(rideIds, tx);
+    await insertRideLogEntries(
+      rideIds.map((rideId) => ({
+        rideId,
+        actorUserId,
+        type: "pilotUnassigned" as const,
+        payload: { userId, role: "pilot", leftChapter: true },
+      })),
+      tx,
+    );
+    return rideIds.length;
+  });
+}
 
 /**
  * Lifecycle 3D: the check runs once per ride. The stamp and the warning are

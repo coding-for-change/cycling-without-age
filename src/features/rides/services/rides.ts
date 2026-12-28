@@ -1331,20 +1331,49 @@ export const findStaffingCandidates = (
     take,
   });
 
-export const clearStaffingChecksOfPilot = (
+const upcomingPilotSeat = (userId: string, chapterId: string, now: Date) =>
+  ({
+    chapterId,
+    status: "scheduled",
+    startsAt: { gt: now },
+    assignments: { some: { userId, role: "pilot" } },
+  }) satisfies Prisma.RideWhereInput;
+
+export const findUpcomingPilotSeats = (
   userId: string,
   chapterId: string,
   now: Date,
+  db: Prisma.TransactionClient = prisma,
 ) =>
-  prisma.ride.updateMany({
-    where: {
-      chapterId,
-      status: "scheduled",
-      startsAt: { gt: now },
-      staffingCheckedAt: { not: null },
-      assignments: { some: { userId, role: "pilot" } },
+  db.ride.findMany({
+    where: upcomingPilotSeat(userId, chapterId, now),
+    orderBy: [{ startsAt: "asc" }, { id: "asc" }],
+    select: {
+      id: true,
+      startsAt: true,
+      title: true,
+      locationName: true,
+      returnLegOfId: true,
     },
+  });
+
+export const clearStaffingChecks = (
+  rideIds: string[],
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.ride.updateMany({
+    where: { id: { in: rideIds }, staffingCheckedAt: { not: null } },
     data: { staffingCheckedAt: null },
+  });
+
+export const findVacatedSeat = (rideId: string, userId: string) =>
+  prisma.ride.findFirst({
+    where: {
+      id: rideId,
+      assignments: { some: { userId, role: "pilot" } },
+      chapter: { members: { none: stillPiloting(userId) } },
+    },
+    select: { id: true },
   });
 
 /** The once-per-ride stamps of the sweep, each beside what it records. */

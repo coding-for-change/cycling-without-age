@@ -4,6 +4,7 @@ import {
   CircleCheck,
   GraduationCap,
   MapPinned,
+  UserMinus,
   UsersRound,
 } from "lucide-react";
 import { EmptyState } from "@/components/empty-state";
@@ -60,6 +61,15 @@ export async function OpenRide({
           locale={locale}
           words={words}
         />
+      );
+    if (await rides.leftCrewOf(rideId, userId))
+      return (
+        <EmptyState
+          icon={UserMinus}
+          title={strings.open.removedTitle}
+        >
+          {strings.open.removedBody}
+        </EmptyState>
       );
     return (
       <>
