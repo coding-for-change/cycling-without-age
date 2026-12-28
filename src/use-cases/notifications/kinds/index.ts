@@ -2,6 +2,7 @@ import { getEmailStrings } from "@/emails/strings";
 import type { Locale } from "@/lib/i18n/locales";
 import type { AnyKind } from "./types";
 import { adminInvited, superadminRemoved } from "./admin-invite";
+import { chapterWithoutAdmin, countryWithoutAdmin } from "./admin-left";
 import { careDecided, careInvited, careLinked, careRequested } from "./care";
 import { chapterMemberJoined } from "./chapter-member-joined";
 import { countryAdminAppointed, countryAdminRemoved } from "./country-admin";
@@ -46,8 +47,10 @@ export const kinds: AnyKind[] = [
   careLinked,
   careRequested,
   chapterMemberJoined,
+  chapterWithoutAdmin,
   countryAdminAppointed,
   countryAdminRemoved,
+  countryWithoutAdmin,
   memberInvited,
   memberRoleChanged,
   pilotApplicationDecided,

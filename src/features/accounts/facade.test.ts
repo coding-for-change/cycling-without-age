@@ -4,6 +4,7 @@ import {
   findProvenance,
   findUserByEmail,
   findUserByPhone,
+  removeUser,
   setProvenance,
 } from "@/features/accounts/services/users";
 import {
@@ -21,6 +22,12 @@ jest.mock("@/features/accounts/services/users", () => ({
   setProvenance: jest.fn(),
   findProvenance: jest.fn(),
   markClaimed: jest.fn(),
+  removeUser: jest.fn(),
+}));
+const mockEmit = jest.fn();
+jest.mock("@/lib/events", () => ({
+  transaction: (run: (tx: unknown, emit: unknown) => unknown) =>
+    run({}, mockEmit),
 }));
 jest.mock("@/features/accounts/services/apple", () => ({
   exchangeAppleCode: jest.fn(),
@@ -114,6 +121,26 @@ describe("provisioning an account", () => {
       helperRelationship: "daughter",
       helperContact: "hilde@example.com",
     });
+  });
+});
+
+describe("deleting an account", () => {
+  it("announces every place that lost an admin with it", async () => {
+    await accounts.deleteUser("admin-tom", {
+      chapterIds: ["chapter-berlin"],
+      countryIds: ["country-de"],
+    });
+
+    expect(removeUser).toHaveBeenCalledWith("admin-tom", expect.anything());
+    expect(mockEmit.mock.calls).toEqual([
+      [{ type: "chapter.adminLeft", chapterId: "chapter-berlin" }],
+      [{ type: "country.adminLeft", countryId: "country-de" }],
+    ]);
+  });
+
+  it("stays silent for someone who administered nothing", async () => {
+    await accounts.deleteUser("pilot-anna", { chapterIds: [], countryIds: [] });
+    expect(mockEmit).not.toHaveBeenCalled();
   });
 });
 

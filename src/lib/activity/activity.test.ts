@@ -1,3 +1,4 @@
+import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { activity } from "@/lib/activity";
 
@@ -12,10 +13,10 @@ const db = prisma as unknown as {
 beforeEach(() => jest.clearAllMocks());
 
 describe("recording an event", () => {
-  it("refuses a type the enum does not know, before any DB call", () => {
-    expect(() =>
+  it("refuses a type the enum does not know, before any DB call", async () => {
+    await expect(
       activity.record({ userId: "u1", type: "sabotage" as never }),
-    ).toThrow();
+    ).rejects.toThrow();
     expect(db.activityEvent.create).not.toHaveBeenCalled();
   });
 
@@ -35,6 +36,32 @@ describe("recording an event", () => {
         payload: { template: "applicationApproved" },
       },
     });
+  });
+});
+
+describe("recording what a since deleted account did", () => {
+  const promoted = {
+    userId: "successor",
+    actorUserId: "deleted-admin",
+    type: "roleGranted" as const,
+  };
+  const missingRelation = new Prisma.PrismaClientKnownRequestError("", {
+    code: "P2003",
+    clientVersion: "7",
+  });
+
+  it("keeps the line without naming who did it", async () => {
+    db.activityEvent.create.mockRejectedValueOnce(missingRelation);
+    await activity.record(promoted);
+    expect(db.activityEvent.create).toHaveBeenLastCalledWith({
+      data: expect.objectContaining({ userId: "successor", actorUserId: null }),
+    });
+  });
+
+  it("does not hide any other failure", async () => {
+    db.activityEvent.create.mockRejectedValueOnce(new Error("database down"));
+    await expect(activity.record(promoted)).rejects.toThrow("database down");
+    expect(db.activityEvent.create).toHaveBeenCalledTimes(1);
   });
 });
 

@@ -522,5 +522,21 @@
     "intro": "Tvoju ulogu superadministratora uklanja {actor}. Tvoj račun ostaje kakav jest. Hvala ti na svemu učinjenom za pokret.",
     "cta": "Otvori Cycling Without Age",
     "footer": "Ovu poruku primaš jer se tvoja uloga u Cycling Without Age promijenila."
+  },
+  "chapterWithoutAdmin": {
+    "subject": "{place} više nema administratora",
+    "preview": "Ogranak treba nekoga novog",
+    "heading": "{place} treba novog administratora",
+    "intro": "{place} više nema svog administratora. Imenuj jednog od članova novim administratorom kako vožnje i zahtjevi ne bi čekali.",
+    "cta": "Otvori ogranak",
+    "footer": "Ovu e-poruku primaš jer možeš imenovati administratore u Cycling Without Age."
+  },
+  "countryWithoutAdmin": {
+    "subject": "{place} više nema administratora države",
+    "preview": "Država treba nekoga novog",
+    "heading": "{place} treba novog administratora države",
+    "intro": "{place} više nema administratora države. Pozovi nekoga novog tko će se brinuti o ograncima.",
+    "cta": "Otvori države",
+    "footer": "Ovu e-poruku primaš jer si superadministrator u Cycling Without Age."
   }
 }

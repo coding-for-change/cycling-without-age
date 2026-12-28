@@ -48,14 +48,15 @@
     "danger": {
       "body": "Odjavom sve ostaje sačuvano. Brisanjem nestaju tvoj račun, tvoji ogranci i tvoja povijest — već odvožene vožnje ostaju u evidenciji.",
       "delete": {
-        "blocked": "Još uvijek vodiš ogranak ili državu. Najprije to predaj nekom drugom — tada je ovaj gumb tvoj.",
         "body": "S računom nestaju tvoje uloge, zahtjevi i povijest. Već odvožene vožnje ostaju u evidenciji.",
         "done": "Tvoj račun je izbrisan. Hvala ti na vjetru u kosi.",
         "errors": {
           "generic": "Nije uspjelo. Pokušaj ponovno.",
-          "handOverAdmin": "Najprije predaj svoju administratorsku ulogu.",
           "rateLimited": "Pričekaj trenutak pa pokušaj ponovno.",
-          "managesRiders": "Sada se brineš o nekome tko ovdje nije naveden. Ponovno učitaj stranicu i provjeri još jednom."
+          "managesRiders": "Sada se brineš o nekome tko ovdje nije naveden. Ponovno učitaj stranicu i provjeri još jednom.",
+          "lastSuperadmin": "Jedini si superadministrator. Najprije pozovi još nekoga.",
+          "notChapterMember": "Odabrana osoba više nije u ogranku. Ponovno učitaj stranicu i odaberi nekog drugog.",
+          "stepUpFailed": "Tvoj pristupni ključ nije potvrđen, pa se ništa nije promijenilo."
         },
         "label": "Upiši {word} za potvrdu",
         "open": "Izbriši račun",
@@ -63,7 +64,30 @@
         "submit": "Izbriši račun",
         "title": "Zauvijek izbrisati tvoj račun?",
         "word": "DELETE",
-        "bodyWithRiders": "S računom nestaju tvoje uloge, zahtjevi i povijest. Već odvožene vožnje ostaju u evidenciji. Kako bi se osobe o kojima se brineš mogle i dalje voziti, zamoli njihov ogranak da ih preda nekom drugom prije nego što izbrišeš račun."
+        "bodyWithRiders": "S računom nestaju tvoje uloge, zahtjevi i povijest. Već odvožene vožnje ostaju u evidenciji. Kako bi se osobe o kojima se brineš mogle i dalje voziti, zamoli njihov ogranak da ih preda nekom drugom prije nego što izbrišeš račun.",
+        "lastSuperadmin": "Jedini si superadministrator. Pozovi još nekoga pod Administratori. Kad poziv bude prihvaćen, možeš izbrisati svoj račun.",
+        "adminRole": "Odričeš se administratorske uloge za: {names}.",
+        "superadminRole": "Odričeš se uloge superadministratora.",
+        "successor": "{name} postaje administrator ogranka {chapter}.",
+        "chaptersWithoutAdmin": "{names} {count, plural, =1 {nakon toga nema} one {nakon toga nemaju} few {nakon toga nemaju} other {nakon toga nemaju}} administratora. Administratori država i superadministratori automatski dobivaju obavijest.",
+        "countriesWithoutAdmin": "{count, plural, =1 {Država {names} nakon toga nema} one {Države {names} nakon toga nemaju} few {Države {names} nakon toga nemaju} other {Države {names} nakon toga nemaju}} administratora. Obavijestit ćemo superadministratore da pozovu nekoga novog.",
+        "handOver": {
+          "title": "Tko preuzima?",
+          "body": "Jedini si administrator. Osoba koju odabereš postaje administrator čim izbrišeš račun.",
+          "search": "Traži po imenu",
+          "searching": "Traženje…",
+          "empty": "Ovdje nema nikoga s tim imenom.",
+          "failed": "Pretraga nije uspjela. Pokušaj ponovno.",
+          "remove": "Ukloni: {name}",
+          "continue": "Nastavi",
+          "warning": {
+            "title": "Stvarno izbrisati bez nasljednika?",
+            "body": "Za {places} nitko nije odabran. Ondje neće biti administratora dok se ne imenuje netko novi.",
+            "back": "Odaberi nasljednika",
+            "continue": "Nastavi bez nasljednika"
+          },
+          "country": "Predaja države ovdje nije moguća. Obavijestit ćemo superadministratore da pozovu nekoga novog."
+        }
       },
       "title": "Odjava ili brisanje"
     },
@@ -459,7 +483,9 @@
         "rideNoDemand": "Nema rezervacija",
         "rideRosterRefilled": "Putnik opet sudjeluje",
         "adminInvite": "Pozivnica za administratora",
-        "superadminRemoved": "Superadministrator više nije na dužnosti"
+        "superadminRemoved": "Superadministrator više nije na dužnosti",
+        "chapterWithoutAdmin": "Ogranak bez administratora",
+        "countryWithoutAdmin": "Država bez administratora"
       },
       "you": "Ti",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Prebacuješ} other {{actor} prebacuje}} {riderGone, select, yes {bivšeg putnika} other {putnika {rider}}} na ovaj račun od {previousGone, select, yes {bivšeg člana} other {člana {previous}}}} other {{self, select, yes {Prebacuješ} other {{actor} prebacuje}} {riderGone, select, yes {bivšeg putnika} other {putnika {rider}}} na {nextGone, select, yes {bivšeg člana} other {člana {next}}}}}",

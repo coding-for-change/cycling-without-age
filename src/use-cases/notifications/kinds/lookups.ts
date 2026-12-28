@@ -1,3 +1,4 @@
+import { admins } from "@/features/admins";
 import { chapters } from "@/features/chapters";
 import { fleet } from "@/features/fleet";
 import { membership } from "@/features/membership";
@@ -23,6 +24,8 @@ export const chapterAdminIds = async (chapterId: string) =>
 
 export const countryAdminIds = async (countryId: string) =>
   (await chapters.listCountryAdmins(countryId)).map((a) => a.userId);
+
+export const superadminIds = () => admins.listSuperadminIds();
 
 export const excluding = (ids: string[], ...userIds: (string | null)[]) =>
   ids.filter((id) => !userIds.includes(id));

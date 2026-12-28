@@ -522,5 +522,21 @@
     "intro": "{actor} removed your superadmin role. Your account stays as it is. Thank you for everything you did for the movement.",
     "cta": "Open Cycling Without Age",
     "footer": "You received this email because your role at Cycling Without Age changed."
+  },
+  "chapterWithoutAdmin": {
+    "subject": "{place} has no admin",
+    "preview": "A chapter needs someone new",
+    "heading": "{place} needs a new admin",
+    "intro": "{place} no longer has an admin. Please make one of its members the new admin, so rides and requests don't wait.",
+    "cta": "Open the chapter",
+    "footer": "You received this email because you can appoint admins at Cycling Without Age."
+  },
+  "countryWithoutAdmin": {
+    "subject": "{place} has no country admin",
+    "preview": "A country needs someone new",
+    "heading": "{place} needs a new country admin",
+    "intro": "{place} no longer has a country admin. Please invite someone new to look after its chapters.",
+    "cta": "Open countries",
+    "footer": "You received this email because you are a superadmin at Cycling Without Age."
   }
 }

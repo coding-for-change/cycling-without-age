@@ -1,3 +1,4 @@
+import type { Prisma } from "@/generated/prisma/client";
 import { DomainError } from "@/lib/domain-error";
 import { transaction } from "@/lib/events";
 import { hasSuperadminRole, withoutSuperadmin, withSuperadmin } from "./roles";
@@ -156,19 +157,41 @@ export async function revokeInvite(inviteId: string, kind: AdminInviteKind) {
   if (count === 0) throw new DomainError("inviteClosed");
 }
 
+async function takeSuperadminRole(
+  userId: string,
+  tx: Prisma.TransactionClient,
+) {
+  const superadmins = (await lockSuperadminCandidates(tx)).filter((row) =>
+    hasSuperadminRole(row.role),
+  );
+  const target = superadmins.find((row) => row.id === userId);
+  if (!target) return false;
+  if (superadmins.length <= 1) throw new DomainError("lastSuperadmin");
+
+  await updateUserRole(userId, withoutSuperadmin(target.role), tx);
+  await revokeOpenInvitesSentBy(userId, new Date(), tx);
+  return true;
+}
+
 export async function removeSuperadmin(userId: string, actorUserId: string) {
   return transaction(async (tx, emit) => {
-    const superadmins = (await lockSuperadminCandidates(tx)).filter((row) =>
-      hasSuperadminRole(row.role),
-    );
-    const target = superadmins.find((row) => row.id === userId);
-    if (!target) throw new DomainError("notFound");
-    if (superadmins.length <= 1) throw new DomainError("lastSuperadmin");
-
-    await updateUserRole(userId, withoutSuperadmin(target.role), tx);
-    await revokeOpenInvitesSentBy(userId, new Date(), tx);
+    if (!(await takeSuperadminRole(userId, tx)))
+      throw new DomainError("notFound");
     await emit({ type: "superadmin.removed", userId, actorUserId });
   });
+}
+
+export const releaseSuperadminBeforeDeletion = (userId: string) =>
+  transaction((tx) => takeSuperadminRole(userId, tx));
+
+export const listSuperadminIds = async () =>
+  (await findSuperadminCandidates())
+    .filter((user) => hasSuperadminRole(user.role))
+    .map((user) => user.id);
+
+export async function isLastSuperadmin(userId: string) {
+  const superadminIds = await listSuperadminIds();
+  return superadminIds.length === 1 && superadminIds[0] === userId;
 }
 
 export async function listSuperadmins() {

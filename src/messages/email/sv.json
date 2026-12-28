@@ -522,5 +522,21 @@
     "intro": "{actor} har tagit bort din roll som superadmin. Ditt konto är kvar som det är. Tack för allt du har gjort för rörelsen.",
     "cta": "Öppna Cycling Without Age",
     "footer": "Du får det här mejlet eftersom din roll i Cycling Without Age har ändrats."
+  },
+  "chapterWithoutAdmin": {
+    "subject": "{place} har ingen admin",
+    "preview": "En avdelning behöver någon ny",
+    "heading": "{place} behöver en ny admin",
+    "intro": "{place} har inte längre någon admin. Gör en av medlemmarna till ny admin så att turer och förfrågningar inte blir liggande.",
+    "cta": "Öppna avdelningen",
+    "footer": "Du får det här mejlet eftersom du kan utse admins i Cycling Without Age."
+  },
+  "countryWithoutAdmin": {
+    "subject": "{place} har ingen landsadmin",
+    "preview": "Ett land behöver någon ny",
+    "heading": "{place} behöver en ny landsadmin",
+    "intro": "{place} har inte längre någon landsadmin. Bjud in någon ny som kan ta hand om avdelningarna.",
+    "cta": "Öppna länder",
+    "footer": "Du får det här mejlet eftersom du är superadmin i Cycling Without Age."
   }
 }

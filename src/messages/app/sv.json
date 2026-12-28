@@ -48,14 +48,15 @@
     "danger": {
       "body": "Loggar du ut finns allt kvar. Raderar du försvinner ditt konto, dina avdelningar och din historik — turer som redan är cyklade finns kvar i registret.",
       "delete": {
-        "blocked": "Du ansvarar fortfarande för en avdelning eller ett land. Lämna över det till någon annan först — sedan är knappen din.",
         "body": "Ditt konto, dina roller, förfrågningar och din historik försvinner. Turer som redan är cyklade finns kvar i registret.",
         "done": "Ditt konto är borta. Tack för vinden i håret.",
         "errors": {
           "generic": "Det gick inte. Försök igen.",
-          "handOverAdmin": "Lämna över din adminroll först.",
           "rateLimited": "Vänta en liten stund och försök igen.",
-          "managesRiders": "Du tar nu hand om någon som inte står här. Ladda om och kontrollera igen."
+          "managesRiders": "Du tar nu hand om någon som inte står här. Ladda om och kontrollera igen.",
+          "lastSuperadmin": "Du är den enda superadminen. Bjud in en till först.",
+          "notChapterMember": "Personen du valde är inte längre med i avdelningen. Ladda om och välj någon annan.",
+          "stepUpFailed": "Din passkey bekräftades inte, så inget har ändrats."
         },
         "label": "Skriv {word} för att bekräfta",
         "open": "Radera konto",
@@ -63,7 +64,30 @@
         "submit": "Radera konto",
         "title": "Radera ditt konto för gott?",
         "word": "DELETE",
-        "bodyWithRiders": "Ditt konto, dina roller, förfrågningar och din historik försvinner. Turer som redan är cyklade finns kvar i registret. Om de du tar hand om ska kunna fortsätta åka med, be deras avdelning att lämna över dem till någon annan innan du raderar ditt konto."
+        "bodyWithRiders": "Ditt konto, dina roller, förfrågningar och din historik försvinner. Turer som redan är cyklade finns kvar i registret. Om de du tar hand om ska kunna fortsätta åka med, be deras avdelning att lämna över dem till någon annan innan du raderar ditt konto.",
+        "lastSuperadmin": "Du är den enda superadminen. Bjud in en till under Admins. När inbjudan har accepterats kan du radera ditt konto.",
+        "adminRole": "Du lämnar din adminroll för {names}.",
+        "superadminRole": "Du lämnar din superadminroll.",
+        "successor": "{name} blir admin för {chapter}.",
+        "chaptersWithoutAdmin": "{names} {count, plural, one {har} other {har}} sedan ingen admin. Landsadmins och superadmins meddelas automatiskt.",
+        "countriesWithoutAdmin": "{count, plural, one {Landet {names} har} other {Länderna {names} har}} sedan ingen admin. Vi meddelar superadmins så att de kan bjuda in någon ny.",
+        "handOver": {
+          "title": "Vem tar över?",
+          "body": "Du är den enda adminen. Den du väljer blir admin när du raderar ditt konto.",
+          "search": "Sök på namn",
+          "searching": "Söker…",
+          "empty": "Ingen här med det namnet.",
+          "failed": "Sökningen fungerade inte. Försök igen.",
+          "remove": "Ta bort {name}",
+          "continue": "Fortsätt",
+          "warning": {
+            "title": "Vill du radera utan efterträdare?",
+            "body": "Du har inte valt någon för {places}. Där finns då ingen admin förrän någon ny utses.",
+            "back": "Välj efterträdare",
+            "continue": "Fortsätt utan"
+          },
+          "country": "Ett land kan du inte lämna över själv. Vi meddelar superadmins så att de kan bjuda in någon ny."
+        }
       },
       "title": "Logga ut eller radera"
     },
@@ -459,7 +483,9 @@
         "rideNoDemand": "Ingen har bokat",
         "rideRosterRefilled": "Passagerare med igen",
         "adminInvite": "Admininbjudan",
-        "superadminRemoved": "Superadmin har slutat"
+        "superadminRemoved": "Superadmin har slutat",
+        "chapterWithoutAdmin": "Avdelning utan admin",
+        "countryWithoutAdmin": "Land utan admin"
       },
       "you": "Du",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Du} other {{actor}}} lämnade över {riderGone, select, yes {en tidigare passagerare} other {{rider}}} till det här kontot från {previousGone, select, yes {en tidigare medlem} other {{previous}}}} other {{self, select, yes {Du} other {{actor}}} lämnade över {riderGone, select, yes {en tidigare passagerare} other {{rider}}} till {nextGone, select, yes {en tidigare medlem} other {{next}}}}}",

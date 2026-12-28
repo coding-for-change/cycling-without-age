@@ -1,4 +1,7 @@
 import { accounts } from "@/features/accounts";
+import { admins } from "@/features/admins";
+import { chapters } from "@/features/chapters";
+import { membership } from "@/features/membership";
 import { passengers } from "@/features/passengers";
 import { personProfiles } from "@/features/person-profiles";
 import { rideRequests } from "@/features/ride-requests";
@@ -6,6 +9,19 @@ import { rides } from "@/features/rides";
 import { DomainError } from "@/lib/domain-error";
 import { serializeError } from "@/lib/observability/errors";
 import { logger } from "@/lib/observability/logger";
+
+export type Successor = { chapterId: string; userId: string };
+
+async function placesAdministeredBy(userId: string) {
+  const [memberships, countryIds] = await Promise.all([
+    membership.listMembershipsOfUser(userId),
+    chapters.listCountriesAdministeredBy(userId),
+  ]);
+  const chapterIds = memberships
+    .filter(({ roles }) => roles.includes("admin"))
+    .map(({ chapterId }) => chapterId);
+  return { chapterIds, countryIds };
+}
 
 /**
  * Riders with an account of their own become their own manager first. The
@@ -17,15 +33,23 @@ import { logger } from "@/lib/observability/logger";
  *
  * Signing in with Apple is revoked at Apple too. When Apple cannot be reached
  * the deletion still goes ahead: nobody is kept from leaving over it.
+ *
+ * Admins may leave too. `successors` become chapter admins first, and whoever
+ * can appoint a new admin hears about each place left without one. Only the
+ * last superadmin has to stay (`lastSuperadmin`).
  */
 export async function deleteAccount(
   userId: string,
   actorUserId = userId,
-  { removeRiders = [] }: { removeRiders?: string[] } = {},
+  {
+    removeRiders = [],
+    successors = [],
+  }: { removeRiders?: string[]; successors?: Successor[] } = {},
 ) {
-  const [managed, own] = await Promise.all([
+  const [managed, own, administered] = await Promise.all([
     passengers.listPassengersManagedBy(userId),
     passengers.getOwnPassenger(userId),
+    placesAdministeredBy(userId),
   ]);
   const goneWith = managed
     .filter((rider) => !rider.userId)
@@ -36,6 +60,16 @@ export async function deleteAccount(
     goneWith.some((id) => !confirmed.has(id))
   )
     throw new DomainError("managesRiders");
+  if (await admins.isLastSuperadmin(userId))
+    throw new DomainError("lastSuperadmin");
+
+  for (const successor of successors)
+    await membership.changeMemberRole({
+      ...successor,
+      actorUserId,
+      change: "promote",
+    });
+
   await passengers.handRidersToTheirOwnAccounts(userId);
   const photos = await personProfiles.listPhotoFilesOf({
     userIds: [userId],
@@ -59,6 +93,7 @@ export async function deleteAccount(
         "apple sign-in not revoked",
       ),
     );
-  await accounts.deleteUser(userId);
+  await admins.releaseSuperadminBeforeDeletion(userId);
+  await accounts.deleteUser(userId, administered);
   await personProfiles.purgePhotoFiles(photos);
 }

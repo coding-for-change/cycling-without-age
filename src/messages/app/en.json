@@ -48,14 +48,15 @@
     "danger": {
       "body": "Signing out keeps everything. Deleting takes your account, your chapters and your history with it — rides already ridden stay on the record.",
       "delete": {
-        "blocked": "You still run a chapter or a country. Hand that over to someone else first — then this button is yours.",
         "body": "Your account, roles, requests and history go with it. Rides already ridden stay on the record.",
         "done": "Your account is gone. Thank you for the wind in our hair.",
         "errors": {
           "generic": "That didn't work. Try again.",
-          "handOverAdmin": "Hand over your admin role first.",
           "rateLimited": "Give it a moment and try again.",
-          "managesRiders": "You now look after someone who isn't listed here. Reload and check again."
+          "managesRiders": "You now look after someone who isn't listed here. Reload and check again.",
+          "lastSuperadmin": "You're the only superadmin. Invite another one first.",
+          "notChapterMember": "The person you picked is no longer in the chapter. Reload and pick someone else.",
+          "stepUpFailed": "Your passkey wasn't confirmed, so nothing changed."
         },
         "label": "Type {word} to confirm",
         "open": "Delete account",
@@ -63,7 +64,30 @@
         "submit": "Delete account",
         "title": "Delete your account for good?",
         "word": "DELETE",
-        "bodyWithRiders": "Your account, roles, requests and history go with it. Rides already ridden stay on the record. To keep the people you look after riding, ask their chapter to hand them over to someone else before you delete your account."
+        "bodyWithRiders": "Your account, roles, requests and history go with it. Rides already ridden stay on the record. To keep the people you look after riding, ask their chapter to hand them over to someone else before you delete your account.",
+        "lastSuperadmin": "You're the only superadmin. Invite another one under Admins. Once they've accepted, you can delete your account.",
+        "adminRole": "You give up your admin role for {names}.",
+        "superadminRole": "You give up your superadmin role.",
+        "successor": "{name} becomes admin of {chapter}.",
+        "chaptersWithoutAdmin": "{names} {count, plural, one {has} other {have}} no admin after that. Country admins and superadmins are told automatically.",
+        "countriesWithoutAdmin": "{count, plural, one {The country {names} has} other {The countries {names} have}} no admin after that. We'll tell the superadmins so they can invite someone new.",
+        "handOver": {
+          "title": "Who takes over?",
+          "body": "You're the only admin. Whoever you pick becomes admin once you delete your account.",
+          "search": "Search by name",
+          "searching": "Searching…",
+          "empty": "Nobody here by that name.",
+          "failed": "The search didn't work. Try again.",
+          "remove": "Remove {name}",
+          "continue": "Continue",
+          "warning": {
+            "title": "Really delete without a successor?",
+            "body": "You haven't picked anyone for {places}. There will be no admin there until someone new is appointed.",
+            "back": "Pick a successor",
+            "continue": "Continue without one"
+          },
+          "country": "You can't hand over a country yourself. We'll tell the superadmins so they can invite someone new."
+        }
       },
       "title": "Sign out or delete"
     },
@@ -459,7 +483,9 @@
         "rideNoDemand": "Nobody booked",
         "rideRosterRefilled": "Rider back",
         "adminInvite": "Admin invitation",
-        "superadminRemoved": "Superadmin stepped down"
+        "superadminRemoved": "Superadmin stepped down",
+        "chapterWithoutAdmin": "Chapter without an admin",
+        "countryWithoutAdmin": "Country without an admin"
       },
       "you": "You",
       "riderHandedOver": "{direction, select, in {{self, select, yes {You} other {{actor}}} handed {riderGone, select, yes {a former rider} other {{rider}}} over to this account from {previousGone, select, yes {a former member} other {{previous}}}} other {{self, select, yes {You} other {{actor}}} handed {riderGone, select, yes {a former rider} other {{rider}}} over to {nextGone, select, yes {a former member} other {{next}}}}}",

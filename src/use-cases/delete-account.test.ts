@@ -1,14 +1,29 @@
 import { accounts } from "@/features/accounts";
+import { admins } from "@/features/admins";
+import { chapters } from "@/features/chapters";
+import { membership } from "@/features/membership";
 import { passengers } from "@/features/passengers";
 import { personProfiles } from "@/features/person-profiles";
 import { rideRequests } from "@/features/ride-requests";
 import { rides } from "@/features/rides";
-import { domainCode } from "@/lib/domain-error";
+import { DomainError, domainCode } from "@/lib/domain-error";
 import { logger } from "@/lib/observability/logger";
 import { deleteAccount } from "./delete-account";
 
 jest.mock("@/features/accounts", () => ({
   accounts: { deleteUser: jest.fn(), revokeAppleSignIn: jest.fn() },
+}));
+jest.mock("@/features/admins", () => ({
+  admins: {
+    isLastSuperadmin: jest.fn(),
+    releaseSuperadminBeforeDeletion: jest.fn(),
+  },
+}));
+jest.mock("@/features/chapters", () => ({
+  chapters: { listCountriesAdministeredBy: jest.fn() },
+}));
+jest.mock("@/features/membership", () => ({
+  membership: { listMembershipsOfUser: jest.fn(), changeMemberRole: jest.fn() },
 }));
 jest.mock("@/lib/observability/logger", () => ({
   logger: { warn: jest.fn() },
@@ -34,10 +49,22 @@ jest.mock("@/features/person-profiles", () => ({
 
 const order: string[] = [];
 const REMOVE = { removeRiders: ["managed-greta"] };
+const RUNS_NOTHING = { chapterIds: [], countryIds: [] };
 
 beforeEach(() => {
   jest.clearAllMocks();
   order.length = 0;
+  (membership.listMembershipsOfUser as jest.Mock).mockResolvedValue([]);
+  (membership.changeMemberRole as jest.Mock).mockImplementation(async () => {
+    order.push("promote");
+  });
+  (chapters.listCountriesAdministeredBy as jest.Mock).mockResolvedValue([]);
+  (admins.isLastSuperadmin as jest.Mock).mockResolvedValue(false);
+  (admins.releaseSuperadminBeforeDeletion as jest.Mock).mockImplementation(
+    async () => {
+      order.push("releaseSuperadmin");
+    },
+  );
   (passengers.handRidersToTheirOwnAccounts as jest.Mock).mockImplementation(
     async () => {
       order.push("handOver");
@@ -103,6 +130,7 @@ describe("deleteAccount", () => {
       "withdraw",
       "removeRiders",
       "revokeApple",
+      "releaseSuperadmin",
       "deleteUser",
       "purge",
     ]);
@@ -121,7 +149,10 @@ describe("deleteAccount", () => {
 
     await deleteAccount("daughter-lena", "daughter-lena", REMOVE);
 
-    expect(accounts.deleteUser).toHaveBeenCalledWith("daughter-lena");
+    expect(accounts.deleteUser).toHaveBeenCalledWith(
+      "daughter-lena",
+      RUNS_NOTHING,
+    );
     expect(logger.warn).toHaveBeenCalled();
   });
 
@@ -179,7 +210,7 @@ describe("deleteAccount", () => {
     (passengers.listPassengersManagedBy as jest.Mock).mockResolvedValue([]);
     await deleteAccount("user-1");
     expect(passengers.removeRidersWithoutAccount).not.toHaveBeenCalled();
-    expect(accounts.deleteUser).toHaveBeenCalledWith("user-1");
+    expect(accounts.deleteUser).toHaveBeenCalledWith("user-1", RUNS_NOTHING);
   });
 
   it("closes the account's open ride requests and those of riders going with it", async () => {
@@ -191,5 +222,66 @@ describe("deleteAccount", () => {
       },
       "admin-1",
     );
+  });
+});
+
+describe("deleting an admin's account", () => {
+  beforeEach(() => {
+    (passengers.listPassengersManagedBy as jest.Mock).mockResolvedValue([]);
+    (membership.listMembershipsOfUser as jest.Mock).mockResolvedValue([
+      { chapterId: "chapter-berlin", roles: ["pilot", "admin"] },
+      { chapterId: "chapter-hamburg", roles: ["pilot"] },
+    ]);
+    (chapters.listCountriesAdministeredBy as jest.Mock).mockResolvedValue([
+      "country-de",
+    ]);
+  });
+
+  it("passes on only the places the person administered", async () => {
+    await deleteAccount("admin-tom");
+
+    expect(accounts.deleteUser).toHaveBeenCalledWith("admin-tom", {
+      chapterIds: ["chapter-berlin"],
+      countryIds: ["country-de"],
+    });
+  });
+
+  it("makes the successor an admin before anything is given up", async () => {
+    await deleteAccount("admin-tom", "admin-tom", {
+      successors: [{ chapterId: "chapter-berlin", userId: "pilot-anna" }],
+    });
+
+    expect(membership.changeMemberRole).toHaveBeenCalledWith({
+      chapterId: "chapter-berlin",
+      userId: "pilot-anna",
+      actorUserId: "admin-tom",
+      change: "promote",
+    });
+    expect(order[0]).toBe("promote");
+  });
+
+  it("keeps the account when the successor has left the chapter", async () => {
+    (membership.changeMemberRole as jest.Mock).mockRejectedValue(
+      new DomainError("notChapterMember"),
+    );
+    const run = deleteAccount("admin-tom", "admin-tom", {
+      successors: [{ chapterId: "chapter-berlin", userId: "pilot-anna" }],
+    });
+
+    expect(await run.catch(domainCode)).toBe("notChapterMember");
+    expect(admins.releaseSuperadminBeforeDeletion).not.toHaveBeenCalled();
+    expect(accounts.deleteUser).not.toHaveBeenCalled();
+  });
+
+  it("keeps the last superadmin and changes nothing", async () => {
+    (admins.isLastSuperadmin as jest.Mock).mockResolvedValue(true);
+    const run = deleteAccount("admin-tom", "admin-tom", {
+      successors: [{ chapterId: "chapter-berlin", userId: "pilot-anna" }],
+    });
+
+    expect(await run.catch(domainCode)).toBe("lastSuperadmin");
+    expect(membership.changeMemberRole).not.toHaveBeenCalled();
+    expect(rides.cancelUpcomingBookings).not.toHaveBeenCalled();
+    expect(accounts.deleteUser).not.toHaveBeenCalled();
   });
 });

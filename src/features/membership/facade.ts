@@ -3,6 +3,7 @@ import { DomainError, mapping } from "@/lib/domain-error";
 import { transaction } from "@/lib/events";
 import { parseRoles } from "@/lib/access";
 import type { ChapterRole, Membership } from "@/lib/access";
+import { isPhoneTempEmail } from "@/lib/identity";
 import {
   applicationDecisionInput,
   chapterRole,
@@ -53,6 +54,7 @@ export type MemberMatch = {
   userId: string;
   name: string;
   email: string;
+  contact: string | null;
   chapterId: string;
 };
 
@@ -67,6 +69,7 @@ export const searchMembersByName = async (
         userId: user.id,
         name: user.name,
         email: user.email,
+        contact: isPhoneTempEmail(user.email) ? user.phoneNumber : user.email,
         chapterId: user.members[0]?.organizationId ?? chapterIds[0],
       }));
 
