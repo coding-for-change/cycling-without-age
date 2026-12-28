@@ -19,6 +19,7 @@ import { pickupLabel, pickupOf } from "@/features/passengers";
 import { rides, type PilotRideDetailRow } from "@/features/rides";
 import { CheckInList } from "@/features/rides/components/check-in-list";
 import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet";
+import { hasMapTarget } from "@/lib/geo";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
 import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
@@ -620,18 +621,19 @@ function RideDay({
     latitude: ride.destinationLatitude,
     longitude: ride.destinationLongitude,
   };
-  const mapsLink = (place: typeof startPlace) => (
-    <OpenInMapsSheet
-      place={place}
-      strings={dict.member.rides.map}
-      words={words}
-      className="w-fit"
-    >
-      <span className="text-2sm underline underline-offset-4">
-        {detail.openInMaps}
-      </span>
-    </OpenInMapsSheet>
-  );
+  const mapsLink = (place: typeof startPlace) =>
+    hasMapTarget(place) ? (
+      <OpenInMapsSheet
+        place={place}
+        strings={dict.member.rides.map}
+        words={words}
+        className="w-fit"
+      >
+        <span className="text-2sm underline underline-offset-4">
+          {detail.openInMaps}
+        </span>
+      </OpenInMapsSheet>
+    ) : null;
 
   return (
     <>

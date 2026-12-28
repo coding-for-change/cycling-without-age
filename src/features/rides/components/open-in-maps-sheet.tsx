@@ -12,7 +12,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import type { Locale } from "@/lib/format";
-import { appleMapsUrl, googleMapsUrl } from "@/lib/geo";
+import { appleMapsUrl, googleMapsUrl, hasMapTarget } from "@/lib/geo";
 import { formatMessage } from "@/lib/i18n/format";
 import { haptics } from "@/lib/native/haptics";
 import { nativePlatform } from "@/lib/native/platform";
@@ -126,7 +126,7 @@ export function OpenInMapsSheet({
     );
   };
 
-  if (!appleUrl && !googleUrl && !address) return <>{children}</>;
+  if (!hasMapTarget(place)) return <>{children}</>;
 
   return (
     <Drawer>

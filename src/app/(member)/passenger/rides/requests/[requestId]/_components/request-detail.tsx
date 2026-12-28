@@ -11,6 +11,7 @@ import { rideRequests, type RideRequestRow } from "@/features/ride-requests";
 import { requestedRiders } from "@/features/ride-requests/components/request-words";
 import { id as requestId } from "@/features/ride-requests/schemas";
 import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet";
+import { hasMapTarget } from "@/lib/geo";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
 import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
@@ -202,7 +203,7 @@ async function OwnRequest({ id }: { id: string }) {
                 {startAddress ? (
                   <span className="text-2sm text-ink-soft">{startAddress}</span>
                 ) : null}
-                {map ? null : (
+                {map || !hasMapTarget(pickupPlace) ? null : (
                   <OpenInMapsSheet
                     place={pickupPlace}
                     strings={dict.member.rides.map}

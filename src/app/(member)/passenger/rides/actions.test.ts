@@ -100,7 +100,7 @@ describe("rescheduling", () => {
     model: "pleasure",
     pickup: {
       name: "Sonnenhof",
-      address: null,
+      address: "Sonnenstraße 12, 80331 München",
       latitude: null,
       longitude: null,
     },
