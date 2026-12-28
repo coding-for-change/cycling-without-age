@@ -670,6 +670,31 @@ describe("createGroup", () => {
   });
 });
 
+describe("privatePeerOf", () => {
+  const PEER = "user-peer";
+  const peerIn = (origin: string, ...userIds: string[]) => {
+    db.conversation.findUnique.mockResolvedValue({
+      origin,
+      members: userIds.map((userId) => ({ userId })),
+    });
+    return chat.privatePeerOf(CONVERSATION, ME);
+  };
+
+  it("is the other of two, also in a group made of just them", async () => {
+    expect(await peerIn("manual", ME, PEER)).toBe(PEER);
+  });
+
+  it("is nobody in a bigger group, a ride's chat or once the other is gone", async () => {
+    expect(await peerIn("manual", ME, PEER, "user-third")).toBeNull();
+    expect(await peerIn("ride", ME, PEER)).toBeNull();
+    expect(await peerIn("manual", ME)).toBeNull();
+  });
+
+  it("is nobody for someone who is not in the chat", async () => {
+    expect(await peerIn("manual", PEER, "user-third")).toBeNull();
+  });
+});
+
 describe("reaching past a conversation", () => {
   const foreign = (over: Record<string, unknown> = {}) => ({
     ...storedMessage({ conversationId: "conversation-elsewhere", ...over }),
@@ -712,6 +737,43 @@ describe("reaching past a conversation", () => {
     await expect(
       chat.deleteMessage({ messageId: MESSAGE, userId: OTHER }),
     ).rejects.toMatchObject({ code: "notSender" });
+    expect(db.chatMessage.update).not.toHaveBeenCalled();
+  });
+
+  it("lets a moderator remove a message of a conversation they are not in", async () => {
+    db.chatMessage.findUnique.mockResolvedValue({
+      ...foreign(),
+      deletedAt: null,
+    });
+    db.chatMessage.update.mockResolvedValue({
+      ...foreign(),
+      deletedAt: new Date(),
+    });
+    db.conversationMember.findUnique.mockResolvedValue(null);
+
+    await chat.removeMessageAsModerator(MESSAGE);
+
+    expect(db.chatMessage.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: MESSAGE },
+        data: { body: Buffer.alloc(0), deletedAt: expect.any(Date) },
+      }),
+    );
+  });
+
+  it("says so when the message is already deleted or gone", async () => {
+    db.chatMessage.findUnique.mockResolvedValue({
+      ...foreign(),
+      deletedAt: new Date(),
+    });
+    await expect(chat.removeMessageAsModerator(MESSAGE)).rejects.toMatchObject({
+      code: "contentGone",
+    });
+
+    db.chatMessage.findUnique.mockResolvedValue(null);
+    await expect(chat.removeMessageAsModerator(MESSAGE)).rejects.toMatchObject({
+      code: "contentGone",
+    });
     expect(db.chatMessage.update).not.toHaveBeenCalled();
   });
 

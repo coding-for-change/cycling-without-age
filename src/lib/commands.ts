@@ -14,6 +14,7 @@ export type IconKey =
   | "locations"
   | "chat"
   | "reports"
+  | "moderation"
   | "chapters"
   | "countries"
   | "admins"

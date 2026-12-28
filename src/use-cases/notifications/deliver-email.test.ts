@@ -172,6 +172,38 @@ describe("deliverEmail", () => {
     expect(attachments[0].content).not.toContain("Erna");
   });
 
+  it("keeps a confidential mail out of the history and the chapter's mailbox", async () => {
+    getSettings.mockResolvedValue({
+      ...DEFAULT_CHAPTER_SETTINGS,
+      replyToEmail: "chapter@example.com",
+    });
+    get.mockResolvedValue({
+      id: "notif-6",
+      recipientUserId: APPLICANT,
+      category: "moderation",
+      href: "/legal/terms",
+      readAt: null,
+      payload: {
+        audience: "reporter",
+        reportId: "report-1",
+        chapterName: "München",
+        content: "message",
+        reason: "harassment",
+      },
+      event: {
+        type: "report.decided",
+        actorUserId: ACTOR,
+        chapterId: CHAPTER,
+      },
+    });
+
+    await deliverEmail("notif-6");
+
+    expect(sent).toHaveBeenCalledWith("delivery-1", null);
+    expect(mail.mock.calls[0][0]).not.toHaveProperty("replyTo");
+    expect(record).not.toHaveBeenCalled();
+  });
+
   it("sends no attachment for a kind without one", async () => {
     await deliverEmail("notif-1");
 

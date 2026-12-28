@@ -1,6 +1,6 @@
-import { chat } from "@/features/chat/index";
 import { DomainError } from "@/lib/domain-error";
 import { requireAuth } from "@/lib/auth-guards";
+import * as write from "@/use-cases/chat/write-message";
 import {
   createGroupChat,
   listGroupCandidates,
@@ -64,16 +64,17 @@ jest.mock("@/use-cases/chat/manage-group-chat", () => ({
 }));
 jest.mock("@/features/chat/index", () => ({
   ...jest.requireActual("@/features/chat/schemas"),
-  chat: {
-    toggleReaction: jest.fn(async () => []),
-    sendMessage: jest.fn(async () => ({ id: "m1" })),
-    editMessage: jest.fn(async () => ({ id: "m1" })),
-  },
+  chat: {},
+}));
+jest.mock("@/use-cases/chat/write-message", () => ({
+  toggleReaction: jest.fn(async () => []),
+  sendMessage: jest.fn(async () => ({ id: "m1" })),
+  editMessage: jest.fn(async () => ({ id: "m1" })),
 }));
 
-const toggleReaction = chat.toggleReaction as jest.Mock;
-const sendMessage = chat.sendMessage as jest.Mock;
-const editMessage = chat.editMessage as jest.Mock;
+const toggleReaction = write.toggleReaction as jest.Mock;
+const sendMessage = write.sendMessage as jest.Mock;
+const editMessage = write.editMessage as jest.Mock;
 const createGroup = createGroupChat as jest.Mock;
 const candidates = listGroupCandidates as jest.Mock;
 const search = searchPeople as jest.Mock;
@@ -88,14 +89,14 @@ const signedInAs = (userId: string) =>
 beforeEach(() => jest.clearAllMocks());
 
 describe("sendMessageAction", () => {
-  it("refuses a message of only spaces before it reaches the facade", async () => {
+  it("refuses a message of only spaces before it goes any further", async () => {
     await expect(
       sendMessageAction({ conversationId: "c1", text: "   ", clientId: "k1" }),
     ).resolves.toEqual({ ok: false, error: "generic" });
     expect(sendMessage).not.toHaveBeenCalled();
   });
 
-  it("hands the facade the trimmed text", async () => {
+  it("hands on the trimmed text", async () => {
     await sendMessageAction({
       conversationId: "c1",
       text: "  hello  ",
@@ -114,6 +115,14 @@ describe("editMessageAction", () => {
     ).resolves.toEqual({ ok: false, error: "generic" });
     expect(editMessage).not.toHaveBeenCalled();
   });
+});
+
+it("tells the sender only that a private chat is unavailable", async () => {
+  sendMessage.mockRejectedValueOnce(new DomainError("unavailable"));
+
+  await expect(
+    sendMessageAction({ conversationId: "c1", text: "Hi", clientId: "k1" }),
+  ).resolves.toEqual({ ok: false, error: "unavailable" });
 });
 
 describe("toggleReactionAction", () => {
@@ -139,6 +148,18 @@ describe("toggleReactionAction", () => {
 });
 
 describe("createGroupChatAction", () => {
+  it("says when a group for two is refused", async () => {
+    createGroup.mockRejectedValueOnce(new DomainError("unavailable"));
+
+    await expect(
+      createGroupChatAction({
+        title: "Answer me",
+        chapterId: "c1",
+        memberUserIds: ["a"],
+      }),
+    ).resolves.toEqual({ ok: false, error: "unavailable" });
+  });
+
   it("hands the use case a single-line title", async () => {
     await expect(
       createGroupChatAction({

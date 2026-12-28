@@ -523,5 +523,46 @@
     "intro": "{actor} hat dir die Superadmin-Rolle entzogen. Dein Konto bleibt, wie es ist. Danke für alles, was du für die Bewegung getan hast.",
     "cta": "Cycling Without Age öffnen",
     "footer": "Du erhältst diese E-Mail, weil sich deine Rolle bei Cycling Without Age geändert hat."
+  },
+  "reportReasons": {
+    "spam": "Spam oder Betrug",
+    "harassment": "Mobbing oder Belästigung",
+    "inappropriate": "Hass, sexuelle Inhalte oder Gewalt",
+    "safety": "Jemand ist vielleicht in Gefahr",
+    "other": "Etwas anderes"
+  },
+  "reportSubmitted": {
+    "cta": "Meldung ansehen",
+    "footer": "Du erhältst diese E-Mail, weil du Admin bei Cycling Without Age bist.",
+    "headingMessage": "Eine Nachricht wurde gemeldet",
+    "headingPerson": "Eine Person wurde gemeldet",
+    "intro": "Jemand in {chapter} bittet einen Admin, sich etwas anzusehen. Grund: {reason}. Bitte schau es dir an, sobald du kannst.",
+    "preview": "Eine Meldung wartet auf dich",
+    "subject": "Eine neue Meldung in {chapter}"
+  },
+  "reportReviewed": {
+    "body": "Danke, dass du uns Bescheid gegeben hast. Ein Admin hat sich deine Meldung angesehen und entschieden, was passiert. Zum Schutz aller Beteiligten nennen wir keine Einzelheiten.",
+    "cta": "Nutzungsbedingungen lesen",
+    "footer": "Du erhältst diese E-Mail, weil du bei Cycling Without Age etwas gemeldet hast.",
+    "heading": "Wir haben uns deine Meldung angesehen",
+    "preview": "Danke für deinen Hinweis",
+    "subject": "Wir haben uns deine Meldung angesehen"
+  },
+  "contentRemoved": {
+    "cta": "Nutzungsbedingungen lesen",
+    "footer": "Du erhältst diese E-Mail, weil du ein Konto bei Cycling Without Age hast.",
+    "intro": {
+      "message": "Ein Admin hat eine Nachricht entfernt, die du in {chapter} geschrieben hast. Grund: {reason}.",
+      "ownProfile": "Ein Admin in {chapter} hat das Foto und die Texte aus deinem Profil entfernt. Grund: {reason}.",
+      "managedProfile": "Ein Admin in {chapter} hat das Foto und die Texte aus einem Profil entfernt, um das du dich kümmerst. Grund: {reason}."
+    },
+    "noteHeading": "Vom Admin",
+    "objection": "Wenn du das für einen Fehler hältst, schreib uns. Die Adresse steht in den Nutzungsbedingungen, und wir sehen es uns nochmal an.",
+    "preview": "Was passiert ist und warum",
+    "subject": {
+      "message": "Wir haben eine deiner Nachrichten entfernt",
+      "ownProfile": "Wir haben Inhalte aus deinem Profil entfernt",
+      "managedProfile": "Wir haben Inhalte aus einem Profil entfernt, um das du dich kümmerst"
+    }
   }
 }

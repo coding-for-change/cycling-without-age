@@ -6,11 +6,11 @@ import type {
 } from "@/features/chat";
 import { profile } from "@/features/profile";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
-import { presence } from "@/lib/realtime";
 import type { Viewer } from "../person-access";
 import { eventOfChat } from "../ride-chat";
 import { displayOf, visiblePhotoUrls, type ChatDisplay } from "./chat-inbox";
 import { administersAny, chaptersOfGroup, mayRunGroups } from "./group-scope";
+import { onlineAmong } from "./online-status";
 
 const MEMBER_DISPLAY_LIMIT = 200;
 
@@ -60,7 +60,7 @@ export async function getConversationView(
   const [profiles, photos, online, mayRun, administers] = await Promise.all([
     profile.getProfiles(ids),
     visiblePhotoUrls(viewer, ids),
-    presence.isOnline(ids),
+    onlineAmong(userId, ids),
     mayRunGroups(chapterIds, ids),
     handMade && !managed
       ? administersAny(viewer.access, chapterIds)

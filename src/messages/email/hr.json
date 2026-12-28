@@ -523,5 +523,46 @@
     "intro": "Tvoju ulogu superadministratora uklanja {actor}. Tvoj račun ostaje kakav jest. Hvala ti na svemu učinjenom za pokret.",
     "cta": "Otvori Cycling Without Age",
     "footer": "Ovu poruku primaš jer se tvoja uloga u Cycling Without Age promijenila."
+  },
+  "reportReasons": {
+    "spam": "Neželjena pošta ili prijevara",
+    "harassment": "Zlostavljanje ili uznemiravanje",
+    "inappropriate": "Mržnja, seksualni ili nasilni sadržaj",
+    "safety": "Netko možda nije na sigurnom",
+    "other": "Nešto drugo"
+  },
+  "reportSubmitted": {
+    "cta": "Pogledaj prijavu",
+    "footer": "Ovu e-poruku primaš jer si administrator u organizaciji Cycling Without Age.",
+    "headingMessage": "Prijavljena je poruka",
+    "headingPerson": "Prijavljena je osoba",
+    "intro": "Netko iz ogranka {chapter} moli administratora da nešto pogleda. Razlog: {reason}. Pogledaj čim stigneš.",
+    "preview": "Čeka te prijava",
+    "subject": "Nova prijava: {chapter}"
+  },
+  "reportReviewed": {
+    "body": "Hvala što si nam javio/la. Administrator je pogledao tvoju prijavu i odlučio što dalje. Radi zaštite svih uključenih ne dijelimo pojedinosti.",
+    "cta": "Pročitaj uvjete",
+    "footer": "Ovu e-poruku primaš jer si poslao/la prijavu organizaciji Cycling Without Age.",
+    "heading": "Pogledali smo tvoju prijavu",
+    "preview": "Hvala što si nam javio/la",
+    "subject": "Pogledali smo tvoju prijavu"
+  },
+  "contentRemoved": {
+    "cta": "Pročitaj uvjete",
+    "footer": "Ovu e-poruku primaš jer imaš račun u organizaciji Cycling Without Age.",
+    "intro": {
+      "message": "Administrator je uklonio poruku koju si napisao/la u ogranku {chapter}. Razlog: {reason}.",
+      "ownProfile": "Administrator u ogranku {chapter} uklonio je fotografiju i tekstove s tvog profila. Razlog: {reason}.",
+      "managedProfile": "Administrator u ogranku {chapter} uklonio je fotografiju i tekstove s profila o kojem brineš. Razlog: {reason}."
+    },
+    "noteHeading": "Poruka administratora",
+    "objection": "Ako misliš da je ovo pogreška, piši nam. Adresa je u uvjetima, a mi ćemo to ponovno pogledati.",
+    "preview": "Što se dogodilo i zašto",
+    "subject": {
+      "message": "Uklonili smo jednu tvoju poruku",
+      "ownProfile": "Uklonili smo sadržaj s tvog profila",
+      "managedProfile": "Uklonili smo sadržaj s profila o kojem brineš"
+    }
   }
 }

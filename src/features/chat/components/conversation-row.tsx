@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BellOff, Bike } from "lucide-react";
 import { formatBadge } from "@/components/notifications/inbox-row";
 import { Badge } from "@/components/ui/badge";
+import { useBlockedPeople } from "@/features/blocks/components/blocked-people";
 import type { Locale } from "@/lib/format";
 import { formatMessage } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ export function conversationPreview(
   viewerId: string,
   strings: ChatStrings,
   language: string,
+  blocked: ReadonlySet<string>,
 ): string {
   const message = item.lastMessage;
   if (!message) return "";
@@ -39,6 +41,12 @@ export function conversationPreview(
   }
 
   if (message.deletedAt) return strings.thread.deleted;
+  if (
+    item.kind === "group" &&
+    message.senderId &&
+    blocked.has(message.senderId)
+  )
+    return strings.thread.blockedPreview;
 
   const mine = message.senderId === viewerId;
   const prefix = mine
@@ -69,7 +77,14 @@ export function ConversationRow({
 }) {
   const unread = Math.max(0, item.lastSeq - item.me.lastReadSeq);
   const muted = item.me.mutedUntil !== null;
-  const preview = conversationPreview(item, viewerId, strings, language);
+  const blocked = useBlockedPeople();
+  const preview = conversationPreview(
+    item,
+    viewerId,
+    strings,
+    language,
+    blocked,
+  );
   const timeZone = useViewerTimeZone();
 
   return (

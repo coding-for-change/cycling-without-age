@@ -124,6 +124,30 @@ describe("notify", () => {
     ]);
   });
 
+  it("keeps the bell quiet for someone who switched the kind off", async () => {
+    kindOfMock.mockReturnValueOnce({
+      event: "report.submitted",
+      category: "moderation",
+      policy: { push: true, email: "always", optional: false },
+      switches: { push: "notifyReportPush", email: "notifyReportEmail" },
+      payload: z.object({}),
+      recipients: async () => ["user-loud", "user-quiet"],
+      params: async () => ({}),
+      href: () => "/somewhere",
+      message: () => ({}),
+    });
+    getProfile.mockImplementation(async (id: string) => ({
+      notifyReportPush: id === "user-loud",
+    }));
+    await notify(decided);
+
+    const rows = create.mock.calls.map(([input]) => input);
+    expect(rows).toEqual([
+      expect.not.objectContaining({ seen: expect.anything() }),
+      expect.objectContaining({ recipientUserId: "user-quiet", seen: true }),
+    ]);
+  });
+
   it("writes one inbox row per recipient, in parameters not sentences", async () => {
     await notify(decided);
 

@@ -79,6 +79,20 @@ describe("conversation ordering", () => {
 });
 
 describe("messages", () => {
+  it("keeps older pages when the newest one is loaded again", () => {
+    const newest = [message({ id: "c", seq: 3 }), message({ id: "d", seq: 4 })];
+    setMessages("c1", newest);
+    prependMessages("c1", [message({ id: "b", seq: 2 })]);
+    setMessages("c1", newest);
+    expect(ids("c1")).toEqual(["b", "c", "d"]);
+  });
+
+  it("drops them when messages are missing in between", () => {
+    setMessages("c1", [message({ id: "b", seq: 2 })]);
+    setMessages("c1", [message({ id: "z", seq: 90 })]);
+    expect(ids("c1")).toEqual(["z"]);
+  });
+
   it("keeps an optimistic row at the end even though its seq is -1", () => {
     setMessages("c1", [message({ id: "a", seq: 7 })]);
     addOptimistic({

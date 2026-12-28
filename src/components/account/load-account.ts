@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { headers } from "next/headers";
+import { blocks } from "@/features/blocks";
 import { calendarFeeds } from "@/features/calendar-feeds";
 import { availablePerspectives, canDeleteOwnAccount } from "@/lib/access";
 import { calendarFeedUrl } from "@/lib/app-url";
@@ -18,15 +19,17 @@ export const loadAccount = cache(async (): Promise<AccountData | null> => {
   const session = await getSession();
   if (!session) return null;
 
-  const [person, own, dict, language, head, feed, riders] = await Promise.all([
-    profileFacade.getProfile(session.user.id),
-    personProfiles.getProfile({ kind: "user", id: session.user.id }),
-    getDictionary(),
-    getLocale(),
-    headers(),
-    calendarFeeds.getFeed(session.user.id),
-    passengers.listPassengersManagedBy(session.user.id),
-  ]);
+  const [person, own, dict, language, head, feed, riders, blockedPeople] =
+    await Promise.all([
+      profileFacade.getProfile(session.user.id),
+      personProfiles.getProfile({ kind: "user", id: session.user.id }),
+      getDictionary(),
+      getLocale(),
+      headers(),
+      calendarFeeds.getFeed(session.user.id),
+      passengers.listPassengersManagedBy(session.user.id),
+      blocks.listBlocked(session.user.id),
+    ]);
   const goneWith = passengers.othersOf(riders).map((rider) => ({
     id: rider.id,
     name: `${rider.firstName} ${rider.lastName}`.trim(),
@@ -76,6 +79,8 @@ export const loadAccount = cache(async (): Promise<AccountData | null> => {
       chatPush: person?.notifyChatPush ?? true,
       chatEmail: person?.notifyChatEmail ?? true,
     },
+    blockedPeople,
+    blocking: dict.blocking,
     hasRides:
       (person?._count.passengers ?? 0) > 0 ||
       perspectives.some((perspective) => perspective !== "admin"),

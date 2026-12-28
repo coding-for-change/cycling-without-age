@@ -165,7 +165,11 @@
       "open": "Meld et problem",
       "title": "Noget der driller?"
     },
-    "title": "Konto"
+    "title": "Konto",
+    "blocked": {
+      "title": "Blokerede personer",
+      "body": "I kan ikke skrive privat til hinanden, og deres beskeder i grupper er foldet sammen."
+    }
   },
   "admin": {
     "chapters": {
@@ -599,7 +603,8 @@
       "rides": "Ture",
       "myChapter": "Min afdeling",
       "training": "Træning",
-      "embeds": "Hjemmeside-embeds"
+      "embeds": "Hjemmeside-embeds",
+      "moderation": "Moderering"
     },
     "navGroups": {
       "footer": "Konto",
@@ -1992,6 +1997,97 @@
           "more": "{count, plural, one {1 hjemmeside mere} other {# hjemmesider mere}}"
         }
       }
+    },
+    "moderation": {
+      "title": "Moderering",
+      "alerts": {
+        "open": "Notifikationer",
+        "title": "Når der kommer en anmeldelse",
+        "push": {
+          "label": "Notifikationer",
+          "hint": "Ved klokken og på din telefon."
+        },
+        "email": {
+          "label": "E-mail",
+          "hint": "Én mail for hver anmeldelse."
+        },
+        "footer": "Tallet ved siden af Moderering viser uanset hvad, hvor mange der er åbne."
+      },
+      "filter": {
+        "label": "Vis anmeldelser",
+        "open": "Åbne",
+        "decided": "Afgjorte"
+      },
+      "empty": {
+        "open": "Der er ikke noget at se på. Nye anmeldelser lander her.",
+        "decided": "Ingen afgjorte anmeldelser. De slettes efter 60 dage."
+      },
+      "columns": {
+        "about": "Om",
+        "reason": "Årsag",
+        "chapter": "Afdeling",
+        "reported": "Anmeldt",
+        "status": "Status"
+      },
+      "kinds": {
+        "message": "Besked",
+        "person": "Person"
+      },
+      "statuses": {
+        "open": "Åben",
+        "kept": "Intet fjernet",
+        "removed": "Fjernet"
+      },
+      "someone": "Et tidligere medlem",
+      "detail": {
+        "reported": "Anmeldt {when}",
+        "aboutAdmin": "Det handler om en admin, så afdelingens egne admins ser det ikke.",
+        "message": "Beskeden",
+        "messageGone": "Den er siden blevet slettet fra chatten.",
+        "person": "Personen",
+        "openProfile": "Åbn profilen for {name}",
+        "why": "Hvorfor det blev anmeldt",
+        "noNote": "Der blev ikke skrevet mere.",
+        "reporter": "Anmeldt af",
+        "reporterHint": "Hold det for dig selv. Den anden får det ikke at vide.",
+        "decision": "Afgørelse",
+        "write": "Skriv til {name}",
+        "writeFailed": "Chatten kunne ikke åbnes. Prøv igen.",
+        "decided": {
+          "kept": "{name} lukkede den {when}. Intet blev fjernet.",
+          "removed": "{name} fjernede indholdet {when}."
+        },
+        "retention": "Anmeldelsen slettes 60 dage efter afgørelsen."
+      },
+      "keep": {
+        "open": "Luk, fjern intet…",
+        "title": "Luk anmeldelsen",
+        "body": "Intet fjernes. Den, der anmeldte det, får at vide, at du har set på det, men ikke hvad du besluttede.",
+        "note": "Note til de andre admins (valgfri)",
+        "submit": "Luk anmeldelse",
+        "done": "Anmeldelse lukket"
+      },
+      "removeMessage": {
+        "open": "Fjern beskeden…",
+        "title": "Fjern beskeden",
+        "body": "Den forsvinder for alle i chatten og kan ikke hentes tilbage. {name} får at vide hvorfor, men ikke hvem der anmeldte den.",
+        "note": "Note til {name} (valgfri)",
+        "submit": "Fjern besked",
+        "done": "Besked fjernet"
+      },
+      "clearProfile": {
+        "open": "Ryd profilen…",
+        "title": "Ryd profilen",
+        "body": "Billedet og alt, der er skrevet på profilen, slettes og kan ikke hentes tilbage. {name} får at vide hvorfor, men ikke hvem der anmeldte det.",
+        "note": "Note til {name} (valgfri)",
+        "submit": "Ryd profil",
+        "done": "Profil ryddet"
+      },
+      "errors": {
+        "alreadyDecided": "Der er allerede taget stilling til anmeldelsen. Genindlæs for at se, hvad der skete.",
+        "contentGone": "Der er ikke mere at fjerne. Du kan lukke anmeldelsen.",
+        "unknownReport": "Denne anmeldelse findes ikke længere."
+      }
     }
   },
   "calendar": {
@@ -2056,7 +2152,8 @@
       "generic": "Det virkede ikke. Prøv igen.",
       "notMember": "Denne samtale er ikke din at åbne.",
       "rateLimited": "Vent et øjeblik, og send så igen.",
-      "tooLong": "Det er længere end 4.000 tegn."
+      "tooLong": "Det er længere end 4.000 tegn.",
+      "unavailable": "Beskeden kan ikke leveres."
     },
     "info": {
       "aboveThreshold": "Over 100 personer kan kun du skrive.",
@@ -2127,7 +2224,8 @@
       "unmanagedHint": "Afdelingens admins, der er med i gruppen, kan overtage administrationen.",
       "unmute": "Slå lyd til",
       "viaRole": "Automatisk med",
-      "you": "Dig"
+      "you": "Dig",
+      "openDirect": "Chatinfo"
     },
     "list": {
       "empty": {
@@ -2195,7 +2293,8 @@
       "title": "Ny chat",
       "titleMissing": "Giv gruppen et navn.",
       "tooFew": "Tilføj mindst én anden person.",
-      "tooMany": "Der er plads til højst 1.000 i en gruppe."
+      "tooMany": "Der er plads til højst 1.000 i en gruppe.",
+      "unavailable": "Du kan ikke starte en chat med denne person."
     },
     "system": {
       "announcementOff": "{name} åbnede gruppen for alle igen",
@@ -2233,7 +2332,19 @@
       "typingMany": "{first} og {count} andre skriver …",
       "typingOne": "{name} skriver …",
       "typingTwo": "{first} og {second} skriver …",
-      "yesterday": "I går"
+      "yesterday": "I går",
+      "blockedMessage": "Besked fra {name}, blokeret",
+      "blockedPreview": "Besked fra en, du har blokeret",
+      "blockedShow": "Vis"
+    },
+    "message": {
+      "copy": "Kopiér",
+      "copied": "Kopieret",
+      "report": "Anmeld…",
+      "delete": "Slet…",
+      "deleteTitle": "Slet denne besked?",
+      "deleteBody": "Den forsvinder for alle i chatten, og du kan ikke få den tilbage.",
+      "deleteConfirm": "Slet"
     }
   },
   "common": {
@@ -3071,7 +3182,8 @@
       "membership": "Medlemskab",
       "ride": "Tur",
       "welcome": "Velkommen",
-      "request": "Turønske"
+      "request": "Turønske",
+      "moderation": "Anmeldelse"
     },
     "empty": {
       "body": "I samme øjeblik der sker noget — en afdeling svarer, en tur bliver booket — lander det her.",
@@ -4577,5 +4689,46 @@
       "description": "Afdelingen har måske erstattet den. Du kan stadig finde ture i Cycling Without Age-appen.",
       "open": "Åbn appen"
     }
+  },
+  "moderation": {
+    "reasons": {
+      "spam": "Spam eller svindel",
+      "harassment": "Mobning eller chikane",
+      "inappropriate": "Hadefuldt, seksuelt eller voldeligt indhold",
+      "safety": "Nogen er måske ikke i sikkerhed",
+      "other": "Noget andet"
+    },
+    "report": {
+      "open": "Anmeld {name}",
+      "messageTitle": "Anmeld denne besked",
+      "body": "En admin ser på det. De kan se, at det kommer fra dig, men det kan den, du anmelder, ikke.",
+      "reason": "Hvad er der galt?",
+      "emergency": "Er nogen i fare lige nu, så ring til alarmcentralen først.",
+      "note": "Er der noget, vi skal vide? (valgfrit)",
+      "cancel": "Annuller",
+      "submit": "Send anmeldelse",
+      "done": "Tak. En admin ser på det.",
+      "errors": {
+        "alreadyReported": "Du har allerede anmeldt det. En admin ser på det.",
+        "self": "Det er dit eget.",
+        "unknownMessage": "Beskeden er allerede væk.",
+        "unknownPerson": "Denne person er her ikke længere.",
+        "rateLimited": "Det var mange anmeldelser på én gang. Prøv igen om en time.",
+        "generic": "Det virkede ikke. Prøv igen."
+      }
+    }
+  },
+  "blocking": {
+    "block": "Bloker {name}…",
+    "unblock": "Ophæv blokering af {name}",
+    "title": "Vil du blokere {name}?",
+    "body": "I kan ikke længere skrive privat til hinanden, og det, {name} skriver i grupper, bliver foldet sammen. {name} får det ikke at vide. I kan stadig møde hinanden på ture.",
+    "confirm": "Bloker",
+    "cancel": "Annuller",
+    "blocked": "{name} er blokeret.",
+    "unblocked": "{name} er ikke længere blokeret.",
+    "notice": "Du har blokeret {name}.",
+    "undo": "Ophæv",
+    "failed": "Det lykkedes ikke. Prøv igen."
   }
 }

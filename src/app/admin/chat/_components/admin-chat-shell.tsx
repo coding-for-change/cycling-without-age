@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cacheLife } from "next/cache";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { blocks } from "@/features/blocks";
 import { ChatEmptyPane } from "@/features/chat/components/chat-empty-pane";
 import { ChatLayout } from "@/features/chat/components/chat-layout";
 import { markdownToolLabels } from "@/components/markdown-editor";
@@ -19,8 +20,9 @@ export async function AdminChatShell({ children }: { children: ReactNode }) {
   const { session, scope } = await requireAdminScope();
   const userId = session.user.id;
 
-  const [inbox, dict, language, head] = await Promise.all([
+  const [inbox, blockedPeople, dict, language, head] = await Promise.all([
     getInbox(session),
+    blocks.listBlocked(userId),
     getDictionary(),
     getLocale(),
     headers(),
@@ -31,6 +33,7 @@ export async function AdminChatShell({ children }: { children: ReactNode }) {
       home={HOME}
       viewerId={userId}
       inbox={inbox}
+      blockedUserIds={blockedPeople.map((person) => person.id)}
       chapters={scope.chapters.map(({ id, name }) => ({ id, name }))}
       strings={dict.chat}
       language={language}
@@ -75,6 +78,8 @@ export async function AdminChatThread({
       view={view}
       home={HOME}
       strings={dict.chat}
+      reportStrings={dict.moderation}
+      blockStrings={dict.blocking}
       markdown={markdownToolLabels(dict)}
       language={language}
       notation={resolveLocale(head.get("accept-language"))}

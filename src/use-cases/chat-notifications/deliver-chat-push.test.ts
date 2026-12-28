@@ -1,9 +1,13 @@
+import { blocks } from "@/features/blocks";
 import { chat } from "@/features/chat";
 import { notifications } from "@/features/notifications";
 import { profile } from "@/features/profile";
 import { isPushConfigured, sendPush } from "@/lib/push";
 import { deliverChatPush } from "@/use-cases/chat-notifications/deliver-chat-push";
 
+jest.mock("@/features/blocks", () => ({
+  blocks: { blockersOf: jest.fn() },
+}));
 jest.mock("@/features/chat", () => ({
   chat: {
     getMessage: jest.fn(),
@@ -53,8 +57,11 @@ const direct = (patch: Record<string, unknown> = {}) => ({
   ...patch,
 });
 
+const blockersOf = blocks.blockersOf as jest.Mock;
+
 beforeEach(() => {
   jest.clearAllMocks();
+  blockersOf.mockResolvedValue(new Set());
   getMessage.mockResolvedValue({
     id: "msg-1",
     conversationId: CONVERSATION,
@@ -78,6 +85,14 @@ beforeEach(() => {
 });
 
 describe("deliverChatPush", () => {
+  it("stays silent when the recipient blocked the sender meanwhile", async () => {
+    blockersOf.mockResolvedValue(new Set([job.recipientUserId]));
+
+    await deliverChatPush(job);
+
+    expect(push).not.toHaveBeenCalled();
+  });
+
   it("shows the sender's name and the stripped message", async () => {
     await deliverChatPush(job);
 

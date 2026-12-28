@@ -1,4 +1,5 @@
 import { Job } from "bullmq";
+import { blocks } from "@/features/blocks";
 import { chat } from "@/features/chat";
 import { notifications } from "@/features/notifications";
 import { profile } from "@/features/profile";
@@ -12,6 +13,9 @@ import {
 import { notifyChatMessage } from "@/use-cases/chat-notifications/notify-chat-message";
 
 jest.mock("bullmq", () => ({ Job: { fromId: jest.fn() } }));
+jest.mock("@/features/blocks", () => ({
+  blocks: { blockersOf: jest.fn() },
+}));
 jest.mock("@/features/chat", () => ({
   chat: {
     getMessage: jest.fn(),
@@ -94,8 +98,11 @@ const recipient = (patch: Record<string, unknown> = {}) => ({
   ...patch,
 });
 
+const blockersOf = blocks.blockersOf as jest.Mock;
+
 beforeEach(() => {
   jest.clearAllMocks();
+  blockersOf.mockResolvedValue(new Set());
   jest.useFakeTimers().setSystemTime(NOW);
 
   getMessage.mockResolvedValue({
@@ -124,6 +131,19 @@ beforeEach(() => {
 afterEach(() => jest.useRealTimers());
 
 describe("notifyChatMessage", () => {
+  it("leaves out whoever blocked the sender", async () => {
+    blockersOf.mockResolvedValue(new Set([RECIPIENT]));
+
+    await notifyChatMessage(envelope);
+
+    expect(blockersOf).toHaveBeenCalledWith(
+      SENDER,
+      expect.arrayContaining([RECIPIENT]),
+    );
+    expect(pushes().add).not.toHaveBeenCalled();
+    expect(emails().add).not.toHaveBeenCalled();
+  });
+
   it("leaves the sender out of the recipients", async () => {
     await notifyChatMessage(envelope);
 

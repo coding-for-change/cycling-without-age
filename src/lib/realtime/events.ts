@@ -109,6 +109,8 @@ export const realtimeEvent = z.discriminatedUnion("type", [
     typing: z.boolean(),
     until: z.string(),
   }),
+  /** For the stream itself: whom the viewer may see online has changed. */
+  z.object({ type: z.literal("contacts.changed") }),
   z.object({
     type: z.literal("presence"),
     userId: z.string().min(1),

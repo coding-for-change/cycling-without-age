@@ -28,7 +28,7 @@ import {
   RequestsTable,
   type RequestListRow,
 } from "./_components/requests-table";
-import { RequestStatusSwitch } from "./_components/request-status-switch";
+import { StatusSwitch } from "../../_components/status-switch";
 import {
   RequestRowsSkeleton,
   RequestsHeaderSkeleton,
@@ -129,7 +129,7 @@ async function RequestList({ searchParams }: PageProps) {
 
   return (
     <section className="flex flex-col gap-3">
-      <RequestStatusSwitch
+      <StatusSwitch
         value={filter}
         label={strings.filter.label}
         options={FILTERS.map((value) => ({

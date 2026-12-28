@@ -1,3 +1,4 @@
+import { blocks } from "@/features/blocks";
 import { chapters } from "@/features/chapters";
 import { GROUP_MAX_MEMBERS, chat } from "@/features/chat";
 import { membership } from "@/features/membership";
@@ -63,6 +64,12 @@ export async function createGroupChat({
   ];
   if (members.length > GROUP_MAX_MEMBERS)
     throw new DomainError("tooManyMembers");
+
+  if (
+    members.length === 1 &&
+    (await blocks.isBlockedBetween(viewerUserId, members[0]))
+  )
+    throw new DomainError("unavailable");
 
   const conversation = await chat.createGroup({
     title,

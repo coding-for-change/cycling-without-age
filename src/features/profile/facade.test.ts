@@ -263,11 +263,15 @@ describe("setNotificationPreferences", () => {
     await profile.setNotificationPreferences(USER, {
       chatPush: false,
       chatEmail: true,
+      reportPush: false,
+      reportEmail: true,
     });
 
     expect(db.user.update.mock.calls[0][0].data).toEqual({
       notifyChatPush: false,
       notifyChatEmail: true,
+      notifyReportPush: false,
+      notifyReportEmail: true,
     });
   });
 

@@ -264,6 +264,12 @@ export async function removePhoto(subject: SubjectRef) {
   await dropPhotoFile(current.photoFileId);
 }
 
+export async function clearSharedContent(subject: SubjectRef) {
+  if (!(await findProfileBySubject(subject))) return;
+  await updateProfile(subject, { bio: null, customInterests: [], prompts: [] });
+  await removePhoto(subject);
+}
+
 export async function findPhoto(fileId: string) {
   const owner = await findPhotoOwner(fileId);
   if (!owner?.photo) return null;

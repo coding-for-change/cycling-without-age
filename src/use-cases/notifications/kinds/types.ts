@@ -29,6 +29,11 @@ export type DeliveryPolicy = {
   optional: boolean;
 };
 
+export type NotificationSwitch =
+  "notifyPush" | "notifyEmail" | "notifyReportPush" | "notifyReportEmail";
+
+export type NotificationSwitches = Record<"push" | "email", NotificationSwitch>;
+
 export type Kind<
   K extends EventType,
   P extends z.ZodType<NotificationPayload>,
@@ -36,6 +41,13 @@ export type Kind<
   event: K;
   category: NotificationCategory;
   policy: DeliveryPolicy;
+  /** Switches of this kind's own, for a recipient who wants it less loud. */
+  switches?: NotificationSwitches;
+  /**
+   * The chapter must not see that this mail went out: it stays out of the
+   * person's history and is not answered to the chapter's mailbox.
+   */
+  confidential?: boolean;
   payload: P;
   recipients: (event: EventOf<K>) => Promise<Recipient[]>;
   params: (event: EventOf<K>) => Promise<z.infer<P>>;
@@ -76,6 +88,8 @@ export type AnyKind = {
   event: EventType;
   category: NotificationCategory;
   policy: DeliveryPolicy;
+  switches?: NotificationSwitches;
+  confidential?: boolean;
   payload: z.ZodType<NotificationPayload>;
   recipients(event: DomainEvent): Promise<Recipient[]>;
   params(event: DomainEvent): Promise<NotificationPayload>;

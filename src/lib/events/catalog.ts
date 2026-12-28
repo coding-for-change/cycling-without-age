@@ -355,6 +355,22 @@ export const eventSchema = z.discriminatedUnion("type", [
     /** The account was set up for this, and its invitation tells it already. */
     invited: z.boolean().default(false),
   }),
+  z.object({
+    type: z.literal("report.submitted"),
+    reportId: z.string().min(1),
+    chapterId: z.string().min(1).nullable(),
+    actorUserId: z.string().min(1),
+  }),
+  z.object({
+    type: z.literal("report.decided"),
+    reportId: z.string().min(1),
+    outcome: z.enum(["kept", "removed"]),
+    chapterId: z.string().min(1).nullable(),
+    actorUserId: z.string().min(1),
+    /** Who they are stays in the report, so it is forgotten with the report. */
+    tellReporter: z.boolean(),
+    tellReported: z.boolean(),
+  }),
 ]);
 
 export type DomainEvent = z.infer<typeof eventSchema>;

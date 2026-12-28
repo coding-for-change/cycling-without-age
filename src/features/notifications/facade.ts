@@ -35,10 +35,12 @@ import {
 } from "./services/devices";
 
 export async function create(input: CreateNotificationInput) {
-  const data = createNotificationInput.parse(input);
+  const { seen, ...data } = createNotificationInput.parse(input);
+  const now = new Date();
   return upsertNotification({
     ...data,
     payload: data.payload as Prisma.InputJsonObject,
+    ...(seen ? { seenAt: now, readAt: now } : {}),
   });
 }
 

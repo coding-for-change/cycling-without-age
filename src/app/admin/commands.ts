@@ -4,6 +4,7 @@ import { commands as chatCommands } from "@/features/chat/commands";
 import { commands as embedCommands } from "@/features/embeds/commands";
 import { commands as fleetCommands } from "@/features/fleet/commands";
 import { commands as membershipCommands } from "@/features/membership/commands";
+import { commands as moderationCommands } from "@/features/moderation/commands";
 import { commands as passengerCommands } from "@/features/passengers/commands";
 import { commands as rideRequestCommands } from "@/features/ride-requests/commands";
 import { commands as rideCommands } from "@/features/rides/commands";
@@ -40,6 +41,7 @@ const CONTRIBUTORS: readonly CommandContributor[] = [
   trainingCommands,
   rideRequestCommands,
   fleetCommands,
+  moderationCommands,
   embedCommands,
 ];
 

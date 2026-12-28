@@ -12,6 +12,7 @@ export type NavKey =
   | "locations"
   | "chat"
   | "reports"
+  | "moderation"
   | "chapters"
   | "countries"
   | "admins"
@@ -85,6 +86,12 @@ export const NAV: readonly NavItem[] = [
     href: "/admin/reports",
     group: "organisation",
     icon: "reports",
+  },
+  {
+    key: "moderation",
+    href: "/admin/moderation",
+    group: "organisation",
+    icon: "moderation",
   },
   {
     key: "chapters",

@@ -523,5 +523,46 @@
     "intro": "{actor} removed your superadmin role. Your account stays as it is. Thank you for everything you did for the movement.",
     "cta": "Open Cycling Without Age",
     "footer": "You received this email because your role at Cycling Without Age changed."
+  },
+  "reportReasons": {
+    "spam": "Spam or a scam",
+    "harassment": "Bullying or harassment",
+    "inappropriate": "Hateful, sexual or violent content",
+    "safety": "Someone may not be safe",
+    "other": "Something else"
+  },
+  "reportSubmitted": {
+    "cta": "Look at the report",
+    "footer": "You received this email because you are an admin at Cycling Without Age.",
+    "headingMessage": "A message was reported",
+    "headingPerson": "A person was reported",
+    "intro": "Someone in {chapter} asked for an admin to look at something. Reason: {reason}. Please take a look as soon as you can.",
+    "preview": "A report is waiting for you",
+    "subject": "A new report in {chapter}"
+  },
+  "reportReviewed": {
+    "body": "Thank you for telling us. An admin has looked at your report and decided what to do. To protect everyone involved, we don't share the details.",
+    "cta": "Read the terms",
+    "footer": "You received this email because you sent a report at Cycling Without Age.",
+    "heading": "We looked at your report",
+    "preview": "Thank you for telling us",
+    "subject": "We looked at your report"
+  },
+  "contentRemoved": {
+    "cta": "Read the terms",
+    "footer": "You received this email because you have an account at Cycling Without Age.",
+    "intro": {
+      "message": "An admin removed a message you wrote in {chapter}. Reason: {reason}.",
+      "ownProfile": "An admin in {chapter} removed the photo and the texts from your profile. Reason: {reason}.",
+      "managedProfile": "An admin in {chapter} removed the photo and the texts from a profile you look after. Reason: {reason}."
+    },
+    "noteHeading": "From the admin",
+    "objection": "If you think this was a mistake, write to us: the terms say where, and we will look at it again.",
+    "preview": "What happened and why",
+    "subject": {
+      "message": "We removed one of your messages",
+      "ownProfile": "We removed content from your profile",
+      "managedProfile": "We removed content from a profile you look after"
+    }
   }
 }

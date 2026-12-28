@@ -16,6 +16,9 @@ import {
 } from "@/features/person-profiles";
 import { AddRiderDrawer } from "@/features/passengers/components/add-rider-drawer";
 import { ManagedRiderNeeds } from "@/features/passengers/components/managed-rider-needs";
+import { blocks } from "@/features/blocks";
+import { BlockPerson } from "@/features/blocks/components/block-person";
+import { ReportPerson } from "@/features/moderation/components/report-person";
 import { ProfileEditor } from "@/features/person-profiles/components/profile-editor";
 import {
   ProfileSection,
@@ -148,10 +151,11 @@ async function ProfileBody({
   if (!found) notFound();
   const { target, relation } = found;
 
-  const [own, dict, language] = await Promise.all([
+  const [own, dict, language, blockedPeople] = await Promise.all([
     personProfiles.getProfile(target.subject),
     getDictionary(),
     getLocale(),
+    blocks.listBlocked(session.user.id),
   ]);
   const strings = dict.personProfile;
   const avatar = avatarSvg(target.avatarSeed, true);
@@ -177,6 +181,24 @@ async function ProfileBody({
             />
           </Suspense>
         ) : null}
+        <div className="flex flex-col items-center pt-6">
+          <ReportPerson
+            subject={target.subject}
+            name={target.name}
+            strings={dict.moderation}
+            language={language}
+          />
+          {target.subject.kind === "user" ? (
+            <BlockPerson
+              person={{ id: target.subject.id, name: target.name }}
+              blocked={blockedPeople.some(
+                (person) => person.id === target.subject.id,
+              )}
+              strings={dict.blocking}
+              language={language}
+            />
+          ) : null}
+        </div>
       </>
     );
 

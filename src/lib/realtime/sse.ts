@@ -125,12 +125,15 @@ export function createChatStream({
 
       let leaveFocus: (() => void) | null = null;
 
-      const reloadContacts = () =>
-        refreshContacts &&
-        void refreshContacts()
+      const reloadContacts = () => {
+        void refreshContacts?.()
           .then((ids) => {
+            const next = new Set(ids);
+            const gone = [...contacts].filter((id) => !next.has(id));
             contacts.clear();
             for (const id of ids) contacts.add(id);
+            for (const id of gone)
+              send({ type: "presence", userId: id, online: false });
           })
           .catch((error) =>
             log.warn(
@@ -138,9 +141,11 @@ export function createChatStream({
               "chat stream contact refresh failed",
             ),
           );
+      };
 
       offs.push(
         subscribe(userChannel(userId), (event) => {
+          if (event.type === "contacts.changed") return reloadContacts();
           if (event.type === "conversation.created") reloadContacts();
           if (event.type === "member.left" && event.userId === userId) {
             if (event.conversationId === focus && leaveFocus) {

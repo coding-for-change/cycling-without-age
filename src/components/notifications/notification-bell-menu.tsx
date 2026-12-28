@@ -8,6 +8,7 @@ import {
   Bike,
   CalendarClock,
   ClipboardCheck,
+  Flag,
   Inbox,
   Mail,
   Sparkles,
@@ -51,6 +52,7 @@ const ICON: Record<NotificationCategory, LucideIcon> = {
   fleet: Bike,
   ride: CalendarClock,
   request: Inbox,
+  moderation: Flag,
 };
 
 export function NotificationBellMenu({

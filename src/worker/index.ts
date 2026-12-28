@@ -2,6 +2,7 @@ import { Worker } from "bullmq";
 import type { Job } from "bullmq";
 import { captureException, flush } from "@sentry/node";
 import { chat } from "@/features/chat";
+import { moderation } from "@/features/moderation";
 import { notifications } from "@/features/notifications";
 import { training } from "@/features/training";
 import type { EventType } from "@/lib/events/catalog";
@@ -129,6 +130,11 @@ async function pruneTrainingUploads() {
   if (removed > 0) logger.info({ removed }, "pruned stale training uploads");
 }
 
+async function pruneReports() {
+  const removed = await moderation.pruneDecidedReports();
+  if (removed > 0) logger.info({ removed }, "pruned decided reports");
+}
+
 async function sweepRides() {
   const swept = await rideSweep();
   if (Object.values(swept).some((count) => count > 0))
@@ -149,6 +155,7 @@ const MAINTENANCE: Record<MaintenanceName, () => Promise<void>> = {
   "prune-devices": pruneDevices,
   "prune-chat": pruneChat,
   "prune-training-uploads": pruneTrainingUploads,
+  "prune-reports": pruneReports,
 };
 
 const runEventJob = (job: Job<{ id: string }>) =>

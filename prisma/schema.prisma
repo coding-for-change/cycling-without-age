@@ -34,6 +34,8 @@ model User {
   notifyPush           Boolean                  @default(false)
   notifyChatPush       Boolean                  @default(true)
   notifyChatEmail      Boolean                  @default(true)
+  notifyReportPush     Boolean                  @default(true)
+  notifyReportEmail    Boolean                  @default(true)
   consentSafetyAt      DateTime?
   privacyReadAt        DateTime?
   privacyVersion       String?                  @db.VarChar(16)
@@ -98,6 +100,12 @@ model User {
   grantedExemptions    TrainingExemption[]      @relation("trainingExemptionGranter")
   adminInvites         AdminInvite[]            @relation("adminInvitee")
   adminInvitesSent     AdminInvite[]            @relation("adminInviter")
+  reportsSent          ContentReport[]          @relation("contentReporter")
+  reportsReceived      ContentReport[]          @relation("contentReported")
+  reportsAsManager     ContentReport[]          @relation("contentReportManager")
+  reportsDecided       ContentReport[]          @relation("contentReportDecider")
+  blocksMade           UserBlock[]              @relation("blocker")
+  blocksReceived       UserBlock[]              @relation("blocked")
 
   @@unique([email])
   @@unique([phoneNumber])
@@ -218,6 +226,7 @@ model Organization {
   operatingWindows     ChapterOperatingWindow[]
   closures             ChapterClosure[]
   rideRequests         RideRequest[]
+  contentReports       ContentReport[]
   embeds               Embed[]
 
   @@unique([slug])
@@ -459,6 +468,7 @@ model Passenger {
   careRequests CareRequest[]
   rideRequests RideRequestPassenger[]
   activity     ActivityEvent[]
+  reports      ContentReport[]
 
   needsWheelchairBike Boolean @default(false)
   note                String? @db.Text
@@ -857,6 +867,7 @@ model ChatMessage {
   createdAt      DateTime        @default(now())
 
   reactions ChatReaction[]
+  reports   ContentReport[]
 
   @@unique([conversationId, seq])
   @@unique([conversationId, senderId, clientId])
@@ -1774,4 +1785,94 @@ model RideRequestPassenger {
   @@id([requestId, passengerId])
   @@index([passengerId])
   @@map("ride_request_passenger")
+}
+
+enum ContentReportKind {
+  message
+  person
+}
+
+enum ContentReportReason {
+  spam
+  harassment
+  inappropriate
+  safety
+  other
+}
+
+enum ContentReportStatus {
+  open
+  kept
+  removed
+}
+
+model ContentReport {
+  id     String              @id @default(cuid())
+  kind   ContentReportKind
+  reason ContentReportReason
+  status ContentReportStatus @default(open)
+
+  /// Set while the report is open, so one person reports one thing once.
+  openKey String? @unique
+
+  chapterId String?
+  chapter   Organization? @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+
+  reporterUserId String?
+  reporter       User?   @relation("contentReporter", fields: [reporterUserId], references: [id], onDelete: SetNull)
+
+  /// Who the report is about: the sender or the profile's owner. A rider
+  /// without an account is `reportedPassenger` instead.
+  reportedUserId      String?
+  reportedUser        User?      @relation("contentReported", fields: [reportedUserId], references: [id], onDelete: SetNull)
+  reportedPassengerId String?
+  reportedPassenger   Passenger? @relation(fields: [reportedPassengerId], references: [id], onDelete: SetNull)
+
+  /// Whoever fills in the profile for them. They answer for it, so they hear
+  /// about the decision and never review the report.
+  managerUserId String?
+  manager       User?   @relation("contentReportManager", fields: [managerUserId], references: [id], onDelete: SetNull)
+
+  /// The person answerable ran something when the report came in, so the
+  /// chapter's own admins do not see it.
+  aboutAdmin Boolean @default(false)
+
+  messageId     String?
+  message       ChatMessage? @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  messageSentAt DateTime?
+
+  /// The texts are encrypted with a key of the report's own.
+  dek          Bytes  @db.VarBinary(80)
+  keyVersion   Int    @default(1)
+  messageText  Bytes? @db.Blob
+  note         Bytes? @db.Blob
+  decisionNote Bytes? @db.Blob
+
+  decidedByUserId String?
+  decidedBy       User?     @relation("contentReportDecider", fields: [decidedByUserId], references: [id], onDelete: SetNull)
+  decidedAt       DateTime?
+  createdAt       DateTime  @default(now())
+
+  @@index([chapterId, status, createdAt])
+  @@index([status, decidedAt])
+  @@index([reporterUserId])
+  @@index([reportedUserId])
+  @@index([reportedPassengerId])
+  @@index([managerUserId])
+  @@index([messageId])
+  @@index([decidedByUserId])
+  @@map("content_report")
+}
+
+/// One person no longer wants to hear from another. Only the blocker knows.
+model UserBlock {
+  blockerId String
+  blocker   User     @relation("blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId String
+  blocked   User     @relation("blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+  @@map("user_block")
 }

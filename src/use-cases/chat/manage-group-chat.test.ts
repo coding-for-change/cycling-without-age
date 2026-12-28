@@ -5,6 +5,8 @@ import { membership } from "@/features/membership";
 import { profile } from "@/features/profile";
 import { parseRoles } from "@/lib/access";
 import type { Access } from "@/lib/access";
+import { DomainError } from "@/lib/domain-error";
+import { assertOpen } from "@/use-cases/chat/private-chat";
 import {
   addGroupMembers,
   leaveGroupChat,
@@ -19,6 +21,7 @@ import {
 jest.mock("@/features/admins", () => ({
   admins: { superadminsAmong: jest.fn(async () => new Set()) },
 }));
+jest.mock("@/use-cases/chat/private-chat", () => ({ assertOpen: jest.fn() }));
 jest.mock("@/features/chapters", () => ({
   chapters: {
     getChapterCountryId: jest.fn(),
@@ -423,6 +426,22 @@ describe("renameGroupChat", () => {
       userId: OWNER,
       title: "Sunday crew",
     });
+  });
+
+  it("lets no title through to someone who blocked the owner", async () => {
+    (assertOpen as jest.Mock).mockRejectedValueOnce(
+      new DomainError("unavailable"),
+    );
+
+    await expect(
+      renameGroupChat({
+        viewerUserId: OWNER,
+        viewerAccess: access(),
+        conversationId: CONVERSATION,
+        title: "Answer me",
+      }),
+    ).rejects.toThrow("unavailable");
+    expect(renameGroup).not.toHaveBeenCalled();
   });
 
   it("refuses a member who did not start the group", async () => {

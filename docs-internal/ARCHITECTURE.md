@@ -1222,6 +1222,85 @@ facade calls it — services hand Bytes in and Bytes out.
 
 What is still to build, in order, with the verbs that already exist for it: [CHAT-PLAN.md](CHAT-PLAN.md).
 
+## Moderation (T-13)
+
+Anyone can report a chat message or a person; an admin looks at it under `/admin/moderation`.
+The slice is `src/features/moderation`, joined to the rest of the app by
+`src/use-cases/moderation/*`. Start reading at `report-content.ts` (a member reports) and
+`review-report.ts` (an admin decides).
+
+### What a report holds
+
+A `ContentReport` about a message copies that one message, never the rest of the chat. The
+message text and both notes are AES-256-GCM ciphertext under the report's own key, the same
+envelope as [chat](#envelope-encryption). A report about a person holds no copy of the
+profile. `openKey` is unique while the report is open and null afterwards, so one person cannot
+report the same thing twice at the same time but can report it again later.
+
+Every relation is `SetNull`: a report outlives the accounts and the message it is about. The
+worker's `prune-reports` job deletes it `DECIDED_REPORT_RETENTION_DAYS` (60) after the decision,
+which is what the privacy notice promises. An open report is never deleted. `report.decided`
+names neither side, only whom to tell, so who reported whom is forgotten with the report.
+
+### Who may report what
+
+`report-content` answers `unknownMessage` or `unknownPerson` for anything the reporter cannot
+see, so the action never confirms that an id exists. A message needs membership of its
+conversation; a person needs a relation from `person-access` or a shared direct chat.
+
+Who a report is about and who answers for it are two columns. `reportedUserId` or
+`reportedPassengerId` is the person; `managerUserId` is whoever fills in their profile for them,
+and is null when they do it themselves. The manager hears about the decision, but clearing the
+profile only ever touches the person: when the rider is gone there is nothing left to clear.
+
+### Who may review
+
+`reviewReachOf` turns an `AdminScope` into plain data and `reachableBy` turns that into the one
+`where` clause that the list, the detail page and the decision share. Two rules sit on top of
+the usual scope:
+
+- Nobody reviews a report they made or answer for, whatever their role.
+- A report about an admin (`aboutAdmin`, set when it is made) is for country admins and
+  superadmins only.
+
+The number next to Moderation in the sidebar is `countOpenReports`, which shares its filter with
+the list, so it never points at a report the admin cannot open. An admin can switch off the notification and
+the mail for new reports on the page itself; the number does not depend on either.
+
+### A decision
+
+The content goes first and the report closes second, so nobody is told about a removal that did
+not happen. When one admin removes and another keeps at the same moment, the removal is what gets
+recorded, because the content really is gone. Removing a message settles every open report about
+it.
+
+The person answerable hears why their content went and never who reported it. The person who
+reported it hears that someone looked, not what was decided.
+
+## Blocking (T-13)
+
+One person can block another (`src/features/blocks`, table `UserBlock`). There are two rules, and
+each has one place in the code:
+
+- **A chat between two people is shut for both sides.** `use-cases/chat/private-chat` decides it,
+  for a direct chat and for a group somebody made of just the two. `write-message` then refuses to
+  send, edit or react and passes on neither "Seen" nor typing, and no new chat of the two can be
+  started. A chat that already exists still opens, so the block can be taken back there.
+- **A group stays open.** The blocker gets no push and no digest mail about what the other writes,
+  and the chat folds those messages into one line with "Show" (`CollapsedMessage`).
+
+**Nobody is told they are blocked.** The answer is `unavailable`, the same for both sides, and both
+look offline to each other (`use-cases/chat/online-status`). Open streams hear `contacts.changed`,
+reload whom they watch, and report anyone who dropped out as offline. The ids of blocked people reach only
+the blocker's own browser, through `BlockedPeopleProvider` in the chat layout.
+
+Who may be blocked is `knows-person`: someone whose profile is visible, or someone in a shared chat.
+Riders never see each other's profiles, so in a ride chat the message menu is their only way to
+block. The same rule decides who may be reported.
+
+A block does not touch rides: both can still be on the same one. The way back is wherever the block
+was made, and "Blocked people" in the account, which shows only when there is somebody on it.
+
 ## Rides, trishaws and the calendar
 
 ### What a Ride is

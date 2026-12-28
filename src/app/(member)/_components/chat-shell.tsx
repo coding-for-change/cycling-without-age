@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { chapters } from "@/features/chapters";
+import { blocks } from "@/features/blocks";
 import { ChatEmptyPane } from "@/features/chat/components/chat-empty-pane";
 import { ChatLayout } from "@/features/chat/components/chat-layout";
 import { markdownToolLabels } from "@/components/markdown-editor";
@@ -31,13 +32,15 @@ export async function MemberChatShell({
   if (!session) return <GuestLocked page="chat" />;
   const userId = session.user.id;
 
-  const [inbox, dict, language, head, memberships] = await Promise.all([
-    getInbox(session),
-    getDictionary(),
-    getLocale(),
-    headers(),
-    membership.listMembershipsOfUser(userId),
-  ]);
+  const [inbox, blockedPeople, dict, language, head, memberships] =
+    await Promise.all([
+      getInbox(session),
+      blocks.listBlocked(userId),
+      getDictionary(),
+      getLocale(),
+      headers(),
+      membership.listMembershipsOfUser(userId),
+    ]);
 
   const joined = await chapters.getChapters(
     memberships.map((row) => row.chapterId),
@@ -52,6 +55,7 @@ export async function MemberChatShell({
       home={PERSPECTIVE_HOME[perspective]}
       viewerId={userId}
       inbox={inbox}
+      blockedUserIds={blockedPeople.map((person) => person.id)}
       chapters={rooms.map(({ id, name }) => ({ id, name }))}
       strings={dict.chat}
       language={language}
@@ -100,6 +104,8 @@ export async function MemberChatThread({
       view={view}
       home={PERSPECTIVE_HOME[perspective]}
       strings={dict.chat}
+      reportStrings={dict.moderation}
+      blockStrings={dict.blocking}
       markdown={markdownToolLabels(dict)}
       language={language}
       notation={resolveLocale(head.get("accept-language"))}
