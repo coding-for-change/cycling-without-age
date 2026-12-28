@@ -186,6 +186,7 @@ const pilotDetailSelect = {
         select: {
           id: true,
           userId: true,
+          managedByUserId: true,
           firstName: true,
           lastName: true,
           ...pickupColumns,
