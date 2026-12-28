@@ -63,7 +63,7 @@ async function MyChapter({ searchParams }: PageProps) {
             href={chapterHref(chapter.id)}
           >
             <ChapterLogo
-              logo={null}
+              fileId={null}
               name={chapter.name}
               className="size-6 rounded-md text-xs"
             />

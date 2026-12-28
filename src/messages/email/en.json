@@ -106,10 +106,11 @@
   "memberRemoved": {
     "cta": "Find a chapter",
     "footer": "You received this email because your membership of a Cycling Without Age chapter changed.",
-    "heading": "You've left {chapter}",
+    "heading": "You've been removed from {chapter}",
     "intro": "{actor} has removed you from {chapter}. Your account stays yours, and any chapter is free to take you on again.",
+    "introRides": "{actor} has removed you from {chapter}, so you're no longer on the {rides, plural, one {ride} other {# rides}} you'd signed up to pilot there. Your account stays yours, and any chapter is free to take you on again.",
     "preview": "A change to your membership",
-    "subject": "You've left {chapter}"
+    "subject": "You've been removed from {chapter}"
   },
   "otp": {
     "expiry": "The code expires in 10 minutes.",

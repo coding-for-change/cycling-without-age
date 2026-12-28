@@ -8,7 +8,7 @@ jest.mock("@/features/chat", () => ({
   chat: { listRideChatsOf: jest.fn() },
 }));
 jest.mock("@/features/rides", () => ({
-  rides: { reopenStaffingChecksOf: jest.fn() },
+  rides: { vacatePilotSeats: jest.fn() },
 }));
 jest.mock("./ride-chat", () => ({ syncRideChat: jest.fn() }));
 
@@ -30,11 +30,12 @@ beforeEach(() => {
 });
 
 describe("leaveRideCrews", () => {
-  it("checks a demoted pilot's rides again and brings their chats in step", async () => {
+  it("notes a demoted pilot's rides and brings their chats in step", async () => {
     await leaveRideCrews(change({ roles: ["passenger"] }));
-    expect(rides.reopenStaffingChecksOf).toHaveBeenCalledWith(
+    expect(rides.vacatePilotSeats).toHaveBeenCalledWith(
       "user-1",
       "chapter-1",
+      "admin-1",
     );
     expect(chat.listRideChatsOf).toHaveBeenCalledWith("user-1", "chapter-1");
     expect((syncRideChat as jest.Mock).mock.calls).toEqual([
@@ -43,15 +44,25 @@ describe("leaveRideCrews", () => {
     ]);
   });
 
+  it("brings the chats of someone removed in step before noting their rides", async () => {
+    await leaveRideCrews(change({ change: "remove", roles: [] }));
+    expect(syncRideChat).toHaveBeenCalledTimes(2);
+    expect(
+      (syncRideChat as jest.Mock).mock.invocationCallOrder[1],
+    ).toBeLessThan(
+      (rides.vacatePilotSeats as jest.Mock).mock.invocationCallOrder[0],
+    );
+  });
+
   it("leaves the seats of someone who still pilots", async () => {
     await leaveRideCrews(change({ roles: ["pilot"] }));
-    expect(rides.reopenStaffingChecksOf).not.toHaveBeenCalled();
+    expect(rides.vacatePilotSeats).not.toHaveBeenCalled();
     expect(syncRideChat).toHaveBeenCalledTimes(2);
   });
 
   it("does nothing for a promotion", async () => {
     await leaveRideCrews(change({ change: "promote", roles: ["pilot"] }));
-    expect(rides.reopenStaffingChecksOf).not.toHaveBeenCalled();
+    expect(rides.vacatePilotSeats).not.toHaveBeenCalled();
     expect(chat.listRideChatsOf).not.toHaveBeenCalled();
   });
 });

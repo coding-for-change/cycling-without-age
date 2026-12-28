@@ -106,10 +106,11 @@
   "memberRemoved": {
     "cta": "Ortsgruppe finden",
     "footer": "Du erhältst diese E-Mail, weil sich deine Mitgliedschaft in einer Cycling-Without-Age-Ortsgruppe geändert hat.",
-    "heading": "Du hast {chapter} verlassen",
+    "heading": "Du wurdest aus {chapter} entfernt",
     "intro": "{actor} hat dich aus {chapter} entfernt. Dein Konto bleibt deins, und jede Ortsgruppe darf dich wieder aufnehmen.",
+    "introRides": "{actor} hat dich aus {chapter} entfernt. Damit bist du auch bei {rides, plural, one {der Ausfahrt} other {den # Ausfahrten}}, für die du dort als Pilot:in eingetragen warst, nicht mehr dabei. Dein Konto bleibt deins, und jede Ortsgruppe darf dich wieder aufnehmen.",
     "preview": "Eine Änderung an deiner Mitgliedschaft",
-    "subject": "Du bist nicht mehr bei {chapter}"
+    "subject": "Du wurdest aus {chapter} entfernt"
   },
   "otp": {
     "expiry": "Der Code läuft in 10 Minuten ab.",

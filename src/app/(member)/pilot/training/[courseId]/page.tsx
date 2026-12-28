@@ -22,7 +22,7 @@ type Params = Promise<{ courseId: string }>;
 
 export default function CourseOverviewPage({ params }: { params: Params }) {
   return (
-    <MemberPageShell wide>
+    <MemberPageShell width="wide">
       <Suspense fallback={<CourseOverviewSkeleton />}>
         <Overview params={params} />
       </Suspense>
