@@ -38,6 +38,7 @@ export type DomainErrorCode =
   | "frozen"
   | "healthConsentRequired"
   | "invalidFile"
+  | "invalidPhone"
   | "inviteClosed"
   | "inviteExpired"
   | "invalidPromotion"

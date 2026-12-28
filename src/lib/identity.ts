@@ -26,6 +26,17 @@ export function looksLikePhone(input: string): boolean {
   return /^[+\d]/.test(trimmed);
 }
 
+export function parsePhone(input: string, country?: string): string | null {
+  const phone = parsePhoneNumberFromString(
+    input.trim(),
+    country && isSupportedCountry(country) ? country : undefined,
+  );
+  return phone?.isValid() ? phone.number : null;
+}
+
+export const formatPhone = (phone: string) =>
+  parsePhoneNumberFromString(phone)?.formatInternational() ?? phone;
+
 export function parseIdentity(
   input: string,
   country: CountryCode,
@@ -40,9 +51,9 @@ export function parseIdentity(
       : { ok: false, problem: "invalidEmail" };
   }
 
-  const phone = parsePhoneNumberFromString(trimmed, country);
-  return phone?.isValid()
-    ? { ok: true, identity: { channel: "phone", value: phone.number } }
+  const phone = parsePhone(trimmed, country);
+  return phone
+    ? { ok: true, identity: { channel: "phone", value: phone } }
     : { ok: false, problem: "invalidPhone" };
 }
 

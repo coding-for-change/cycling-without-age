@@ -48,6 +48,7 @@ export function InlineField({
   labels,
   markdown,
   compact = false,
+  boxed = false,
   className,
   inputClassName,
 }: {
@@ -57,9 +58,9 @@ export function InlineField({
   multiline?: boolean;
   maxLength?: number;
   required?: boolean;
-  type?: "text" | "url" | "email" | "date";
+  type?: "text" | "url" | "email" | "tel" | "date";
   max?: string;
-  inputMode?: "text" | "url" | "email";
+  inputMode?: "text" | "url" | "email" | "tel";
   validate?: (next: string) => boolean;
   display?: (value: string) => ReactNode;
   onSave: (next: Value, previous: Value) => Promise<ActionResult>;
@@ -67,6 +68,7 @@ export function InlineField({
   labels: InlineFieldLabels;
   markdown?: MarkdownToolLabels;
   compact?: boolean;
+  boxed?: boolean;
   className?: string;
   inputClassName?: string;
 }) {
@@ -121,7 +123,12 @@ export function InlineField({
   };
 
   if (editing) {
-    const inputClass = cn("border-line text-base", inputClassName);
+    const inputClass = cn(
+      "border-line text-base",
+      boxed && "bg-paper md:text-sm",
+      boxed && !multiline && "max-w-sm",
+      inputClassName,
+    );
     const shared = {
       id,
       "aria-label": label,
@@ -186,9 +193,15 @@ export function InlineField({
       onClick={open}
       aria-label={`${labels.edit}: ${label}`}
       className={cn(
-        "group/inline -mx-2 flex w-[calc(100%+1rem)] items-start gap-2 rounded-(--r-card) px-2 text-left transition-colors",
-        compact ? "min-h-8 py-1.5" : "min-h-11 py-2",
-        "hover:bg-canvas-deep focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none",
+        "group/inline flex gap-2 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none",
+        boxed
+          ? "w-full rounded-md border border-line bg-paper px-3 py-2 text-base shadow-xs hover:border-ink-faint md:text-sm"
+          : "-mx-2 w-[calc(100%+1rem)] items-start rounded-(--r-card) px-2 hover:bg-canvas-deep",
+        boxed &&
+          (multiline
+            ? "min-h-24 items-start"
+            : "min-h-11 max-w-sm items-center"),
+        !boxed && (compact ? "min-h-8 py-1.5" : "min-h-11 py-2"),
         className,
       )}
     >
@@ -206,7 +219,9 @@ export function InlineField({
           "size-3.5 shrink-0 text-ink-faint transition group-hover/inline:text-ink group-focus-visible/inline:text-ink",
           compact
             ? "mt-0.5 opacity-0 group-hover/inline:opacity-100 group-focus-visible/inline:opacity-100 pointer-coarse:opacity-100"
-            : "mt-1",
+            : boxed && !multiline
+              ? null
+              : "mt-1",
         )}
       />
     </button>
