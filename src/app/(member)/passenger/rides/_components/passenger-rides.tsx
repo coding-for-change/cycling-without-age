@@ -1,8 +1,8 @@
 import { Plus } from "lucide-react";
 import { cacheLife } from "next/cache";
 import { headers } from "next/headers";
+import Image from "next/image";
 import Link from "next/link";
-import { BenchIllustration } from "@/components/illustrations";
 import { Button } from "@/components/ui/button";
 import { passengers } from "@/features/passengers";
 import { rides } from "@/features/rides";
@@ -113,7 +113,13 @@ export async function PassengerRides() {
         </section>
       ) : (
         <section className="flex flex-col items-center gap-3 pt-4 text-center">
-          <BenchIllustration className="w-48" />
+          <Image
+            src="/illustrations/bench.svg"
+            alt=""
+            width={440}
+            height={326}
+            className="w-64"
+          />
           <h2 className="text-xl tracking-tight">{strings.emptyTitle}</h2>
           <p className="max-w-sm text-ink-soft">{strings.emptyBody}</p>
           <Button

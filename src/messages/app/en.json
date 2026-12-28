@@ -1136,7 +1136,7 @@
         "body": "What pilots see when they finish a ride: where to return the trishaw, what to check, who to call.",
         "hint": "Markdown works: **bold**, lists, links.",
         "label": "Post-ride instructions",
-        "placeholder": "Plug in the charger, wipe the seat, and drop the key back in the safe.",
+        "placeholder": "For example: plug in the charger, wipe the seat, and drop the key back in the safe.",
         "title": "After the ride"
       },
       "reminders": {
@@ -1176,6 +1176,16 @@
           "label": "Pilots sign up themselves"
         },
         "title": "Staffing"
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "The number pilots and riders ring about a ride.",
+        "label": "Phone number",
+        "hint": "Clear it to go back to the first chapter admin's own number.",
+        "default": "This is {name}'s own number, used until you enter another one.",
+        "placeholder": "Add a phone number",
+        "missing": "Nobody can ring your chapter yet: none of its admins has a phone number on their account. Close to a ride, pilots can only step back by phone, so please add one.",
+        "invalid": "That isn't a phone number we can ring. Check it, or start with the country code."
       },
       "hours": {
         "title": "Riding hours",
@@ -1898,12 +1908,83 @@
     },
     "deletedAccount": "Deleted account",
     "errors": {
-      "announcementOnly": "Only the person who started this group writes here.",
+      "announcementOnly": "Only the group's managers write here.",
       "frozen": "This chat has wrapped up. Pick it up again to write.",
       "generic": "That didn't work. Try again.",
       "notMember": "This conversation isn't yours to open.",
       "rateLimited": "Give it a moment, then send again.",
       "tooLong": "That is longer than 4,000 characters."
+    },
+    "info": {
+      "aboveThreshold": "Above 100 people only you can write.",
+      "add": "{count, plural, one {Add 1 person} other {Add # people}}",
+      "added": "{count, plural, one {1 person added.} other {# people added.}}",
+      "addedOne": "{name} is back.",
+      "addOne": "Add",
+      "addOneLabel": "Add {name}",
+      "addPeople": "Add people",
+      "announcement": "Only managers write",
+      "announcementBody": "Everyone else reads along and gets every message.",
+      "cancel": "Cancel",
+      "edit": "Edit",
+      "invalid": "A group needs a name.",
+      "lastManager": "Someone has to manage the group. Pick who takes over first.",
+      "lastPersonBody": "You're the last one in this group. If you leave, the group and all its messages are deleted.",
+      "lastPersonTitle": "Delete the group?",
+      "leave": "Leave group",
+      "leaveAndDelete": "Leave and delete",
+      "leaveBody": "You stop getting its messages. Only a manager can add you again.",
+      "leaveConfirm": "Leave",
+      "leaveTitle": "Leave this group?",
+      "makeManager": "Let {name} manage the group",
+      "managerAdded": "{name} now helps manage the group.",
+      "managerRemoved": "{name} no longer manages the group.",
+      "managersHint": "Up to {max} people can manage a group: rename it, add and remove people.",
+      "members": "{count, plural, one {1 member} other {# members}}",
+      "membership": "Who's in it",
+      "membershipSaved": "Group updated.",
+      "missing": "{count, plural, one {This person with the role isn't in the group because they left or were removed:} other {These # people with the role aren't in the group because they left or were removed:}}",
+      "more": "{count, plural, one {and 1 more} other {and # more}}",
+      "mutedForever": "Muted",
+      "mutedUntil": "Muted until {date}",
+      "muteFor1w": "Mute for a week",
+      "muteFor8h": "Mute for 8 hours",
+      "muteForever": "Mute until I turn it back on",
+      "name": "Group name",
+      "nameSaved": "Name saved.",
+      "noSuccessor": "Nobody in the group can take it over. Add a pilot or an admin first and make them a manager.",
+      "noSuccessorTitle": "Before you leave",
+      "notAdmin": "Only the chapter's admins can do that.",
+      "notEligible": "Only the chapter's pilots and admins can manage a group.",
+      "notifications": "Notifications",
+      "notMuted": "On",
+      "notOwner": "Only the group's managers can change that.",
+      "notReachable": "Only people from the group's chapter can join it.",
+      "open": "Group info",
+      "owner": "Manages the group",
+      "refill": "Add them all back",
+      "refilled": "{count, plural, one {1 person is back.} other {# people are back.}}",
+      "remove": "Remove {name}",
+      "removeBody": "They stop getting messages from this group, and only a manager can add them again.",
+      "removeConfirm": "Remove",
+      "removed": "{name} was removed.",
+      "removeTitle": "Remove {name}?",
+      "stillManaged": "Someone already manages this group.",
+      "successorBody": "You're the only one managing this group. Pick someone to take over before you leave.",
+      "successorPlaceholder": "Choose a person",
+      "successorTitle": "Who manages the group from now on?",
+      "takeOver": "Take over the group",
+      "title": "Group info",
+      "tookOver": "You manage the group now.",
+      "tooMany": "A group holds 1,000 people at most.",
+      "tooManyManagers": "A group has at most {max} managers.",
+      "unlinkHint": "Everyone stays in the group. From now on nobody joins or leaves by their role.",
+      "unmakeManager": "{name} stops managing the group",
+      "unmanaged": "Nobody manages this group right now.",
+      "unmanagedHint": "Admins of the chapter who are in the group can take it over.",
+      "unmute": "Unmute",
+      "viaRole": "Added automatically",
+      "you": "You"
     },
     "list": {
       "empty": {
@@ -1927,6 +2008,7 @@
     "newChat": {
       "addPeople": "Add people",
       "admin": "Admin",
+      "alsoAdd": "Add others by hand",
       "announcementBody": "Everyone else reads along and gets every message.",
       "announcementHint": "Above 100 people only you can write. Everyone else reads along.",
       "announcementLabel": "Only I can write",
@@ -1935,10 +2017,18 @@
       "createGroup": "Create group",
       "everyone": "Everyone",
       "filterPlaceholder": "Filter by name",
+      "followsAdmin": "Every admin",
+      "followsAdminHint": "Every admin of the chapter is in it. New admins join on their own, and anyone who stops being an admin leaves. People you add by hand stay.",
+      "followsPassenger": "Every passenger",
+      "followsPassengerHint": "Every passenger of the chapter is in it. New passengers join on their own, and anyone who stops being a passenger leaves. People you add by hand stay.",
+      "followsPilot": "Every pilot",
+      "followsPilotHint": "Every pilot of the chapter is in it. New pilots join on their own, and anyone who stops being a pilot leaves. People you add by hand stay.",
       "generic": "That didn't work. Try again.",
       "group": "Group",
       "groupTitle": "Group name",
       "groupTitlePlaceholder": "Saturday crew",
+      "handPicked": "By hand",
+      "membersMode": "Who's in it",
       "noMatches": "Nobody here by that name.",
       "notAllowed": "Only pilots and admins can start groups here.",
       "notFound": "Nobody here with that email or number.",
@@ -1951,6 +2041,7 @@
       "roleAdmin": "Admins",
       "rolePassenger": "Passengers",
       "rolePilot": "Pilots",
+      "rolesAdminOnly": "Only admins of the chapter can tie a group to a role.",
       "rosterEmpty": "Nobody else in this chapter yet.",
       "rosterFailed": "The chapter list didn't load. You can still search by name.",
       "searching": "Looking…",
@@ -1969,10 +2060,14 @@
       "continued": "{name} kept the conversation going",
       "departed": "{name} left",
       "joined": "{name} joined",
-      "left": "{name} left the group"
+      "left": "{name} left the group",
+      "madeManager": "{name} now helps manage the group",
+      "renamed": "{name} renamed the group",
+      "roleChanged": "{name} changed who belongs in this group",
+      "unmadeManager": "{name} no longer manages the group"
     },
     "thread": {
-      "announcementLocked": "Only the person who started this group writes here. You still get every announcement.",
+      "announcementLocked": "Only the group's managers write here. You still get every announcement.",
       "announcementLockedAdmins": "Only the chapter's admins write here.",
       "back": "All chats",
       "deleted": "Message deleted",
@@ -2178,7 +2273,7 @@
     "finish": {
       "accessCode": "Access code",
       "accessNotes": "Getting in",
-      "beforeYouLeave": "Before you leave",
+      "beforeYouLeave": "After the ride",
       "done": "Done",
       "entrance": "Entrance",
       "entrancePhoto": "Entrance of {location}",
@@ -2848,6 +2943,19 @@
     "retry": "Try again",
     "title": "No connection right now"
   },
+  "nativeOffline": {
+    "checking": "Checking…",
+    "notYet": "Not yet. We'll keep trying.",
+    "offline": {
+      "description": "Cycling Without Age needs the internet to open. As soon as you're back online, the app opens by itself.",
+      "title": "No connection right now"
+    },
+    "retry": "Try again",
+    "unreachable": {
+      "description": "Cycling Without Age isn't answering right now. We keep trying in the background, and the app opens by itself as soon as it's back.",
+      "title": "We'll be right back"
+    }
+  },
   "passenger": {
     "browsing": "Browsing {chapter}",
     "noChapter": "No chapter chosen yet",
@@ -3257,7 +3365,8 @@
           "label": "Step back from this ride",
           "title": "Step back from this ride?"
         },
-        "withdrawClosed": "With less than {hours, plural, one {# hour} other {# hours}} to go, stepping back is a phone call: please ring {chapter}."
+        "withdrawClosed": "With less than {hours, plural, one {# hour} other {# hours}} to go, stepping back is a phone call: please ring {chapter}.",
+        "withdrawClosedNoPhone": "With less than {hours, plural, one {# hour} other {# hours}} to go, you can't step back here anymore. Please let {chapter} know as soon as you can."
       },
       "errors": {
         "notAssigned": "You're not on this ride anymore.",

@@ -30,7 +30,7 @@ export function OfflineScreen({
   const t = strings[locale];
 
   return (
-    <main className="flex min-h-dvh flex-1 flex-col items-center justify-center gap-5 bg-canvas px-5 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-center">
+    <main className="flex min-h-dvh flex-1 touch-manipulation flex-col items-center justify-center gap-5 bg-canvas px-5 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-center">
       <div className="grid size-16 place-items-center rounded-full bg-mint">
         <WifiOff
           className="size-7 text-ink"

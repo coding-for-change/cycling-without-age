@@ -8,7 +8,7 @@ Next.js 16 app with Prisma (MySQL), Tailwind CSS v4, and shadcn/ui. Deployed to 
 cp .env.example .env.local   # local DB credentials
 docker compose up -d --wait  # MySQL 3307, Redis 6380, Mailpit 8026, RustFS 9002
 npm install
-npm run db:migrate           # apply Prisma migrations
+npm run db:migrate           # apply Prisma migrations, generate the client
 npm run dev                  # http://localhost:3000
 npm run dev:worker           # second terminal: the queue worker
 ```
@@ -28,8 +28,8 @@ Notifications and anything else driven by a domain event only happen while the w
 | `npm run build:worker` | Bundle the worker to `worker.js` (what the image runs) |
 | `npm run lint` | ESLint (incl. architecture boundaries) |
 | `npm run format` / `npm run format:check` | Prettier |
-| `npm run db:migrate` | `prisma migrate dev` against `.env.local` |
-| `npm run db:push` | `prisma db push` against `.env.local` |
+| `npm run db:migrate` | `prisma migrate dev` against `.env.local`, then `prisma generate` |
+| `npm run db:push` | `prisma db push` against `.env.local`, then `prisma generate` |
 
 A pre-commit hook (husky + lint-staged) formats staged files with Prettier.
 

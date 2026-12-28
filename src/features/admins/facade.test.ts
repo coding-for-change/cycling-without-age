@@ -314,3 +314,25 @@ describe("removing a superadmin", () => {
     ).rejects.toMatchObject({ code: "notFound" });
   });
 });
+
+describe("superadminsAmong", () => {
+  it("picks the superadmins out of a list in one query", async () => {
+    db.user.findMany.mockResolvedValue([
+      { id: ANKE, role: "user,superadmin" },
+      { id: BO, role: "user" },
+    ]);
+
+    await expect(admins.superadminsAmong([ANKE, BO])).resolves.toEqual(
+      new Set([ANKE]),
+    );
+    expect(db.user.findMany).toHaveBeenCalledTimes(1);
+    expect(db.user.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { id: { in: [ANKE, BO] } } }),
+    );
+  });
+
+  it("asks nothing for nobody", async () => {
+    await expect(admins.superadminsAmong([])).resolves.toEqual(new Set());
+    expect(db.user.findMany).not.toHaveBeenCalled();
+  });
+});
