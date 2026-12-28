@@ -1920,7 +1920,7 @@ perspective, or a `Passenger` they manage) **and** to anyone who already has a f
 address can always be turned off by its owner.
 
 **It names nobody and shows no pickup address.** A feed leaves the app for whichever provider
-hosts the reader's calendar, so each event carries only a neutral title, the time, a place and a
+hosts the reader's calendar, so each event carries only a neutral title, the time and a
 link to the ride in the app (`/pilot/rides/<id>` or `/passenger/rides/<id>`), which asks for a
 sign-in. `feedSelect` reads no riders, destination, trishaws or notes, and `facade.test.ts` pins
 that select.
@@ -1928,7 +1928,8 @@ that select.
 The place is the ride's own only for an announced event, whose meeting point every rider of the
 chapter can already see. Any other ride may start at a rider's home (a request copies the pickup
 into the ride as free text, an admin can book one rider on an event, and nothing marks the place
-as private), so those show the chapter's care home and address, or its name. The description says that the meeting point is in the app. A
+as private), so those carry no place: a wrong one would send a pilot to the wrong door. The
+description says that the meeting point is in the app. A
 cancelled ride stays on the calendar as *Cancelled: …* with `STATUS:CANCELLED`, because the
 glossary keeps cancelled rides on the calendar.
 

@@ -1870,7 +1870,6 @@ describe("who may read a rider's name", () => {
       updatedAt: true,
       locationName: true,
       locationAddress: true,
-      chapter: { select: { name: true, careHomeName: true, address: true } },
       assignments: { where: { userId: "user-1" }, select: { role: true } },
     });
   });

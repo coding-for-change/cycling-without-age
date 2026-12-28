@@ -55,23 +55,12 @@ async function audienceOf(userId: string): Promise<rides.FeedAudience> {
 /**
  * An announced event shows its meeting point, which every rider of the chapter
  * can already see. Any other ride may start at a rider's front door, and
- * nothing on the ride says so, so those show the chapter's own place instead.
+ * nothing on the ride says so, so those leave the place to the app.
  */
-function locationOf({
-  model,
-  announced,
-  locationName,
-  locationAddress,
-  chapter,
-}: rides.RideFeedRow) {
-  const meetingPoint =
-    model === "event" && announced
-      ? place(locationName, locationAddress)
-      : null;
-  return (
-    meetingPoint ?? place(chapter.careHomeName, chapter.address) ?? chapter.name
-  );
-}
+const locationOf = (ride: rides.RideFeedRow) =>
+  ride.model === "event" && ride.announced
+    ? place(ride.locationName, ride.locationAddress)
+    : null;
 
 function toEvent(
   ride: rides.RideFeedRow,

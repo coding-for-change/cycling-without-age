@@ -471,7 +471,6 @@ const feedSelect = (userId: string) =>
     updatedAt: true,
     locationName: true,
     locationAddress: true,
-    chapter: { select: { name: true, careHomeName: true, address: true } },
     assignments: { where: { userId }, select: { role: true } },
   }) satisfies Prisma.RideSelect;
 

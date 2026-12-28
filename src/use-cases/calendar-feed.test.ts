@@ -44,11 +44,6 @@ const ride = (over: Record<string, unknown> = {}) => ({
   updatedAt: new Date("2026-09-20T12:00:00Z"),
   locationName: "Seniorenheim Sonnenhof",
   locationAddress: "Hauptstraße 1, München",
-  chapter: {
-    name: "CWA München",
-    careHomeName: "Haus Abendrot",
-    address: "Ringstraße 9, München",
-  },
   assignments: [],
   ...over,
 });
@@ -120,7 +115,7 @@ describe("renderCalendarFeed", () => {
     { model: "pleasure", announced: true },
     { model: "event", announced: false },
   ])(
-    "shows the chapter's place for a ride that may start at a rider's home: $model, announced $announced",
+    "leaves the place out for a ride that may start at a rider's home: $model, announced $announced",
     async (kind) => {
       feedRides.mockResolvedValue([
         ride({
@@ -131,30 +126,9 @@ describe("renderCalendarFeed", () => {
       ]);
       const ics = await renderCalendarFeed("token", NOW);
       expect(ics).not.toContain("Lindenweg");
-      expect(lines(ics)).toContain(
-        "LOCATION:Haus Abendrot\\, Ringstraße 9\\, München",
-      );
+      expect(ics).not.toContain("LOCATION:");
     },
   );
-
-  it("falls back to the chapter's name when it has no address", async () => {
-    feedRides.mockResolvedValue([
-      ride({
-        model: "pleasure",
-        chapter: { name: "CWA München", careHomeName: null, address: null },
-      }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("LOCATION:CWA München");
-  });
-
-  it("shows the chapter's place for an announced event without one", async () => {
-    feedRides.mockResolvedValue([
-      ride({ locationName: null, locationAddress: null }),
-    ]);
-    const out = lines(await renderCalendarFeed("token", NOW));
-    expect(out).toContain("LOCATION:Haus Abendrot\\, Ringstraße 9\\, München");
-  });
 
   it("links a pilot to their side of the ride", async () => {
     feedRides.mockResolvedValue([ride({ assignments: [{ role: "pilot" }] })]);
