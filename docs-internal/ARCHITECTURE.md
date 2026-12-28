@@ -1227,6 +1227,30 @@ it.
 The person answerable hears why their content went and never who reported it. The person who
 reported it hears that someone looked, not what was decided.
 
+## Blocking (T-13)
+
+One person can block another (`src/features/blocks`, table `UserBlock`). There are two rules, and
+each has one place in the code:
+
+- **A chat between two people is shut for both sides.** `use-cases/chat/private-chat` decides it,
+  for a direct chat and for a group somebody made of just the two. `write-message` then refuses to
+  send, edit or react and passes on neither "Seen" nor typing, and no new chat of the two can be
+  started. A chat that already exists still opens, so the block can be taken back there.
+- **A group stays open.** The blocker gets no push and no digest mail about what the other writes,
+  and the chat folds those messages into one line with "Show" (`CollapsedMessage`).
+
+**Nobody is told they are blocked.** The answer is `unavailable`, the same for both sides, and both
+look offline to each other (`use-cases/chat/online-status`). Open streams hear `contacts.changed`,
+reload whom they watch, and report anyone who dropped out as offline. The ids of blocked people reach only
+the blocker's own browser, through `BlockedPeopleProvider` in the chat layout.
+
+Who may be blocked is `knows-person`: someone whose profile is visible, or someone in a shared chat.
+Riders never see each other's profiles, so in a ride chat the message menu is their only way to
+block. The same rule decides who may be reported.
+
+A block does not touch rides: both can still be on the same one. The way back is wherever the block
+was made, and "Blocked people" in the account, which shows only when there is somebody on it.
+
 ## Rides, trishaws and the calendar
 
 ### What a Ride is

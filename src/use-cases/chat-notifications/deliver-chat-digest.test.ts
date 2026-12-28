@@ -1,3 +1,4 @@
+import { blocks } from "@/features/blocks";
 import { chat } from "@/features/chat";
 import { notifications } from "@/features/notifications";
 import { profile } from "@/features/profile";
@@ -5,6 +6,9 @@ import { MailRateLimitedError, sendMail } from "@/lib/mailer";
 import { deliverChatDigest } from "@/use-cases/chat-notifications/deliver-chat-digest";
 import type { ChatDigestMessage } from "@/emails/chat-digest";
 
+jest.mock("@/features/blocks", () => ({
+  blocks: { listBlocked: jest.fn() },
+}));
 jest.mock("@/features/chat", () => ({
   chat: { getConversation: jest.fn(), listMessages: jest.fn() },
 }));
@@ -60,8 +64,11 @@ const message = (seq: number, senderId: string | null, text: string) => ({
 const rendered = () =>
   mail.mock.calls[0][0].react.props.message as ChatDigestMessage;
 
+const listBlocked = blocks.listBlocked as jest.Mock;
+
 beforeEach(() => {
   jest.clearAllMocks();
+  listBlocked.mockResolvedValue([]);
   getConversation.mockResolvedValue(conversation());
   getProfile.mockResolvedValue({
     name: "Bo Kruse",
@@ -83,12 +90,25 @@ beforeEach(() => {
 });
 
 describe("deliverChatDigest", () => {
+  it("never even loads what someone blocked wrote, so others are not crowded out", async () => {
+    listBlocked.mockResolvedValue([{ id: ANNA, name: "Anna Berg" }]);
+
+    await deliverChatDigest(job);
+
+    expect(listMessages).toHaveBeenCalledWith(
+      CONVERSATION,
+      RECIPIENT,
+      expect.objectContaining({ exceptSenderIds: [ANNA] }),
+    );
+  });
+
   it("sends one mail with the unread messages grouped by sender", async () => {
     await expect(deliverChatDigest(job)).resolves.toBe("sent");
 
     expect(listMessages).toHaveBeenCalledWith(CONVERSATION, RECIPIENT, {
       afterSeq: 0,
       take: 50,
+      exceptSenderIds: [],
     });
     expect(rendered().groups).toEqual([
       {

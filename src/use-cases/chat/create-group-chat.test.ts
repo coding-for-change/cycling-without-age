@@ -1,4 +1,5 @@
 import { admins } from "@/features/admins";
+import { blocks } from "@/features/blocks";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
@@ -12,6 +13,9 @@ import {
 jest.mock("@/features/admins", () => ({
   admins: { superadminsAmong: jest.fn() },
 }));
+jest.mock("@/features/blocks", () => ({
+  blocks: { isBlockedBetween: jest.fn() },
+}));
 jest.mock("@/features/chapters", () => ({
   chapters: { getChapterCountryId: jest.fn(), listCountryAdmins: jest.fn() },
 }));
@@ -23,6 +27,7 @@ jest.mock("@/features/membership", () => ({
   membership: { listMembersOfChapters: jest.fn(), getMembersRoles: jest.fn() },
 }));
 
+const isBlockedBetween = blocks.isBlockedBetween as jest.Mock;
 const getChapterCountryId = chapters.getChapterCountryId as jest.Mock;
 const listCountryAdmins = chapters.listCountryAdmins as jest.Mock;
 const superadminsAmong = admins.superadminsAmong as jest.Mock;
@@ -43,6 +48,7 @@ const inChapter = (...rows: Row[]) => {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  isBlockedBetween.mockResolvedValue(false);
   getChapterCountryId.mockResolvedValue("country-de");
   listCountryAdmins.mockResolvedValue([]);
   superadminsAmong.mockResolvedValue(new Set());
@@ -107,6 +113,16 @@ describe("createGroupChat", () => {
     expect(createGroup).toHaveBeenCalledWith(
       expect.objectContaining({ announcementOnly: true }),
     );
+  });
+
+  it("is no way around a block between two people", async () => {
+    isBlockedBetween.mockResolvedValue(true);
+
+    await expect(create(["user-anna"])).rejects.toThrow("unavailable");
+    expect(createGroup).not.toHaveBeenCalled();
+
+    await create(["user-anna", "user-cara"]);
+    expect(createGroup).toHaveBeenCalled();
   });
 
   it("refuses a chapter that does not exist", async () => {

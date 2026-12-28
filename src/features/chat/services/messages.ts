@@ -55,7 +55,13 @@ export const findMessages = async (
     beforeSeq,
     afterSeq,
     take,
-  }: { beforeSeq?: number; afterSeq?: number; take: number },
+    exceptSenderIds = [],
+  }: {
+    beforeSeq?: number;
+    afterSeq?: number;
+    take: number;
+    exceptSenderIds?: string[];
+  },
   db: Prisma.TransactionClient = prisma,
 ) => {
   const newestFirst = afterSeq === undefined;
@@ -64,6 +70,11 @@ export const findMessages = async (
       conversationId,
       ...(beforeSeq === undefined ? {} : { seq: { lt: beforeSeq } }),
       ...(afterSeq === undefined ? {} : { seq: { gt: afterSeq } }),
+      ...(exceptSenderIds.length === 0
+        ? {}
+        : {
+            OR: [{ senderId: null }, { senderId: { notIn: exceptSenderIds } }],
+          }),
     },
     orderBy: { seq: newestFirst ? "desc" : "asc" },
     take,

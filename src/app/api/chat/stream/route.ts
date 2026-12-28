@@ -8,6 +8,7 @@ import {
   SSE_HEADERS,
   subscribe,
 } from "@/lib/realtime";
+import { watchableContactIds } from "@/use-cases/chat/online-status";
 
 export async function GET(request: Request) {
   await connection();
@@ -25,11 +26,11 @@ export async function GET(request: Request) {
   const stream = createChatStream({
     userId: viewerId,
     focus,
-    contactIds: await chat.listContactUserIds(viewerId),
+    contactIds: await watchableContactIds(viewerId),
     subscribe,
     presence,
     signal: request.signal,
-    refreshContacts: () => chat.listContactUserIds(viewerId),
+    refreshContacts: () => watchableContactIds(viewerId),
   });
 
   return new Response(stream, { headers: SSE_HEADERS });

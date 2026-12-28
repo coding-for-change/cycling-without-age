@@ -113,7 +113,9 @@ export function ChatComposer({
             ? errors.rateLimited
             : error === "notMember"
               ? errors.notMember
-              : errors.generic;
+              : error === "unavailable"
+                ? errors.unavailable
+                : errors.generic;
 
   const send = async () => {
     const text = value.trim();

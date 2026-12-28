@@ -121,6 +121,7 @@ export type DomainErrorCode =
   | "unknownLocation"
   | "unknownMessage"
   | "unknownPassenger"
+  | "unavailable"
   | "unknownPerson"
   | "unknownPool"
   | "unknownReport"

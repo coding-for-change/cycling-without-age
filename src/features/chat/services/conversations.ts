@@ -51,6 +51,24 @@ export const findConversationByDirectKey = (
   db: Prisma.TransactionClient = prisma,
 ) => db.conversation.findUnique({ where: { directKey } });
 
+export const findSharedConversation = (userId: string, otherUserId: string) =>
+  prisma.conversation.findFirst({
+    where: {
+      AND: [
+        { members: { some: { userId } } },
+        { members: { some: { userId: otherUserId } } },
+      ],
+    },
+    select: { id: true },
+  });
+
+/** Three members are enough to tell a chat of two from a bigger one. */
+export const findFirstMembers = (conversationId: string) =>
+  prisma.conversation.findUnique({
+    where: { id: conversationId },
+    select: { origin: true, members: { select: { userId: true }, take: 3 } },
+  });
+
 export const findConversationsInScope = (
   {
     chapterIds,

@@ -670,6 +670,31 @@ describe("createGroup", () => {
   });
 });
 
+describe("privatePeerOf", () => {
+  const PEER = "user-peer";
+  const peerIn = (origin: string, ...userIds: string[]) => {
+    db.conversation.findUnique.mockResolvedValue({
+      origin,
+      members: userIds.map((userId) => ({ userId })),
+    });
+    return chat.privatePeerOf(CONVERSATION, ME);
+  };
+
+  it("is the other of two, also in a group made of just them", async () => {
+    expect(await peerIn("manual", ME, PEER)).toBe(PEER);
+  });
+
+  it("is nobody in a bigger group, a ride's chat or once the other is gone", async () => {
+    expect(await peerIn("manual", ME, PEER, "user-third")).toBeNull();
+    expect(await peerIn("ride", ME, PEER)).toBeNull();
+    expect(await peerIn("manual", ME)).toBeNull();
+  });
+
+  it("is nobody for someone who is not in the chat", async () => {
+    expect(await peerIn("manual", PEER, "user-third")).toBeNull();
+  });
+});
+
 describe("reaching past a conversation", () => {
   const foreign = (over: Record<string, unknown> = {}) => ({
     ...storedMessage({ conversationId: "conversation-elsewhere", ...over }),

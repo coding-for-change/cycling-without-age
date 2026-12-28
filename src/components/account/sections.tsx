@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Ban,
   Bell,
   CalendarSync,
   CircleUserRound,
@@ -13,6 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { AppearanceSection } from "./appearance-section";
+import { BlockedSection } from "./blocked-section";
 import { CalendarSection } from "./calendar-section";
 import { DangerSection } from "./danger-section";
 import { LanguageSection } from "./language-section";
@@ -30,6 +32,7 @@ export type AccountSectionKey =
   | "notifications"
   | "calendar"
   | "passkeys"
+  | "blocked"
   | "support"
   | "legal"
   | "danger";
@@ -51,6 +54,11 @@ const ACCOUNT_SECTIONS: AccountSection[] = [
     visible: (data) => data.hasRides || data.calendarFeed !== null,
   },
   { key: "passkeys", icon: KeyRound },
+  {
+    key: "blocked",
+    icon: Ban,
+    visible: (data) => data.blockedPeople.length > 0,
+  },
   { key: "support", icon: LifeBuoy },
   { key: "legal", icon: Scale },
   { key: "danger", icon: TriangleAlert },
@@ -110,6 +118,13 @@ export function AccountSectionBody({
     case "passkeys":
       return (
         <PasskeysSection
+          data={data}
+          label={label}
+        />
+      );
+    case "blocked":
+      return (
+        <BlockedSection
           data={data}
           label={label}
         />

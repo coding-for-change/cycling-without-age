@@ -11,6 +11,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ChevronLeft, Info, Megaphone } from "lucide-react";
 import type { MarkdownToolLabels } from "@/components/markdown-editor";
+import { BlockDialog } from "@/features/blocks/components/block-dialog";
+import { BlockedNotice } from "@/features/blocks/components/blocked-notice";
+import { useBlockedPeople } from "@/features/blocks/components/blocked-people";
+import {
+  useUnblock,
+  type BlockStrings,
+  type Person,
+} from "@/features/blocks/components/use-unblock";
 import {
   ReportDrawer,
   type Reportable,
@@ -34,6 +42,7 @@ import { loadMessagesAction, markReadAction } from "../actions";
 import type { ChatMessageView } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { ChatComposer } from "./chat-composer";
+import { CollapsedMessage } from "./collapsed-message";
 import { followsLabels } from "./group-picks";
 import { ConversationInfo, useInfoParam } from "./conversation-info";
 import { DeleteMessageDialog } from "./delete-message-dialog";
@@ -94,6 +103,7 @@ export function ConversationThread({
   home,
   strings,
   reportStrings,
+  blockStrings,
   markdown,
   language,
   notation,
@@ -102,6 +112,7 @@ export function ConversationThread({
   home: string;
   strings: ChatStrings;
   reportStrings: ReportStrings;
+  blockStrings: BlockStrings;
   markdown: MarkdownToolLabels;
   language: string;
   notation: Locale;
@@ -147,6 +158,10 @@ export function ConversationThread({
   const [replyTo, setReplyTo] = useState<ChatMessageView | null>(null);
   const [reportable, setReportable] = useState<Reportable | null>(null);
   const [reporting, setReporting] = useState(false);
+  const [toBlock, setToBlock] = useState<Person | null>(null);
+  const [asking, setAsking] = useState(false);
+  const blocked = useBlockedPeople();
+  const { unblock } = useUnblock(blockStrings, language);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -246,8 +261,34 @@ export function ConversationThread({
     language,
   );
 
+  const other = otherUserId ? { id: otherUserId, name: otherName } : null;
+  const otherBlocked = otherUserId !== null && blocked.has(otherUserId);
+
+  const isGroup = conversation.kind === "group";
+  const isHidden = (senderId: string | null) =>
+    isGroup && senderId !== null && blocked.has(senderId);
+
+  const blockItemFor = (senderId: string | null) => {
+    const sender = senderId === null ? undefined : people.get(senderId);
+    if (!isGroup || !sender || sender.userId === viewerId) return null;
+    const person = { id: sender.userId, name: sender.name };
+    const isBlocked = blocked.has(person.id);
+    return {
+      label: formatMessage(
+        isBlocked ? blockStrings.unblock : blockStrings.block,
+        { name: person.name },
+        language,
+      ),
+      onSelect: () => {
+        if (isBlocked) return unblock(person);
+        setToBlock(person);
+        setAsking(true);
+      },
+    };
+  };
+
   const typingNames = typingUserIds
-    .filter((userId) => userId !== viewerId)
+    .filter((userId) => userId !== viewerId && !blocked.has(userId))
     .map((userId) => nameOf(userId));
 
   const infoLabel =
@@ -342,7 +383,10 @@ export function ConversationThread({
                   })
               : null
           }
+          person={other}
+          blocked={otherBlocked}
           strings={strings}
+          blockStrings={blockStrings}
           language={language}
         />
       )}
@@ -353,6 +397,15 @@ export function ConversationThread({
           onOpenChange={setReporting}
           reportable={reportable}
           strings={reportStrings}
+        />
+      ) : null}
+      {toBlock ? (
+        <BlockDialog
+          person={toBlock}
+          open={asking}
+          onClose={() => setAsking(false)}
+          strings={blockStrings}
+          language={language}
         />
       ) : null}
       <DeleteMessageDialog
@@ -446,6 +499,36 @@ export function ConversationThread({
                 const groupedWithNext =
                   next !== undefined && sameBlock(message, next, timeZone);
                 const { receipt, seenByEveryone } = receiptFor(message);
+                const row = (
+                  <FailedRow
+                    message={message}
+                    own={own}
+                    senderName={sender?.name ?? strings.deletedAccount}
+                    senderAvatarSvg={sender?.avatarSvg ?? null}
+                    senderPhotoUrl={sender?.photoUrl ?? null}
+                    showAvatar={!groupedWithNext}
+                    showName={
+                      conversation.kind === "group" &&
+                      !own &&
+                      !groupedWithPrevious
+                    }
+                    receipt={receipt}
+                    seenByEveryone={seenByEveryone}
+                    replyName={
+                      message.replyTo ? nameOf(message.replyTo.senderId) : null
+                    }
+                    replyHidden={isHidden(message.replyTo?.senderId ?? null)}
+                    block={blockItemFor(message.senderId)}
+                    onReply={setReplyTo}
+                    onReport={reportMessage}
+                    onDelete={(message) => setDeletingId(message.id)}
+                    onRetry={(failedMessage) =>
+                      void resendChatMessage(failedMessage, viewerId)
+                    }
+                    strings={strings}
+                    notation={notation}
+                  />
+                );
 
                 return (
                   <MessageScrollerItem
@@ -471,34 +554,20 @@ export function ConversationThread({
                       </Marker>
                     ) : null}
 
-                    <FailedRow
-                      message={message}
-                      own={own}
-                      senderName={sender?.name ?? strings.deletedAccount}
-                      senderAvatarSvg={sender?.avatarSvg ?? null}
-                      senderPhotoUrl={sender?.photoUrl ?? null}
-                      showAvatar={!groupedWithNext}
-                      showName={
-                        conversation.kind === "group" &&
-                        !own &&
-                        !groupedWithPrevious
-                      }
-                      receipt={receipt}
-                      seenByEveryone={seenByEveryone}
-                      replyName={
-                        message.replyTo
-                          ? nameOf(message.replyTo.senderId)
-                          : null
-                      }
-                      onReply={setReplyTo}
-                      onReport={reportMessage}
-                      onDelete={(message) => setDeletingId(message.id)}
-                      onRetry={(failedMessage) =>
-                        void resendChatMessage(failedMessage, viewerId)
-                      }
-                      strings={strings}
-                      notation={notation}
-                    />
+                    {isHidden(message.senderId) ? (
+                      <CollapsedMessage
+                        label={formatMessage(
+                          strings.thread.blockedMessage,
+                          { name: sender?.name ?? strings.deletedAccount },
+                          language,
+                        )}
+                        show={strings.thread.blockedShow}
+                      >
+                        {row}
+                      </CollapsedMessage>
+                    ) : (
+                      row
+                    )}
                   </MessageScrollerItem>
                 );
               })}
@@ -558,6 +627,12 @@ export function ConversationThread({
               : strings.thread.announcementLocked}
           </MarkerContent>
         </Marker>
+      ) : other && otherBlocked ? (
+        <BlockedNotice
+          person={other}
+          strings={blockStrings}
+          language={language}
+        />
       ) : (
         <ChatComposer
           key={conversationId}

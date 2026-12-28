@@ -165,7 +165,11 @@
       "open": "Rapportera ett problem",
       "title": "Är det något som inte fungerar?"
     },
-    "title": "Konto"
+    "title": "Konto",
+    "blocked": {
+      "title": "Blockerade personer",
+      "body": "Ni kan inte skriva privat till varandra, och deras meddelanden i grupper är hopfällda."
+    }
   },
   "admin": {
     "chapters": {
@@ -1995,7 +1999,8 @@
       "generic": "Det gick inte. Försök igen.",
       "notMember": "Den här konversationen kan du inte öppna.",
       "rateLimited": "Vänta en liten stund och skicka sedan igen.",
-      "tooLong": "Det är längre än 4 000 tecken."
+      "tooLong": "Det är längre än 4 000 tecken.",
+      "unavailable": "Meddelandet kan inte levereras."
     },
     "info": {
       "aboveThreshold": "Över 100 personer kan bara du skriva.",
@@ -2135,7 +2140,8 @@
       "title": "Ny chatt",
       "titleMissing": "Ge gruppen ett namn.",
       "tooFew": "Lägg till minst en annan person.",
-      "tooMany": "En grupp rymmer högst 1 000 personer."
+      "tooMany": "En grupp rymmer högst 1 000 personer.",
+      "unavailable": "Du kan inte starta en chatt med den här personen."
     },
     "system": {
       "announcementOff": "{name} öppnade gruppen för alla igen",
@@ -2173,7 +2179,10 @@
       "typingMany": "{first} och {count} andra skriver…",
       "typingOne": "{name} skriver…",
       "typingTwo": "{first} och {second} skriver…",
-      "yesterday": "I går"
+      "yesterday": "I går",
+      "blockedMessage": "Meddelande från {name}, blockerad",
+      "blockedPreview": "Meddelande från någon du har blockerat",
+      "blockedShow": "Visa"
     },
     "message": {
       "copy": "Kopiera",
@@ -4479,5 +4488,18 @@
         "generic": "Det gick inte. Försök igen."
       }
     }
+  },
+  "blocking": {
+    "block": "Blockera {name}…",
+    "unblock": "Sluta blockera {name}",
+    "title": "Vill du blockera {name}?",
+    "body": "Ni kan inte längre skriva privat till varandra, och det {name} skriver i grupper fälls ihop. {name} får inte veta det. Ni kan fortfarande mötas på turer.",
+    "confirm": "Blockera",
+    "cancel": "Avbryt",
+    "blocked": "{name} är blockerad.",
+    "unblocked": "{name} är inte längre blockerad.",
+    "notice": "Du har blockerat {name}.",
+    "undo": "Häv",
+    "failed": "Det gick inte. Försök igen."
   }
 }

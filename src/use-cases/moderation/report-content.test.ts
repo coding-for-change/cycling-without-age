@@ -15,7 +15,7 @@ jest.mock("@/features/chat", () => ({
   chat: {
     getMessage: jest.fn(),
     getConversation: jest.fn(),
-    haveDirectChat: jest.fn(),
+    shareConversation: jest.fn(),
   },
 }));
 jest.mock("@/features/membership", () => ({
@@ -33,7 +33,7 @@ jest.mock("@/use-cases/person-access", () => ({
 
 const getMessage = chat.getMessage as jest.Mock;
 const getConversation = chat.getConversation as jest.Mock;
-const haveDirectChat = chat.haveDirectChat as jest.Mock;
+const shareConversation = chat.shareConversation as jest.Mock;
 const memberships = membership.listMembershipsOfUser as jest.Mock;
 const countries = chapters.listCountriesAdministeredBy as jest.Mock;
 const isSuperadmin = admins.isSuperadmin as jest.Mock;
@@ -87,7 +87,7 @@ beforeEach(() => {
   jest.clearAllMocks();
   getMessage.mockResolvedValue(message());
   getConversation.mockResolvedValue({ chapterId: "munich" });
-  haveDirectChat.mockResolvedValue(false);
+  shareConversation.mockResolvedValue(false);
   memberships.mockResolvedValue([{ chapterId: "berlin", roles: ["pilot"] }]);
   countries.mockResolvedValue([]);
   isSuperadmin.mockResolvedValue(false);
@@ -208,11 +208,11 @@ describe("reporting a person", () => {
     expect(submit).not.toHaveBeenCalled();
   });
 
-  it("is open to someone who only shares a direct chat with them", async () => {
+  it("is open to someone who only shares a chat with them", async () => {
     relation.mockResolvedValue(null);
-    haveDirectChat.mockResolvedValue(true);
+    shareConversation.mockResolvedValue(true);
     expect(await codeOf(PERSON)).toBeNull();
-    expect(haveDirectChat).toHaveBeenCalledWith(ME, OTHER);
+    expect(shareConversation).toHaveBeenCalledWith(ME, OTHER);
   });
 
   it.each(["self", "manager"])(

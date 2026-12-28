@@ -152,11 +152,26 @@ describe("createChatStream", () => {
       conversationId: "c2",
     });
     expect(await chat.next()).toContain("event: conversation.created");
+    expect(await chat.next()).toContain('"userId":"u2","online":false');
 
     chat.emit("presence", { type: "presence", userId: "u2", online: true });
     chat.emit("presence", { type: "presence", userId: "u9", online: true });
 
     expect(await chat.next()).toContain('"userId":"u9"');
+  });
+
+  it("shows someone lost as a contact offline, and never says why", async () => {
+    const chat = harness({
+      contactIds: ["u2"],
+      refreshContacts: async () => [],
+    });
+    await chat.next();
+
+    chat.emit("user:u1", { type: "contacts.changed" });
+
+    const frame = await chat.next();
+    expect(frame).toContain("event: presence");
+    expect(frame).toContain('"userId":"u2","online":false');
   });
 
   it("drops the viewer's own typing echo", async () => {

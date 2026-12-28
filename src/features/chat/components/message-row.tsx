@@ -18,7 +18,11 @@ import { cn } from "@/lib/utils";
 import type { ChatMessageView } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
 import { LocalTime } from "./local-time";
-import { MessageMenu, type MessageActions } from "./message-menu";
+import {
+  MessageMenu,
+  type BlockItem,
+  type MessageActions,
+} from "./message-menu";
 import { stripPreview } from "./preview";
 import type { ChatStrings } from "./strings";
 
@@ -38,6 +42,8 @@ export function MessageRow({
   seenByEveryone,
   failed,
   replyName,
+  replyHidden,
+  block,
   onReply,
   onReport,
   onDelete,
@@ -56,6 +62,8 @@ export function MessageRow({
   seenByEveryone: boolean;
   failed: boolean;
   replyName: string | null;
+  replyHidden: boolean;
+  block: BlockItem | null;
   onRetry: (message: ChatMessageView) => void;
   strings: ChatStrings;
   notation: Locale;
@@ -158,6 +166,7 @@ export function MessageRow({
               onReply={onReply}
               onReport={onReport}
               onDelete={onDelete}
+              block={block}
               strings={strings}
             >
               <Bubble
@@ -185,7 +194,9 @@ export function MessageRow({
                     >
                       <span className="block font-medium">{replyName}</span>
                       <span className="block truncate">
-                        {stripPreview(quoted.text, 80)}
+                        {replyHidden
+                          ? strings.thread.blockedPreview
+                          : stripPreview(quoted.text, 80)}
                       </span>
                     </button>
                   ) : null}

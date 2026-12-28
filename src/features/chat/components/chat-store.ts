@@ -157,11 +157,18 @@ export function removeConversation(conversationId: string): void {
   notify();
 }
 
+/** Older pages the reader scrolled up to stay, as long as they still connect. */
 export function setMessages(
   conversationId: string,
   messages: ChatMessageView[],
 ): void {
-  writeMessages(conversationId, messages);
+  const current = state.messages.get(conversationId) ?? [];
+  const oldest = messages.find((message) => message.seq > 0)?.seq;
+  const older =
+    oldest !== undefined && current.some((row) => row.seq === oldest)
+      ? current.filter((row) => row.seq > 0 && row.seq < oldest)
+      : [];
+  writeMessages(conversationId, [...older, ...messages]);
   notify();
 }
 

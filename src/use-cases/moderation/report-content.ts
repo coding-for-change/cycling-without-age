@@ -5,6 +5,7 @@ import { membership } from "@/features/membership";
 import { moderation, type ReportInput } from "@/features/moderation";
 import type { SubjectRef } from "@/features/person-profiles";
 import { DomainError } from "@/lib/domain-error";
+import { knowsPerson } from "@/use-cases/knows-person";
 import {
   canEdit,
   relationTo,
@@ -46,13 +47,9 @@ async function reportedPerson(viewer: Viewer, ref: SubjectRef) {
   if (!target) throw new DomainError("unknownPerson");
 
   const { subject } = target;
-  const relation = await relationTo(viewer, target);
-  if (canEdit(relation)) throw new DomainError("self");
-  const knowsThem =
-    relation !== null ||
-    (subject.kind === "user" &&
-      (await chat.haveDirectChat(viewer.user.id, subject.id)));
-  if (!knowsThem) throw new DomainError("unknownPerson");
+  if (canEdit(await relationTo(viewer, target))) throw new DomainError("self");
+  if (!(await knowsPerson(viewer, target)))
+    throw new DomainError("unknownPerson");
 
   return {
     kind: "person" as const,

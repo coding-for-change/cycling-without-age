@@ -1,4 +1,5 @@
 import { contact as contactSchema } from "@/features/accounts/schemas";
+import { blocks } from "@/features/blocks";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
@@ -202,6 +203,26 @@ export async function searchPeople({
   );
 }
 
+/** A chat that exists can always be opened, also to unblock the other person. */
+async function openDirectChat(
+  viewerUserId: string,
+  otherUserId: string,
+  chapterId: string | null,
+): Promise<{ conversationId: string }> {
+  if (
+    !(await chat.haveDirectChat(viewerUserId, otherUserId)) &&
+    (await blocks.isBlockedBetween(viewerUserId, otherUserId))
+  )
+    throw new DomainError("unavailable");
+
+  const { conversation } = await chat.getOrCreateDirect({
+    userIds: [viewerUserId, otherUserId],
+    chapterId,
+    createdByUserId: viewerUserId,
+  });
+  return { conversationId: conversation.id };
+}
+
 export async function startDirectChatWithUser({
   viewerUserId,
   viewerAccess,
@@ -213,12 +234,7 @@ export async function startDirectChatWithUser({
     { viewerUserId, viewerAccess },
     targetUserId,
   );
-  const { conversation } = await chat.getOrCreateDirect({
-    userIds: [viewerUserId, person.userId],
-    chapterId,
-    createdByUserId: viewerUserId,
-  });
-  return { conversationId: conversation.id };
+  return openDirectChat(viewerUserId, person.userId, chapterId);
 }
 
 export const lookupContact = async (
@@ -229,10 +245,5 @@ export async function startDirectChat(
   input: ContactInput,
 ): Promise<{ conversationId: string }> {
   const { person, chapterId } = await findReachable(input);
-  const { conversation } = await chat.getOrCreateDirect({
-    userIds: [input.viewerUserId, person.userId],
-    chapterId,
-    createdByUserId: input.viewerUserId,
-  });
-  return { conversationId: conversation.id };
+  return openDirectChat(input.viewerUserId, person.userId, chapterId);
 }

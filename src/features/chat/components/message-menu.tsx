@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Copy, Flag, Reply, Trash2 } from "lucide-react";
+import { Ban, Copy, Flag, Reply, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import {
   ContextMenu,
@@ -20,6 +20,8 @@ export type MessageActions = {
   onDelete: (message: ChatMessageView) => void;
 };
 
+export type BlockItem = { label: string; onSelect: () => void };
+
 /** Opens on a right click, and on a long press on a touch screen. */
 export function MessageMenu({
   message,
@@ -29,6 +31,7 @@ export function MessageMenu({
   onReply,
   onReport,
   onDelete,
+  block,
   strings,
   children,
 }: MessageActions & {
@@ -36,6 +39,8 @@ export function MessageMenu({
   own: boolean;
   disabled: boolean;
   onOpen: () => void;
+  /** Only in a group: a private chat has it in the chat info. */
+  block: BlockItem | null;
   strings: ChatStrings;
   children: ReactNode;
 }) {
@@ -93,6 +98,15 @@ export function MessageMenu({
             {strings.message.report}
           </ContextMenuItem>
         )}
+        {block ? (
+          <ContextMenuItem
+            className="min-h-9 pointer-coarse:min-h-11"
+            onSelect={block.onSelect}
+          >
+            <Ban aria-hidden />
+            {block.label}
+          </ContextMenuItem>
+        ) : null}
       </ContextMenuContent>
     </ContextMenu>
   );

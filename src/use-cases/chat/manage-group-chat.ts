@@ -5,6 +5,7 @@ import { parseRoles } from "@/lib/access";
 import type { Access, ChapterRole } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
 import { administersAny, chaptersOfGroup, mayRunGroups } from "./group-scope";
+import { assertOpen } from "./private-chat";
 
 type Viewer = { viewerUserId: string; viewerAccess: Access };
 
@@ -43,6 +44,7 @@ export async function renameGroupChat({
   ...viewer
 }: Viewer & { conversationId: string; title: string }) {
   await ownGroup(conversationId, viewer);
+  await assertOpen(conversationId, viewer.viewerUserId);
   return chat.renameGroup({
     conversationId,
     userId: viewer.viewerUserId,

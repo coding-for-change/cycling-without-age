@@ -165,7 +165,11 @@
       "open": "Report a problem",
       "title": "Something not working?"
     },
-    "title": "Account"
+    "title": "Account",
+    "blocked": {
+      "title": "Blocked people",
+      "body": "You can't write to each other privately, and their messages in groups are folded away."
+    }
   },
   "admin": {
     "chapters": {
@@ -1995,7 +1999,8 @@
       "generic": "That didn't work. Try again.",
       "notMember": "This conversation isn't yours to open.",
       "rateLimited": "Give it a moment, then send again.",
-      "tooLong": "That is longer than 4,000 characters."
+      "tooLong": "That is longer than 4,000 characters.",
+      "unavailable": "This message can't be delivered."
     },
     "info": {
       "aboveThreshold": "Above 100 people only you can write.",
@@ -2135,7 +2140,8 @@
       "title": "New chat",
       "titleMissing": "Give the group a name.",
       "tooFew": "Add at least one other person.",
-      "tooMany": "A group holds 1,000 people at most."
+      "tooMany": "A group holds 1,000 people at most.",
+      "unavailable": "You can't start a chat with this person."
     },
     "system": {
       "announcementOff": "{name} opened the group up again",
@@ -2173,7 +2179,10 @@
       "typingMany": "{first} and {count} others are typing…",
       "typingOne": "{name} is typing…",
       "typingTwo": "{first} and {second} are typing…",
-      "yesterday": "Yesterday"
+      "yesterday": "Yesterday",
+      "blockedMessage": "Message from {name}, blocked",
+      "blockedPreview": "Message from someone you blocked",
+      "blockedShow": "Show"
     },
     "message": {
       "copy": "Copy",
@@ -4479,5 +4488,18 @@
         "generic": "That didn't work. Try again."
       }
     }
+  },
+  "blocking": {
+    "block": "Block {name}…",
+    "unblock": "Unblock {name}",
+    "title": "Block {name}?",
+    "body": "You can no longer write to each other privately, and what {name} writes in groups is folded away. {name} isn't told. You may still meet on rides.",
+    "confirm": "Block",
+    "cancel": "Cancel",
+    "blocked": "{name} is blocked.",
+    "unblocked": "{name} is no longer blocked.",
+    "notice": "You blocked {name}.",
+    "undo": "Unblock",
+    "failed": "That didn't work. Try again."
   }
 }

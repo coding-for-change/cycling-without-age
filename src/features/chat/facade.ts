@@ -49,6 +49,8 @@ import type {
 import {
   deleteEmptyConversations,
   findConversationByDirectKey,
+  findFirstMembers,
+  findSharedConversation,
   findConversationByRideId,
   findConversationById,
   findConversationWithCounts,
@@ -303,6 +305,21 @@ const directKeyOf = (userIds: string[]) => [...userIds].sort().join("_");
 export const haveDirectChat = async (userId: string, otherUserId: string) =>
   (await findConversationByDirectKey(directKeyOf([userId, otherUserId]))) !==
   null;
+
+export const shareConversation = async (userId: string, otherUserId: string) =>
+  (await findSharedConversation(userId, otherUserId)) !== null;
+
+/**
+ * The other person, when a chat is between two people: a direct chat, or a
+ * group somebody made of just them. A ride's chat belongs to the ride.
+ */
+export async function privatePeerOf(conversationId: string, userId: string) {
+  const conversation = await findFirstMembers(conversationId);
+  if (!conversation || conversation.origin === "ride") return null;
+  const ids = conversation.members.map((member) => member.userId);
+  if (ids.length !== 2 || !ids.includes(userId)) return null;
+  return ids.find((id) => id !== userId) ?? null;
+}
 
 export async function getOrCreateDirect(input: GetOrCreateDirectInput) {
   const { userIds, chapterId, createdByUserId } =
@@ -739,7 +756,12 @@ export const listContactUserIds = (userId: string) =>
 export async function listMessages(
   conversationId: string,
   userId: string,
-  opts: { beforeSeq?: number; afterSeq?: number; take?: number } = {},
+  opts: {
+    beforeSeq?: number;
+    afterSeq?: number;
+    take?: number;
+    exceptSenderIds?: string[];
+  } = {},
 ): Promise<ChatMessageView[]> {
   const conversation = await requireConversation(conversationId);
   await requireMembership(conversationId, userId);
@@ -748,6 +770,7 @@ export async function listMessages(
     beforeSeq: opts.beforeSeq,
     afterSeq: opts.afterSeq,
     take: opts.take ?? MESSAGE_PAGE_SIZE,
+    exceptSenderIds: opts.exceptSenderIds,
   });
   const dek = dekOf(conversation);
   return rows.map((row) => toMessageView(row, dek));
@@ -922,6 +945,7 @@ export async function toggleReaction(
 
 export async function markRead(
   input: MarkReadInput,
+  { announce = true }: { announce?: boolean } = {},
 ): Promise<{ lastReadSeq: number }> {
   const { conversationId, userId, seq } = markReadInput.parse(input);
   const conversation = await requireConversation(conversationId);
@@ -933,6 +957,7 @@ export async function markRead(
   );
   if (lastReadSeq !== membership.lastReadSeq)
     await stampLastRead(conversationId, userId, lastReadSeq, new Date());
+  if (!announce) return { lastReadSeq };
 
   await publish(conversationChannel(conversationId), {
     type: "read",

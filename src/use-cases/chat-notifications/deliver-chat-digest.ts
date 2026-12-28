@@ -2,6 +2,7 @@ import { createElement } from "react";
 import { ChatDigestEmail } from "@/emails/chat-digest";
 import type { ChatDigestGroup, ChatDigestMessage } from "@/emails/chat-digest";
 import { getEmailStrings, resolveEmailLocale } from "@/emails/strings";
+import { blocks } from "@/features/blocks";
 import { chat } from "@/features/chat";
 import type { ChatMessageView } from "@/features/chat";
 import { notifications } from "@/features/notifications";
@@ -97,9 +98,11 @@ export async function deliverChatDigest({
     if (tokens.length > 0) return "push available";
   }
 
+  const blocked = await blocks.listBlocked(recipientUserId);
   const loaded = await chat.listMessages(conversationId, recipientUserId, {
     afterSeq: conversation.me.lastReadSeq,
     take: DIGEST_MESSAGE_LIMIT,
+    exceptSenderIds: blocked.map((person) => person.id),
   });
   const unread = loaded.filter(
     (message) => message.kind === "text" && !message.deletedAt,

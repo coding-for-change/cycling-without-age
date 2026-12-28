@@ -1,4 +1,5 @@
 import { getEmailStrings, resolveEmailLocale } from "@/emails/strings";
+import { blocks } from "@/features/blocks";
 import { chat } from "@/features/chat";
 import { notifications } from "@/features/notifications";
 import { profile } from "@/features/profile";
@@ -28,6 +29,12 @@ export async function deliverChatPush({
   if (!conversation) return;
   if (conversation.me.lastReadSeq >= message.seq) return;
   if (isMuted(conversation.me.mutedUntil)) return;
+  if (message.senderId) {
+    const blockers = await blocks.blockersOf(message.senderId, [
+      recipientUserId,
+    ]);
+    if (blockers.size > 0) return;
+  }
 
   const account = await profile.getProfile(recipientUserId);
   if (!account?.notifyChatPush) return;

@@ -165,7 +165,11 @@
       "open": "Prijavi problem",
       "title": "Nešto ne radi?"
     },
-    "title": "Račun"
+    "title": "Račun",
+    "blocked": {
+      "title": "Blokirane osobe",
+      "body": "Ne možete si pisati privatno, a njihove su poruke u grupama skrivene."
+    }
   },
   "admin": {
     "chapters": {
@@ -1995,7 +1999,8 @@
       "generic": "To nije uspjelo. Pokušaj ponovno.",
       "notMember": "Ovaj razgovor ne možeš otvoriti.",
       "rateLimited": "Pričekaj trenutak pa pošalji ponovno.",
-      "tooLong": "To je dulje od 4000 znakova."
+      "tooLong": "To je dulje od 4000 znakova.",
+      "unavailable": "Ova se poruka ne može dostaviti."
     },
     "info": {
       "aboveThreshold": "Iznad 100 osoba pisati možeš samo ti.",
@@ -2135,7 +2140,8 @@
       "title": "Novi chat",
       "titleMissing": "Daj grupi ime.",
       "tooFew": "Dodaj barem još jednu osobu.",
-      "tooMany": "Grupa može imati najviše 1000 osoba."
+      "tooMany": "Grupa može imati najviše 1000 osoba.",
+      "unavailable": "S ovom osobom ne možeš započeti chat."
     },
     "system": {
       "announcementOff": "{name} ponovno otvara grupu za sve",
@@ -2173,7 +2179,10 @@
       "typingMany": "{first} i još {count} pišu…",
       "typingOne": "{name} piše…",
       "typingTwo": "{first} i {second} pišu…",
-      "yesterday": "Jučer"
+      "yesterday": "Jučer",
+      "blockedMessage": "Skrivena poruka, šalje {name}",
+      "blockedPreview": "Poruka osobe koju blokiraš",
+      "blockedShow": "Prikaži"
     },
     "message": {
       "copy": "Kopiraj",
@@ -4479,5 +4488,18 @@
         "generic": "To nije uspjelo. Pokušaj ponovno."
       }
     }
+  },
+  "blocking": {
+    "block": "Blokiraj: {name}…",
+    "unblock": "Odblokiraj: {name}",
+    "title": "Blokirati osobu {name}?",
+    "body": "Više si ne možete pisati privatno, a poruke koje {name} piše u grupama bit će skrivene. {name} za to neće saznati. Na vožnjama se i dalje možete sresti.",
+    "confirm": "Blokiraj",
+    "cancel": "Odustani",
+    "blocked": "Blokirano: {name}.",
+    "unblocked": "Više nije blokirano: {name}.",
+    "notice": "Ova je osoba blokirana: {name}.",
+    "undo": "Odblokiraj",
+    "failed": "Nije uspjelo. Pokušaj ponovno."
   }
 }

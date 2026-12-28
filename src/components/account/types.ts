@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { BlockedPerson } from "@/features/blocks";
 import type { CalendarFeedState } from "@/features/calendar-feeds/actions";
 import type { Locale as Notation } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
@@ -37,6 +38,8 @@ export type AccountData = {
     chatPush: boolean;
     chatEmail: boolean;
   };
+  blockedPeople: BlockedPerson[];
+  blocking: Dictionary["blocking"];
   hasRides: boolean;
   calendarFeed: CalendarFeedState | null;
   guidesHref: string;

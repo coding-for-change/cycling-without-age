@@ -165,7 +165,11 @@
       "open": "Meld et problem",
       "title": "Noget der driller?"
     },
-    "title": "Konto"
+    "title": "Konto",
+    "blocked": {
+      "title": "Blokerede personer",
+      "body": "I kan ikke skrive privat til hinanden, og deres beskeder i grupper er foldet sammen."
+    }
   },
   "admin": {
     "chapters": {
@@ -1995,7 +1999,8 @@
       "generic": "Det virkede ikke. Prøv igen.",
       "notMember": "Denne samtale er ikke din at åbne.",
       "rateLimited": "Vent et øjeblik, og send så igen.",
-      "tooLong": "Det er længere end 4.000 tegn."
+      "tooLong": "Det er længere end 4.000 tegn.",
+      "unavailable": "Beskeden kan ikke leveres."
     },
     "info": {
       "aboveThreshold": "Over 100 personer kan kun du skrive.",
@@ -2135,7 +2140,8 @@
       "title": "Ny chat",
       "titleMissing": "Giv gruppen et navn.",
       "tooFew": "Tilføj mindst én anden person.",
-      "tooMany": "Der er plads til højst 1.000 i en gruppe."
+      "tooMany": "Der er plads til højst 1.000 i en gruppe.",
+      "unavailable": "Du kan ikke starte en chat med denne person."
     },
     "system": {
       "announcementOff": "{name} åbnede gruppen for alle igen",
@@ -2173,7 +2179,10 @@
       "typingMany": "{first} og {count} andre skriver …",
       "typingOne": "{name} skriver …",
       "typingTwo": "{first} og {second} skriver …",
-      "yesterday": "I går"
+      "yesterday": "I går",
+      "blockedMessage": "Besked fra {name}, blokeret",
+      "blockedPreview": "Besked fra en, du har blokeret",
+      "blockedShow": "Vis"
     },
     "message": {
       "copy": "Kopiér",
@@ -4479,5 +4488,18 @@
         "generic": "Det virkede ikke. Prøv igen."
       }
     }
+  },
+  "blocking": {
+    "block": "Bloker {name}…",
+    "unblock": "Ophæv blokering af {name}",
+    "title": "Vil du blokere {name}?",
+    "body": "I kan ikke længere skrive privat til hinanden, og det, {name} skriver i grupper, bliver foldet sammen. {name} får det ikke at vide. I kan stadig møde hinanden på ture.",
+    "confirm": "Bloker",
+    "cancel": "Annuller",
+    "blocked": "{name} er blokeret.",
+    "unblocked": "{name} er ikke længere blokeret.",
+    "notice": "Du har blokeret {name}.",
+    "undo": "Ophæv",
+    "failed": "Det lykkedes ikke. Prøv igen."
   }
 }

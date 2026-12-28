@@ -15,6 +15,13 @@ import {
   createGroupChat,
   listGroupCandidates,
 } from "@/use-cases/chat/create-group-chat";
+import {
+  editMessage,
+  markRead,
+  sendMessage,
+  setTyping,
+  toggleReaction,
+} from "@/use-cases/chat/write-message";
 import { chapterRole } from "@/lib/access";
 import type { ChapterRole } from "@/lib/access";
 import { continueChat } from "@/use-cases/ride-chat";
@@ -48,6 +55,7 @@ export type ChatActionError =
   | "editWindowClosed"
   | "aboveThreshold"
   | "rateLimited"
+  | "unavailable"
   | "generic";
 
 export type ChatActionResult =
@@ -67,6 +75,7 @@ const failed = (error: unknown) =>
     notSender: "notSender",
     editWindowClosed: "editWindowClosed",
     aboveThreshold: "aboveThreshold",
+    unavailable: "unavailable",
   } as const);
 
 const id = z.string().min(1).max(64);
@@ -96,7 +105,7 @@ export async function sendMessageAction(
     return RATE_LIMITED;
 
   try {
-    const message = await chat.sendMessage({
+    const message = await sendMessage({
       ...parsed.data,
       senderId: session.user.id,
     });
@@ -118,7 +127,7 @@ export async function editMessageAction(
   if (!parsed.success) return GENERIC;
 
   try {
-    const message = await chat.editMessage({
+    const message = await editMessage({
       ...parsed.data,
       userId: session.user.id,
     });
@@ -170,7 +179,7 @@ export async function toggleReactionAction(
     return RATE_LIMITED;
 
   try {
-    const reactions = await chat.toggleReaction({
+    const reactions = await toggleReaction({
       ...parsed.data,
       userId: session.user.id,
     });
@@ -192,7 +201,7 @@ export async function markReadAction(
   if (!parsed.success) return GENERIC;
 
   try {
-    const { lastReadSeq } = await chat.markRead({
+    const { lastReadSeq } = await markRead({
       ...parsed.data,
       userId: session.user.id,
     });
@@ -219,7 +228,7 @@ export async function typingAction(
     return { ok: true };
 
   try {
-    await chat.setTyping({ ...parsed.data, userId: session.user.id });
+    await setTyping({ ...parsed.data, userId: session.user.id });
     return { ok: true };
   } catch (error) {
     return failed(error);
@@ -423,7 +432,12 @@ export async function searchPeopleAction(
 }
 
 export type StartDirectChatError =
-  "notFound" | "notReachable" | "self" | "rateLimited" | "generic";
+  | "notFound"
+  | "notReachable"
+  | "self"
+  | "unavailable"
+  | "rateLimited"
+  | "generic";
 
 const startDirectInput = z.object({ userId: id });
 
@@ -432,6 +446,7 @@ const startFailed = (error: unknown) =>
     notFound: "notFound",
     notReachable: "notReachable",
     self: "self",
+    unavailable: "unavailable",
   } as const);
 
 export async function startDirectChatAction(
@@ -517,6 +532,7 @@ export type CreateGroupChatError =
   | "rolesAdminOnly"
   | "tooFew"
   | "tooMany"
+  | "unavailable"
   | "rateLimited"
   | "generic";
 
@@ -571,6 +587,7 @@ export async function createGroupChatAction(
       notReachable: "notReachable",
       notChapterMember: "rolesAdminOnly",
       notOwner: "notAllowed",
+      unavailable: "unavailable",
     } as const);
   }
 }
@@ -604,6 +621,7 @@ const groupInfoFailed = (error: unknown) =>
     noSuccessor: "noSuccessor",
     stillManaged: "stillManaged",
     notReachable: "notReachable",
+    unavailable: "generic",
     aboveThreshold: "aboveThreshold",
     self: "generic",
   } as const);

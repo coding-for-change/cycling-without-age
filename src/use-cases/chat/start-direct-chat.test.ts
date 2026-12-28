@@ -1,4 +1,5 @@
 import { admins } from "@/features/admins";
+import { blocks } from "@/features/blocks";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
@@ -14,6 +15,9 @@ import {
 jest.mock("@/features/admins", () => ({
   admins: { superadminsAmong: jest.fn(async () => new Set()) },
 }));
+jest.mock("@/features/blocks", () => ({
+  blocks: { isBlockedBetween: jest.fn() },
+}));
 jest.mock("@/features/chapters", () => ({
   chapters: {
     getChapterCountryId: jest.fn(),
@@ -23,7 +27,7 @@ jest.mock("@/features/chapters", () => ({
   },
 }));
 jest.mock("@/features/chat", () => ({
-  chat: { getOrCreateDirect: jest.fn() },
+  chat: { getOrCreateDirect: jest.fn(), haveDirectChat: jest.fn() },
 }));
 jest.mock("@/features/membership", () => ({
   membership: {
@@ -41,6 +45,8 @@ jest.mock("@/features/profile", () => ({
   },
 }));
 
+const isBlockedBetween = blocks.isBlockedBetween as jest.Mock;
+const haveDirectChat = chat.haveDirectChat as jest.Mock;
 const getChapterCountryId = chapters.getChapterCountryId as jest.Mock;
 const getChapters = chapters.getChapters as jest.Mock;
 const listChapters = chapters.listChapters as jest.Mock;
@@ -81,6 +87,8 @@ const lookup = (viewerAccess = access()) =>
 
 beforeEach(() => {
   jest.clearAllMocks();
+  isBlockedBetween.mockResolvedValue(false);
+  haveDirectChat.mockResolvedValue(false);
   getUserIdByEmail.mockResolvedValue(TARGET);
   getUserIdByPhone.mockResolvedValue(TARGET);
   getProfile.mockResolvedValue({
@@ -241,6 +249,20 @@ describe("startDirectChat", () => {
     expect(getOrCreateDirect).toHaveBeenCalledWith(
       expect.objectContaining({ chapterId: MUENCHEN }),
     );
+  });
+
+  it("opens no new chat once either blocked the other", async () => {
+    isBlockedBetween.mockResolvedValue(true);
+
+    await expect(start()).rejects.toMatchObject({ code: "unavailable" });
+    expect(getOrCreateDirect).not.toHaveBeenCalled();
+  });
+
+  it("still opens a chat that exists, so the block can be taken back", async () => {
+    isBlockedBetween.mockResolvedValue(true);
+    haveDirectChat.mockResolvedValue(true);
+
+    await expect(start()).resolves.toEqual({ conversationId: "conv-1" });
   });
 
   it("stores no chapter for an admin reaching across chapters", async () => {

@@ -1,5 +1,6 @@
 import { Job } from "bullmq";
 import type { Queue } from "bullmq";
+import { blocks } from "@/features/blocks";
 import { chat } from "@/features/chat";
 import { notifications } from "@/features/notifications";
 import { profile } from "@/features/profile";
@@ -80,13 +81,17 @@ export async function notifyChatMessage({
   const mutedUntil = new Map(
     members.map((member) => [member.userId, member.mutedUntil]),
   );
-  const recipientIds = members
+  const listening = members
     .map((member) => member.userId)
     .filter(
       (userId) =>
         userId !== event.actorUserId &&
         !isMuted(mutedUntil.get(userId) ?? null),
     );
+  const blockers = message.senderId
+    ? await blocks.blockersOf(message.senderId, listening)
+    : new Set<string>();
+  const recipientIds = listening.filter((userId) => !blockers.has(userId));
   if (recipientIds.length === 0) return;
 
   const recipients = await profile.getProfiles(recipientIds);

@@ -2,6 +2,9 @@ import { chat } from "@/features/chat";
 import { profile } from "@/features/profile";
 import { getConversationView } from "@/use-cases/chat/conversation-view";
 
+jest.mock("@/features/blocks", () => ({
+  blocks: { blockedEitherWay: async () => new Set() },
+}));
 jest.mock("@/features/chat", () => ({
   chat: {
     getConversation: jest.fn(),

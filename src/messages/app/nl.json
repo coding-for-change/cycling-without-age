@@ -165,7 +165,11 @@
       "open": "Probleem melden",
       "title": "Werkt er iets niet?"
     },
-    "title": "Account"
+    "title": "Account",
+    "blocked": {
+      "title": "Geblokkeerde personen",
+      "body": "Jullie kunnen elkaar niet privé schrijven, en hun berichten in groepen zijn ingeklapt."
+    }
   },
   "admin": {
     "chapters": {
@@ -1995,7 +1999,8 @@
       "generic": "Dat is niet gelukt. Probeer het opnieuw.",
       "notMember": "Dit gesprek kun jij niet openen.",
       "rateLimited": "Wacht even en verstuur het dan opnieuw.",
-      "tooLong": "Dat is langer dan 4.000 tekens."
+      "tooLong": "Dat is langer dan 4.000 tekens.",
+      "unavailable": "Dit bericht kan niet worden bezorgd."
     },
     "info": {
       "aboveThreshold": "Boven de 100 mensen kun alleen jij schrijven.",
@@ -2135,7 +2140,8 @@
       "title": "Nieuwe chat",
       "titleMissing": "Geef de groep een naam.",
       "tooFew": "Voeg minstens één andere persoon toe.",
-      "tooMany": "In een groep passen hooguit 1.000 mensen."
+      "tooMany": "In een groep passen hooguit 1.000 mensen.",
+      "unavailable": "Je kunt geen chat met deze persoon beginnen."
     },
     "system": {
       "announcementOff": "{name} heeft de groep weer voor iedereen geopend",
@@ -2173,7 +2179,10 @@
       "typingMany": "{first} en {count} anderen typen…",
       "typingOne": "{name} typt…",
       "typingTwo": "{first} en {second} typen…",
-      "yesterday": "Gisteren"
+      "yesterday": "Gisteren",
+      "blockedMessage": "Bericht van {name}, geblokkeerd",
+      "blockedPreview": "Bericht van iemand die je hebt geblokkeerd",
+      "blockedShow": "Tonen"
     },
     "message": {
       "copy": "Kopiëren",
@@ -4479,5 +4488,18 @@
         "generic": "Dat is niet gelukt. Probeer het opnieuw."
       }
     }
+  },
+  "blocking": {
+    "block": "{name} blokkeren…",
+    "unblock": "{name} niet meer blokkeren",
+    "title": "{name} blokkeren?",
+    "body": "Jullie kunnen elkaar niet meer privé schrijven, en wat {name} in groepen schrijft, wordt ingeklapt. {name} krijgt dit niet te horen. Op ritten kunnen jullie elkaar nog tegenkomen.",
+    "confirm": "Blokkeren",
+    "cancel": "Annuleren",
+    "blocked": "{name} is geblokkeerd.",
+    "unblocked": "{name} is niet meer geblokkeerd.",
+    "notice": "Je hebt {name} geblokkeerd.",
+    "undo": "Opheffen",
+    "failed": "Dat is niet gelukt. Probeer het opnieuw."
   }
 }

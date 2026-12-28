@@ -9,8 +9,8 @@ import {
 import { profile } from "@/features/profile";
 import type { ProfileSummary } from "@/features/profile";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
-import { presence } from "@/lib/realtime";
 import { visiblePhotoSubjects, type Viewer } from "../person-access";
+import { onlineAmong } from "./online-status";
 
 export type ChatDisplay = {
   name: string;
@@ -90,7 +90,7 @@ async function decorate(
   const [profiles, photos, online] = await Promise.all([
     profile.getProfiles(ids),
     visiblePhotoUrls(viewer, others),
-    presence.isOnline(others),
+    onlineAmong(viewer.user.id, others),
   ]);
   const people = new Map(profiles.map((person) => [person.id, person]));
 

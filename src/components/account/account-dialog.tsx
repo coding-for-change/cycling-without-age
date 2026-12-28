@@ -39,12 +39,16 @@ export function AccountDialog({
   open,
   onOpenChange,
   trigger,
-  section,
+  section: requested,
   onSectionChange,
   legalDocument,
   onCloseLegalDocument,
 }: AccountChromeProps) {
   const strings = data.strings;
+  const sections = accountSections(data);
+  const section = sections.some((item) => item.key === requested)
+    ? requested
+    : sections[0].key;
 
   return (
     <Dialog
@@ -90,7 +94,7 @@ export function AccountDialog({
               <SidebarGroup>
                 <SidebarGroupContent>
                   <SidebarMenu>
-                    {accountSections(data).map((item) => (
+                    {sections.map((item) => (
                       <SidebarMenuItem key={item.key}>
                         <SidebarMenuButton
                           isActive={item.key === section}

@@ -103,6 +103,8 @@ model User {
   reportsReceived      ContentReport[]          @relation("contentReported")
   reportsAsManager     ContentReport[]          @relation("contentReportManager")
   reportsDecided       ContentReport[]          @relation("contentReportDecider")
+  blocksMade           UserBlock[]              @relation("blocker")
+  blocksReceived       UserBlock[]              @relation("blocked")
 
   @@unique([email])
   @@unique([phoneNumber])
@@ -1795,4 +1797,17 @@ model ContentReport {
   @@index([messageId])
   @@index([decidedByUserId])
   @@map("content_report")
+}
+
+/// One person no longer wants to hear from another. Only the blocker knows.
+model UserBlock {
+  blockerId String
+  blocker   User     @relation("blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId String
+  blocked   User     @relation("blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+  @@map("user_block")
 }

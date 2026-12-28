@@ -165,7 +165,11 @@
       "open": "Problem melden",
       "title": "Etwas funktioniert nicht?"
     },
-    "title": "Konto"
+    "title": "Konto",
+    "blocked": {
+      "title": "Blockierte Personen",
+      "body": "Ihr könnt euch nicht privat schreiben, und ihre Nachrichten in Gruppen sind eingeklappt."
+    }
   },
   "admin": {
     "chapters": {
@@ -1995,7 +1999,8 @@
       "generic": "Das hat nicht geklappt. Versuch es nochmal.",
       "notMember": "Dieses Gespräch gehört nicht dir.",
       "rateLimited": "Einen Moment, dann nochmal senden.",
-      "tooLong": "Das sind mehr als 4.000 Zeichen."
+      "tooLong": "Das sind mehr als 4.000 Zeichen.",
+      "unavailable": "Diese Nachricht kann nicht zugestellt werden."
     },
     "info": {
       "aboveThreshold": "Ab 100 Leuten schreibst nur noch du.",
@@ -2135,7 +2140,8 @@
       "title": "Neuer Chat",
       "titleMissing": "Gib der Gruppe einen Namen.",
       "tooFew": "Füge mindestens eine weitere Person hinzu.",
-      "tooMany": "In eine Gruppe passen höchstens 1.000 Leute."
+      "tooMany": "In eine Gruppe passen höchstens 1.000 Leute.",
+      "unavailable": "Mit dieser Person kannst du keinen Chat beginnen."
     },
     "system": {
       "announcementOff": "{name} hat die Gruppe wieder für alle geöffnet",
@@ -2173,7 +2179,10 @@
       "typingMany": "{first} und {count} weitere schreiben …",
       "typingOne": "{name} schreibt …",
       "typingTwo": "{first} und {second} schreiben …",
-      "yesterday": "Gestern"
+      "yesterday": "Gestern",
+      "blockedMessage": "Nachricht von {name}, blockiert",
+      "blockedPreview": "Nachricht von jemandem, den du blockiert hast",
+      "blockedShow": "Anzeigen"
     },
     "message": {
       "copy": "Kopieren",
@@ -4479,5 +4488,18 @@
         "generic": "Das hat nicht geklappt. Versuch es nochmal."
       }
     }
+  },
+  "blocking": {
+    "block": "{name} blockieren…",
+    "unblock": "{name} nicht mehr blockieren",
+    "title": "{name} blockieren?",
+    "body": "Ihr könnt euch nicht mehr privat schreiben, und was {name} in Gruppen schreibt, wird eingeklappt. {name} erfährt nichts davon. Auf Ausfahrten könnt ihr euch weiterhin begegnen.",
+    "confirm": "Blockieren",
+    "cancel": "Abbrechen",
+    "blocked": "{name} ist blockiert.",
+    "unblocked": "{name} ist nicht mehr blockiert.",
+    "notice": "Du hast {name} blockiert.",
+    "undo": "Aufheben",
+    "failed": "Das hat nicht geklappt. Versuch es noch einmal."
   }
 }
