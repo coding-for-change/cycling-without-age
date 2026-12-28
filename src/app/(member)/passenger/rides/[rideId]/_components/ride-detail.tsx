@@ -154,6 +154,26 @@ async function PassengerRide({ rideId }: { rideId: string }) {
         locale={locale}
         words={words}
         chatId={chatId}
+        action={
+          ahead ? (
+            <EventBookingBar
+              rideId={ride.id}
+              seatsLeft={rides.seatsLeft(ride)}
+              bookable={
+                ride.announced
+                  ? moreRiders.map((rider) => ({
+                      id: rider.id,
+                      name: fullName(rider),
+                    }))
+                  : []
+              }
+              going={holdsSeat}
+              language={language}
+              labels={dict.passenger.rides.events.bar}
+              seatLabels={seatLabels(dict)}
+            />
+          ) : null
+        }
         state={
           <RideState
             ride={ride}
@@ -162,24 +182,6 @@ async function PassengerRide({ rideId }: { rideId: string }) {
         }
       >
         {seats}
-        {ahead ? (
-          <EventBookingBar
-            rideId={ride.id}
-            seatsLeft={rides.seatsLeft(ride)}
-            bookable={
-              ride.announced
-                ? moreRiders.map((rider) => ({
-                    id: rider.id,
-                    name: fullName(rider),
-                  }))
-                : []
-            }
-            going={holdsSeat}
-            language={language}
-            labels={dict.passenger.rides.events.bar}
-            seatLabels={seatLabels(dict)}
-          />
-        ) : null}
       </EventDetail>
     );
   }

@@ -49,7 +49,7 @@ export function DetailSection({
       <div className="grid min-w-0 flex-1 gap-1">
         {title ? <h2 className="text-base font-medium">{title}</h2> : null}
         {description ? (
-          <p className="max-w-prose text-2sm text-ink-soft">{description}</p>
+          <p className="text-2sm text-ink-soft">{description}</p>
         ) : null}
       </div>
     ) : null;
@@ -58,7 +58,7 @@ export function DetailSection({
     <section
       aria-busy={busy}
       className={cn(
-        "grid gap-4",
+        "grid grid-cols-1 gap-4",
         bordered && "border-t border-line pt-6",
         className,
       )}
@@ -91,12 +91,14 @@ export function DetailLayout({
   children: ReactNode;
 }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-x-12">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-x-12">
       {header}
       <aside className="grid content-start gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         {sidebar}
       </aside>
-      <div className="grid content-start gap-6 lg:col-start-1">{children}</div>
+      <div className="grid grid-cols-1 content-start gap-6 lg:col-start-1">
+        {children}
+      </div>
     </div>
   );
 }

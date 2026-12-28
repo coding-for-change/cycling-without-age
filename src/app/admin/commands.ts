@@ -1,6 +1,7 @@
 import { commands as adminsCommands } from "@/features/admins/commands";
 import { commands as chapterCommands } from "@/features/chapters/commands";
 import { commands as chatCommands } from "@/features/chat/commands";
+import { commands as embedCommands } from "@/features/embeds/commands";
 import { commands as fleetCommands } from "@/features/fleet/commands";
 import { commands as membershipCommands } from "@/features/membership/commands";
 import { commands as passengerCommands } from "@/features/passengers/commands";
@@ -39,6 +40,7 @@ const CONTRIBUTORS: readonly CommandContributor[] = [
   trainingCommands,
   rideRequestCommands,
   fleetCommands,
+  embedCommands,
 ];
 
 /** Search-assist only, never displayed — English regardless of the dictionary. */
