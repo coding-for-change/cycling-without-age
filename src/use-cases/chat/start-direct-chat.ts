@@ -8,10 +8,10 @@ import {
   hasChapterRole,
   isCountryAdmin,
   isSuperAdmin,
-  mayRunChatGroups,
 } from "@/lib/access";
 import type { Access } from "@/lib/access";
 import { DomainError } from "@/lib/domain-error";
+import { mayRunGroups } from "./group-scope";
 
 export type ContactPerson = { userId: string; name: string; email: string };
 
@@ -144,17 +144,11 @@ export type SearchInput = {
 
 async function searchChapter({
   viewerUserId,
-  viewerAccess,
   query,
   chapterId,
 }: SearchInput & { chapterId: string }): Promise<PersonMatch[]> {
   if (query.length < PEOPLE_SEARCH_MIN_CHARS) return [];
-  const countryId = await chapters.getChapterCountryId(chapterId);
-  if (countryId === null) return [];
-  const roles =
-    viewerAccess.memberships.find((m) => m.chapterId === chapterId)?.roles ??
-    [];
-  if (!mayRunChatGroups(viewerAccess, { chapterId, countryId, roles }))
+  if (!(await mayRunGroups([chapterId], [viewerUserId])).has(viewerUserId))
     return [];
   return withChapterNames(
     await membership.searchMembersByName([chapterId], query, {

@@ -28,6 +28,12 @@ export async function GET() {
       release: process.env.SENTRY_RELEASE ?? "dev",
       env: process.env.SENTRY_ENVIRONMENT ?? "development",
     },
-    { status: ok ? 200 : 503, headers: { "Cache-Control": "no-store" } },
+    {
+      status: ok ? 200 : 503,
+      headers: {
+        "Cache-Control": "no-store",
+        "Access-Control-Allow-Origin": "*",
+      },
+    },
   );
 }

@@ -22,6 +22,14 @@ You must strictly adhere to these four layers. Imports may only flow downward.
 ### 4. The Data Access Layer (`src/features/*/services/`)
 - **Role**: Infrastructure-specific code (Drizzle/Prisma queries, external API fetches).
 - **Law**: "Dumb" and reusable. Does not know about the user session or complex business workflows.
+- **Client**: Prisma 7 with the `prisma-client` generator (`src/generated/prisma`, imported as
+  `@/generated/prisma/client`). There is no Rust engine: `lib/prisma` connects through
+  `@prisma/adapter-mariadb`, and the connection URL for the CLI lives in `prisma.config.ts`, not
+  in the schema. The `mariadb` driver reads the clock when it takes a connection, which Cache
+  Components rejects during prerendering, so `lib/prisma` awaits `io()` (`next/cache`) before every
+  driver call: a query outside `"use cache"` never runs in a prerender, and in the worker `io()`
+  resolves at once. `migrate dev` and `db push` no longer generate the client or seed;
+  `npm run db:migrate` and `npm run db:push` run `prisma generate` themselves.
 
 ### 5. The Worker (`src/worker/`)
 
@@ -137,6 +145,26 @@ the operational rules.
   `limitsNavigationsToAppBoundDomains` for a service worker; both apply only to a shell synced
   against production (the Xcode phase "Strip environment plist keys" drops the plist key
   otherwise, because it blocks the bridge on unlisted hosts).
+- **Native offline page (T-18).** When the WebView gets nothing from the server, the shell
+  shows the page written in `native/offline-page/` (Capacitor's `server.errorPath`), bundled in the app. The
+  service worker above answers first once it is installed, so this page covers a fresh
+  install, an evicted worker, a gateway error and a hung load. `scripts/build-native-offline-page.mjs`
+  runs as the `capacitor:copy:before` hook and inlines the page's stylesheet and script, the
+  `nativeOffline` messages for every locale, the colour tokens from `globals.css`, the logos and
+  its icons (written as `<i data-icon="WifiOff"></i>`, rendered from `lucide-react` like every
+  icon in the app) into one self-contained `native/build/index.html` (the gitignored `webDir`), so the page never
+  drifts from the app. It has to be one file: with a remote `server.url`, Android's
+  `WebViewLocalServer` serves only the exact error URL locally and sends every other request to
+  the network, which is gone. A main-frame 502–599 shows the page (4xx, 500 and 501
+  are the app's own error pages), and so does a load of the app host that has not answered after
+  20 s while no app page is showing yet. Android does this in `OfflinePageWebViewClient` (a
+  `BridgeWebViewClient` subclass that also hides the splash natively, because Capacitor injects
+  its JS bridge only into the app's origin), iOS in `OfflinePageNavigationDelegate` (a proxy in
+  front of Capacitor's `WebViewDelegationHandler`). The page polls `/api/health` and reopens the
+  app only on a 200, so a proxy's 502 or a 503 while the database is down keeps it waiting instead
+  of bouncing between the app and the offline page. `/api/health` sends
+  `Access-Control-Allow-Origin: *` (no credentials) so the page can read that status from whatever
+  origin Capacitor gives it.
 - **Motion.** View-transition types `push`, `pop` and `tab` drive `MemberPageShell` and the chat
   thread pane. Under `data-shell="ios"` push/pop slide like `UINavigationController`;
   elsewhere they fade. `AppViewController` keeps WKWebView's edge swipe-back off and re-enables the rubber band that
@@ -344,7 +372,14 @@ lazily: `chapters.getSettings(chapterId)` answers with `DEFAULT_CHAPTER_SETTINGS
 there is no row, so nothing downstream ever branches on a missing one, and
 `chapters.updateSettings` upserts (refusing a chapter that does not exist with
 `DomainError("unknownChapter")`). Today it holds `notifyOnMemberJoined`,
-`applicationAlertPush`, `replyToEmail` and `welcomeNote`.
+`applicationAlertPush`, `replyToEmail`, `phoneNumber` and `welcomeNote`.
+
+`phoneNumber` (E.164, read in the chapter's country) is the number pilots and riders ring.
+While it is `null`, `chapterContact` (`src/lib/chapter-contact.ts`) stands in with the number of
+the longest-standing chapter admin who has one, leaving out the viewer. That default is looked
+up on every read and never copied, so it leaves with the admin. Pages load
+`chapters.getSettings` and `membership.listChapterAdminPhones` and show the result only to
+someone the ride or request concerns.
 
 Everything reads it through the facade, never the table: the notification kinds
 (`chapter.memberJoined` returns no recipients at all when the chapter switched the card

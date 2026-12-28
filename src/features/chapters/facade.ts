@@ -5,6 +5,7 @@ import {
 import { DomainError, mapping } from "@/lib/domain-error";
 import { transaction } from "@/lib/events";
 import { distanceMeters, type Coords } from "@/lib/geo";
+import { parsePhone } from "@/lib/identity";
 import {
   chapterInput,
   chapterSettingsInput,
@@ -347,9 +348,15 @@ export async function updateSettings(
   chapterId: string,
   input: ChapterSettingsInput,
 ): Promise<ChapterSettings> {
-  if (!(await findChapterCountryId(chapterId)))
-    throw new DomainError("unknownChapter");
-  return upsertChapterSettings(chapterId, chapterSettingsInput.parse(input));
+  const chapter = await findChapterCountryId(chapterId);
+  if (!chapter) throw new DomainError("unknownChapter");
+  const data = chapterSettingsInput.parse(input);
+  if (data.phoneNumber) {
+    const country = await findCountryById(chapter.countryId);
+    data.phoneNumber = parsePhone(data.phoneNumber, country?.code);
+    if (!data.phoneNumber) throw new DomainError("invalidPhone");
+  }
+  return upsertChapterSettings(chapterId, data);
 }
 
 export type NearestChapter = {

@@ -1,10 +1,11 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 
 const COLUMNS = {
   notifyOnMemberJoined: true,
   applicationAlertPush: true,
   replyToEmail: true,
+  phoneNumber: true,
   welcomeNote: true,
   postRideInstructions: true,
   damageAlertPush: true,

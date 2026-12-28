@@ -12,7 +12,7 @@ import { requireChapterAdmin } from "@/lib/auth-guards";
 import { actionFailure } from "@/lib/domain-error";
 
 export type SettingsActionResult =
-  { ok: true } | { ok: false; error: "generic" };
+  { ok: true } | { ok: false; error: "invalidPhone" | "generic" };
 
 const chapterId = z.string().min(1).max(64);
 
@@ -37,7 +37,7 @@ export async function updateChapterSettingsAction(
     refresh(parsedId.data);
     return { ok: true };
   } catch (error) {
-    return actionFailure(error, {});
+    return actionFailure(error, { invalidPhone: "invalidPhone" });
   }
 }
 

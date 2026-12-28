@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { TrishawIllustration } from "@/components/illustrations";
 import { FileImage } from "@/features/fleet/components/file-image";
 import { rides, type AnnouncedEventRow } from "@/features/rides";
 import { EventPhotoTransition } from "@/features/rides/components/event-photo-transition";
@@ -168,7 +168,13 @@ function Cover({
         />
       ) : (
         <span className="grid size-full place-items-center p-5">
-          <TrishawIllustration className="w-3/4" />
+          <Image
+            src="/illustrations/trishaw-ride.svg"
+            alt=""
+            width={440}
+            height={326}
+            className="size-full object-contain"
+          />
         </span>
       )}
     </div>
