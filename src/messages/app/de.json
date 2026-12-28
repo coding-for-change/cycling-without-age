@@ -1132,7 +1132,7 @@
         "body": "Was Pilot:innen nach einer Fahrt sehen: wohin mit der Rikscha, was zu prüfen ist, wen man anruft.",
         "hint": "Markdown möglich: **fett**, Listen, Links.",
         "label": "Hinweise nach der Fahrt",
-        "placeholder": "Ladegerät einstecken, Sitz abwischen und den Schlüssel zurück in den Tresor legen.",
+        "placeholder": "Zum Beispiel: Ladegerät einstecken, Sitz abwischen und den Schlüssel zurück in den Tresor legen.",
         "title": "Nach der Fahrt"
       },
       "reminders": {
@@ -1172,6 +1172,16 @@
           "label": "Piloten tragen sich selbst ein"
         },
         "title": "Besetzung"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Die Nummer, die Pilot:innen und Fahrgäste wegen einer Fahrt anrufen.",
+        "label": "Telefonnummer",
+        "hint": "Leere das Feld, um wieder die eigene Nummer der ersten Admin-Person zu verwenden.",
+        "default": "Das ist die eigene Nummer von {name}. Sie gilt, bis du eine andere einträgst.",
+        "placeholder": "Telefonnummer hinzufügen",
+        "missing": "Deine Ortsgruppe ist noch nicht telefonisch erreichbar: Keine Admin-Person hat eine Telefonnummer im Konto. Kurz vor einer Fahrt können Pilot:innen nur noch telefonisch absagen, also trag bitte eine ein.",
+        "invalid": "Diese Telefonnummer funktioniert nicht. Prüf sie oder beginne mit der Ländervorwahl."
       },
       "hours": {
         "title": "Fahrzeiten",
@@ -2263,7 +2273,7 @@
     "finish": {
       "accessCode": "Zugangscode",
       "accessNotes": "So kommst du rein",
-      "beforeYouLeave": "Bevor du gehst",
+      "beforeYouLeave": "Nach der Fahrt",
       "done": "Fertig",
       "entrance": "Eingang",
       "entrancePhoto": "Eingang von {location}",
@@ -2938,6 +2948,19 @@
     "retry": "Erneut versuchen",
     "title": "Gerade keine Verbindung"
   },
+  "nativeOffline": {
+    "checking": "Wird geprüft…",
+    "notYet": "Noch nicht. Wir versuchen es weiter.",
+    "offline": {
+      "description": "Cycling Without Age braucht Internet zum Öffnen. Sobald die Verbindung wieder da ist, öffnet sich die App von selbst.",
+      "title": "Gerade keine Verbindung"
+    },
+    "retry": "Erneut versuchen",
+    "unreachable": {
+      "description": "Cycling Without Age antwortet gerade nicht. Wir versuchen es im Hintergrund weiter, und die App öffnet sich von selbst, sobald sie wieder erreichbar ist.",
+      "title": "Gleich wieder da"
+    }
+  },
   "passenger": {
     "browsing": "Du siehst {chapter}",
     "noChapter": "Du hast noch keine Ortsgruppe gewählt",
@@ -3372,7 +3395,8 @@
           "label": "Von dieser Fahrt austragen",
           "title": "Von dieser Fahrt austragen?"
         },
-        "withdrawClosed": "Weniger als {hours, plural, one {# Stunde} other {# Stunden}} vor der Fahrt geht das nur noch telefonisch: Ruf bitte {chapter} an."
+        "withdrawClosed": "Weniger als {hours, plural, one {# Stunde} other {# Stunden}} vor der Fahrt geht das nur noch telefonisch: Ruf bitte {chapter} an.",
+        "withdrawClosedNoPhone": "Weniger als {hours, plural, one {# Stunde} other {# Stunden}} vor der Fahrt kannst du hier nicht mehr absagen. Gib {chapter} bitte so schnell wie möglich Bescheid."
       },
       "errors": {
         "notAssigned": "Du bist nicht mehr für diese Fahrt eingetragen.",

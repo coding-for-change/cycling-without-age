@@ -1132,7 +1132,7 @@
         "body": "Det, piloter ser efter en tur: hvor rickshawen skal hen, hvad der skal tjekkes, hvem man ringer til.",
         "hint": "Understøtter Markdown: **fed**, lister, links.",
         "label": "Instruktioner efter turen",
-        "placeholder": "Sæt laderen i, tør sædet af, og læg nøglen tilbage i boksen.",
+        "placeholder": "For eksempel: sæt laderen i, tør sædet af, og læg nøglen tilbage i boksen.",
         "title": "Efter turen"
       },
       "reminders": {
@@ -1172,6 +1172,16 @@
           "label": "Piloter tilmelder sig selv"
         },
         "title": "Bemanding"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Det nummer, piloter og passagerer ringer til om en tur.",
+        "label": "Telefonnummer",
+        "hint": "Ryd feltet for at gå tilbage til den første administrators eget nummer.",
+        "default": "Det er {name}s eget nummer. Det bruges, indtil du skriver et andet.",
+        "placeholder": "Tilføj et telefonnummer",
+        "missing": "Ingen kan ringe til din afdeling endnu: Ingen af administratorerne har et telefonnummer på deres konto. Tæt på en tur kan piloter kun melde fra over telefonen, så tilføj venligst et.",
+        "invalid": "Det telefonnummer virker ikke. Tjek det, eller start med landekoden."
       },
       "hours": {
         "title": "Køretider",
@@ -2263,7 +2273,7 @@
     "finish": {
       "accessCode": "Adgangskode",
       "accessNotes": "Sådan kommer du ind",
-      "beforeYouLeave": "Før du går",
+      "beforeYouLeave": "Efter turen",
       "done": "Færdig",
       "entrance": "Indgang",
       "entrancePhoto": "Indgang til {location}",
@@ -2938,6 +2948,19 @@
     "retry": "Prøv igen",
     "title": "Ingen forbindelse lige nu"
   },
+  "nativeOffline": {
+    "checking": "Tjekker…",
+    "notYet": "Ikke endnu. Vi bliver ved med at prøve.",
+    "offline": {
+      "description": "Cycling Without Age skal bruge internet for at åbne. Så snart du er online igen, åbner appen af sig selv.",
+      "title": "Ingen forbindelse lige nu"
+    },
+    "retry": "Prøv igen",
+    "unreachable": {
+      "description": "Cycling Without Age svarer ikke lige nu. Vi prøver igen i baggrunden, og appen åbner af sig selv, så snart den er tilbage.",
+      "title": "Vi er snart tilbage"
+    }
+  },
   "passenger": {
     "browsing": "Du kigger på {chapter}",
     "noChapter": "Du har ikke valgt en lokalafdeling endnu",
@@ -3372,7 +3395,8 @@
           "label": "Meld fra til turen",
           "title": "Meld fra til turen?"
         },
-        "withdrawClosed": "Med mindre end {hours, plural, one {# time} other {# timer}} til turen sker afmelding over telefonen: Ring venligst til {chapter}."
+        "withdrawClosed": "Med mindre end {hours, plural, one {# time} other {# timer}} til turen sker afmelding over telefonen: Ring venligst til {chapter}.",
+        "withdrawClosedNoPhone": "Med mindre end {hours, plural, one {# time} other {# timer}} til turen kan du ikke længere melde fra her. Giv venligst {chapter} besked så hurtigt som muligt."
       },
       "errors": {
         "notAssigned": "Du er ikke længere på turen.",

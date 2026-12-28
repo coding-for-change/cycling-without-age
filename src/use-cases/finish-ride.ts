@@ -2,6 +2,7 @@ import { chapters } from "@/features/chapters";
 import { fleet } from "@/features/fleet";
 import { membership } from "@/features/membership";
 import { rides } from "@/features/rides";
+import { chapterContact } from "@/lib/chapter-contact";
 
 const HOUR_MS = 60 * 60 * 1000;
 const PICKUP_LEAD_HOURS = 24;
@@ -34,7 +35,12 @@ export async function finishRideView(rideId: string, userId: string) {
     ride,
     roster: crewView?.roster ?? [],
     debrief,
-    adminPhones,
+    contact: chapterContact({
+      chapterName: ride.chapter.name,
+      phoneNumber: settings.phoneNumber,
+      adminPhones,
+      viewerId: userId,
+    }),
     chapterEmail: settings.replyToEmail?.trim() || null,
     instructions: settings.postRideInstructions,
     trishaws: places.map((place) => ({

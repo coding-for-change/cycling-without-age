@@ -27,6 +27,7 @@ const ADMIN_PHONE = {
 };
 
 const ride = {
+  chapter: { name: "München" },
   chapterId: "chapter-1",
   status: "scheduled",
   startsAt: new Date("2026-09-08T08:00:00Z"),
@@ -83,7 +84,7 @@ describe("finishRideView", () => {
     expect(view).toMatchObject({
       roster: [{ id: "entry-1", attendance: "booked" }],
       debrief: { note: "Lovely" },
-      adminPhones: [ADMIN_PHONE],
+      contact: { name: "Ada", phoneNumber: "+49 89 1234" },
       chapterEmail: "chapter@example.org",
     });
   });

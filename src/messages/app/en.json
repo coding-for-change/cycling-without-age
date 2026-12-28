@@ -1132,7 +1132,7 @@
         "body": "What pilots see after a ride: where to return the trishaw, what to check, who to call.",
         "hint": "Markdown works: **bold**, lists, links.",
         "label": "Post-ride instructions",
-        "placeholder": "Plug in the charger, wipe the seat, and drop the key back in the safe.",
+        "placeholder": "For example: plug in the charger, wipe the seat, and drop the key back in the safe.",
         "title": "After the ride"
       },
       "reminders": {
@@ -1172,6 +1172,16 @@
           "label": "Pilots sign up themselves"
         },
         "title": "Staffing"
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "The number pilots and riders ring about a ride.",
+        "label": "Phone number",
+        "hint": "Clear it to go back to the first chapter admin's own number.",
+        "default": "This is {name}'s own number, used until you enter another one.",
+        "placeholder": "Add a phone number",
+        "missing": "Nobody can ring your chapter yet: none of its admins has a phone number on their account. Close to a ride, pilots can only step back by phone, so please add one.",
+        "invalid": "That isn't a phone number we can ring. Check it, or start with the country code."
       },
       "hours": {
         "title": "Riding hours",
@@ -2263,7 +2273,7 @@
     "finish": {
       "accessCode": "Access code",
       "accessNotes": "Getting in",
-      "beforeYouLeave": "Before you leave",
+      "beforeYouLeave": "After the ride",
       "done": "Done",
       "entrance": "Entrance",
       "entrancePhoto": "Entrance of {location}",
@@ -2938,6 +2948,19 @@
     "retry": "Try again",
     "title": "No connection right now"
   },
+  "nativeOffline": {
+    "checking": "Checking…",
+    "notYet": "Not yet. We'll keep trying.",
+    "offline": {
+      "description": "Cycling Without Age needs the internet to open. As soon as you're back online, the app opens by itself.",
+      "title": "No connection right now"
+    },
+    "retry": "Try again",
+    "unreachable": {
+      "description": "Cycling Without Age isn't answering right now. We keep trying in the background, and the app opens by itself as soon as it's back.",
+      "title": "We'll be right back"
+    }
+  },
   "passenger": {
     "browsing": "Browsing {chapter}",
     "noChapter": "No chapter chosen yet",
@@ -3372,7 +3395,8 @@
           "label": "Step back from this ride",
           "title": "Step back from this ride?"
         },
-        "withdrawClosed": "With less than {hours, plural, one {# hour} other {# hours}} to go, stepping back is a phone call: please ring {chapter}."
+        "withdrawClosed": "With less than {hours, plural, one {# hour} other {# hours}} to go, stepping back is a phone call: please ring {chapter}.",
+        "withdrawClosedNoPhone": "With less than {hours, plural, one {# hour} other {# hours}} to go, you can't step back here anymore. Please let {chapter} know as soon as you can."
       },
       "errors": {
         "notAssigned": "You're not on this ride anymore.",

@@ -42,7 +42,7 @@ import {
 import { formatMessage } from "@/lib/i18n/format";
 import { finishRideView } from "@/use-cases/finish-ride";
 import { ChapterMail } from "../../../../../_components/chapter-mail";
-import { ChapterPhones } from "../../../../../_components/chapter-phones";
+import { ChapterPhone } from "../../../../../_components/chapter-phone";
 import { DoneButton } from "./done-button";
 
 type View = NonNullable<Awaited<ReturnType<typeof finishRideView>>>;
@@ -194,10 +194,8 @@ export async function FinishRide({
       <section className="flex flex-col gap-3">
         <SectionHeading>{finish.notHappened.title}</SectionHeading>
         <p className="text-2sm text-ink-soft">{finish.notHappened.body}</p>
-        <ChapterPhones
-          phones={view.adminPhones.filter(
-            (phone) => phone.userId !== session.user.id,
-          )}
+        <ChapterPhone
+          contact={view.contact}
           call={detail.call}
           words={words}
         />

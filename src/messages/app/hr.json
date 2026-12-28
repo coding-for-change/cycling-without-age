@@ -1132,7 +1132,7 @@
         "body": "Što piloti vide nakon vožnje: kamo vratiti rikšu, što provjeriti, koga nazvati.",
         "hint": "Markdown radi: **podebljano**, popisi, poveznice.",
         "label": "Upute nakon vožnje",
-        "placeholder": "Uključi punjač, obriši sjedalo i vrati ključ u sef.",
+        "placeholder": "Na primjer: uključi punjač, obriši sjedalo i vrati ključ u sef.",
         "title": "Nakon vožnje"
       },
       "reminders": {
@@ -1172,6 +1172,16 @@
           "label": "Piloti se sami prijavljuju"
         },
         "title": "Raspored pilota"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Broj koji piloti i putnici zovu u vezi s vožnjom.",
+        "label": "Telefonski broj",
+        "hint": "Isprazni polje za povratak na osobni broj prvog administratora.",
+        "default": "Ovo je osobni broj koji koristi {name}. Vrijedi dok ne upišeš drugi.",
+        "placeholder": "Dodaj telefonski broj",
+        "missing": "Tvoj ogranak još nitko ne može nazvati: nijedan administrator nema telefonski broj na svom računu. Neposredno prije vožnje piloti se mogu odjaviti samo telefonom, pa dodaj broj.",
+        "invalid": "Taj telefonski broj ne radi. Provjeri ga ili počni s pozivnim brojem države."
       },
       "hours": {
         "title": "Vrijeme vožnji",
@@ -2263,7 +2273,7 @@
     "finish": {
       "accessCode": "Pristupni kod",
       "accessNotes": "Kako ući",
-      "beforeYouLeave": "Prije nego što odeš",
+      "beforeYouLeave": "Nakon vožnje",
       "done": "Gotovo",
       "entrance": "Ulaz",
       "entrancePhoto": "Ulaz – {location}",
@@ -2938,6 +2948,19 @@
     "retry": "Pokušaj ponovno",
     "title": "Trenutačno nema veze"
   },
+  "nativeOffline": {
+    "checking": "Provjeravamo…",
+    "notYet": "Još ne. Nastavljamo pokušavati.",
+    "offline": {
+      "description": "Cycling Without Age treba internet da bi se otvorio. Čim se veza vrati, aplikacija će se otvoriti sama.",
+      "title": "Trenutačno nema veze"
+    },
+    "retry": "Pokušaj ponovno",
+    "unreachable": {
+      "description": "Cycling Without Age trenutačno ne odgovara. Nastavljamo pokušavati u pozadini, a aplikacija će se otvoriti sama čim ponovno bude dostupna.",
+      "title": "Uskoro se vraćamo"
+    }
+  },
   "passenger": {
     "browsing": "Razgledavaš ogranak {chapter}",
     "noChapter": "Ogranak još nije odabran",
@@ -3372,7 +3395,8 @@
           "label": "Odjavi se s ove vožnje",
           "title": "Odjaviti se s ove vožnje?"
         },
-        "withdrawClosed": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se odjava rješava telefonom: nazovi ogranak {chapter}."
+        "withdrawClosed": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se odjava rješava telefonom: nazovi ogranak {chapter}.",
+        "withdrawClosedNoPhone": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se ovdje više ne možeš odjaviti. Javi ogranku {chapter} što prije."
       },
       "errors": {
         "notAssigned": "Više nisi na ovoj vožnji.",

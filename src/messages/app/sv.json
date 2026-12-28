@@ -1132,7 +1132,7 @@
         "body": "Det piloterna ser efter en tur: var rickshawn ska lämnas, vad som ska kollas, vem man ringer.",
         "hint": "Markdown fungerar: **fetstil**, listor, länkar.",
         "label": "Instruktioner efter turen",
-        "placeholder": "Sätt i laddaren, torka av sätet och lägg tillbaka nyckeln i nyckelskåpet.",
+        "placeholder": "Till exempel: sätt i laddaren, torka av sätet och lägg tillbaka nyckeln i nyckelskåpet.",
         "title": "Efter turen"
       },
       "reminders": {
@@ -1172,6 +1172,16 @@
           "label": "Piloter anmäler sig själva"
         },
         "title": "Bemanning"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Numret som piloter och passagerare ringer om en tur.",
+        "label": "Telefonnummer",
+        "hint": "Töm fältet för att gå tillbaka till den första administratörens eget nummer.",
+        "default": "Det här är numret till {name} personligen. Det används tills du anger ett annat.",
+        "placeholder": "Lägg till ett telefonnummer",
+        "missing": "Ingen kan ringa din avdelning än: ingen av administratörerna har ett telefonnummer på sitt konto. Nära en tur kan piloter bara hoppa av per telefon, så lägg till ett.",
+        "invalid": "Det telefonnumret fungerar inte. Kontrollera det eller börja med landskoden."
       },
       "hours": {
         "title": "Turtider",
@@ -2263,7 +2273,7 @@
     "finish": {
       "accessCode": "Åtkomstkod",
       "accessNotes": "Så kommer du in",
-      "beforeYouLeave": "Innan du går",
+      "beforeYouLeave": "Efter turen",
       "done": "Klar",
       "entrance": "Ingång",
       "entrancePhoto": "Ingången till {location}",
@@ -2938,6 +2948,19 @@
     "retry": "Försök igen",
     "title": "Ingen anslutning just nu"
   },
+  "nativeOffline": {
+    "checking": "Kontrollerar…",
+    "notYet": "Inte än. Vi fortsätter försöka.",
+    "offline": {
+      "description": "Cycling Without Age behöver internet för att öppnas. Så fort du är online igen öppnas appen av sig själv.",
+      "title": "Ingen anslutning just nu"
+    },
+    "retry": "Försök igen",
+    "unreachable": {
+      "description": "Cycling Without Age svarar inte just nu. Vi fortsätter försöka i bakgrunden, och appen öppnas av sig själv så fort den är tillbaka.",
+      "title": "Vi är snart tillbaka"
+    }
+  },
   "passenger": {
     "browsing": "Du tittar på {chapter}",
     "noChapter": "Ingen avdelning vald ännu",
@@ -3372,7 +3395,8 @@
           "label": "Hoppa av den här turen",
           "title": "Hoppa av den här turen?"
         },
-        "withdrawClosed": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar hoppar du av per telefon: ring {chapter}."
+        "withdrawClosed": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar hoppar du av per telefon: ring {chapter}.",
+        "withdrawClosedNoPhone": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar kan du inte längre hoppa av här. Meddela {chapter} så snart du kan."
       },
       "errors": {
         "notAssigned": "Du är inte längre med på den här turen.",

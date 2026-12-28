@@ -8,10 +8,12 @@ import { Button } from "@/components/ui/button";
 import type { PassengerRideDetailRow } from "@/features/rides";
 import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet";
 import { isOver, shownStatus } from "@/features/rides/ride-status";
+import { hasMapTarget } from "@/lib/geo";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
 import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
 import { calendarDate } from "@/lib/calendar";
+import type { ChapterContact } from "@/lib/chapter-contact";
 import { formatDateMedium, formatTime, type Locale } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
@@ -20,10 +22,7 @@ import { MemberTitle } from "../../../../_components/member-title";
 import { PersonalHeader } from "../../../../_components/ride-detail/personal-header";
 import { TimelineStop } from "../../../../_components/ride-detail/timeline-stop";
 import { ChapterMail } from "../../../../_components/chapter-mail";
-import {
-  ChapterPhones,
-  type ChapterPhone,
-} from "../../../../_components/chapter-phones";
+import { ChapterPhone } from "../../../../_components/chapter-phone";
 import { CancelRideButton } from "./cancel-ride-button";
 import type { CancelSpotLabels } from "./cancel-spot-labels";
 import type { PilotFace } from "./pilot-faces";
@@ -36,7 +35,7 @@ export function PersonalRide({
   phones,
   chatId,
   chapterEmail,
-  adminPhones,
+  contact,
   wayThereOpen,
   wayBackOpen,
   cancelLabels,
@@ -52,7 +51,7 @@ export function PersonalRide({
   phones: Record<string, string>;
   chatId: string | null;
   chapterEmail: string | null;
-  adminPhones: ChapterPhone[];
+  contact: ChapterContact | null;
   wayThereOpen: boolean;
   wayBackOpen: boolean;
   cancelLabels: CancelSpotLabels | null;
@@ -179,7 +178,7 @@ export function PersonalRide({
                 {startAddress ? (
                   <span className="text-2sm text-ink-soft">{startAddress}</span>
                 ) : null}
-                {map ? null : (
+                {map || !hasMapTarget(pickupPlace) ? null : (
                   <OpenInMapsSheet
                     place={pickupPlace}
                     strings={dict.member.rides.map}
@@ -291,8 +290,8 @@ export function PersonalRide({
         <p className="text-sm text-ink-soft">
           {formatMessage(detail.contact, { chapter: ride.chapter.name }, words)}
         </p>
-        <ChapterPhones
-          phones={adminPhones}
+        <ChapterPhone
+          contact={contact}
           call={detail.call}
           words={words}
         />

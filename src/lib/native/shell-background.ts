@@ -1,4 +1,5 @@
 import { registerPlugin } from "@capacitor/core";
+import { THEME_COLOR } from "@/lib/theme";
 import { nativePlatform, NOOP, type Unsubscribe } from "./platform";
 
 type ShellBackgroundPlugin = {
@@ -8,12 +9,9 @@ type ShellBackgroundPlugin = {
 const ShellBackground = registerPlugin<ShellBackgroundPlugin>("ShellBackground");
 
 const sync = () => {
-  const root = document.documentElement;
-  const color = getComputedStyle(root).getPropertyValue("--canvas").trim();
-  if (!/^#[0-9a-f]{6}$/i.test(color)) return;
-  ShellBackground.set({ color, dark: root.classList.contains("dark") }).catch(
-    () => {},
-  );
+  const dark = document.documentElement.classList.contains("dark");
+  const color = dark ? THEME_COLOR.dark : THEME_COLOR.light;
+  ShellBackground.set({ color, dark }).catch(() => {});
 };
 
 export function syncShellBackground(): Unsubscribe {

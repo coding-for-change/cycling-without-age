@@ -50,17 +50,26 @@ const isoDate = z
 
 const dayMinute = z.number().int().min(0).max(MINUTES_IN_DAY);
 
-export const placeInput = z.object({
-  name: z.string().trim().min(1).max(REQUEST_LIMITS.placeName),
-  address: z
-    .string()
-    .trim()
-    .max(REQUEST_LIMITS.placeAddress)
-    .transform((value) => value || null)
-    .nullable(),
-  latitude: z.number().min(-90).max(90).nullable(),
-  longitude: z.number().min(-180).max(180).nullable(),
-});
+export const placeInput = z
+  .object({
+    name: z.string().trim().min(1).max(REQUEST_LIMITS.placeName),
+    address: z
+      .string()
+      .trim()
+      .max(REQUEST_LIMITS.placeAddress)
+      .transform((value) => value || null)
+      .nullable(),
+    latitude: z.number().min(-90).max(90).nullable(),
+    longitude: z.number().min(-180).max(180).nullable(),
+  })
+  .refine((place) => (place.latitude === null) === (place.longitude === null), {
+    message: "halfCoordinates",
+    path: ["longitude"],
+  })
+  .refine((place) => place.latitude !== null || place.address !== null, {
+    message: "placeUnlocated",
+    path: ["address"],
+  });
 export type PlaceInput = z.infer<typeof placeInput>;
 
 /**
