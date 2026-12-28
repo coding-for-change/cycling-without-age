@@ -40,7 +40,9 @@ export function MemberSidebarSkeleton() {
       collapsible="icon"
     >
       <SidebarHeader className="pt-safe">
-        <Identity />
+        <div className="flex h-12 items-center p-2">
+          <Skeleton className="h-10 w-28" />
+        </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>

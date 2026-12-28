@@ -11,7 +11,7 @@ export default function PilotCalendarPage({
   searchParams: Promise<SearchParams>;
 }) {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <Suspense fallback={<CalendarFallback />}>
         <PilotCalendarRoute searchParams={searchParams} />
       </Suspense>

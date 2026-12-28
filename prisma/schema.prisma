@@ -61,6 +61,7 @@ model User {
   passengerProfile     Passenger?               @relation("self")
   activityEvents       ActivityEvent[]          @relation("activitySubject")
   activityActions      ActivityEvent[]          @relation("activityActor")
+  createdEmbeds        Embed[]
   eventActions         Event[]                  @relation("eventActor")
   notifications        Notification[]           @relation("notificationRecipient")
   devices              Device[]
@@ -175,15 +176,20 @@ model Passkey {
 }
 
 model Organization {
-  id          String       @id @default(cuid())
-  name        String       @db.Text
+  id          String   @id @default(cuid())
+  name        String   @db.Text
   slug        String
-  logo        String?      @db.Text
-  description String?      @db.Text
-  createdAt   DateTime     @default(now())
-  metadata    String?      @db.Text
-  members     Member[]
-  invitations Invitation[]
+  /// Unused. better-auth's organization plugin refuses to start without the column.
+  logo        String?  @db.Text
+  description String?  @db.Text
+  createdAt   DateTime @default(now())
+  metadata    String?  @db.Text
+
+  /// The picture on the public join page. Anyone may read it.
+  bannerFileId String?      @unique
+  banner       StoredFile?  @relation("chapterBanner", fields: [bannerFileId], references: [id], onDelete: SetNull)
+  members      Member[]
+  invitations  Invitation[]
 
   countryId            String
   country              Country                  @relation(fields: [countryId], references: [id])
@@ -212,6 +218,7 @@ model Organization {
   operatingWindows     ChapterOperatingWindow[]
   closures             ChapterClosure[]
   rideRequests         RideRequest[]
+  embeds               Embed[]
 
   @@unique([slug])
   @@index([countryId])
@@ -278,6 +285,7 @@ model Country {
   trainingRequirements TrainingRequirement[]
   pools                StorageLocation[]
   adminInvites         AdminInvite[]
+  embeds               Embed[]
 
   @@unique([code])
   @@map("country")
@@ -327,6 +335,8 @@ model ChapterSettings {
   notifyOnMemberJoined Boolean      @default(true)
   applicationAlertPush Boolean      @default(true)
   replyToEmail         String?      @db.VarChar(254)
+  /// The number people ring, in E.164. Without one the first chapter admin's own number stands in.
+  phoneNumber          String?      @db.VarChar(20)
   welcomeNote          String?      @db.Text
   postRideInstructions String?      @db.Text
   damageAlertPush      Boolean      @default(true)
@@ -575,6 +585,9 @@ enum ActivityType {
   riderHandedOver
   superadminGranted
   superadminRemoved
+  embedCreated
+  embedUpdated
+  embedDeleted
 }
 
 model ActivityEvent {
@@ -588,6 +601,8 @@ model ActivityEvent {
   /// A rider the line is about, when it is one without an account of their own.
   passengerId String?
   passenger   Passenger?    @relation(fields: [passengerId], references: [id], onDelete: Cascade)
+  embedId     String?
+  embed       Embed?        @relation(fields: [embedId], references: [id], onDelete: Cascade)
   type        ActivityType
   payload     Json?
   createdAt   DateTime      @default(now())
@@ -595,7 +610,55 @@ model ActivityEvent {
   @@index([userId, createdAt])
   @@index([chapterId, createdAt])
   @@index([passengerId, createdAt])
+  @@index([embedId, createdAt])
   @@map("activity_event")
+}
+
+enum EmbedScope {
+  country
+  chapter
+}
+
+enum EmbedLayout {
+  list
+  cards
+  calendar
+}
+
+model Embed {
+  id              String        @id @default(cuid())
+  name            String        @db.VarChar(80)
+  scope           EmbedScope
+  countryId       String?
+  country         Country?      @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  chapterId       String?
+  chapter         Organization? @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  locale          String?       @db.VarChar(5)
+  layout          EmbedLayout   @default(list)
+  showPastPhotos  Boolean       @default(false)
+  createdByUserId String?
+  createdBy       User?         @relation(fields: [createdByUserId], references: [id], onDelete: SetNull)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  views    EmbedDailyView[]
+  activity ActivityEvent[]
+
+  @@index([countryId])
+  @@index([chapterId])
+  @@index([createdByUserId])
+  @@map("embed")
+}
+
+model EmbedDailyView {
+  embedId String
+  embed   Embed    @relation(fields: [embedId], references: [id], onDelete: Cascade)
+  day     DateTime @db.Date
+  host    String   @db.VarChar(253)
+  views   Int      @default(0)
+
+  @@id([embedId, day, host])
+  @@map("embed_daily_view")
 }
 
 model Event {
@@ -898,6 +961,7 @@ enum StoredFileKind {
   ridePhoto
   profilePhoto
   trainingAttachment
+  chapterBanner
 }
 
 /// An object in the private bucket. Served only through `/api/files/[id]`,
@@ -922,6 +986,7 @@ model StoredFile {
   ridePhotos          RidePhoto[]
   profilePhoto        PersonProfile?     @relation("profilePhoto")
   trainingAttachments TrainingLesson[]   @relation("trainingAttachment")
+  chapterBanner       Organization?      @relation("chapterBanner")
 
   @@map("stored_file")
 }

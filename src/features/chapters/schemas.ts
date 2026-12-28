@@ -43,11 +43,6 @@ export const slugify = (name: string) =>
     .slice(0, 60)
     .replace(/-+$/g, "");
 
-const httpUrl = z.url({ protocol: /^https?$/ }).max(500);
-
-export const isHttpUrl = (value: string | null | undefined) =>
-  value != null && httpUrl.safeParse(value).success;
-
 export const CHAPTER_RADIUS_KM = {
   min: 1,
   max: 200,
@@ -70,7 +65,6 @@ export const chapterInput = z.object({
   address: z.string().trim().max(240).optional(),
   careHomeName: z.string().trim().max(160).optional(),
   description: z.string().trim().max(CHAPTER_DESCRIPTION_MAX).optional(),
-  logo: httpUrl.optional(),
   latitude: z.number().min(-90).max(90),
   longitude: z.number().min(-180).max(180),
   serviceRadiusKm: z
@@ -89,12 +83,13 @@ export const chapterUpdateInput = chapterInput
     address: z.string().trim().max(240).nullable(),
     careHomeName: z.string().trim().max(160).nullable(),
     description: z.string().trim().max(CHAPTER_DESCRIPTION_MAX).nullable(),
-    logo: httpUrl.nullable(),
+    bannerFileId: z.string().min(1).max(64).nullable(),
   })
   .partial();
 export type ChapterUpdateInput = z.infer<typeof chapterUpdateInput>;
 
 export const CHAPTER_WELCOME_NOTE_MAX = 600;
+export const CHAPTER_PHONE_MAX = 40;
 
 const MINUTES_PER_DAY = 24 * 60;
 
@@ -123,6 +118,7 @@ export type ChapterSettings = {
   notifyOnMemberJoined: boolean;
   applicationAlertPush: boolean;
   replyToEmail: string | null;
+  phoneNumber: string | null;
   welcomeNote: string | null;
   postRideInstructions: string | null;
   damageAlertPush: boolean;
@@ -144,6 +140,7 @@ export const DEFAULT_CHAPTER_SETTINGS: ChapterSettings = {
   notifyOnMemberJoined: true,
   applicationAlertPush: true,
   replyToEmail: null,
+  phoneNumber: null,
   welcomeNote: null,
   postRideInstructions: null,
   damageAlertPush: true,
@@ -181,6 +178,7 @@ export const chapterSettingsInput = z
           .transform((value) => value.toLowerCase()),
       )
       .nullable(),
+    phoneNumber: z.string().trim().min(1).max(CHAPTER_PHONE_MAX).nullable(),
     welcomeNote: z
       .string()
       .trim()

@@ -12,6 +12,7 @@ class AppViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(SwipeBackPlugin())
         bridge?.registerPluginInstance(ShellBackgroundPlugin())
         bridge?.registerPluginInstance(AppleSignInPlugin())
+        bridge?.registerPluginInstance(GoogleSignInPlugin())
         showOfflinePageWhenTheAppCannotLoad()
     }
 

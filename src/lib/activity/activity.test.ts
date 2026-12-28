@@ -32,6 +32,7 @@ describe("recording an event", () => {
         type: "emailSent",
         actorUserId: null,
         chapterId: null,
+        embedId: null,
         passengerId: null,
         payload: { template: "applicationApproved" },
       },

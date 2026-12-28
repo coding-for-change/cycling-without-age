@@ -57,3 +57,11 @@ export const findEventsOfPassenger = (passengerId: string, take: number) =>
     include: { actor: { select: { name: true, email: true } } },
     take,
   });
+
+export const findEventsOfEmbed = (embedId: string, take: number) =>
+  prisma.activityEvent.findMany({
+    where: { embedId },
+    orderBy: { createdAt: "desc" },
+    include: { actor: { select: { name: true, email: true } } },
+    take,
+  });

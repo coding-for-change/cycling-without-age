@@ -25,6 +25,8 @@ export const commands: CommandContributor = (dict) => [
       "booking",
       "reminders",
       "staffing",
+      "phone",
+      "contact",
     ],
     visible: (scope) => scope.chapters.length > 0,
   },

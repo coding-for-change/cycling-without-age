@@ -52,6 +52,7 @@ jest.mock("next/cache", () => ({ revalidatePath: jest.fn() }));
 jest.mock("next/headers", () => ({ cookies: jest.fn() }));
 jest.mock("@/lib/cache-tags", () => ({
   expirePasskeys: jest.fn(),
+  expirePublicEvents: jest.fn(),
   invalidateAccess: jest.fn(),
   invalidateAdminScopes: jest.fn(),
   invalidateReports: jest.fn(),

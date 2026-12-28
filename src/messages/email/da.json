@@ -106,10 +106,11 @@
   "memberRemoved": {
     "cta": "Find en afdeling",
     "footer": "Du modtager denne e-mail, fordi dit medlemskab af en Cycling Without Age-afdeling er ændret.",
-    "heading": "Du har forladt {chapter}",
+    "heading": "Du er blevet fjernet fra {chapter}",
     "intro": "{actor} har fjernet dig fra {chapter}. Din konto er stadig din, og enhver afdeling må gerne tage dig ind igen.",
+    "introRides": "{actor} har fjernet dig fra {chapter}. Du er derfor heller ikke længere pilot på {rides, plural, one {den tur} other {de # ture}}, du havde meldt dig til der. Din konto er stadig din, og enhver afdeling må gerne tage dig ind igen.",
     "preview": "En ændring af dit medlemskab",
-    "subject": "Du er ikke længere med i {chapter}"
+    "subject": "Du er blevet fjernet fra {chapter}"
   },
   "otp": {
     "expiry": "Koden udløber om 10 minutter.",

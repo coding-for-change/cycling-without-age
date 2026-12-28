@@ -108,6 +108,7 @@
     "footer": "Ovu e-poruku primaš jer se tvoje članstvo u ogranku Cycling Without Age promijenilo.",
     "heading": "Više nisi u ogranku {chapter}",
     "intro": "Više nisi član ogranka {chapter} – odluku donosi {actor}. Tvoj račun ostaje tvoj i svaki te ogranak može ponovno primiti.",
+    "introRides": "Više nisi član ogranka {chapter} – odluku donosi {actor}. Time prestaju i tvoje prijave za pilota na vožnjama tog ogranka ({rides, plural, one {# vožnja} few {# vožnje} other {# vožnji}}). Tvoj račun ostaje tvoj i svaki te ogranak može ponovno primiti.",
     "preview": "Promjena tvog članstva",
     "subject": "Više nisi u ogranku {chapter}"
   },
