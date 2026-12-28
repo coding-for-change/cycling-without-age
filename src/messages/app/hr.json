@@ -4061,6 +4061,7 @@
         "rateLimited": "Previše pokušaja. Pokušaj ponovno za minutu."
       },
       "google": "Nastavi s Googleom",
+      "googleFailed": "Prijava putem Googlea nije uspjela. Pokušaj ponovno ili upotrijebi svoju e-adresu.",
       "label": "E-adresa ili telefonski broj",
       "passkey": "Upotrijebi pristupni ključ (passkey)",
       "placeholder": "ti@primjer.hr",

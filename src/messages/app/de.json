@@ -4061,6 +4061,7 @@
         "rateLimited": "Zu viele Versuche. Versuch es in einer Minute erneut."
       },
       "google": "Weiter mit Google",
+      "googleFailed": "Die Anmeldung mit Google hat nicht geklappt. Versuch es erneut oder nutze deine E-Mail-Adresse.",
       "label": "E-Mail-Adresse oder Telefonnummer",
       "passkey": "Passkey verwenden",
       "placeholder": "sie@beispiel.de",

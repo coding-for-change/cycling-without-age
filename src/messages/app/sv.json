@@ -4061,6 +4061,7 @@
         "rateLimited": "För många försök. Försök igen om en minut."
       },
       "google": "Fortsätt med Google",
+      "googleFailed": "Det gick inte att logga in med Google. Försök igen eller använd din e-postadress.",
       "label": "E-post eller telefonnummer",
       "passkey": "Använd en passkey",
       "placeholder": "du@exempel.se",

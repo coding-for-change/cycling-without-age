@@ -4061,6 +4061,7 @@
         "rateLimited": "Te veel pogingen. Probeer het over een minuut opnieuw."
       },
       "google": "Ga verder met Google",
+      "googleFailed": "Inloggen met Google is niet gelukt. Probeer het opnieuw of gebruik je e-mailadres.",
       "label": "E-mailadres of telefoonnummer",
       "passkey": "Een passkey gebruiken",
       "placeholder": "jij@voorbeeld.nl",
