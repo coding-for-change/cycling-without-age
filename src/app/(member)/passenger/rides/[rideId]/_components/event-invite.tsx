@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { rides, type AnnouncedEventRow } from "@/features/rides";
 import type { Locale } from "@/lib/format";
 import type { Dictionary, Locale as UiLocale } from "@/lib/i18n";
@@ -25,6 +26,7 @@ export function EventInvite({
   language,
   locale,
   words,
+  answers,
 }: {
   event: AnnouncedEventRow;
   riders: Rider[];
@@ -32,6 +34,7 @@ export function EventInvite({
   language: UiLocale;
   locale: Locale;
   words: Locale;
+  answers?: ReactNode;
 }) {
   const title = event.title?.trim() || dict.calendar.models.event;
   const bookable = riders.filter(
@@ -61,6 +64,7 @@ export function EventInvite({
       dict={dict}
       locale={locale}
       words={words}
+      state={answers}
     >
       <EventBookingBar
         rideId={event.id}
@@ -69,7 +73,7 @@ export function EventInvite({
           id: rider.id,
           name: fullName(rider),
         }))}
-        going={false}
+        cancelLabels={null}
         language={language}
         labels={dict.passenger.rides.events.bar}
         seatLabels={seatLabels(dict)}

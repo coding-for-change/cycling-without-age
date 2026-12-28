@@ -1,15 +1,7 @@
 import { Route as RouteIcon } from "lucide-react";
 import { Spinner } from "@/components/ui/spinner";
-import {
-  formatDistance,
-  formatDuration,
-  wordsLocale,
-  type Locale as Notation,
-} from "@/lib/format";
 import type { Coords } from "@/lib/geo";
-import { formatMessage } from "@/lib/i18n/format";
-import type { Locale } from "@/lib/i18n/locales";
-import type { ResolvedPlace, Route } from "@/lib/mapbox";
+import type { ResolvedPlace } from "@/lib/mapbox";
 import { cn } from "@/lib/utils";
 
 export type Place = {
@@ -66,39 +58,19 @@ export function PlaceValue({
 }
 
 export function RouteSummary({
-  route,
+  text: summary,
   loading = false,
-  template,
   loadingLabel,
   failed,
-  language,
-  notation,
   className,
 }: {
-  route: Route | null;
+  text: string | null;
   loading?: boolean;
-  template: string;
   loadingLabel?: string;
   failed?: string;
-  language: Locale;
-  notation: Notation;
   className?: string;
 }) {
-  const text = loading
-    ? loadingLabel
-    : route
-      ? formatMessage(
-          template,
-          {
-            duration: formatDuration(
-              Math.max(60, route.durationSec),
-              wordsLocale(language),
-            ),
-            distance: formatDistance(route.distanceM, notation),
-          },
-          language,
-        )
-      : failed;
+  const text = loading ? loadingLabel : (summary ?? failed);
   if (!text) return null;
   return (
     <p

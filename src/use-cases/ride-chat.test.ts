@@ -5,6 +5,7 @@ import { rides } from "@/features/rides";
 import {
   continueChat,
   freezeCancelledEventChat,
+  freezePastRideChats,
   syncRideChat,
   syncRiderChats,
 } from "./ride-chat";
@@ -17,6 +18,9 @@ jest.mock("@/features/chat", () => ({
     rideIdOf: jest.fn(),
   },
 }));
+jest.mock("@/lib/observability/logger", () => ({
+  logger: { error: jest.fn() },
+}));
 jest.mock("@/features/profile", () => ({
   profile: { getProfiles: jest.fn() },
 }));
@@ -28,6 +32,8 @@ jest.mock("@/features/rides", () => ({
     listRideParticipants: jest.fn(),
     getRideFacts: jest.fn(),
     upcomingRideIdsOf: jest.fn(),
+    listChatsToFreeze: jest.fn(),
+    markChatFrozen: jest.fn(),
   },
 }));
 
@@ -260,8 +266,8 @@ describe("continueChat", () => {
     });
   });
 
-  it("lets anyone in it reopen a completed event's chat", async () => {
-    ride("event", "completed");
+  it("lets anyone in it reopen a past event's chat", async () => {
+    ride("event", "scheduled");
     expect(await reopen()).toMatchObject({ ownersOnly: false });
   });
 
@@ -274,6 +280,35 @@ describe("continueChat", () => {
     (chat.rideIdOf as jest.Mock).mockResolvedValue(null);
     expect(await reopen()).toMatchObject({ ownersOnly: false });
     expect(rides.getRideFacts).not.toHaveBeenCalled();
+  });
+});
+
+describe("freezePastRideChats", () => {
+  const NOW = new Date("2026-09-10T08:00:00Z");
+  const freeze = chat.freezeRideConversation as jest.Mock;
+  const mark = rides.markChatFrozen as jest.Mock;
+
+  beforeEach(() => {
+    (rides.listChatsToFreeze as jest.Mock).mockResolvedValue([
+      { id: "ride-1" },
+      { id: "ride-2" },
+    ]);
+  });
+
+  it("locks each chat and marks its ride, so the next run leaves it alone", async () => {
+    freeze.mockResolvedValue("conv-1");
+    expect(await freezePastRideChats(NOW)).toBe(2);
+    expect(mark.mock.calls).toEqual([
+      ["ride-1", NOW],
+      ["ride-2", NOW],
+    ]);
+  });
+
+  it("leaves a ride unmarked when locking fails, and goes on with the next", async () => {
+    freeze.mockRejectedValueOnce(new Error("db down"));
+    freeze.mockResolvedValueOnce("conv-2");
+    expect(await freezePastRideChats(NOW)).toBe(1);
+    expect(mark.mock.calls).toEqual([["ride-2", NOW]]);
   });
 });
 

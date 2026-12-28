@@ -3,10 +3,16 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { rideRequestInput } from "@/features/ride-requests";
-import { rideRef, riderInput, seatBookingInput } from "@/features/rides";
+import {
+  bookingAnswerInput,
+  rideRef,
+  riderInput,
+  seatBookingInput,
+} from "@/features/rides";
 import { requireAuth } from "@/lib/auth-guards";
 import { createAttempt, type ActionResult } from "@/lib/domain-error";
 import { withinRateLimit } from "@/lib/rate-limit";
+import { answerBooking } from "@/use-cases/answer-booking";
 import { bookEventSeats } from "@/use-cases/book-event-seat";
 import { cancelRideSeats, rescheduleRide } from "@/use-cases/reschedule-ride";
 import { cancelOwnSeat } from "@/use-cases/cancel-own-seat";
@@ -104,6 +110,26 @@ export async function cancelSeatAction(
       parsed.data.passengerId,
       session.user.id,
     ),
+  }));
+  if (!result.ok && STALE.includes(result.error)) revalidateRides();
+  return result;
+}
+
+/**
+ * Accept or Decline on the ride page, the signed-in twin of the link in the
+ * mail. The use case asks whether this account speaks for the rider.
+ */
+export async function answerBookingAction(
+  input: unknown,
+): Promise<SeatAnswerResult> {
+  const parsed = bookingAnswerInput.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "generic" };
+  const session = await requireAuth();
+  if (!withinRateLimit(`seat-answer:${session.user.id}`, ANSWER_LIMIT))
+    return { ok: false, error: "rateLimited" };
+  const { entryId, answer } = parsed.data;
+  const result = await attempt(async () => ({
+    changed: await answerBooking({ entryId, userId: session.user.id }, answer),
   }));
   if (!result.ok && STALE.includes(result.error)) revalidateRides();
   return result;

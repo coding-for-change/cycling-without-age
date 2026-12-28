@@ -42,14 +42,14 @@ describe("handlers", () => {
     );
   });
 
-  it("wraps up the ride's chat once the roster is closed, retried until it holds", () => {
-    expect(listenersOf("ride.completed")).toEqual(["freezeRideChat"]);
+  it("closes an event's chat when it is cancelled", () => {
     expect(listenersOf("ride.cancelled")).toEqual(
       expect.arrayContaining(["freezeRideChat"]),
     );
   });
 
-  it("lets a reopened roster pass without a job", () => {
+  it("lets events queued by the former roster closing pass without a job", () => {
+    expect(listenersOf("ride.completed")).toEqual([]);
     expect(listenersOf("ride.reopened")).toEqual([]);
   });
 });

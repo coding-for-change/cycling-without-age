@@ -10,6 +10,10 @@ import {
   wordsLocale,
 } from "@/lib/format";
 import type { Locale } from "@/lib/i18n/locales";
+import { serializeError } from "@/lib/observability/errors";
+import { logger } from "@/lib/observability/logger";
+import { legsOfRides, tripDistance, tripText } from "@/lib/trip-distance";
+import { legRoute } from "@/lib/trip-route";
 import { chapterAdminIds, excluding } from "./lookups";
 
 /**
@@ -73,15 +77,87 @@ export const rideNotOver = async (rideId: string, now = new Date()) => {
   return ride !== null && ride.endsAt > now;
 };
 
+export const tripFacts = {
+  tripTotalM: z.string().regex(/^\d+$/).nullable().optional(),
+  tripEachWayM: z.string().regex(/^\d+$/).nullable().optional(),
+  tripSeconds: z.string().regex(/^\d+$/).nullable().optional(),
+};
+
+type TripFacts = {
+  [K in keyof typeof tripFacts]?: z.infer<(typeof tripFacts)[K]>;
+};
+
+const digits = (value: number) => String(Math.round(value));
+
+/**
+ * How far the pilot would ride, looked up once per event. A ride without two
+ * places, or a lookup that fails, leaves the message without a distance.
+ */
+export async function tripOfRide(
+  rideId: string,
+  pair: Pair,
+): Promise<TripFacts> {
+  if (followsItsPair(pair)) return {};
+  try {
+    const ride = await rides.getRideFacts(rideId);
+    if (ride?.model !== "functional") return {};
+    const trip = await tripDistance(
+      legsOfRides([
+        ride,
+        pair?.role === "lead" ? (ride.returnLeg ?? ride.returnLegOf) : null,
+      ]),
+      legRoute,
+    );
+    return trip
+      ? {
+          tripTotalM: digits(trip.totalM),
+          tripEachWayM: trip.eachWayM === null ? null : digits(trip.eachWayM),
+          tripSeconds: digits(trip.durationSec),
+        }
+      : {};
+  } catch (error) {
+    logger.warn(
+      { err: serializeError(error), ride_id: rideId },
+      "ride distance unavailable",
+    );
+    return {};
+  }
+}
+
+export const withTrip = (
+  body: string,
+  facts: TripFacts,
+  strings: EmailStrings,
+  locale: Locale,
+) =>
+  facts.tripTotalM && facts.tripSeconds
+    ? `${body} ${tripText(
+        {
+          totalM: Number(facts.tripTotalM),
+          eachWayM: facts.tripEachWayM ? Number(facts.tripEachWayM) : null,
+          durationSec: Number(facts.tripSeconds),
+        },
+        strings.rideCommon.trip,
+        {
+          notation: notationOf(locale),
+          words: wordsLocale(locale),
+          language: locale,
+        },
+      )}`
+    : body;
+
+// A message has no browser to ask, and bare "en" would pick US notation —
+// 2:00 PM for a ride in Munich. English mail uses the European fallback.
+const notationOf = (locale: Locale) =>
+  locale === "en" ? FALLBACK_LOCALE : wordsLocale(locale);
+
 export function rideWords(
   facts: RideFacts,
   strings: EmailStrings,
   locale: Locale,
 ) {
   const copy = strings.rideCommon;
-  // A message has no browser to ask, and bare "en" would pick US notation —
-  // 2:00 PM for a ride in Munich. English mail uses the European fallback.
-  const notation = locale === "en" ? FALLBACK_LOCALE : wordsLocale(locale);
+  const notation = notationOf(locale);
   const known = facts.startsAt && facts.endsAt && facts.timeZone;
   return {
     ride:

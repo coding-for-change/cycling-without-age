@@ -54,7 +54,7 @@ export const handlers = Object.fromEntries(
       ...(reviewsGroupManagers(type)
         ? { reviewGroupManagers: reviewGroupManagersListener }
         : {}),
-      ...(type === "ride.completed" || type === "ride.cancelled"
+      ...(type === "ride.cancelled"
         ? { freezeRideChat: freezeRideChatListener }
         : {}),
       ...(type === "member.roleChanged"

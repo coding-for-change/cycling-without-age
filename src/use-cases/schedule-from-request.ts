@@ -63,7 +63,10 @@ export async function scheduleFromRequest(
     throw new DomainError("unknownPassenger");
 
   return scheduleClaimed(request, actorUserId, () =>
-    scheduleRideAt(form, actorUserId, { requestId }),
+    scheduleRideAt(form, actorUserId, {
+      requestId,
+      requestRiderIds: riders.map((rider) => rider.id),
+    }),
   );
 }
 

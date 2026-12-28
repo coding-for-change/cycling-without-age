@@ -609,10 +609,6 @@
           "body": "Nothing is waiting on you right now. New requests and open ends show up here.",
           "title": "All caught up"
         },
-        "finish": {
-          "action": "Close",
-          "text": "{ride} is over and still needs closing"
-        },
         "more": "{count, plural, one {# more} other {# more}}",
         "notReady": {
           "action": "Open",
@@ -1133,7 +1129,7 @@
         }
       },
       "postRide": {
-        "body": "What pilots see when they finish a ride: where to return the trishaw, what to check, who to call.",
+        "body": "What pilots see after a ride: where to return the trishaw, what to check, who to call.",
         "hint": "Markdown works: **bold**, lists, links.",
         "label": "Post-ride instructions",
         "placeholder": "Plug in the charger, wipe the seat, and drop the key back in the safe.",
@@ -2063,7 +2059,7 @@
       "deleted": "Message deleted",
       "edited": "edited",
       "frozen": {
-        "body": "It closed when the ride was completed. Anyone in it can pick it up again.",
+        "body": "It closed a day after the ride. Anyone in it can pick it up again.",
         "cancelled": "It closed when the event was cancelled. Only the chapter's admins can open it again.",
         "continued": "The chat is open again.",
         "keepChatting": "Keep chatting",
@@ -2145,7 +2141,11 @@
       "to": "{from} to {to}",
       "toAndBack": "{from} to {to} and back"
     },
-    "dateTime": "{date}, {time}"
+    "dateTime": "{date}, {time}",
+    "trip": {
+      "total": "{total} · about {duration} riding",
+      "eachWay": "{total} in total · {each} each way · about {duration} riding"
+    }
   },
   "consent": {
     "notice": "By continuing, you confirm that you've read our {privacy}. We'll email you important ride updates (change this in Settings). See also the {imprint}.",
@@ -2268,9 +2268,9 @@
       "entrance": "Entrance",
       "entrancePhoto": "Entrance of {location}",
       "homeCard": {
-        "body": "Bring the trishaw back and tell us if anything broke."
+        "body": "See where the trishaw goes back, report damage or tell us how it went, if you like."
       },
-      "intro": "Thanks for riding! Here is how to bring everything back.",
+      "intro": "Thanks for riding! Here's how to bring everything back. The rest is optional.",
       "noLocation": "No return location is set for this trishaw. Ask your chapter where it goes.",
       "noTrishaws": "No trishaw was allocated to this ride, so there is nothing to bring back.",
       "openInMaps": "Open in Maps",
@@ -2281,7 +2281,12 @@
       "returnTitle": "Where it goes back",
       "ride": "Your ride",
       "thanks": "Thanks for riding!",
-      "title": "Finish your ride"
+      "title": "After the ride",
+      "notHappened": {
+        "title": "Didn't happen?",
+        "body": "Tell your chapter. They can cancel the ride, so it doesn't count.",
+        "subject": "The ride on {date} didn't happen"
+      }
     },
     "locations": {
       "actions": {
@@ -2967,12 +2972,12 @@
         "trishawHint": "One of {chapter}'s trishaws",
         "changeTime": "Change time",
         "cancelRide": {
-          "label": "Cancel ride",
-          "title": "Cancel this ride?",
-          "body": "Your chapter is told right away and can offer the trishaw to someone else.",
-          "confirm": "Cancel ride",
-          "cancel": "Keep the ride",
-          "done": "Ride cancelled. Your chapter knows."
+          "label": "{who, select, own {Cancel my spot} single {Cancel this spot} other {Cancel these spots}}",
+          "title": "{who, select, own {Cancel your spot?} single {Cancel this spot?} other {Cancel these spots?}}",
+          "body": "{who, select, own {Only your spot is cancelled. The ride can still go ahead for others.} single {Only this spot is cancelled. The ride can still go ahead for others.} other {Only these spots are cancelled. The ride can still go ahead for others.}}",
+          "confirm": "{who, select, own {Cancel my spot} single {Cancel this spot} other {Cancel these spots}}",
+          "cancel": "{who, select, own {Keep my spot} single {Keep this spot} other {Keep these spots}}",
+          "done": "{who, select, own {Your spot is cancelled. Your chapter knows.} single {The spot is cancelled. Your chapter knows.} other {The spots are cancelled. Your chapter knows.}}"
         },
         "help": "Need help?",
         "returnAt": "Way back at {time}",
@@ -2985,16 +2990,7 @@
           "book": "Book a spot",
           "going": "You're going",
           "add": "Add someone",
-          "pickTitle": "Who's coming along?",
-          "cancel": {
-            "label": "Cancel",
-            "aria": "Cancel your booking",
-            "title": "Cancel your booking?",
-            "body": "Your spots go back to the chapter so someone else can come along.",
-            "confirm": "Cancel booking",
-            "cancel": "Keep my spot",
-            "done": "Booking cancelled. The chapter knows."
-          }
+          "pickTitle": "Who's coming along?"
         },
         "book": {
           "done": "{count, plural, one {Seat booked} other {# seats booked}}. We look forward to riding with you!",
@@ -3032,13 +3028,13 @@
       },
       "seat": {
         "cancel": {
-          "aria": "Cancel seat for {name}",
-          "body": "The chapter can offer the seat to someone else.",
-          "cancel": "Keep the seat",
-          "confirm": "Give up the seat",
-          "done": "Seat given up. The chapter knows.",
-          "label": "Cancel seat",
-          "title": "Give up {name}'s seat?"
+          "aria": "Cancel {name}'s spot",
+          "body": "Only this spot is cancelled. The ride can still go ahead for others.",
+          "cancel": "Keep the spot",
+          "confirm": "Cancel this spot",
+          "done": "The spot is cancelled. Your chapter knows.",
+          "label": "Cancel spot",
+          "title": "Cancel {name}'s spot?"
         },
         "errors": {
           "pleasureLimit": "This ride is full again. Your chapter is happy to help.",
@@ -3051,7 +3047,7 @@
         },
         "states": {
           "booked": "Booked",
-          "cancelled": "Seat given up",
+          "cancelled": "Spot cancelled",
           "checkedIn": "Checked in",
           "completed": "Rode along",
           "noShow": "Didn't ride"
@@ -3065,6 +3061,40 @@
         "hidePast": "Hide past rides",
         "emptyTitle": "No rides yet",
         "emptyBody": "Where shall we ride? Ask your chapter for a ride, it only takes a minute."
+      },
+      "answer": {
+        "metaTitle": "Your answer",
+        "accept": "Accept",
+        "decline": "Decline",
+        "askTitle": "{who, select, own {Can you come along, {name}?} other {Can {name} come along?}}",
+        "askBody": "{who, select, own {Your chapter booked a spot for you. It stays booked until you decline.} other {The chapter booked this spot. It stays booked until you decline.}}",
+        "bothWays": "Your answer covers the way there and back.",
+        "onlySpot": "If you decline, only this spot is cancelled. The ride can still go ahead for others.",
+        "acceptedTitle": "{who, select, own {You're coming along!} other {{name} is coming along!}}",
+        "acceptedBody": "Thanks for letting us know. We look forward to the ride.",
+        "declineAfter": "Can't make it after all",
+        "declinedTitle": "{who, select, own {Your spot is cancelled} other {{name}'s spot is cancelled}}",
+        "declinedBody": "Your chapter knows. If plans change, you can take the spot back while there's room.",
+        "acceptAfter": "Take the spot back",
+        "fullBody": "Your chapter knows. The ride has filled up since, so the spot can't be taken back. Your chapter is happy to help.",
+        "cancelledTitle": "This ride is cancelled",
+        "cancelledBody": "There's nothing left to answer. Your chapter is happy to help you plan the next one.",
+        "startedTitle": "This ride has already started",
+        "startedBody": "You can't answer here anymore. Please call your chapter if something changed.",
+        "invalidTitle": "This link doesn't work anymore",
+        "invalidBody": "The booking may have changed. Your chapter can tell you where things stand.",
+        "busyTitle": "That was a lot at once",
+        "busyBody": "Please wait a few minutes and open the link again.",
+        "when": "When",
+        "where": "Pickup",
+        "chapter": "Chapter",
+        "errors": {
+          "generic": "That didn't work. Please try again.",
+          "rateLimited": "That was a lot at once. Please wait a moment and try again.",
+          "rideFull": "The ride is full again. Your chapter is happy to help.",
+          "riderBooked": "There's already another ride booked at that time.",
+          "unavailable": "This booking has changed. Please open the link again."
+        }
       }
     },
     "riderNeeds": {
@@ -3292,7 +3322,7 @@
         "ended": "Ended {when}",
         "riders": "{count, plural, =0 {No riders booked yet} one {# rider} other {# riders}}",
         "navigate": "Navigate",
-        "finish": "Finish ride",
+        "finish": "After the ride",
         "details": "Open ride"
       },
       "next": {
@@ -3595,10 +3625,12 @@
       "notePlaceholder": "What happened — e.g. heavy rain forecast",
       "reason": "Why is it off?",
       "returnLeg": "Also cancel the way back",
-      "returnLegHint": "The way back starts {when}.",
+      "returnLegHint": "Way back: {when}",
       "submit": "Cancel ride",
       "title": "Cancel this ride?",
-      "unchanged": "This ride was already cancelled. Nothing changed."
+      "unchanged": "This ride was already cancelled. Nothing changed.",
+      "titleOver": "Didn't this ride happen?",
+      "bodyOver": "Cancel it and it no longer counts in the statistics. Riders and pilots don't get a message."
     },
     "delete": {
       "blockedWayBack": "The way back on {when} is still going ahead. Cancel it first to delete this ride.",
@@ -3713,7 +3745,7 @@
       "pilotsFull": "This ride has all the pilots it needs.",
       "pleasureLimit": "A pleasure ride takes at most 2 passengers, 1 trishaw and 1 pilot.",
       "rateLimited": "Too many requests. Wait a moment and try again.",
-      "rideClosed": "This ride is no longer going ahead, so it can't be changed.",
+      "rideClosed": "This ride can't be changed anymore.",
       "rideFull": "This ride is full.",
       "rideNotCancelled": "Cancel the ride before you delete it.",
       "riderBooked": "This passenger is already on a ride at that time.",
@@ -3826,7 +3858,6 @@
       "returnAt": "The way back starts at {time}.",
       "roundTrip": "Round trip",
       "roundTripHint": "The way back becomes its own ride, as long as the way there.",
-      "routeEta": "About {duration} by trishaw · {distance}",
       "routeFailed": "No route found between these places.",
       "routeLoading": "Working out the route…",
       "scheduled": "Ride scheduled.",
@@ -3903,20 +3934,6 @@
         "completed": "Rode",
         "noShow": "No-show"
       },
-      "checkIn": "Check-in",
-      "checkInHint": "Tap each rider as they arrive. Whoever isn't checked in when the ride is completed counts as a no-show.",
-      "checkInLabel": "Check in {name}",
-      "checkedIn": "{name} is checked in",
-      "checkedInCount": "{count} of {total} checked in",
-      "complete": {
-        "body": "This closes the roster and counts the ride: {tally}. Riders who aren't checked in count as no-shows, and the ride's chat wraps up.",
-        "cancel": "Not yet",
-        "confirm": "Complete ride",
-        "done": "Ride completed. Thank you!",
-        "label": "Complete ride",
-        "title": "Complete the ride?"
-      },
-      "completedBy": "Completed by {name}",
       "debrief": {
         "autosaves": "Saves by itself as you go.",
         "by": "{name}'s debrief",
@@ -3937,20 +3954,19 @@
         "unset": "Not given"
       },
       "errors": {
-        "checkInClosed": "Check-in is open from two hours before the ride until a day after it.",
         "notAssigned": "That pilot isn't on this ride.",
         "pleasureLimit": "This ride is full.",
         "rateLimited": "That was a lot at once. Please wait a moment and try again.",
         "rideClosed": "This ride is closed.",
         "rideFull": "This ride is full.",
-        "rideNotCompleted": "This ride isn't completed.",
         "rideNotStarted": "The ride hasn't started yet.",
         "unknownPassenger": "That rider isn't on this ride anymore.",
-        "unknownRide": "This ride isn't available anymore."
+        "unknownRide": "This ride isn't available anymore.",
+        "walkUpsClosed": "Riders can be added from two hours before the ride until a day after it."
       },
       "noRiders": "Nobody on the roster yet. Add whoever turns up at the door.",
       "onTheDay": "On the day",
-      "onTheDayHint": "Who came, who piloted, and closing the roster.",
+      "onTheDayHint": "Add riders who came without a booking, and mark pilots who didn't come.",
       "pilotAttendance": {
         "completed": "Piloted",
         "noShow": "No-show",
@@ -3962,26 +3978,15 @@
       "pilotNoShowCleared": "{name} piloted after all",
       "pilots": "Pilots",
       "removeWalkUp": "Remove {name}",
-      "reopen": {
-        "body": "The roster opens again, so you can correct who rode. The ride stops counting until it's completed again.",
-        "cancel": "Keep it completed",
-        "confirm": "Reopen",
-        "done": "Ride reopened",
-        "label": "Reopen ride",
-        "title": "Reopen this ride?"
-      },
       "riders": "Riders",
-      "tally": "{riders, plural, one {# rider checked in} other {# riders checked in}}, {trishaws, plural, =0 {no trishaw} one {# trishaw} other {# trishaws}}, {duration}",
-      "undo": "Undo",
-      "undone": "Check-in undone",
       "walkUp": {
         "added": "{name} is on the ride",
-        "body": "Enrol someone who turned up without a booking. They're checked in straight away.",
+        "body": "Add someone who came without a booking, so the ride counts them too.",
         "badge": "At the door",
         "firstName": "First name",
         "lastName": "Last name",
         "removed": "{name} is off the ride",
-        "submit": "Add and check in",
+        "submit": "Add to the ride",
         "submitting": "Adding…",
         "title": "Someone at the door",
         "removeTitle": "Remove {name} from the ride?",
@@ -3989,12 +3994,12 @@
         "removeConfirm": "Remove",
         "keep": "Keep"
       },
-      "completedNotice": "This ride is completed and counts in the statistics.",
-      "finishHint": "Check everyone in who rode, then complete the ride. Riders who aren't checked in count as no-shows.",
-      "danger": "Danger zone",
       "givenUp": "Gave up their seat",
-      "nobodyRode": "Nobody was on the roster.",
-      "completedByFormer": "Completed by a former member"
+      "nobodyRode": "Nobody was on the roster."
+    },
+    "answer": {
+      "accepted": "Accepted",
+      "awaiting": "No answer yet"
     }
   },
   "signIn": {

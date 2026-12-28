@@ -36,6 +36,13 @@ const nextConfig: NextConfig = {
         source: "/serwist/:path*",
         headers: [{ key: "Service-Worker-Allowed", value: "/" }],
       },
+      {
+        source: "/booking/:token*",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
     ];
   },
 };

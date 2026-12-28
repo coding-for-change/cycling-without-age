@@ -11,6 +11,7 @@ import {
   rideNotOver,
   rideWords,
 } from "./ride-facts";
+import { seatAudience, seatReadersOfRide } from "./seat-audience";
 import { defineKind } from "./types";
 
 type Pair = Parameters<typeof followsItsPair>[0];
@@ -20,19 +21,15 @@ const nameOfRider = async (passengerId: string) => {
   return rider ? `${rider.firstName} ${rider.lastName}`.trim() : null;
 };
 
-/** Everyone on this leg, and on the way back when the message speaks for both. */
-async function onEitherLeg(
-  rideId: string,
-  pair: Pair,
-  who: "pilotUserIds" | "riderAccountUserIds",
-) {
+/** The pilots of this leg, and of the way back when the message speaks for both. */
+async function pilotsOnEitherLeg(rideId: string, pair: Pair) {
   const legs = await Promise.all([
     rides.listRideParticipants(rideId),
     pair?.role === "lead"
       ? rides.listRideParticipants(pair.otherRideId).catch(() => null)
       : null,
   ]);
-  return [...new Set(legs.flatMap((leg) => leg?.[who] ?? []))];
+  return [...new Set(legs.flatMap((leg) => leg?.pilotUserIds ?? []))];
 }
 
 const PICKUP_MAX = 6;
@@ -83,15 +80,18 @@ export const rideRiderReminder = defineKind({
   event: "ride.riderReminderDue",
   category: "ride",
   policy: { push: true, email: "always", optional: false },
-  payload: z.object(rideFacts),
+  payload: z.object({ ...rideFacts, ...seatAudience }),
   recipients: async (event) =>
     followsItsPair(event.pair) || !(await rideNotOver(event.rideId))
       ? []
-      : onEitherLeg(event.rideId, event.pair, "riderAccountUserIds"),
+      : seatReadersOfRide(event.rideId, event.pair),
   params: (event) => factsOfRide(event.rideId, event.pair),
   href: (event) => `/passenger/rides/${event.rideId}`,
   message: (params, strings, locale) => {
-    const copy = strings.rideReminder;
+    const copy =
+      params.audience === "caretaker"
+        ? strings.rideReminderCaretaker
+        : strings.rideReminder;
     const values = rideWords(params, strings, locale);
     return {
       subject: formatMessage(copy.subject, values, locale),
@@ -124,7 +124,7 @@ export const ridePilotReminder = defineKind({
   recipients: async (event) =>
     followsItsPair(event.pair) || !(await rideNotOver(event.rideId))
       ? []
-      : onEitherLeg(event.rideId, event.pair, "pilotUserIds"),
+      : pilotsOnEitherLeg(event.rideId, event.pair),
   params: async (event) => ({
     ...(await factsOfRide(event.rideId, event.pair)),
     pickup: await pickupOf(event.rideId),

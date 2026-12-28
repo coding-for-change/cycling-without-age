@@ -3,6 +3,7 @@ import {
   newFeedKey,
   verifyFeedToken,
 } from "@/lib/crypto/feed-signature";
+import { isBanned } from "@/lib/ban";
 import { isUniqueViolation } from "@/lib/domain-error";
 import { logDomainEvent } from "@/lib/observability/logger";
 import {
@@ -34,11 +35,6 @@ const view = ({ key, lastFetchedAt, createdAt }: CalendarFeedRow) => ({
   lastFetchedAt,
   createdAt,
 });
-
-const isBanned = (
-  user: { banned: boolean | null; banExpires: Date | null },
-  now: Date,
-) => Boolean(user.banned) && (!user.banExpires || user.banExpires > now);
 
 export async function getFeed(userId: string): Promise<CalendarFeed | null> {
   const row = await findFeedOfUser(userId);

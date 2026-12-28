@@ -2,13 +2,10 @@ import { rides } from "@/features/rides/index";
 import {
   addRideNoteAction,
   addWalkUpAction,
-  completeRideAction,
   deleteRideAction,
   estimateRouteAction,
-  reopenRideAction,
   removeWalkUpAction,
   rescheduleRideAction,
-  setCheckedInAction,
   setPilotNoShowAction,
   submitDebriefAction,
   updateRideAction,
@@ -61,14 +58,11 @@ jest.mock("@/features/rides/index", () => ({
       chapter: { countryId: "country-de" },
     })),
     pilotCanRun: jest.fn(async () => false),
-    setCheckedIn: jest.fn(async () => true),
     submitDebrief: jest.fn(async () => ({})),
-    reopenRide: jest.fn(async () => true),
     addWalkUp: jest.fn(async () => "walk-up-1"),
     removeWalkUp: jest.fn(async () => true),
     setPilotNoShow: jest.fn(async () => true),
     rescheduleRide: jest.fn(async () => ({ changed: true })),
-    closeRoster: jest.fn(async () => ({ riders: 2, noShows: 0 })),
   },
 }));
 
@@ -117,17 +111,6 @@ describe("who runs a ride on the day", () => {
 
   const day = [
     {
-      name: "check-in",
-      run: () =>
-        setCheckedInAction({
-          rideId: "ride-1",
-          entryId: "entry-1",
-          checkedIn: true,
-        }),
-      facade: () => rides.setCheckedIn as jest.Mock,
-      as: (call: unknown[]) => call[4],
-    },
-    {
       name: "walk-up",
       run: () => addWalkUpAction({ rideId: "ride-1", firstName: "Inge" }),
       facade: () => rides.addWalkUp as jest.Mock,
@@ -138,12 +121,6 @@ describe("who runs a ride on the day", () => {
       run: () => removeWalkUpAction({ rideId: "ride-1", entryId: "entry-1" }),
       facade: () => rides.removeWalkUp as jest.Mock,
       as: (call: unknown[]) => call[3],
-    },
-    {
-      name: "completion",
-      run: () => completeRideAction("ride-1"),
-      facade: () => rides.closeRoster as jest.Mock,
-      as: (call: unknown[]) => call[2],
     },
     {
       name: "debrief",
@@ -209,9 +186,7 @@ describe("who runs a ride on the day", () => {
     );
   });
 
-  // Reopening and marking a no-show are the chapter's, never a pilot's.
   it.each([
-    ["reopen", () => reopenRideAction("ride-1"), () => rides.reopenRide],
     [
       "no-show",
       () =>
@@ -236,13 +211,6 @@ describe("who runs a ride on the day", () => {
 describe("how often a ride day may be written", () => {
   const HOUR = 3_600_000;
   it.each([
-    [
-      "check-in",
-      () =>
-        setCheckedInAction({ rideId: "ride-1", entryId: "e", checkedIn: true }),
-      () => rides.setCheckedIn,
-      { max: 600, windowMs: HOUR },
-    ],
     [
       "walk-up",
       () => addWalkUpAction({ rideId: "ride-1", firstName: "Inge" }),

@@ -26,6 +26,7 @@ import {
 } from "@/lib/operating-hours";
 import { cn } from "@/lib/utils";
 import type { RideCalendarRow } from "../facade";
+import { isEditable } from "../ride-status";
 import { DayHeading } from "./day-heading";
 import {
   rideGroundedNote,
@@ -131,7 +132,7 @@ export function RideWeek({
       .join(" · "),
     grounded: rideGroundedNote(ride, now, fleet, words),
     href: link.href(ride.id),
-    movable: ride.status === "scheduled",
+    movable: isEditable(ride),
   }));
 
   const selected = days.find((day) => day.key === dayNav.selected) ?? days[0];

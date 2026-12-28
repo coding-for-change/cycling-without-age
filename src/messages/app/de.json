@@ -609,10 +609,6 @@
           "body": "Gerade wartet nichts auf dich. Neue Anfragen und offene Enden tauchen hier auf.",
           "title": "Alles erledigt"
         },
-        "finish": {
-          "action": "Abschließen",
-          "text": "{ride} ist vorbei und muss noch abgeschlossen werden"
-        },
         "more": "{count, plural, one {# weitere} other {# weitere}}",
         "notReady": {
           "action": "Öffnen",
@@ -1133,7 +1129,7 @@
         }
       },
       "postRide": {
-        "body": "Was Pilot:innen sehen, wenn sie eine Fahrt beenden: wohin mit der Rikscha, was zu prüfen ist, wen man anruft.",
+        "body": "Was Pilot:innen nach einer Fahrt sehen: wohin mit der Rikscha, was zu prüfen ist, wen man anruft.",
         "hint": "Markdown möglich: **fett**, Listen, Links.",
         "label": "Hinweise nach der Fahrt",
         "placeholder": "Ladegerät einstecken, Sitz abwischen und den Schlüssel zurück in den Tresor legen.",
@@ -2063,7 +2059,7 @@
       "deleted": "Nachricht gelöscht",
       "edited": "bearbeitet",
       "frozen": {
-        "body": "Er endete mit dem Abschluss der Fahrt. Alle hier können ihn wieder aufnehmen.",
+        "body": "Er wurde einen Tag nach der Fahrt geschlossen. Alle hier können ihn wieder aufnehmen.",
         "cancelled": "Er wurde geschlossen, als die Veranstaltung abgesagt wurde. Nur die Admins der Ortsgruppe können ihn wieder öffnen.",
         "continued": "Der Chat ist wieder offen.",
         "keepChatting": "Weiterschreiben",
@@ -2145,7 +2141,11 @@
       "to": "Von {from} zu {to}",
       "toAndBack": "Von {from} zu {to} und zurück"
     },
-    "dateTime": "{date}, {time}"
+    "dateTime": "{date}, {time}",
+    "trip": {
+      "total": "{total} · etwa {duration} Fahrzeit",
+      "eachWay": "{total} insgesamt · {each} pro Strecke · etwa {duration} Fahrzeit"
+    }
   },
   "consent": {
     "notice": "Wenn du fortfährst, bestätigst du, dass du unsere {privacy} gelesen hast. Wichtiges zu deinen Fahrten senden wir per E‑Mail (änderbar in den Einstellungen). Siehe auch {imprint}.",
@@ -2268,9 +2268,9 @@
       "entrance": "Eingang",
       "entrancePhoto": "Eingang von {location}",
       "homeCard": {
-        "body": "Bring die Rikscha zurück und sag uns, falls etwas kaputt ist."
+        "body": "Hier siehst du, wohin die Rikscha zurückkommt. Wenn du magst, meldest du einen Schaden oder erzählst, wie es war."
       },
-      "intro": "Danke fürs Fahren! So bringst du alles zurück.",
+      "intro": "Danke fürs Fahren! So bringst du alles zurück. Alles Weitere ist freiwillig.",
       "noLocation": "Für diese Rikscha ist kein Rückgabeort hinterlegt. Frag deine Ortsgruppe, wo sie hinkommt.",
       "noTrishaws": "Dieser Fahrt war keine Rikscha zugeteilt, du musst also nichts zurückbringen.",
       "openInMaps": "In Karten öffnen",
@@ -2281,7 +2281,12 @@
       "returnTitle": "Hier kommt sie hin",
       "ride": "Deine Fahrt",
       "thanks": "Danke fürs Fahren!",
-      "title": "Fahrt abschließen"
+      "title": "Nach der Fahrt",
+      "notHappened": {
+        "title": "Hat nicht stattgefunden?",
+        "body": "Sag deiner Ortsgruppe Bescheid. Sie kann die Fahrt absagen, dann zählt sie nicht.",
+        "subject": "Die Fahrt am {date} hat nicht stattgefunden"
+      }
     },
     "locations": {
       "actions": {
@@ -2967,12 +2972,12 @@
         "trishawHint": "Eine Rikscha von {chapter}",
         "changeTime": "Zeit ändern",
         "cancelRide": {
-          "label": "Ausfahrt absagen",
-          "title": "Diese Ausfahrt absagen?",
-          "body": "Deine Ortsgruppe erfährt es sofort und kann die Rikscha jemand anderem anbieten.",
-          "confirm": "Ausfahrt absagen",
-          "cancel": "Ausfahrt behalten",
-          "done": "Ausfahrt abgesagt. Deine Ortsgruppe weiß Bescheid."
+          "label": "{who, select, own {Meinen Platz absagen} single {Diesen Platz absagen} other {Diese Plätze absagen}}",
+          "title": "{who, select, own {Deinen Platz absagen?} single {Diesen Platz absagen?} other {Diese Plätze absagen?}}",
+          "body": "{who, select, own {Nur dein Platz wird abgesagt. Für andere kann die Ausfahrt trotzdem stattfinden.} single {Nur dieser Platz wird abgesagt. Für andere kann die Ausfahrt trotzdem stattfinden.} other {Nur diese Plätze werden abgesagt. Für andere kann die Ausfahrt trotzdem stattfinden.}}",
+          "confirm": "{who, select, own {Meinen Platz absagen} single {Diesen Platz absagen} other {Diese Plätze absagen}}",
+          "cancel": "{who, select, own {Platz behalten} single {Platz behalten} other {Plätze behalten}}",
+          "done": "{who, select, own {Dein Platz ist abgesagt. Deine Ortsgruppe weiß Bescheid.} single {Der Platz ist abgesagt. Deine Ortsgruppe weiß Bescheid.} other {Die Plätze sind abgesagt. Deine Ortsgruppe weiß Bescheid.}}"
         },
         "help": "Brauchst du Hilfe?",
         "returnAt": "Rückfahrt um {time}",
@@ -2985,16 +2990,7 @@
           "book": "Platz buchen",
           "going": "Du bist dabei",
           "add": "Jemanden hinzufügen",
-          "pickTitle": "Wer kommt mit?",
-          "cancel": {
-            "label": "Absagen",
-            "aria": "Deine Buchung absagen",
-            "title": "Deine Buchung absagen?",
-            "body": "Deine Plätze gehen an die Ortsgruppe zurück, damit jemand anderes mitkommen kann.",
-            "confirm": "Buchung absagen",
-            "cancel": "Platz behalten",
-            "done": "Buchung abgesagt. Die Ortsgruppe weiß Bescheid."
-          }
+          "pickTitle": "Wer kommt mit?"
         },
         "book": {
           "done": "{count, plural, one {Platz gebucht} other {# Plätze gebucht}}. Wir freuen uns auf dich!",
@@ -3032,13 +3028,13 @@
       },
       "seat": {
         "cancel": {
-          "aria": "Platz absagen für {name}",
-          "body": "Die Ortsgruppe kann den Platz dann jemand anderem anbieten.",
+          "aria": "Platz von {name} absagen",
+          "body": "Nur dieser Platz wird abgesagt. Für andere kann die Ausfahrt trotzdem stattfinden.",
           "cancel": "Platz behalten",
-          "confirm": "Platz freigeben",
-          "done": "Platz freigegeben. Die Ortsgruppe weiß Bescheid.",
+          "confirm": "Platz absagen",
+          "done": "Der Platz ist abgesagt. Deine Ortsgruppe weiß Bescheid.",
           "label": "Platz absagen",
-          "title": "Den Platz von {name} freigeben?"
+          "title": "Den Platz von {name} absagen?"
         },
         "errors": {
           "pleasureLimit": "Diese Ausfahrt ist inzwischen wieder voll. Deine Ortsgruppe hilft dir gern.",
@@ -3051,7 +3047,7 @@
         },
         "states": {
           "booked": "Gebucht",
-          "cancelled": "Platz freigegeben",
+          "cancelled": "Platz abgesagt",
           "checkedIn": "Eingecheckt",
           "completed": "Mitgefahren",
           "noShow": "Nicht mitgefahren"
@@ -3065,6 +3061,40 @@
         "hidePast": "Vergangene Ausfahrten ausblenden",
         "emptyTitle": "Noch keine Ausfahrten",
         "emptyBody": "Wohin soll es gehen? Frag bei deiner Ortsgruppe eine Ausfahrt an, das dauert nur eine Minute."
+      },
+      "answer": {
+        "metaTitle": "Deine Antwort",
+        "accept": "Zusagen",
+        "decline": "Absagen",
+        "askTitle": "{who, select, own {Kannst du mitfahren, {name}?} other {Kann {name} mitfahren?}}",
+        "askBody": "{who, select, own {Deine Ortsgruppe hat einen Platz für dich gebucht. Er bleibt gebucht, solange du nicht absagst.} other {Die Ortsgruppe hat diesen Platz gebucht. Er bleibt gebucht, solange du nicht absagst.}}",
+        "bothWays": "Deine Antwort gilt für Hin- und Rückfahrt.",
+        "onlySpot": "Wenn du absagst, wird nur dieser Platz frei. Die Fahrt kann für andere trotzdem stattfinden.",
+        "acceptedTitle": "{who, select, own {Du bist dabei!} other {{name} ist dabei!}}",
+        "acceptedBody": "Danke für deine Antwort. Wir freuen uns auf die Fahrt.",
+        "declineAfter": "Doch absagen",
+        "declinedTitle": "{who, select, own {Dein Platz ist abgesagt} other {Der Platz von {name} ist abgesagt}}",
+        "declinedBody": "Deine Ortsgruppe weiß Bescheid. Wenn es doch klappt, kannst du den Platz zurücknehmen, solange noch einer frei ist.",
+        "acceptAfter": "Platz zurücknehmen",
+        "fullBody": "Deine Ortsgruppe weiß Bescheid. Die Fahrt ist inzwischen voll, deshalb kannst du den Platz nicht zurücknehmen. Deine Ortsgruppe hilft dir gern.",
+        "cancelledTitle": "Diese Fahrt ist abgesagt",
+        "cancelledBody": "Du musst nicht mehr antworten. Deine Ortsgruppe plant gern die nächste Fahrt mit dir.",
+        "startedTitle": "Diese Fahrt hat schon begonnen",
+        "startedBody": "Hier kannst du nicht mehr antworten. Ruf bitte deine Ortsgruppe an, wenn sich etwas geändert hat.",
+        "invalidTitle": "Dieser Link funktioniert nicht mehr",
+        "invalidBody": "Vielleicht hat sich die Buchung geändert. Deine Ortsgruppe kann dir sagen, wie es aussieht.",
+        "busyTitle": "Das war etwas viel auf einmal",
+        "busyBody": "Bitte warte ein paar Minuten und öffne den Link noch einmal.",
+        "when": "Wann",
+        "where": "Abholung",
+        "chapter": "Ortsgruppe",
+        "errors": {
+          "generic": "Das hat nicht geklappt. Bitte versuch es noch einmal.",
+          "rateLimited": "Das war etwas viel auf einmal. Bitte warte kurz und versuch es noch einmal.",
+          "rideFull": "Die Fahrt ist wieder voll. Deine Ortsgruppe hilft dir gern.",
+          "riderBooked": "Zu dieser Zeit ist schon eine andere Fahrt gebucht.",
+          "unavailable": "Diese Buchung hat sich geändert. Bitte öffne den Link noch einmal."
+        }
       }
     },
     "riderNeeds": {
@@ -3292,7 +3322,7 @@
         "ended": "Beendet {when}",
         "riders": "{count, plural, =0 {Noch keine Fahrgäste} one {# Fahrgast} other {# Fahrgäste}}",
         "navigate": "Navigation",
-        "finish": "Ausfahrt abschließen",
+        "finish": "Nach der Fahrt",
         "details": "Ausfahrt öffnen"
       },
       "next": {
@@ -3595,10 +3625,12 @@
       "notePlaceholder": "Was ist passiert – z. B. Starkregen angesagt",
       "reason": "Warum fällt sie aus?",
       "returnLeg": "Auch den Rückweg absagen",
-      "returnLegHint": "Der Rückweg beginnt {when}.",
+      "returnLegHint": "Rückweg: {when}",
       "submit": "Fahrt absagen",
       "title": "Diese Fahrt absagen?",
-      "unchanged": "Diese Fahrt war schon abgesagt. Nichts geändert."
+      "unchanged": "Diese Fahrt war schon abgesagt. Nichts geändert.",
+      "titleOver": "Hat diese Fahrt nicht stattgefunden?",
+      "bodyOver": "Sag sie ab, dann zählt sie nicht mehr in der Statistik. Mitfahrende und Piloten bekommen keine Nachricht."
     },
     "delete": {
       "blockedWayBack": "Die Rückfahrt am {when} findet noch statt. Sag sie zuerst ab, um diese Fahrt zu löschen.",
@@ -3713,7 +3745,7 @@
       "pilotsFull": "Diese Fahrt hat schon alle Pilot:innen, die sie braucht.",
       "pleasureLimit": "Eine Ausfahrt hat höchstens 2 Fahrgäste, 1 Rikscha und 1 Pilot.",
       "rateLimited": "Zu viele Anfragen. Warte kurz und versuch es noch einmal.",
-      "rideClosed": "Diese Fahrt findet nicht mehr statt und kann nicht mehr geändert werden.",
+      "rideClosed": "Diese Fahrt kann nicht mehr geändert werden.",
       "rideFull": "Diese Fahrt ist ausgebucht.",
       "rideNotCancelled": "Sag die Fahrt ab, bevor du sie löschst.",
       "riderBooked": "Dieser Fahrgast ist zu dieser Zeit schon für eine Fahrt gebucht.",
@@ -3826,7 +3858,6 @@
       "returnAt": "Der Rückweg beginnt um {time}.",
       "roundTrip": "Hin und zurück",
       "roundTripHint": "Der Rückweg wird eine eigene Fahrt, genauso lang wie der Hinweg.",
-      "routeEta": "Etwa {duration} mit der Rikscha · {distance}",
       "routeFailed": "Zwischen diesen Orten wurde keine Route gefunden.",
       "routeLoading": "Route wird berechnet …",
       "scheduled": "Fahrt geplant.",
@@ -3903,20 +3934,6 @@
         "completed": "Mitgefahren",
         "noShow": "Nicht erschienen"
       },
-      "checkIn": "Check-in",
-      "checkInHint": "Tippe auf jeden Fahrgast, sobald er da ist. Wer beim Abschließen der Fahrt nicht eingecheckt ist, zählt als nicht erschienen.",
-      "checkInLabel": "{name} einchecken",
-      "checkedIn": "{name} ist eingecheckt",
-      "checkedInCount": "{count} von {total} eingecheckt",
-      "complete": {
-        "body": "Damit schließt du die Liste und die Fahrt wird gezählt: {tally}. Wer nicht eingecheckt ist, zählt als nicht erschienen, und der Chat zur Fahrt wird abgeschlossen.",
-        "cancel": "Noch nicht",
-        "confirm": "Fahrt abschließen",
-        "done": "Fahrt abgeschlossen. Danke dir!",
-        "label": "Fahrt abschließen",
-        "title": "Fahrt abschließen?"
-      },
-      "completedBy": "Abgeschlossen von {name}",
       "debrief": {
         "autosaves": "Wird beim Schreiben von selbst gespeichert.",
         "by": "Fahrtbericht von {name}",
@@ -3937,20 +3954,19 @@
         "unset": "Keine Angabe"
       },
       "errors": {
-        "checkInClosed": "Der Check-in ist ab zwei Stunden vor der Fahrt bis einen Tag danach offen.",
         "notAssigned": "Diese Person ist nicht als Pilot:in für diese Fahrt eingeteilt.",
         "pleasureLimit": "Diese Fahrt ist voll.",
         "rateLimited": "Das war viel auf einmal. Warte bitte kurz und versuch es noch einmal.",
         "rideClosed": "An dieser Fahrt lässt sich nichts mehr ändern.",
         "rideFull": "Diese Fahrt ist voll.",
-        "rideNotCompleted": "Diese Fahrt ist nicht abgeschlossen.",
         "rideNotStarted": "Die Fahrt hat noch nicht begonnen.",
         "unknownPassenger": "Dieser Fahrgast fährt nicht mehr mit.",
-        "unknownRide": "Diese Fahrt gibt es nicht mehr."
+        "unknownRide": "Diese Fahrt gibt es nicht mehr.",
+        "walkUpsClosed": "Mitfahrende kannst du ab zwei Stunden vor der Fahrt bis einen Tag danach eintragen."
       },
       "noRiders": "Noch niemand auf der Liste. Füge hinzu, wer vor Ort dazukommt.",
       "onTheDay": "Am Tag der Fahrt",
-      "onTheDayHint": "Wer da war, wer gefahren ist, und der Abschluss der Liste.",
+      "onTheDayHint": "Trag ein, wer ohne Buchung mitgefahren ist, und markiere Piloten, die nicht gekommen sind.",
       "pilotAttendance": {
         "completed": "Gefahren",
         "noShow": "Nicht erschienen",
@@ -3962,26 +3978,15 @@
       "pilotNoShowCleared": "{name} ist doch gefahren",
       "pilots": "Pilot:innen",
       "removeWalkUp": "{name} entfernen",
-      "reopen": {
-        "body": "Die Liste öffnet sich wieder, damit du korrigieren kannst, wer mitgefahren ist. Bis du die Fahrt wieder abschließt, zählt sie nicht.",
-        "cancel": "Abgeschlossen lassen",
-        "confirm": "Wieder öffnen",
-        "done": "Fahrt wieder geöffnet",
-        "label": "Fahrt wieder öffnen",
-        "title": "Diese Fahrt wieder öffnen?"
-      },
       "riders": "Fahrgäste",
-      "tally": "{riders, plural, one {# Fahrgast eingecheckt} other {# Fahrgäste eingecheckt}}, {trishaws, plural, =0 {keine Rikscha} one {# Rikscha} other {# Rikschas}}, {duration}",
-      "undo": "Rückgängig",
-      "undone": "Check-in zurückgenommen",
       "walkUp": {
         "added": "{name} fährt mit",
-        "body": "Trag jemanden ein, der ohne Buchung gekommen ist. Er ist sofort eingecheckt.",
+        "body": "Trag ein, wer ohne Buchung gekommen ist, damit die Fahrt auch für diese Person zählt.",
         "badge": "Vor Ort",
         "firstName": "Vorname",
         "lastName": "Nachname",
         "removed": "{name} fährt nicht mit",
-        "submit": "Hinzufügen und einchecken",
+        "submit": "Zur Fahrt hinzufügen",
         "submitting": "Wird hinzugefügt …",
         "title": "Jemand ist vor Ort dazugekommen",
         "removeTitle": "{name} von der Fahrt entfernen?",
@@ -3989,12 +3994,12 @@
         "removeConfirm": "Entfernen",
         "keep": "Behalten"
       },
-      "completedNotice": "Diese Fahrt ist abgeschlossen und zählt in der Statistik.",
-      "finishHint": "Checke alle ein, die mitgefahren sind, und schließ dann die Fahrt ab. Wer nicht eingecheckt ist, zählt als nicht erschienen.",
-      "danger": "Gefahrenzone",
       "givenUp": "Platz abgesagt",
-      "nobodyRode": "Niemand stand auf der Liste.",
-      "completedByFormer": "Von einem ehemaligen Mitglied abgeschlossen"
+      "nobodyRode": "Niemand stand auf der Liste."
+    },
+    "answer": {
+      "accepted": "Zugesagt",
+      "awaiting": "Noch keine Antwort"
     }
   },
   "signIn": {

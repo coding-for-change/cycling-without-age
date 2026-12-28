@@ -2,8 +2,10 @@ import { requireAuth } from "@/lib/auth-guards";
 import { DomainError } from "@/lib/domain-error";
 import { withinRateLimit } from "@/lib/rate-limit";
 import { cancelRideSeats, rescheduleRide } from "@/use-cases/reschedule-ride";
+import { answerBooking } from "@/use-cases/answer-booking";
 import { cancelOwnSeat } from "@/use-cases/cancel-own-seat";
 import {
+  answerBookingAction,
   cancelRideAction,
   cancelSeatAction,
   rescheduleRideAction,
@@ -22,6 +24,9 @@ jest.mock("@/use-cases/reschedule-ride", () => ({
     rideId: null,
     oldSeatsKept: false,
   })),
+}));
+jest.mock("@/use-cases/answer-booking", () => ({
+  answerBooking: jest.fn(async () => true),
 }));
 jest.mock("@/use-cases/cancel-own-seat", () => ({
   cancelOwnSeat: jest.fn(async () => true),
@@ -138,5 +143,28 @@ describe("rescheduling", () => {
     await expect(
       rescheduleRideAction({ fromRideId: "ride-1", request }),
     ).resolves.toEqual({ ok: false, error: "riderBooked" });
+  });
+});
+
+describe("answering a booking", () => {
+  it("answers for the signed-in account, never one the client names", async () => {
+    await expect(
+      answerBookingAction({
+        entryId: "entry-1",
+        answer: "declined",
+        userId: "someone-else",
+      }),
+    ).resolves.toEqual({ ok: true, changed: true });
+    expect(answerBooking).toHaveBeenCalledWith(
+      { entryId: "entry-1", userId: "carer-1" },
+      "declined",
+    );
+  });
+
+  it("refuses an answer it does not know", async () => {
+    await expect(
+      answerBookingAction({ entryId: "entry-1", answer: "maybe" }),
+    ).resolves.toEqual({ ok: false, error: "generic" });
+    expect(answerBooking).not.toHaveBeenCalled();
   });
 });

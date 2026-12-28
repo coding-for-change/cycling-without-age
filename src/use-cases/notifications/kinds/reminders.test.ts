@@ -1,3 +1,4 @@
+import { getEmailStrings } from "@/emails/strings";
 import { fleet } from "@/features/fleet";
 import { membership } from "@/features/membership";
 import { rides } from "@/features/rides";
@@ -49,12 +50,14 @@ const participants = (rideId: string) =>
         pilotUserIds: ["pilot-1"],
         riderCount: 1,
         riderAccountUserIds: ["carer-1"],
+        ownSeatUserIds: [],
       }
     : {
         chapterId: CHAPTER,
         pilotUserIds: ["pilot-1", "pilot-2"],
         riderCount: 1,
         riderAccountUserIds: ["carer-1", "rider-2"],
+        ownSeatUserIds: ["rider-2"],
       };
 
 beforeEach(() => {
@@ -85,13 +88,33 @@ describe("the rider reminder", () => {
   it("reaches the riders' accounts and never the pilots", async () => {
     expect(
       await rideRiderReminder.recipients(due("ride.riderReminderDue")),
-    ).toEqual(["carer-1"]);
+    ).toEqual([{ userId: "carer-1", audience: "caretaker" }]);
   });
 
   it("reaches everyone booked on either leg, once", async () => {
     expect(
       await rideRiderReminder.recipients(due("ride.riderReminderDue", lead)),
-    ).toEqual(["carer-1", "rider-2"]);
+    ).toEqual([
+      { userId: "carer-1", audience: "caretaker" },
+      { userId: "rider-2", audience: "own" },
+    ]);
+  });
+
+  it("asks a rider to cancel their own spot, and a caretaker their rider's", async () => {
+    const params = rideRiderReminder.payload.parse(
+      await rideRiderReminder.params(due("ride.riderReminderDue")),
+    );
+    const read = (audience?: "own" | "caretaker") =>
+      rideRiderReminder.message(
+        { ...params, audience },
+        getEmailStrings("en"),
+        "en",
+      );
+    expect(read("own").body).toContain("cancel your spot");
+    expect(read("own").footer).toContain("because you ride with");
+    expect(read("caretaker").body).toContain("cancel their spot");
+    expect(read("caretaker").footer).toContain("look after a rider");
+    expect(read()).toEqual(read("own"));
   });
 
   it("says nothing for the way back, nor about a ride already over", async () => {
@@ -115,7 +138,7 @@ describe("the rider reminder", () => {
     );
     expect(
       await rideRiderReminder.recipients(due("ride.riderReminderDue", lead)),
-    ).toEqual(["carer-1"]);
+    ).toEqual([{ userId: "carer-1", audience: "caretaker" }]);
   });
 });
 

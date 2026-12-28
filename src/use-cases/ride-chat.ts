@@ -2,6 +2,8 @@ import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
 import { profile } from "@/features/profile";
 import { rides } from "@/features/rides";
+import { serializeError } from "@/lib/observability/errors";
+import { logger } from "@/lib/observability/logger";
 
 /**
  * An event's chat opens with the event and holds everyone who signs up for
@@ -49,6 +51,26 @@ export async function freezeCancelledEventChat(rideId: string) {
   const facts = await rides.getRideFacts(rideId);
   if (facts?.model !== "event") return;
   await chat.freezeRideConversation(rideId);
+}
+
+/**
+ * A ride's chat stays open for a day after the ride, then it is locked, once:
+ * the ride is stamped, so a chat its members reopen stays open.
+ */
+export async function freezePastRideChats(now = new Date()) {
+  let frozen = 0;
+  for (const { id } of await rides.listChatsToFreeze(now)) {
+    try {
+      if (await chat.freezeRideConversation(id)) frozen += 1;
+      await rides.markChatFrozen(id, now);
+    } catch (error) {
+      logger.error(
+        { err: serializeError(error), ride_id: id },
+        "ride chat freeze failed",
+      );
+    }
+  }
+  return frozen;
 }
 
 /**

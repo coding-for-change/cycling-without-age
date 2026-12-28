@@ -145,8 +145,8 @@
   "rideAnnounced": {
     "cta": "Veranstaltung ansehen",
     "footer": "Du erhältst diese E-Mail, weil du einen Fahrgast bei einer Ortsgruppe von Cycling Without Age begleitest. In deinen Benachrichtigungen kannst du sie abschalten.",
-    "heading": "Eine neue Ausfahrt zum Mitfahren",
-    "intro": "{chapter} lädt dich ein: {ride} am {date}, {time}, bei {place}. Die Plätze sind begrenzt, buchen kannst du in der App.",
+    "heading": "Eine neue Ausfahrt für deine Fahrgäste",
+    "intro": "{chapter} lädt deine Fahrgäste ein: {ride} am {date}, {time}, bei {place}. Die Plätze sind begrenzt, buchen kannst du für sie in der App.",
     "preview": "{ride} · {time}",
     "subject": "{ride} am {date}"
   },
@@ -181,7 +181,12 @@
     "introBoth": "{rider} ist am {date} für Hin- und Rückfahrt gebucht: Start {time} bei {place}. Sobald ein Pilot eingeteilt ist, siehst du in der App, wer fährt.",
     "preview": "{ride} · {time}",
     "someone": "Dein Fahrgast",
-    "subject": "{rider} ist für den {date} gebucht"
+    "subject": "{rider} ist für den {date} gebucht",
+    "answer": {
+      "prompt": "Kann {rider} mitfahren? Sag uns mit einem Tippen Bescheid. Der Platz bleibt gebucht, solange du nicht absagst.",
+      "accept": "Zusagen",
+      "decline": "Absagen"
+    }
   },
   "rideCancelled": {
     "cta": "Fahrt öffnen",
@@ -213,7 +218,11 @@
     "soon": "noch offenen Termin",
     "theChapter": "die Ortsgruppe",
     "theDestination": "dem Ziel",
-    "timeToFollow": "Uhrzeit folgt"
+    "timeToFollow": "Uhrzeit folgt",
+    "trip": {
+      "total": "Die Strecke ist {total} lang, etwa {duration} Fahrzeit.",
+      "eachWay": "Insgesamt sind es {total}, {each} pro Strecke, etwa {duration} Fahrzeit."
+    }
   },
   "rideOpened": {
     "cta": "Fahrt ansehen",
@@ -236,12 +245,12 @@
   "ridePilotFound": {
     "cta": "Fahrt ansehen",
     "footer": "Du erhältst diese E-Mail, weil du einen Fahrgast bei einer Ortsgruppe von Cycling Without Age begleitest.",
-    "heading": "Deine Fahrt hat einen Piloten",
+    "heading": "Die Fahrt deines Fahrgasts hat einen Piloten",
     "intro": "{pilot} fährt die Fahrt am {date}, {time}, mit Start bei {place} ({ride}). Die Telefonnummer findest du bei der Fahrt in der App, dazu einen Chat mit allen, die dabei sind.",
-    "introBoth": "{pilot} fährt deine Fahrt am {date} hin und zurück: Hinfahrt {time}, Start bei {place} ({ride}). Die Telefonnummer findest du bei der Fahrt in der App, dazu einen Chat mit allen, die dabei sind.",
+    "introBoth": "{pilot} fährt am {date} hin und zurück: Hinfahrt {time}, Start bei {place} ({ride}). Die Telefonnummer findest du bei der Fahrt in der App, dazu einen Chat mit allen, die dabei sind.",
     "preview": "{ride} · {time}",
     "someone": "Ein Pilot",
-    "subject": "{pilot} fährt deine Fahrt am {date}"
+    "subject": "{pilot} fährt deinen Fahrgast am {date}"
   },
   "ridePilotWithdrew": {
     "cta": "Fahrt öffnen",
@@ -462,10 +471,10 @@
   },
   "rideReminder": {
     "cta": "Fahrt öffnen",
-    "footer": "Du erhältst diese E-Mail, weil du bei einer Ortsgruppe von Cycling Without Age Fahrten buchst.",
+    "footer": "Du erhältst diese E-Mail, weil du bei einer Ortsgruppe von Cycling Without Age mitfährst.",
     "heading": "Deine Fahrt steht bald an",
-    "intro": "Deine Fahrt am {date}, {time}, startet bei {place} ({ride}). Falls du nicht kannst, sag bitte in der App ab, damit die Ortsgruppe den Platz jemand anderem anbieten kann.",
-    "introBoth": "Deine Fahrt am {date} hin und zurück: Hinfahrt {time} ab {place} ({ride}). Falls du nicht kannst, sag bitte in der App ab, damit die Ortsgruppe den Platz jemand anderem anbieten kann.",
+    "intro": "Deine Fahrt am {date}, {time}, startet bei {place} ({ride}). Falls du nicht kannst, sag deinen Platz bitte in der App ab, damit die Ortsgruppe ihn jemand anderem anbieten kann.",
+    "introBoth": "Deine Fahrt am {date} hin und zurück: Hinfahrt {time} ab {place} ({ride}). Falls du nicht kannst, sag deinen Platz bitte in der App ab, damit die Ortsgruppe ihn jemand anderem anbieten kann.",
     "preview": "{ride} · {time}",
     "subject": "Deine Fahrt am {date}"
   },
@@ -522,5 +531,43 @@
     "intro": "{actor} hat dir die Superadmin-Rolle entzogen. Dein Konto bleibt, wie es ist. Danke für alles, was du für die Bewegung getan hast.",
     "cta": "Cycling Without Age öffnen",
     "footer": "Du erhältst diese E-Mail, weil sich deine Rolle bei Cycling Without Age geändert hat."
+  },
+  "rideBookingConfirmedOwn": {
+    "cta": "Fahrt ansehen",
+    "footer": "Du erhältst diese E-Mail, weil du bei einer Ortsgruppe von Cycling Without Age mitfährst.",
+    "heading": "Ein Platz ist für dich gebucht",
+    "intro": "Du bist für eine Fahrt am {date}, {time}, gebucht, mit Start bei {place}. Sobald ein Pilot eingeteilt ist, siehst du in der App, wer fährt.",
+    "introBoth": "Du bist am {date} für Hin- und Rückfahrt gebucht: Start {time} bei {place}. Sobald ein Pilot eingeteilt ist, siehst du in der App, wer fährt.",
+    "preview": "{ride} · {time}",
+    "subject": "Du bist für eine Fahrt am {date} gebucht",
+    "answer": {
+      "prompt": "Kannst du mitfahren? Sag uns mit einem Tippen Bescheid. Dein Platz bleibt gebucht, solange du nicht absagst."
+    }
+  },
+  "ridePilotFoundOwn": {
+    "cta": "Fahrt ansehen",
+    "heading": "Deine Fahrt hat einen Piloten",
+    "intro": "{pilot} fährt die Fahrt am {date}, {time}, mit Start bei {place} ({ride}). Die Telefonnummer findest du bei der Fahrt in der App, dazu einen Chat mit allen, die dabei sind.",
+    "introBoth": "{pilot} fährt deine Fahrt am {date} hin und zurück: Hinfahrt {time}, Start bei {place} ({ride}). Die Telefonnummer findest du bei der Fahrt in der App, dazu einen Chat mit allen, die dabei sind.",
+    "preview": "{ride} · {time}",
+    "subject": "{pilot} fährt deine Fahrt am {date}",
+    "footer": "Du erhältst diese E-Mail, weil du bei einer Ortsgruppe von Cycling Without Age mitfährst."
+  },
+  "rideAnnouncedOwn": {
+    "cta": "Veranstaltung ansehen",
+    "heading": "Eine neue Ausfahrt zum Mitfahren",
+    "intro": "{chapter} lädt dich ein: {ride} am {date}, {time}, bei {place}. Die Plätze sind begrenzt, buchen kannst du in der App.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride} am {date}",
+    "footer": "Du erhältst diese E-Mail, weil du bei einer Ortsgruppe von Cycling Without Age mitfährst. In deinen Benachrichtigungen kannst du sie abschalten."
+  },
+  "rideReminderCaretaker": {
+    "cta": "Fahrt öffnen",
+    "footer": "Du erhältst diese E-Mail, weil du einen Fahrgast bei einer Ortsgruppe von Cycling Without Age begleitest.",
+    "heading": "Die Fahrt deines Fahrgasts steht bald an",
+    "intro": "Die Fahrt deines Fahrgasts am {date}, {time}, startet bei {place} ({ride}). Falls es nicht klappt, sag den Platz bitte in der App ab, damit die Ortsgruppe ihn jemand anderem anbieten kann.",
+    "introBoth": "Die Fahrt deines Fahrgasts am {date} hin und zurück: Hinfahrt {time} ab {place} ({ride}). Falls es nicht klappt, sag den Platz bitte in der App ab, damit die Ortsgruppe ihn jemand anderem anbieten kann.",
+    "preview": "{ride} · {time}",
+    "subject": "Die Fahrt deines Fahrgasts am {date}"
   }
 }

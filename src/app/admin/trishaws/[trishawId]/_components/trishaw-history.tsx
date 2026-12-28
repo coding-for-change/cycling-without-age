@@ -18,6 +18,7 @@ import {
 } from "@/features/fleet/components/damage-clear-dialog";
 import { formatDateTime, formatTime, type Locale } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
+import { shownStatus } from "@/features/rides/ride-status";
 import { formatMessage } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
 import type { TrishawHistoryItem } from "@/use-cases/trishaw-history";
@@ -112,6 +113,7 @@ export function TrishawHistory({
 
         if (item.kind === "ride") {
           const { ride } = item;
+          const status = shownStatus(ride, now);
           const tz = ride.chapter.timeZone;
           const pilots = ride.assignments.filter(
             (assignment) => assignment.role === "pilot",
@@ -157,18 +159,18 @@ export function TrishawHistory({
                 ) : (
                   <span className="text-ink-faint">{labels.noPilot}</span>
                 )}
-                {ride.status !== "scheduled" ? (
+                {status !== "scheduled" ? (
                   <>
                     {" "}
                     <Badge
                       className={cn(
                         "align-middle font-normal",
-                        ride.status === "completed"
+                        status === "completed"
                           ? "bg-mint-tint text-ink"
                           : "bg-canvas-deep text-ink-soft",
                       )}
                     >
-                      {rideStatuses[ride.status]}
+                      {rideStatuses[status]}
                     </Badge>
                   </>
                 ) : null}

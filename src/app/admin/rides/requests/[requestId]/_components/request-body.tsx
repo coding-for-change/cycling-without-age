@@ -26,6 +26,7 @@ import {
 } from "@/features/ride-requests/components/request-words";
 import { id as requestId } from "@/features/ride-requests/schemas";
 import { rides } from "@/features/rides";
+import { TripDistance } from "@/features/rides/components/trip-distance";
 import { requireChapterAdmin } from "@/lib/auth-guards";
 import { bookingRefusal } from "@/lib/booking-windows";
 import {
@@ -40,6 +41,7 @@ import { formatMessage } from "@/lib/i18n/format";
 import { isPhoneTempEmail } from "@/lib/identity";
 import { adminPersonHref } from "@/lib/profile-routes";
 import { hrefWith } from "@/lib/search-params";
+import { legOfRide, thereAndBack } from "@/lib/trip-distance";
 import {
   BackLink,
   DETAIL_TITLE,
@@ -162,6 +164,15 @@ export async function RequestBody({
   const notation = resolveLocale(head.get("accept-language"));
   const when = requestedWhen(request, notation);
   const route = requestedRoute(request);
+  const leg =
+    request.model === "functional"
+      ? legOfRide({
+          latitude: request.pickupLatitude,
+          longitude: request.pickupLongitude,
+          destinationLatitude: request.destinationLatitude,
+          destinationLongitude: request.destinationLongitude,
+        })
+      : null;
   const riders = requestedRiders(request);
   const requester = request.requester;
   const requesterName = requester?.name ?? detail.someone;
@@ -387,6 +398,13 @@ export async function RequestBody({
               />
             ) : null}
           </dl>
+          <TripDistance
+            legs={leg ? (request.roundTrip ? thereAndBack(leg) : [leg]) : []}
+            copy={dict.common.trip}
+            language={language}
+            notation={notation}
+            className="gap-2 text-sm font-medium text-ink"
+          />
           {request.note ? (
             <div className="grid gap-1">
               <p className="text-2sm text-ink-soft">

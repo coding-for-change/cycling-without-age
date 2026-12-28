@@ -332,6 +332,7 @@ export async function ScheduleRide({
       locale={locale}
       language={language}
       strings={dict.rides.schedule}
+      trip={dict.common.trip}
       when={dict.rides.when}
       people={dict.rides.people}
       gallery={dict.common.gallery}

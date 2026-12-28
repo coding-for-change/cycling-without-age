@@ -645,7 +645,6 @@ function planChapter(spec: ChapterSpec, chapterId: string, people: People) {
   if (spec.size === 0) return { planned, returns };
   const places = PLACES[spec.country];
   const historyStart = -Math.round(spec.startMonthsAgo * 30.4);
-  const now = Date.now();
   let n = 0;
 
   for (let offset = historyStart; offset <= FUTURE_DAYS; offset++) {
@@ -687,7 +686,6 @@ function planChapter(spec: ChapterSpec, chapterId: string, people: People) {
       const pilotCount = model === "event" && rand() < 0.3 ? 2 : 1;
       const winter = spec.seasonal && (day.m <= 1 || day.m === 11);
       const cancelled = rand() < (winter ? 0.14 : 0.08);
-      const future = startsAt.getTime() > now;
       const id = `${DEMO}ride-${spec.slug}-${++n}`;
       const destination =
         model === "functional"
@@ -698,7 +696,7 @@ function planChapter(spec: ChapterSpec, chapterId: string, people: People) {
         id,
         chapterId,
         model,
-        status: cancelled ? "cancelled" : future ? "scheduled" : "completed",
+        status: cancelled ? "cancelled" : "scheduled",
         startsAt,
         endsAt,
         locationName: `${pick(places.start)} ${spec.city}`,
@@ -741,7 +739,6 @@ function planChapter(spec: ChapterSpec, chapterId: string, people: People) {
             endsAt: new Date(backAt.getTime() + minutes * 60_000),
             locationName: destination,
             destinationName: ride.locationName,
-            status: backAt.getTime() > now ? "scheduled" : "completed",
           },
           pilots: entry.pilots,
           riders: entry.riders,
@@ -771,7 +768,6 @@ async function insert(list: Planned[]) {
           rideId: p.ride.id!,
           passengerId,
           position,
-          checkedInAt: p.ride.status === "completed" ? p.ride.startsAt : null,
         })),
       ),
     });
@@ -801,7 +797,11 @@ async function main() {
   const rides = [...all, ...allReturns];
   const cancelled = rides.filter((p) => p.ride.status === "cancelled").length;
   const riderRides = rides
-    .filter((p) => p.ride.status === "completed")
+    .filter(
+      (p) =>
+        p.ride.status !== "cancelled" &&
+        (p.ride.endsAt as Date).getTime() < Date.now(),
+    )
     .reduce((sum, p) => sum + p.riders.length, 0);
   console.log(
     `Removed ${removed.count} demo rides; inserted ${rides.length} (${allReturns.length} return legs, ${cancelled} cancelled, ${riderRides} completed rider-rides) across ${CHAPTERS.length} chapters.`,

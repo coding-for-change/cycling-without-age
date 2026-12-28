@@ -1,6 +1,7 @@
 import "server-only";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
 import type { RideCalendarRow } from "../facade";
+import { shownStatus } from "../ride-status";
 import { ridePilots, rideTrishaws } from "./ride-presentation";
 
 export type ListRide = {
@@ -26,13 +27,14 @@ export type ListRidePage = {
   nextCursor: string | null;
 };
 
-export function toListRide(ride: RideCalendarRow): ListRide {
+export function toListRide(ride: RideCalendarRow, now: Date): ListRide {
+  const status = shownStatus(ride, now);
   return {
     id: ride.id,
     startsAt: ride.startsAt,
     endsAt: ride.endsAt,
     model: ride.model,
-    status: ride.status,
+    status,
     title: ride.title,
     locationName: ride.locationName,
     destinationName: ride.destinationName,
@@ -46,17 +48,20 @@ export function toListRide(ride: RideCalendarRow): ListRide {
     })),
     trishaws: rideTrishaws(ride).map((trishaw) => trishaw.name),
     grounded:
-      ride.status === "scheduled" &&
+      status === "scheduled" &&
       rideTrishaws(ride).some((trishaw) => trishaw.status !== "active"),
   };
 }
 
-export const toListPage = (page: {
-  past: RideCalendarRow[];
-  rides: RideCalendarRow[];
-  nextCursor: string | null;
-}): ListRidePage => ({
-  past: page.past.map(toListRide),
-  rides: page.rides.map(toListRide),
+export const toListPage = (
+  page: {
+    past: RideCalendarRow[];
+    rides: RideCalendarRow[];
+    nextCursor: string | null;
+  },
+  now = new Date(),
+): ListRidePage => ({
+  past: page.past.map((ride) => toListRide(ride, now)),
+  rides: page.rides.map((ride) => toListRide(ride, now)),
   nextCursor: page.nextCursor,
 });

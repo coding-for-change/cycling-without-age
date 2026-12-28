@@ -145,8 +145,8 @@
   "rideAnnounced": {
     "cta": "See the event",
     "footer": "You received this email because you look after a rider with a Cycling Without Age chapter. You can turn these off in your notification settings.",
-    "heading": "A new event to ride along",
-    "intro": "{chapter} invites you to {ride} on {date}, {time}, at {place}. Seats are limited, and you can book one in the app.",
+    "heading": "A new event for your riders",
+    "intro": "{chapter} invites your riders to {ride} on {date}, {time}, at {place}. Spots are limited, and you can book one for them in the app.",
     "preview": "{ride} · {time}",
     "subject": "{ride} on {date}"
   },
@@ -181,7 +181,12 @@
     "introBoth": "{rider} is booked there and back on {date}: the ride leaves at {time} from {place}. The app shows who pilots it as soon as a pilot is assigned.",
     "preview": "{ride} · {time}",
     "someone": "Your rider",
-    "subject": "{rider} is booked for {date}"
+    "subject": "{rider} is booked for {date}",
+    "answer": {
+      "prompt": "Can {rider} come? Let us know with one tap. The spot stays booked until you decline.",
+      "accept": "Accept",
+      "decline": "Decline"
+    }
   },
   "rideCancelled": {
     "cta": "Open the ride",
@@ -213,7 +218,11 @@
     "soon": "a date to follow",
     "theChapter": "your chapter",
     "theDestination": "the destination",
-    "timeToFollow": "time to follow"
+    "timeToFollow": "time to follow",
+    "trip": {
+      "total": "The route is {total}, about {duration} of riding.",
+      "eachWay": "It's {total} in total, {each} each way, about {duration} of riding."
+    }
   },
   "rideOpened": {
     "cta": "See the ride",
@@ -236,12 +245,12 @@
   "ridePilotFound": {
     "cta": "See the ride",
     "footer": "You received this email because you look after a rider with a Cycling Without Age chapter.",
-    "heading": "Your ride has a pilot",
+    "heading": "Your rider's ride has a pilot",
     "intro": "{pilot} will pilot the ride on {date}, {time}, starting at {place} ({ride}). Their phone number is with the ride in the app, and so is a chat with everyone on it.",
     "introBoth": "{pilot} will pilot the round trip on {date}: there at {time}, starting at {place} ({ride}), and the way back. Their phone number is with the ride in the app, and so is a chat with everyone on it.",
     "preview": "{ride} · {time}",
     "someone": "A pilot",
-    "subject": "{pilot} pilots your ride on {date}"
+    "subject": "{pilot} pilots your rider's ride on {date}"
   },
   "ridePilotWithdrew": {
     "cta": "Open the ride",
@@ -462,10 +471,10 @@
   },
   "rideReminder": {
     "cta": "Open the ride",
-    "footer": "You received this email because you book rides with a Cycling Without Age chapter.",
+    "footer": "You received this email because you ride with a Cycling Without Age chapter.",
     "heading": "Your ride is coming up",
-    "intro": "Your ride on {date}, {time}, starts at {place} ({ride}). If you can't make it, please cancel in the app so the chapter can offer the seat to someone else.",
-    "introBoth": "Your round trip on {date}: there at {time}, starting at {place} ({ride}), and back again. If you can't make it, please cancel in the app so the chapter can offer the seat to someone else.",
+    "intro": "Your ride on {date}, {time}, starts at {place} ({ride}). If you can't make it, please cancel your spot in the app so the chapter can offer it to someone else.",
+    "introBoth": "Your round trip on {date}: there at {time}, starting at {place} ({ride}), and back again. If you can't make it, please cancel your spot in the app so the chapter can offer it to someone else.",
     "preview": "{ride} · {time}",
     "subject": "Your ride on {date}"
   },
@@ -522,5 +531,43 @@
     "intro": "{actor} removed your superadmin role. Your account stays as it is. Thank you for everything you did for the movement.",
     "cta": "Open Cycling Without Age",
     "footer": "You received this email because your role at Cycling Without Age changed."
+  },
+  "rideBookingConfirmedOwn": {
+    "cta": "See the ride",
+    "footer": "You received this email because you ride with a Cycling Without Age chapter.",
+    "heading": "A spot is booked for you",
+    "intro": "You're booked on a ride on {date}, {time}, starting at {place}. The app shows who pilots it as soon as a pilot is assigned.",
+    "introBoth": "You're booked there and back on {date}: the ride leaves at {time} from {place}. The app shows who pilots it as soon as a pilot is assigned.",
+    "preview": "{ride} · {time}",
+    "subject": "You're booked for a ride on {date}",
+    "answer": {
+      "prompt": "Can you come? Let us know with one tap. Your spot stays booked until you decline."
+    }
+  },
+  "ridePilotFoundOwn": {
+    "cta": "See the ride",
+    "heading": "Your ride has a pilot",
+    "intro": "{pilot} will pilot the ride on {date}, {time}, starting at {place} ({ride}). Their phone number is with the ride in the app, and so is a chat with everyone on it.",
+    "introBoth": "{pilot} will pilot the round trip on {date}: there at {time}, starting at {place} ({ride}), and the way back. Their phone number is with the ride in the app, and so is a chat with everyone on it.",
+    "preview": "{ride} · {time}",
+    "subject": "{pilot} pilots your ride on {date}",
+    "footer": "You received this email because you ride with a Cycling Without Age chapter."
+  },
+  "rideAnnouncedOwn": {
+    "cta": "See the event",
+    "heading": "A new event to ride along",
+    "intro": "{chapter} invites you to {ride} on {date}, {time}, at {place}. Seats are limited, and you can book one in the app.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride} on {date}",
+    "footer": "You received this email because you ride with a Cycling Without Age chapter. You can turn these off in your notification settings."
+  },
+  "rideReminderCaretaker": {
+    "cta": "Open the ride",
+    "footer": "You received this email because you look after a rider with a Cycling Without Age chapter.",
+    "heading": "Your rider's ride is coming up",
+    "intro": "Your rider's ride on {date}, {time}, starts at {place} ({ride}). If they can't make it, please cancel their spot in the app so the chapter can offer it to someone else.",
+    "introBoth": "Your rider's round trip on {date}: there at {time}, starting at {place} ({ride}), and back again. If they can't make it, please cancel their spot in the app so the chapter can offer it to someone else.",
+    "preview": "{ride} · {time}",
+    "subject": "Your rider's ride on {date}"
   }
 }

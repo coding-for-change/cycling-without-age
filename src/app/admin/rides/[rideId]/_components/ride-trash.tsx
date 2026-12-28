@@ -61,16 +61,16 @@ export function RideTrash({
   language: Locale;
   labels: RideTrashLabels;
 }) {
-  if (status === "scheduled")
+  if (status !== "cancelled")
     return (
       <CancelRidePopover
         rideId={rideId}
+        over={status === "completed"}
         returnLeg={returnLeg}
         language={language}
         labels={labels}
       />
     );
-  if (status !== "cancelled") return null;
   if (deleteBlocked)
     return (
       <Popover>
@@ -116,11 +116,13 @@ export function RideTrash({
 
 function CancelRidePopover({
   rideId,
+  over,
   returnLeg,
   language,
   labels,
 }: {
   rideId: string;
+  over: boolean;
   returnLeg: string | null;
   language: Locale;
   labels: RideTrashLabels;
@@ -198,8 +200,12 @@ function CancelRidePopover({
           className="grid gap-3 p-4"
         >
           <div className="grid gap-1">
-            <p className="text-2sm font-medium text-balance">{strings.title}</p>
-            <p className="text-xs text-ink-soft">{strings.body}</p>
+            <p className="text-2sm font-medium text-balance">
+              {over ? strings.titleOver : strings.title}
+            </p>
+            <p className="text-xs text-ink-soft">
+              {over ? strings.bodyOver : strings.body}
+            </p>
           </div>
           <div className="grid gap-1.25">
             <label

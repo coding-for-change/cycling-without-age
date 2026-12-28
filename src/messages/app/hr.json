@@ -609,10 +609,6 @@
           "body": "Trenutačno te ništa ne čeka. Novi zahtjevi i nedovršeni poslovi pojavit će se ovdje.",
           "title": "Sve je riješeno"
         },
-        "finish": {
-          "action": "Zaključi",
-          "text": "{ride} je gotova i još je treba zaključiti"
-        },
         "more": "{count, plural, one {još #} few {još #} other {još #}}",
         "notReady": {
           "action": "Otvori",
@@ -1133,7 +1129,7 @@
         }
       },
       "postRide": {
-        "body": "Što piloti vide kad završe vožnju: kamo vratiti rikšu, što provjeriti, koga nazvati.",
+        "body": "Što piloti vide nakon vožnje: kamo vratiti rikšu, što provjeriti, koga nazvati.",
         "hint": "Markdown radi: **podebljano**, popisi, poveznice.",
         "label": "Upute nakon vožnje",
         "placeholder": "Uključi punjač, obriši sjedalo i vrati ključ u sef.",
@@ -2063,7 +2059,7 @@
       "deleted": "Poruka je izbrisana",
       "edited": "uređeno",
       "frozen": {
-        "body": "Zatvoren je kad je vožnja završena. Svatko tko je u njemu može ga nastaviti.",
+        "body": "Zatvoren je dan nakon vožnje. Svatko tko je u njemu može ga nastaviti.",
         "cancelled": "Zatvoren je kad je događanje otkazano. Ponovno ga mogu otvoriti samo administratori ogranka.",
         "continued": "Chat je ponovno otvoren.",
         "keepChatting": "Nastavi chat",
@@ -2145,7 +2141,11 @@
       "to": "{from} – {to}",
       "toAndBack": "{from} – {to} i natrag"
     },
-    "dateTime": "{date}, {time}"
+    "dateTime": "{date}, {time}",
+    "trip": {
+      "total": "{total} · oko {duration} vožnje",
+      "eachWay": "{total} ukupno · {each} u jednom smjeru · oko {duration} vožnje"
+    }
   },
   "consent": {
     "notice": "Nastavkom potvrđuješ da ti je poznat dokument {privacy}. Važne obavijesti o vožnjama šaljemo ti e-poštom (to mijenjaš u Postavkama). Pogledaj i: {imprint}.",
@@ -2268,9 +2268,9 @@
       "entrance": "Ulaz",
       "entrancePhoto": "Ulaz – {location}",
       "homeCard": {
-        "body": "Vrati rikšu i javi nam ako se nešto pokvarilo."
+        "body": "Pogledaj kamo se rikša vraća, prijavi štetu ili nam javi kako je bilo, ako želiš."
       },
-      "intro": "Hvala na vožnji! Evo kako sve vratiti.",
+      "intro": "Hvala na vožnji! Evo kako sve vratiti. Ostalo nije obavezno.",
       "noLocation": "Za ovu rikšu nije određena lokacija za povrat. Pitaj svoj ogranak kamo je treba vratiti.",
       "noTrishaws": "Ovoj vožnji nije bila dodijeljena nijedna rikša, pa nemaš što vratiti.",
       "openInMaps": "Otvori u Kartama",
@@ -2281,7 +2281,12 @@
       "returnTitle": "Kamo se vraća",
       "ride": "Tvoja vožnja",
       "thanks": "Hvala na vožnji!",
-      "title": "Završi vožnju"
+      "title": "Nakon vožnje",
+      "notHappened": {
+        "title": "Vožnje nije bilo?",
+        "body": "Javi svom ogranku. Oni mogu otkazati vožnju pa se neće računati.",
+        "subject": "Vožnja {date} nije održana"
+      }
     },
     "locations": {
       "actions": {
@@ -2967,12 +2972,12 @@
         "trishawHint": "Jedna od rikši ogranka {chapter}",
         "changeTime": "Promijeni vrijeme",
         "cancelRide": {
-          "label": "Otkaži vožnju",
-          "title": "Otkazati ovu vožnju?",
-          "body": "Tvoj ogranak odmah dobiva obavijest i može ponuditi rikšu nekom drugom.",
-          "confirm": "Otkaži vožnju",
-          "cancel": "Zadrži vožnju",
-          "done": "Vožnja je otkazana. Tvoj ogranak zna."
+          "label": "{who, select, own {Otkaži moje mjesto} single {Otkaži ovo mjesto} other {Otkaži ova mjesta}}",
+          "title": "{who, select, own {Otkazati svoje mjesto?} single {Otkazati ovo mjesto?} other {Otkazati ova mjesta?}}",
+          "body": "{who, select, own {Otkazuje se samo tvoje mjesto. Vožnja se i dalje može održati za druge.} single {Otkazuje se samo ovo mjesto. Vožnja se i dalje može održati za druge.} other {Otkazuju se samo ova mjesta. Vožnja se i dalje može održati za druge.}}",
+          "confirm": "{who, select, own {Otkaži moje mjesto} single {Otkaži ovo mjesto} other {Otkaži ova mjesta}}",
+          "cancel": "{who, select, own {Zadrži moje mjesto} single {Zadrži mjesto} other {Zadrži mjesta}}",
+          "done": "{who, select, own {Tvoje mjesto je otkazano. Tvoj ogranak zna.} single {Mjesto je otkazano. Tvoj ogranak zna.} other {Mjesta su otkazana. Tvoj ogranak zna.}}"
         },
         "help": "Trebaš pomoć?",
         "returnAt": "Povratak u {time}",
@@ -2985,16 +2990,7 @@
           "book": "Rezerviraj mjesto",
           "going": "Ideš",
           "add": "Dodaj nekoga",
-          "pickTitle": "Tko ide s tobom?",
-          "cancel": {
-            "label": "Otkaži",
-            "aria": "Otkaži svoju rezervaciju",
-            "title": "Otkazati rezervaciju?",
-            "body": "Tvoja se mjesta vraćaju ogranku kako bi mogao doći netko drugi.",
-            "confirm": "Otkaži rezervaciju",
-            "cancel": "Zadrži moje mjesto",
-            "done": "Rezervacija je otkazana. Ogranak zna."
-          }
+          "pickTitle": "Tko ide s tobom?"
         },
         "book": {
           "done": "{count, plural, =1 {Mjesto je rezervirano} one {Rezervirano # mjesto} few {Rezervirana # mjesta} other {Rezervirano # mjesta}}. Veselimo se vožnji s tobom!",
@@ -3033,12 +3029,12 @@
       "seat": {
         "cancel": {
           "aria": "Otkaži mjesto za: {name}",
-          "body": "Ogranak može ponuditi mjesto nekom drugom.",
+          "body": "Otkazuje se samo ovo mjesto. Vožnja se i dalje može održati za druge.",
           "cancel": "Zadrži mjesto",
-          "confirm": "Oslobodi mjesto",
-          "done": "Mjesto je oslobođeno. Ogranak zna.",
+          "confirm": "Otkaži mjesto",
+          "done": "Mjesto je otkazano. Tvoj ogranak zna.",
           "label": "Otkaži mjesto",
-          "title": "Osloboditi mjesto koje ima {name}?"
+          "title": "Otkazati mjesto za: {name}?"
         },
         "errors": {
           "pleasureLimit": "Ova je vožnja ponovno popunjena. Tvoj ogranak rado će pomoći.",
@@ -3051,7 +3047,7 @@
         },
         "states": {
           "booked": "Rezervirano",
-          "cancelled": "Mjesto oslobođeno",
+          "cancelled": "Mjesto otkazano",
           "checkedIn": "Dolazak potvrđen",
           "completed": "Vožnja obavljena",
           "noShow": "Izostanak s vožnje"
@@ -3065,6 +3061,40 @@
         "hidePast": "Sakrij prošle vožnje",
         "emptyTitle": "Još nema vožnji",
         "emptyBody": "Kamo ćemo se voziti? Zatraži vožnju od svog ogranka, traje samo minutu."
+      },
+      "answer": {
+        "metaTitle": "Tvoj odgovor",
+        "accept": "Prihvati",
+        "decline": "Odbij",
+        "askTitle": "{who, select, own {Možeš li doći, {name}?} other {Može li {name} doći?}}",
+        "askBody": "{who, select, own {Tvoj je ogranak rezervirao mjesto za tebe. Ostaje rezervirano dok ne odbiješ.} other {Ogranak je rezervirao ovo mjesto. Ostaje rezervirano dok ne odbiješ.}}",
+        "bothWays": "Tvoj odgovor vrijedi za oba smjera.",
+        "onlySpot": "Ako odbiješ, otkazuje se samo ovo mjesto. Vožnja se i dalje može održati za druge.",
+        "acceptedTitle": "{who, select, own {Dolaziš!} other {{name} dolazi!}}",
+        "acceptedBody": "Hvala na odgovoru. Veselimo se vožnji.",
+        "declineAfter": "Ipak odbij",
+        "declinedTitle": "{who, select, own {Tvoje je mjesto otkazano} other {Mjesto za osobu {name} je otkazano}}",
+        "declinedBody": "Tvoj ogranak zna za to. Ako se planovi promijene, možeš ponovno uzeti mjesto dok ga ima.",
+        "acceptAfter": "Vrati mjesto",
+        "fullBody": "Tvoj ogranak zna za to. Vožnja se u međuvremenu popunila pa se mjesto ne može vratiti. Tvoj će ti ogranak rado pomoći.",
+        "cancelledTitle": "Ova je vožnja otkazana",
+        "cancelledBody": "Više ne moraš odgovoriti. Tvoj će ti ogranak rado pomoći isplanirati sljedeću.",
+        "startedTitle": "Ova je vožnja već počela",
+        "startedBody": "Ovdje više ne možeš odgovoriti. Nazovi svoj ogranak ako se nešto promijenilo.",
+        "invalidTitle": "Ova poveznica više ne radi",
+        "invalidBody": "Rezervacija se možda promijenila. Tvoj ti ogranak može reći kako stvari stoje.",
+        "busyTitle": "To je bilo previše odjednom",
+        "busyBody": "Pričekaj nekoliko minuta i ponovno otvori poveznicu.",
+        "when": "Kada",
+        "where": "Mjesto polaska",
+        "chapter": "Ogranak",
+        "errors": {
+          "generic": "To nije uspjelo. Pokušaj ponovno.",
+          "rateLimited": "To je bilo previše odjednom. Pričekaj trenutak i pokušaj ponovno.",
+          "rideFull": "Vožnja je opet puna. Tvoj će ti ogranak rado pomoći.",
+          "riderBooked": "U to je vrijeme već rezervirana druga vožnja.",
+          "unavailable": "Ova se rezervacija promijenila. Ponovno otvori poveznicu."
+        }
       }
     },
     "riderNeeds": {
@@ -3292,7 +3322,7 @@
         "ended": "Završeno {when}",
         "riders": "{count, plural, =0 {Još nema rezerviranih putnika} one {# putnik} few {# putnika} other {# putnika}}",
         "navigate": "Navigacija",
-        "finish": "Završi vožnju",
+        "finish": "Nakon vožnje",
         "details": "Otvori vožnju"
       },
       "next": {
@@ -3595,10 +3625,12 @@
       "notePlaceholder": "Što se dogodilo – npr. najavljena jaka kiša",
       "reason": "Zašto se otkazuje?",
       "returnLeg": "Otkaži i povratak",
-      "returnLegHint": "Povratak počinje {when}.",
+      "returnLegHint": "Povratak: {when}",
       "submit": "Otkaži vožnju",
       "title": "Otkazati ovu vožnju?",
-      "unchanged": "Ova je vožnja već otkazana. Ništa se nije promijenilo."
+      "unchanged": "Ova je vožnja već otkazana. Ništa se nije promijenilo.",
+      "titleOver": "Ova vožnja nije održana?",
+      "bodyOver": "Otkaži je i više se neće računati u statistici. Putnici i piloti ne dobivaju poruku."
     },
     "delete": {
       "blockedWayBack": "Povratak {when} još se održava. Najprije ga otkaži da izbrišeš ovu vožnju.",
@@ -3713,7 +3745,7 @@
       "pilotsFull": "Ova vožnja ima sve pilote koje treba.",
       "pleasureLimit": "Vožnja iz užitka prima najviše 2 putnika, 1 rikšu i 1 pilota.",
       "rateLimited": "Previše zahtjeva. Pričekaj trenutak i pokušaj ponovno.",
-      "rideClosed": "Ova se vožnja više ne održava, pa se ne može mijenjati.",
+      "rideClosed": "Ova se vožnja više ne može mijenjati.",
       "rideFull": "Ova je vožnja popunjena.",
       "rideNotCancelled": "Otkaži vožnju prije nego što je izbrišeš.",
       "riderBooked": "Ovaj je putnik u to vrijeme već na drugoj vožnji.",
@@ -3826,7 +3858,6 @@
       "returnAt": "Povratak počinje u {time}.",
       "roundTrip": "Povratna vožnja",
       "roundTripHint": "Povratak postaje zasebna vožnja, jednako duga kao odlazak.",
-      "routeEta": "Oko {duration} rikšom · {distance}",
       "routeFailed": "Između ovih mjesta nije pronađena ruta.",
       "routeLoading": "Računamo rutu…",
       "scheduled": "Vožnja je zakazana.",
@@ -3903,20 +3934,6 @@
         "completed": "Vožnja obavljena",
         "noShow": "Nedolazak"
       },
-      "checkIn": "Potvrda dolaska",
-      "checkInHint": "Dodirni svakog putnika kad stigne. Tko nema potvrđen dolazak kad se vožnja završi, računa se kao nedolazak.",
-      "checkInLabel": "Potvrdi dolazak: {name}",
-      "checkedIn": "{name}: dolazak potvrđen",
-      "checkedInCount": "Potvrđeno dolazaka: {count} od {total}",
-      "complete": {
-        "body": "Time se zatvara popis putnika i vožnja se broji: {tally}. Putnici bez potvrđenog dolaska računaju se kao nedolazak, a chat vožnje se zaključuje.",
-        "cancel": "Ne još",
-        "confirm": "Završi vožnju",
-        "done": "Vožnja je završena. Hvala!",
-        "label": "Završi vožnju",
-        "title": "Završiti vožnju?"
-      },
-      "completedBy": "Završeno – {name}",
       "debrief": {
         "autosaves": "Sprema se samo dok pišeš.",
         "by": "Osvrt – {name}",
@@ -3937,20 +3954,19 @@
         "unset": "Nije navedeno"
       },
       "errors": {
-        "checkInClosed": "Potvrda dolaska otvorena je od dva sata prije vožnje do jedan dan nakon nje.",
         "notAssigned": "Taj pilot nije na ovoj vožnji.",
         "pleasureLimit": "Ova je vožnja popunjena.",
         "rateLimited": "To je bilo puno odjednom. Pričekaj trenutak i pokušaj ponovno.",
         "rideClosed": "Ova je vožnja zatvorena.",
         "rideFull": "Ova je vožnja popunjena.",
-        "rideNotCompleted": "Ova vožnja nije završena.",
         "rideNotStarted": "Vožnja još nije počela.",
         "unknownPassenger": "Taj putnik više nije na ovoj vožnji.",
-        "unknownRide": "Ova vožnja više nije dostupna."
+        "unknownRide": "Ova vožnja više nije dostupna.",
+        "walkUpsClosed": "Putnike možeš dodati od dva sata prije vožnje do jedan dan nakon nje."
       },
       "noRiders": "Na popisu putnika još nema nikoga. Dodaj one koji se pojave na licu mjesta.",
       "onTheDay": "Na dan vožnje",
-      "onTheDayHint": "Tko je došao, tko je vozio i zatvaranje popisa putnika.",
+      "onTheDayHint": "Dodaj putnike koji su došli bez rezervacije i označi pilote koji nisu došli.",
       "pilotAttendance": {
         "completed": "Vožnja odrađena",
         "noShow": "Nedolazak",
@@ -3962,26 +3978,15 @@
       "pilotNoShowCleared": "{name}: vožnja ipak odrađena",
       "pilots": "Piloti",
       "removeWalkUp": "Ukloni osobu {name}",
-      "reopen": {
-        "body": "Popis putnika ponovno se otvara pa možeš ispraviti tko se vozio. Vožnja se ne broji dok se ponovno ne završi.",
-        "cancel": "Ostavi završenom",
-        "confirm": "Ponovno otvori",
-        "done": "Vožnja je ponovno otvorena",
-        "label": "Ponovno otvori vožnju",
-        "title": "Ponovno otvoriti ovu vožnju?"
-      },
       "riders": "Putnici",
-      "tally": "{riders, plural, one {# putnik s potvrđenim dolaskom} few {# putnika s potvrđenim dolaskom} other {# putnika s potvrđenim dolaskom}}, {trishaws, plural, =0 {nijedna rikša} one {# rikša} few {# rikše} other {# rikša}}, {duration}",
-      "undo": "Poništi",
-      "undone": "Potvrda dolaska poništena",
       "walkUp": {
         "added": "{name} ide na vožnju",
-        "body": "Upiši nekoga tko se pojavio bez rezervacije. Dolazak se odmah potvrđuje.",
+        "body": "Dodaj nekoga tko je došao bez rezervacije, kako bi se vožnja računala i za tu osobu.",
         "badge": "Na licu mjesta",
         "firstName": "Ime",
         "lastName": "Prezime",
         "removed": "{name} više nije na vožnji",
-        "submit": "Dodaj i potvrdi dolazak",
+        "submit": "Dodaj na vožnju",
         "submitting": "Dodavanje…",
         "title": "Netko na licu mjesta",
         "removeTitle": "Ukloniti osobu {name} s vožnje?",
@@ -3989,12 +3994,12 @@
         "removeConfirm": "Ukloni",
         "keep": "Zadrži"
       },
-      "completedNotice": "Ova je vožnja završena i ulazi u statistiku.",
-      "finishHint": "Potvrdi dolazak svima koji su se vozili, a zatim završi vožnju. Putnici bez potvrđenog dolaska računaju se kao nedolazak.",
-      "danger": "Opasna zona",
       "givenUp": "Mjesto otkazano",
-      "nobodyRode": "Na popisu putnika nije bilo nikoga.",
-      "completedByFormer": "Završio bivši član"
+      "nobodyRode": "Na popisu putnika nije bilo nikoga."
+    },
+    "answer": {
+      "accepted": "Prihvaćeno",
+      "awaiting": "Još nema odgovora"
     }
   },
   "signIn": {

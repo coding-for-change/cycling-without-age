@@ -145,8 +145,8 @@
   "rideAnnounced": {
     "cta": "Se arrangementet",
     "footer": "Du modtager denne e-mail, fordi du hjælper en passager i en Cycling Without Age-afdeling. Du kan slå dem fra i dine notifikationer.",
-    "heading": "Et nyt arrangement at køre med til",
-    "intro": "{chapter} inviterer til {ride} {date}, {time}, ved {place}. Der er et begrænset antal pladser, og du kan booke en i appen.",
+    "heading": "Et nyt arrangement for dine passagerer",
+    "intro": "{chapter} inviterer dine passagerer til {ride} {date}, {time}, ved {place}. Der er et begrænset antal pladser, og du kan booke for dem i appen.",
     "preview": "{ride} · {time}",
     "subject": "{ride} {date}"
   },
@@ -181,7 +181,12 @@
     "introBoth": "{rider} er booket ud og hjem {date}: turen starter {time} ved {place}. Appen viser, hvem der kører, så snart en pilot er sat på.",
     "preview": "{ride} · {time}",
     "someone": "Din passager",
-    "subject": "{rider} er booket {date}"
+    "subject": "{rider} er booket {date}",
+    "answer": {
+      "prompt": "Kan {rider} komme med? Giv os besked med ét tryk. Pladsen er booket, indtil du siger nej.",
+      "accept": "Ja tak",
+      "decline": "Nej tak"
+    }
   },
   "rideCancelled": {
     "cta": "Åbn turen",
@@ -213,7 +218,11 @@
     "soon": "en dato, der følger",
     "theChapter": "Din afdeling",
     "theDestination": "målet",
-    "timeToFollow": "tidspunkt følger"
+    "timeToFollow": "tidspunkt følger",
+    "trip": {
+      "total": "Ruten er {total}, cirka {duration} på cyklen.",
+      "eachWay": "Det er {total} i alt, {each} hver vej, cirka {duration} på cyklen."
+    }
   },
   "rideOpened": {
     "cta": "Se turen",
@@ -236,12 +245,12 @@
   "ridePilotFound": {
     "cta": "Se turen",
     "footer": "Du modtager denne e-mail, fordi du hjælper en passager i en Cycling Without Age-afdeling.",
-    "heading": "Din tur har en pilot",
+    "heading": "Din passagers tur har en pilot",
     "intro": "{pilot} kører turen {date}, {time}, med start ved {place} ({ride}). Telefonnummeret står ved turen i appen, og der er også en chat med alle, der er med.",
     "introBoth": "{pilot} kører turen ud og hjem {date}: udturen er {time} fra {place} ({ride}). Telefonnummeret står ved turen i appen, og der er også en chat med alle, der er med.",
     "preview": "{ride} · {time}",
     "someone": "En pilot",
-    "subject": "{pilot} kører din tur {date}"
+    "subject": "{pilot} kører din passagers tur {date}"
   },
   "ridePilotWithdrew": {
     "cta": "Åbn turen",
@@ -462,10 +471,10 @@
   },
   "rideReminder": {
     "cta": "Åbn turen",
-    "footer": "Du modtager denne e-mail, fordi du booker ture i en Cycling Without Age-afdeling.",
+    "footer": "Du modtager denne e-mail, fordi du kører med i en Cycling Without Age-afdeling.",
     "heading": "Din tur nærmer sig",
-    "intro": "Din tur {date}, {time}, starter ved {place} ({ride}). Kan du ikke komme, så meld fra i appen, så afdelingen kan tilbyde pladsen til en anden.",
-    "introBoth": "Din tur ud og hjem {date}: udturen er {time} fra {place} ({ride}). Kan du ikke komme, så meld fra i appen, så afdelingen kan tilbyde pladsen til en anden.",
+    "intro": "Din tur {date}, {time}, starter ved {place} ({ride}). Kan du ikke komme, så afmeld din plads i appen, så afdelingen kan tilbyde den til en anden.",
+    "introBoth": "Din tur ud og hjem {date}: udturen er {time} fra {place} ({ride}). Kan du ikke komme, så afmeld din plads i appen, så afdelingen kan tilbyde den til en anden.",
     "preview": "{ride} · {time}",
     "subject": "Din tur {date}"
   },
@@ -522,5 +531,43 @@
     "intro": "{actor} har fjernet din superadmin-rolle. Din konto bliver, som den er. Tak for alt, hvad du har gjort for bevægelsen.",
     "cta": "Åbn Cycling Without Age",
     "footer": "Du modtager denne mail, fordi din rolle hos Cycling Without Age er ændret."
+  },
+  "rideBookingConfirmedOwn": {
+    "cta": "Se turen",
+    "footer": "Du modtager denne e-mail, fordi du kører med i en Cycling Without Age-afdeling.",
+    "heading": "Der er booket en plads til dig",
+    "intro": "Du er booket på en tur {date}, {time}, med start ved {place}. Appen viser, hvem der kører, så snart en pilot er sat på.",
+    "introBoth": "Du er booket ud og hjem {date}: turen starter {time} ved {place}. Appen viser, hvem der kører, så snart en pilot er sat på.",
+    "preview": "{ride} · {time}",
+    "subject": "Du er booket på en tur {date}",
+    "answer": {
+      "prompt": "Kan du komme med? Giv os besked med ét tryk. Din plads er booket, indtil du siger nej."
+    }
+  },
+  "ridePilotFoundOwn": {
+    "cta": "Se turen",
+    "heading": "Din tur har en pilot",
+    "intro": "{pilot} kører turen {date}, {time}, med start ved {place} ({ride}). Telefonnummeret står ved turen i appen, og der er også en chat med alle, der er med.",
+    "introBoth": "{pilot} kører turen ud og hjem {date}: udturen er {time} fra {place} ({ride}). Telefonnummeret står ved turen i appen, og der er også en chat med alle, der er med.",
+    "preview": "{ride} · {time}",
+    "subject": "{pilot} kører din tur {date}",
+    "footer": "Du modtager denne e-mail, fordi du kører med i en Cycling Without Age-afdeling."
+  },
+  "rideAnnouncedOwn": {
+    "cta": "Se arrangementet",
+    "heading": "Et nyt arrangement at køre med til",
+    "intro": "{chapter} inviterer til {ride} {date}, {time}, ved {place}. Der er et begrænset antal pladser, og du kan booke en i appen.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride} {date}",
+    "footer": "Du modtager denne e-mail, fordi du kører med i en Cycling Without Age-afdeling. Du kan slå dem fra i dine notifikationer."
+  },
+  "rideReminderCaretaker": {
+    "cta": "Åbn turen",
+    "footer": "Du modtager denne e-mail, fordi du hjælper en passager i en Cycling Without Age-afdeling.",
+    "heading": "Din passagers tur nærmer sig",
+    "intro": "Din passagers tur {date}, {time}, starter ved {place} ({ride}). Hvis det ikke passer alligevel, så afmeld pladsen i appen, så afdelingen kan tilbyde den til en anden.",
+    "introBoth": "Din passagers tur ud og hjem {date}: udturen er {time} fra {place} ({ride}). Hvis det ikke passer alligevel, så afmeld pladsen i appen, så afdelingen kan tilbyde den til en anden.",
+    "preview": "{ride} · {time}",
+    "subject": "Din passagers tur {date}"
   }
 }

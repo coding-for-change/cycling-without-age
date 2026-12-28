@@ -74,6 +74,7 @@ model User {
   rideRequests         RideRequest[]            @relation("rideRequester")
   rideRequestsDecided  RideRequest[]            @relation("rideRequestDecider")
   rideBookingsMade     RideRosterEntry[]        @relation("rideBooker")
+  bookingAnswers       RideRosterEntry[]        @relation("bookingAnswerer")
   ridesCancelled       Ride[]                   @relation("rideCanceller")
   ridesCompleted       Ride[]                   @relation("rideCompleter")
   rideDebriefs         RideDebrief[]            @relation("rideDebriefs")
@@ -868,6 +869,11 @@ enum RideLogType {
 }
 
 /// Where a rider stands on a ride, from booking to the closed roster.
+enum BookingAnswer {
+  accepted
+  declined
+}
+
 enum RosterAttendance {
   booked
   checkedIn
@@ -876,7 +882,7 @@ enum RosterAttendance {
   cancelled
 }
 
-/// Where a pilot stands on a ride; only a closed roster turns `signedUp` into `completed`.
+/// Where a pilot stands on a ride. `completed` is no longer written.
 enum AssignmentAttendance {
   signedUp
   completed
@@ -1184,8 +1190,10 @@ model Ride {
   riderReminderSentAt     DateTime?
   volunteerReminderSentAt DateTime?
   demandCheckedAt         DateTime?
+  /// Set once, a day after the ride ended, when its chat is locked. A chat reopened afterwards stays open.
+  chatFrozenAt            DateTime?
 
-  /// The moment the roster was closed (lifecycle 6D), which is when the ride counts.
+  /// Set on rides whose roster was closed by hand, before rides counted by themselves. Never written any more.
   completedAt       DateTime?
   completedByUserId String?
   completedBy       User?     @relation("rideCompleter", fields: [completedByUserId], references: [id], onDelete: SetNull)
@@ -1291,23 +1299,30 @@ model RideAssignment {
 }
 
 model RideRosterEntry {
-  id             String           @id @default(cuid())
-  rideId         String
-  ride           Ride             @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  id               String           @id @default(cuid())
+  rideId           String
+  ride             Ride             @relation(fields: [rideId], references: [id], onDelete: Cascade)
   /// Null for a walk-up enrolled on the spot (lifecycle 6B), who has no rider record.
-  passengerId    String?
-  passenger      Passenger?       @relation(fields: [passengerId], references: [id], onDelete: Cascade)
-  guestName      String?          @db.Text
-  position       Int              @default(0)
-  attendance     RosterAttendance @default(booked)
-  cancelledAt    DateTime?
-  checkedInAt    DateTime?
-  bookedByUserId String?
-  bookedBy       User?            @relation("rideBooker", fields: [bookedByUserId], references: [id], onDelete: SetNull)
-  createdAt      DateTime         @default(now())
+  passengerId      String?
+  passenger        Passenger?       @relation(fields: [passengerId], references: [id], onDelete: Cascade)
+  guestName        String?          @db.Text
+  position         Int              @default(0)
+  attendance       RosterAttendance @default(booked)
+  cancelledAt      DateTime?
+  checkedInAt      DateTime?
+  bookedByUserId   String?
+  bookedBy         User?            @relation("rideBooker", fields: [bookedByUserId], references: [id], onDelete: SetNull)
+  /// An admin booked this seat, so the rider's side is asked. No answer leaves it booked.
+  answerRequested  Boolean          @default(false)
+  answer           BookingAnswer?
+  answeredAt       DateTime?
+  answeredByUserId String?
+  answeredBy       User?            @relation("bookingAnswerer", fields: [answeredByUserId], references: [id], onDelete: SetNull)
+  createdAt        DateTime         @default(now())
 
   @@unique([rideId, passengerId])
   @@index([passengerId])
+  @@index([answeredByUserId])
   @@index([rideId, position])
   @@index([bookedByUserId])
   @@map("ride_roster_entry")

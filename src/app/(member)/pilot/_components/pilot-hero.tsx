@@ -75,14 +75,14 @@ export async function PilotHero() {
       ride.startsAt <= now ||
       countdownOf(now, ride.startsAt, ride.chapter.timeZone).kind === "today",
   );
-  const awaitingFinish =
+  const justRidden =
     latest && latest.id !== today?.id && latest.endsAt <= now ? latest : null;
 
   const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const view = { dict, locale, words, now, userId };
 
-  if (today || awaitingFinish)
+  if (today || justRidden)
     return (
       <div className="flex flex-col gap-3">
         {today ? (
@@ -91,9 +91,9 @@ export async function PilotHero() {
             view={view}
           />
         ) : null}
-        {awaitingFinish ? (
+        {justRidden ? (
           <TodayCard
-            ride={awaitingFinish}
+            ride={justRidden}
             view={view}
           />
         ) : null}

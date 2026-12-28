@@ -17,6 +17,7 @@ export type {
   TrishawRideRow,
 } from "./facade";
 export * from "./schemas";
+export * from "./booking-answer";
 export * from "./report-range";
 export type {
   ActivityAggregate,

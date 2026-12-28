@@ -1,3 +1,4 @@
+import { BOOKING_ANSWERS } from "./booking-answer";
 import { z } from "zod";
 import { clockMinutes, dayKey, instantAt } from "@/lib/calendar";
 import { minutesToClock } from "@/lib/clock";
@@ -326,6 +327,11 @@ export const rideLogNote = z.string().trim().min(1).max(RIDE_NOTE_MAX);
 
 export const rideRef = z.object({ rideId: id });
 export const pilotInput = rideRef.extend({ userId: id });
+export const bookingAnswerInput = z.object({
+  entryId: z.string().min(1).max(191),
+  answer: z.enum(BOOKING_ANSWERS),
+});
+
 export const riderInput = rideRef.extend({ passengerId: id });
 export const noteInput = rideRef.extend({ text: rideLogNote });
 export const rideTrishawsInput = rideRef.extend({ trishawIds: trishawIdList });
@@ -363,15 +369,9 @@ export const ASSIGNMENT_ATTENDANCES = [
 ] as const;
 export type AssignmentAttendanceName = (typeof ASSIGNMENT_ATTENDANCES)[number];
 
-/** Pilots meet before the first rider arrives, so the door opens early. */
-export const CHECK_IN_LEAD_MINUTES = 120;
+/** Pilots meet before the first rider arrives, so walk-ups can be added early. */
+export const WALK_UP_LEAD_MINUTES = 120;
 export const GUEST_NAME_MAX = 80;
-
-export const checkInInput = rideRef.extend({
-  entryId: id,
-  checkedIn: z.boolean(),
-});
-export type CheckInInput = z.input<typeof checkInInput>;
 
 const guestName = z.string().trim().max(GUEST_NAME_MAX);
 

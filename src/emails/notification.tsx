@@ -1,4 +1,4 @@
-import { Button, Section, Text } from "@react-email/components";
+import { Button, Link, Section, Text } from "@react-email/components";
 import { brand } from "@/lib/brand";
 import type { Locale } from "@/lib/i18n/locales";
 import { EmailLayout } from "./layout";
@@ -10,18 +10,29 @@ export type NotificationMessage = {
   body: string;
   note?: { heading: string; text: string } | null;
   steps?: { heading?: string; items: string[] } | null;
+  /** Asks the reader to answer for this seat; the links are signed as the mail is sent. */
+  answer?: {
+    entryId: string;
+    prompt: string;
+    accept: string;
+    decline: string;
+  } | null;
   cta: string;
   footer: string;
 };
+
+export type AnswerLinks = { accept: string; decline: string };
 
 export function NotificationEmail({
   locale,
   message,
   href,
+  answerLinks = null,
 }: {
   locale: Locale;
   message: NotificationMessage;
   href: string;
+  answerLinks?: AnswerLinks | null;
 }) {
   return (
     <EmailLayout
@@ -41,12 +52,38 @@ export function NotificationEmail({
 
       <Steps steps={message.steps} />
 
-      <Button
-        href={href}
-        style={styles.button}
-      >
-        {message.cta}
-      </Button>
+      {message.answer && answerLinks ? (
+        <>
+          <Text style={styles.prompt}>{message.answer.prompt}</Text>
+          <Button
+            href={answerLinks.accept}
+            style={styles.button}
+          >
+            {message.answer.accept}
+          </Button>
+          <Button
+            href={answerLinks.decline}
+            style={styles.secondButton}
+          >
+            {message.answer.decline}
+          </Button>
+          <Text style={styles.textLinkRow}>
+            <Link
+              href={href}
+              style={styles.textLink}
+            >
+              {message.cta}
+            </Link>
+          </Text>
+        </>
+      ) : (
+        <Button
+          href={href}
+          style={styles.button}
+        >
+          {message.cta}
+        </Button>
+      )}
     </EmailLayout>
   );
 }
@@ -88,6 +125,16 @@ const cardHeading = {
   letterSpacing: "0.06em",
   margin: "0 0 10px",
   textTransform: "uppercase" as const,
+};
+
+const button = {
+  borderRadius: "999px",
+  display: "block",
+  fontSize: "15px",
+  fontWeight: 600,
+  padding: "14px 24px",
+  textAlign: "center" as const,
+  textDecoration: "none",
 };
 
 const styles = {
@@ -135,15 +182,25 @@ const styles = {
     textAlign: "center" as const,
     width: "22px",
   },
-  button: {
-    backgroundColor: brand.red,
-    borderRadius: "999px",
-    color: "#ffffff",
-    display: "block",
+  button: { ...button, backgroundColor: brand.red, color: "#ffffff" },
+  secondButton: {
+    ...button,
+    border: `1px solid ${brand.ink}`,
+    color: brand.ink,
+    marginTop: "12px",
+    padding: "13px 23px",
+  },
+  prompt: {
+    color: brand.ink,
     fontSize: "15px",
     fontWeight: 600,
-    padding: "14px 24px",
-    textAlign: "center" as const,
-    textDecoration: "none",
+    lineHeight: "24px",
+    margin: "0 0 16px",
+  },
+  textLinkRow: { margin: "20px 0 0", textAlign: "center" as const },
+  textLink: {
+    color: brand.ink,
+    fontSize: "15px",
+    textDecoration: "underline",
   },
 };

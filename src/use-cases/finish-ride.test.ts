@@ -9,13 +9,22 @@ jest.mock("@/features/chapters", () => ({
 jest.mock("@/features/fleet", () => ({
   fleet: { listTrishawPlaces: jest.fn(), listDamagesReportedOnRide: jest.fn() },
 }));
+jest.mock("@/features/membership", () => ({
+  membership: { listChapterAdminPhones: jest.fn(async () => [ADMIN_PHONE]) },
+}));
 jest.mock("@/features/rides", () => ({
   rides: {
-    getFinishableRideForPilot: jest.fn(),
+    getWrapUpRideForPilot: jest.fn(),
     getRideForPilot: jest.fn(),
     getDebrief: jest.fn(),
   },
 }));
+
+const ADMIN_PHONE = {
+  userId: "admin-1",
+  name: "Ada",
+  phoneNumber: "+49 89 1234",
+};
 
 const ride = {
   chapterId: "chapter-1",
@@ -57,27 +66,30 @@ describe("pickupView", () => {
 });
 
 describe("finishRideView", () => {
-  it("gives the pilot the roster to close and their own debrief", async () => {
-    (rides.getFinishableRideForPilot as jest.Mock).mockResolvedValue(ride);
+  it("gives the pilot the roster, their own debrief and a way to reach the chapter", async () => {
+    (rides.getWrapUpRideForPilot as jest.Mock).mockResolvedValue(ride);
     (rides.getRideForPilot as jest.Mock).mockResolvedValue({
-      roster: [{ id: "entry-1", attendance: "checkedIn" }],
+      roster: [{ id: "entry-1", attendance: "booked" }],
     });
     (rides.getDebrief as jest.Mock).mockResolvedValue({ note: "Lovely" });
     (chapters.getSettings as jest.Mock).mockResolvedValue({
       postRideInstructions: null,
+      replyToEmail: " chapter@example.org ",
     });
     (fleet.listDamagesReportedOnRide as jest.Mock).mockResolvedValue([]);
     const view = await finishRideView("ride-1", "pilot-1");
     expect(rides.getRideForPilot).toHaveBeenCalledWith("ride-1", "pilot-1");
     expect(rides.getDebrief).toHaveBeenCalledWith("ride-1", "pilot-1");
     expect(view).toMatchObject({
-      roster: [{ id: "entry-1", attendance: "checkedIn" }],
+      roster: [{ id: "entry-1", attendance: "booked" }],
       debrief: { note: "Lovely" },
+      adminPhones: [ADMIN_PHONE],
+      chapterEmail: "chapter@example.org",
     });
   });
 
   it("shows nothing to someone who is not the ride's pilot", async () => {
-    (rides.getFinishableRideForPilot as jest.Mock).mockResolvedValue(null);
+    (rides.getWrapUpRideForPilot as jest.Mock).mockResolvedValue(null);
     expect(await finishRideView("ride-1", "someone")).toBeNull();
     expect(rides.getDebrief).not.toHaveBeenCalled();
   });

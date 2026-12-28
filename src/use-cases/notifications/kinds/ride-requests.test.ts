@@ -32,7 +32,11 @@ jest.mock("@/features/ride-requests", () => ({
 }));
 jest.mock("@/features/rides", () => ({
   ...jest.requireActual("@/features/rides/schemas"),
-  rides: { getRideFacts: jest.fn(), listRideParticipants: jest.fn() },
+  rides: {
+    getRideFacts: jest.fn(),
+    listRideParticipants: jest.fn(),
+    bookingToAnswer: jest.fn(async () => null),
+  },
 }));
 
 beforeAll(() => {
@@ -359,7 +363,29 @@ describe("a scheduled request", () => {
         pair: null,
         requestId: "request-1",
       }),
-    ).toEqual(["user-erna"]);
+    ).toEqual([{ userId: "user-erna", audience: "own" }]);
+  });
+
+  it("still asks the requester about a rider the admin added", async () => {
+    (rides.bookingToAnswer as jest.Mock).mockResolvedValue("entry-1");
+    (passengers.getPassenger as jest.Mock).mockResolvedValue({
+      firstName: "Walter",
+      lastName: "Huber",
+      managedByUserId: CARER,
+      userId: null,
+    });
+    expect(
+      await rideBookingConfirmed.recipients({
+        type: "ride.riderBooked",
+        rideId: "ride-1",
+        chapterId: MUNICH,
+        actorUserId: ADMIN,
+        passengerId: "father",
+        pair: null,
+        requestId: "request-1",
+      }),
+    ).toEqual([{ userId: CARER, audience: "caretaker" }]);
+    (rides.bookingToAnswer as jest.Mock).mockResolvedValue(null);
   });
 });
 

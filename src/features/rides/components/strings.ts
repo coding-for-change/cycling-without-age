@@ -1,6 +1,6 @@
-import { formatDuration, wordsLocale } from "@/lib/format";
+import { answerStanding } from "../booking-answer";
+import type { SeatAnswer } from "./answer-badge";
 import type { Dictionary } from "@/lib/i18n";
-import { formatMessage } from "@/lib/i18n/format";
 
 export const rideErrors = (dict: Dictionary) => ({
   ...dict.common.errors,
@@ -45,27 +45,29 @@ export const rideDayErrors = (dict: Dictionary) => ({
   ...dict.rides.execution.errors,
 });
 
-export const checkInStrings = (
+export const seatAnswer = (
+  dict: Dictionary,
+  seat: Parameters<typeof answerStanding>[0],
+  over: boolean,
+): SeatAnswer | null => {
+  const value = answerStanding(seat, over);
+  return value ? { value, label: dict.rides.answer[value] } : null;
+};
+
+export const riderListStrings = (
   dict: Dictionary,
   contact: { call?: string; via?: string } = {},
 ) => {
   const day = dict.rides.execution;
   return {
-    attendance: day.attendance,
+    noShow: day.attendance.noShow,
     walkUpBadge: day.walkUp.badge,
-    checkInLabel: day.checkInLabel,
-    checkedIn: day.checkedIn,
-    checkedInCount: day.checkedInCount,
-    undone: day.undone,
-    undo: day.undo,
     removeWalkUp: day.removeWalkUp,
     removed: day.walkUp.removed,
     removeTitle: day.walkUp.removeTitle,
     removeBody: day.walkUp.removeBody,
     removeConfirm: day.walkUp.removeConfirm,
     cancel: day.walkUp.keep,
-    noRiders: day.noRiders,
-    nobodyRode: day.nobodyRode,
     ...contact,
     errors: rideDayErrors(dict),
   };
@@ -90,40 +92,3 @@ export const debriefStrings = (dict: Dictionary) => ({
   ...dict.rides.execution.debrief,
   errors: rideDayErrors(dict),
 });
-
-/** "3 riders checked in, 1 trishaw, 2 hr" — what closing the roster will count. */
-export const rideTally = (
-  dict: Dictionary,
-  ride: {
-    roster: { attendance: string }[];
-    trishaws: unknown[];
-    startsAt: Date;
-    endsAt: Date;
-  },
-  language: string,
-) =>
-  formatMessage(
-    dict.rides.execution.tally,
-    {
-      riders: ride.roster.filter((entry) => entry.attendance === "checkedIn")
-        .length,
-      trishaws: ride.trishaws.length,
-      duration: formatDuration(
-        (ride.endsAt.getTime() - ride.startsAt.getTime()) / 1000,
-        wordsLocale(language),
-      ),
-    },
-    language,
-  );
-
-export const completeStrings = (
-  dict: Dictionary,
-  tally: string,
-  language: string,
-) => {
-  const { complete } = dict.rides.execution;
-  return {
-    ...complete,
-    body: formatMessage(complete.body, { tally }, language),
-  };
-};

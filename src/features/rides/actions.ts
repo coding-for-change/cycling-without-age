@@ -11,9 +11,9 @@ import {
 import { createAttempt, type ActionResult } from "@/lib/domain-error";
 import { wordsLocale } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
-import { cyclingRoute, type Route } from "@/lib/mapbox";
-import { trishawRoute } from "@/lib/trishaw-pace";
+import type { Route } from "@/lib/mapbox";
 import { withinRateLimit } from "@/lib/rate-limit";
+import { legRoute } from "@/lib/trip-route";
 import {
   commitUpload,
   requestUpload,
@@ -39,7 +39,6 @@ import {
   announceInput,
   bookRiderInput,
   cancelRideInput,
-  checkInInput,
   debriefInput,
   pilotNoShowInput,
   rosterEntryRef,
@@ -62,7 +61,6 @@ import {
 const MAPPED_ERRORS = [
   "capacityBelowRoster",
   "capacityRequired",
-  "checkInClosed",
   "destinationRequired",
   "eventsOnly",
   "invalidFile",
@@ -79,7 +77,6 @@ const MAPPED_ERRORS = [
   "rideClosed",
   "rideFull",
   "rideNotCancelled",
-  "rideNotCompleted",
   "rideNotStarted",
   "riderBooked",
   "riderNotInChapter",
@@ -94,6 +91,7 @@ const MAPPED_ERRORS = [
   "unknownRide",
   "unknownTrishaw",
   "uploadRejected",
+  "walkUpsClosed",
 ] as const;
 
 const FORM_ERRORS = [
@@ -407,7 +405,7 @@ export async function estimateRouteAction(
     return { ok: false, error: "rateLimited" };
   return attempt(
     async () => ({
-      route: trishawRoute(await cyclingRoute(parsed.data.from, parsed.data.to)),
+      route: await legRoute(parsed.data),
     }),
     { revalidate: false },
   );
@@ -467,25 +465,10 @@ async function onRideDay<
 
 const HOUR_MS = 60 * 60_000;
 
-/** A big event checks in a hundred riders, and a few of them twice. */
 const DAY_LIMITS = {
-  "check-in": { max: 600, windowMs: HOUR_MS },
   "walk-up": { max: 120, windowMs: HOUR_MS },
   debrief: { max: 120, windowMs: HOUR_MS },
 };
-
-export async function setCheckedInAction(
-  input: unknown,
-): Promise<RideResult<{ changed: boolean }>> {
-  return onRideDay(
-    checkInInput,
-    input,
-    (data, { rideId, actorUserId, as }) =>
-      rides.setCheckedIn(rideId, data.entryId, data.checkedIn, actorUserId, as),
-    changed,
-    "check-in",
-  );
-}
 
 export async function addWalkUpAction(
   input: unknown,
@@ -510,18 +493,6 @@ export async function removeWalkUpAction(input: unknown): Promise<RideResult> {
   );
 }
 
-export async function completeRideAction(
-  rideId: unknown,
-): Promise<RideResult<{ changed: boolean }>> {
-  return onRideDay(
-    rideRef,
-    { rideId },
-    (_, { rideId: id, actorUserId, as }) =>
-      rides.closeRoster(id, actorUserId, as),
-    (tally) => changed(tally !== null),
-  );
-}
-
 export async function submitDebriefAction(input: unknown): Promise<RideResult> {
   return onRideDay(
     debriefInput,
@@ -529,13 +500,6 @@ export async function submitDebriefAction(input: unknown): Promise<RideResult> {
     (data, { actorUserId, as }) => rides.submitDebrief(data, actorUserId, as),
     undefined,
     "debrief",
-  );
-}
-
-/** Taking a closed roster back is the chapter's call, never the pilot's. */
-export async function reopenRideAction(rideId: unknown): Promise<RideResult> {
-  return onRide(rideRef, { rideId }, (_, ride, actor) =>
-    rides.reopenRide(ride.id, actor),
   );
 }
 

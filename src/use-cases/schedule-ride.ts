@@ -28,6 +28,7 @@ async function assertRiders(passengerIds: string[], chapterId: string) {
     throw new DomainError("unknownPassenger");
   if (found.some((passenger) => passenger.chapterId !== chapterId))
     throw new DomainError("riderNotInChapter");
+  return found;
 }
 
 async function assertPilots(userIds: string[], chapterId: string) {
@@ -40,21 +41,25 @@ async function assertPilots(userIds: string[], chapterId: string) {
 /**
  * The scheduling drawer speaks wall clock: a date and a start in the chapter's
  * zone, never the admin's own. A functional round trip becomes two windows,
- * the way back starting once the stay at the destination is over.
+ * the way back starting once the stay at the destination is over. Riders who
+ * asked for the ride themselves (`requestRiderIds`) are not asked again.
  */
 export async function scheduleRideAt(
   form: ScheduleRideData,
   actorUserId: string | null,
-  { requestId = null }: { requestId?: string | null } = {},
+  {
+    requestId = null,
+    requestRiderIds = [],
+  }: { requestId?: string | null; requestRiderIds?: string[] } = {},
 ) {
   const { slot, roundTrip, stayMinutes, ...ride } = form;
   const [timeZone, settings] = await Promise.all([
     chapterTimeZone(ride.chapterId),
     chapters.getSettings(ride.chapterId),
   ]);
-  await Promise.all([
-    fleet.assertUsable(ride.trishawIds, ride.chapterId),
+  const [riders] = await Promise.all([
     assertRiders(ride.passengerIds, ride.chapterId),
+    fleet.assertUsable(ride.trishawIds, ride.chapterId),
     assertPilots(ride.pilotIds, ride.chapterId),
   ]);
   const outbound = slotWindow(slot, timeZone);
@@ -73,6 +78,15 @@ export async function scheduleRideAt(
       staffingLeadHours: settings.staffingCheckLeadHours,
       ...(requestId ? { requestId } : {}),
       demandLeadHours: settings.demandCheckLeadHours,
+      askRiderIds: actorUserId
+        ? riders
+            .filter(
+              (rider) =>
+                !requestRiderIds.includes(rider.id) &&
+                !passengers.isAccountOf(rider, actorUserId),
+            )
+            .map((rider) => rider.id)
+        : [],
     },
   );
 }

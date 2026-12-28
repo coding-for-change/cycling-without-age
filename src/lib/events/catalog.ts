@@ -153,6 +153,8 @@ export const eventSchema = z.discriminatedUnion("type", [
     type: z.literal("ride.cancelled"),
     ...rideScope,
     reasonCode: rideReasons,
+    /** Cancelled after it was over, to take it out of the figures. */
+    alreadyOver: z.boolean().default(false),
     pair: ridePair,
   }),
   z.object({
@@ -229,6 +231,7 @@ export const eventSchema = z.discriminatedUnion("type", [
     ...rideScope,
     pair: ridePair,
   }),
+  /** No longer emitted; kept for a release so one still queued is understood. */
   z.object({
     type: z.literal("ride.completed"),
     ...rideScope,
