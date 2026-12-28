@@ -818,6 +818,15 @@ export const deleteAssignment = (
   db: Prisma.TransactionClient = prisma,
 ) => db.rideAssignment.deleteMany({ where: { rideId, userId, role } });
 
+export const deletePilotSeats = (
+  rideIds: string[],
+  userId: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.rideAssignment.deleteMany({
+    where: { rideId: { in: rideIds }, userId, role: "pilot" },
+  });
+
 /** Appended to the end of the roster — coordinators order riders as they ride. */
 export const insertRosterEntry = (
   data: {
@@ -1332,17 +1341,22 @@ export const findStaffingCandidates = (
     take,
   });
 
-const upcomingPilotSeat = (userId: string, chapterId: string, now: Date) =>
+const upcomingPilotSeat = (
+  userId: string,
+  chapterId: string | null,
+  now: Date,
+) =>
   ({
-    chapterId,
+    ...(chapterId ? { chapterId } : {}),
     status: "scheduled",
     startsAt: { gt: now },
     assignments: { some: { userId, role: "pilot" } },
   }) satisfies Prisma.RideWhereInput;
 
+/** The rides ahead the person pilots, in one chapter or, with `null`, in all. */
 export const findUpcomingPilotSeats = (
   userId: string,
-  chapterId: string,
+  chapterId: string | null,
   now: Date,
   db: Prisma.TransactionClient = prisma,
 ) =>
