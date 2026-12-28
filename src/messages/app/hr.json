@@ -192,7 +192,6 @@
         },
         "dragHint": "Povuci pribadaču za fino podešavanje. Adresa je prati.",
         "intro": "Naziv i adresa sve su što treba. Ostalo može doći kasnije.",
-        "logoPreview": "Kako će izgledati",
         "needCountryAdmin": "Zamoli superadministratora da najprije doda državu {country}.",
         "optional": "Neobavezno",
         "overlap": "Preklapa se s ogrankom {name}, udaljenim {distance}.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} je na karti.",
       "detail": {
-        "about": "O ogranku",
+        "about": "Javni opis",
         "back": "Natrag na ogranke",
         "country": "Država",
         "createdLabel": "Pokrenuto",
@@ -235,8 +234,7 @@
         "people": "Ljudi",
         "placeholders": {
           "careHome": "Dodaj dom za starije",
-          "description": "Reci ljudima čime se ogranak bavi",
-          "logo": "Zalijepi web-adresu logotipa"
+          "description": "Reci ljudima čime se ogranak bavi. Ovo može pročitati svatko."
         },
         "properties": "Svojstva",
         "radius": "Koliko daleko vozi",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Adresa",
+        "banner": "Slika",
+        "bannerHint": "Prikazuje se na vrhu javne stranice za pridruživanje. Najbolje pristaje široka vodoravna slika, otprilike 3:1 (na primjer 1800 × 600 px). Sve što je više odrezat će se gore i dolje.",
         "careHomeName": "Dom za starije",
         "city": "Grad",
         "country": "Država",
-        "description": "Opis",
+        "description": "Javni opis",
+        "descriptionHint": "Prikazuje se na javnoj stranici za pridruživanje koju može otvoriti svatko s poveznicom ili QR kodom. Ovdje nemoj pisati šifre vrata, šifre sefa za ključeve ni druge interne podatke.",
         "latitude": "Geografska širina",
         "location": "Lokacija",
-        "logo": "Web-adresa logotipa",
         "longitude": "Geografska dužina",
         "name": "Naziv ogranka",
         "serviceRadiusKm": "Koliko daleko vozi (km)",
@@ -407,11 +407,11 @@
       "countryDeleted": "{actor}: izbrisana država {name}",
       "emailSent": "Poslana je e-poruka — {template}",
       "fields": {
+        "bannerFileId": "sliku",
         "careHomeName": "dom za starije",
         "city": "mjesto",
         "description": "opis",
         "location": "lokacija",
-        "logo": "logotip",
         "name": "naziv",
         "serviceRadiusKm": "doseg vožnji",
         "locale": "jezik",
@@ -539,6 +539,8 @@
       "remove": "Ukloni iz ogranka",
       "removeBody": "Pristup ogranku se ukida. Već odvožene vožnje ostaju u evidenciji.",
       "removed": "{name} više nije u ogranku.",
+      "removeRides": "{count, plural, one {Ova nadolazeća vožnja tada treba drugog pilota:} few {Ove # nadolazeće vožnje tada trebaju drugog pilota:} other {Ovih # nadolazećih vožnji tada treba drugog pilota:}}",
+      "removeRidesMore": "{count, plural, one {+ još # vožnja} few {+ još # vožnje} other {+ još # vožnji}}",
       "removeTitle": "Ukloniti osobu {name} iz ogranka?",
       "title": "Svi u ogranku",
       "training": {
@@ -3471,6 +3473,7 @@
     "rides": {
       "detail": {
         "about": "O ovoj vožnji",
+        "bookedBy": "Rezervirao/la: {name}",
         "call": "Nazovi: {name}",
         "cantMake": {
           "body": "Odjavi se dok još ima vremena, kako bi tvoj ogranak mogao naći nekoga drugog.",
@@ -3485,6 +3488,8 @@
         "completed": "Ova je vožnja održana. Hvala ti što si je vozio.",
         "crew": "S tobom na vožnji",
         "day": "Tvoja vožnja",
+        "meetAt": "Putnici te čekaju ovdje: {place}",
+        "message": "Poruka za: {name}",
         "noPlace": "Mjesto još nije određeno.",
         "noRiders": "Još nitko nije rezerviran.",
         "note": "Napomena za pilote",
@@ -3496,7 +3501,6 @@
         "riders": "Putnici",
         "solo": "Ovaj put voziš bez drugih pilota.",
         "trishaws": "Rikše",
-        "via": "putem: {name}",
         "withdraw": {
           "body": "Tvoj će ogranak dobiti obavijest i moći će potražiti nekoga drugog.",
           "bodyBoth": "Odjavljuješ se s obje dionice povratne vožnje, koliko još ima vremena. Tvoj će ogranak dobiti obavijest i moći će potražiti nekoga drugog.",
@@ -3530,6 +3534,8 @@
         "goneTitle": "Ovdje više ne treba pilot",
         "goneBody": "Možda ju je preuzeo netko drugi ili je vožnja pomaknuta ili otkazana. Ostale otvorene vožnje tvog ogranka nalaze se u odjeljku Moje vožnje.",
         "goneCta": "Pogledaj otvorene vožnje",
+        "removedTitle": "Više nisi na ovoj vožnji",
+        "removedBody": "Više nisi pilot u ovom ogranku, pa se za vožnju traži netko drugi. Javi se ogranku ako te to iznenadilo.",
         "staffed": "Ovo događanje već ima sve pilote koji su mu potrebni. Svejedno možeš pogledati što je planirano."
       },
       "signUp": {
@@ -3924,6 +3930,7 @@
       "formerRider": "bivši putnik",
       "note": "{who, select, you {Ti} other {{actor}}}: komentar",
       "pilotAssigned": "{who, select, you {Ti} other {{actor}}}: pilot dodijeljen – {name}",
+      "pilotLeftChapter": "{who, select, you {Ti} other {{actor}}}: {name} više nije u ogranku ni pilot ove vožnje",
       "pilotNoShow": "{who, select, you {Ti} other {{actor}}}: pilot nije došao – {name}",
       "pilotShowed": "{who, select, you {Ti} other {{actor}}}: pilot je vozio – {name}",
       "pilotSignedUp": "{name}: prijava za pilota",
@@ -4197,6 +4204,7 @@
         "rateLimited": "Previše pokušaja. Pokušaj ponovno za minutu."
       },
       "google": "Nastavi s Googleom",
+      "googleFailed": "Prijava putem Googlea nije uspjela. Pokušaj ponovno ili upotrijebi svoju e-adresu.",
       "label": "E-adresa ili telefonski broj",
       "passkey": "Upotrijebi pristupni ključ (passkey)",
       "placeholder": "ti@primjer.hr",

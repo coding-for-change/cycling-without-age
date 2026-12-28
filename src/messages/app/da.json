@@ -192,7 +192,6 @@
         },
         "dragHint": "Træk i nålen for at finjustere. Adressen følger med.",
         "intro": "Et navn og en adresse er alt, der skal til. Resten kan komme senere.",
-        "logoPreview": "Sådan kommer det til at se ud",
         "needCountryAdmin": "Bed en superadmin om at tilføje {country} først.",
         "optional": "Valgfrit",
         "overlap": "Overlapper med {name}, {distance} væk.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} er på kortet.",
       "detail": {
-        "about": "Om afdelingen",
+        "about": "Offentlig beskrivelse",
         "back": "Tilbage til afdelinger",
         "country": "Land",
         "createdLabel": "Startet",
@@ -235,8 +234,7 @@
         "people": "Mennesker",
         "placeholders": {
           "careHome": "Tilføj plejehjemmet",
-          "description": "Fortæl, hvad afdelingen handler om",
-          "logo": "Indsæt webadressen til et logo"
+          "description": "Fortæl, hvad afdelingen handler om. Alle kan læse det."
         },
         "properties": "Egenskaber",
         "radius": "Hvor langt den kører",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Adresse",
+        "banner": "Billede",
+        "bannerHint": "Vises øverst på den offentlige tilmeldingsside. Et bredt billede i liggende format fungerer bedst, cirka 3:1 (for eksempel 1800 × 600 px). Alt, der er højere, bliver beskåret foroven og forneden.",
         "careHomeName": "Plejehjem",
         "city": "By",
         "country": "Land",
-        "description": "Beskrivelse",
+        "description": "Offentlig beskrivelse",
+        "descriptionHint": "Vises på den offentlige tilmeldingsside, som alle med linket eller QR-koden kan åbne. Skriv ikke dørkoder, nøglebokskoder eller andre interne oplysninger her.",
         "latitude": "Breddegrad",
         "location": "Placering",
-        "logo": "Logoets webadresse",
         "longitude": "Længdegrad",
         "name": "Afdelingens navn",
         "serviceRadiusKm": "Hvor langt den kører (km)",
@@ -407,11 +407,11 @@
       "countryDeleted": "{actor} slettede landet {name}",
       "emailSent": "Der gik en e-mail ud — {template}",
       "fields": {
+        "bannerFileId": "billedet",
         "careHomeName": "plejehjemmet",
         "city": "byen",
         "description": "beskrivelsen",
         "location": "placeringen",
-        "logo": "logoet",
         "name": "navnet",
         "serviceRadiusKm": "rækkevidden",
         "locale": "sproget",
@@ -539,6 +539,8 @@
       "remove": "Fjern fra afdelingen",
       "removeBody": "Adgangen til afdelingen forsvinder. De ture, der er kørt, bliver stående.",
       "removed": "{name} er ude af afdelingen.",
+      "removeRides": "{count, plural, one {Denne kommende tur skal så have en anden pilot:} other {Disse # kommende ture skal så have en anden pilot:}}",
+      "removeRidesMore": "{count, plural, one {+# tur mere} other {+# ture mere}}",
       "removeTitle": "Fjern {name} fra afdelingen?",
       "title": "Alle i afdelingen",
       "training": {
@@ -3471,6 +3473,7 @@
     "rides": {
       "detail": {
         "about": "Om turen",
+        "bookedBy": "Booket af {name}",
         "call": "Ring til {name}",
         "cantMake": {
           "body": "Meld fra, mens der stadig er tid, så din afdeling kan finde en anden.",
@@ -3485,6 +3488,8 @@
         "completed": "Turen er kørt. Tak fordi du kørte den.",
         "crew": "Kører med dig",
         "day": "Din tur",
+        "meetAt": "Passagererne møder dig ved {place}",
+        "message": "Skriv til {name}",
         "noPlace": "Intet sted endnu.",
         "noRiders": "Ingen er booket endnu.",
         "note": "Besked til piloterne",
@@ -3496,7 +3501,6 @@
         "riders": "Passagerer",
         "solo": "Det er bare dig denne gang.",
         "trishaws": "Rickshawer",
-        "via": "via {name}",
         "withdraw": {
           "body": "Din afdeling får besked og kan finde en anden.",
           "bodyBoth": "Du melder fra til begge veje af turen, så vidt der stadig er tid. Din afdeling får besked og kan finde en anden.",
@@ -3530,6 +3534,8 @@
         "goneTitle": "Turen mangler ikke længere en pilot",
         "goneBody": "Måske har en anden taget den, eller turen er flyttet eller aflyst. Afdelingens andre åbne ture finder du under Mine ture.",
         "goneCta": "Se åbne ture",
+        "removedTitle": "Du er ikke længere med på denne tur",
+        "removedBody": "Du er ikke længere pilot i afdelingen, så turen skal have en anden pilot. Kontakt afdelingen, hvis det kommer bag på dig.",
         "staffed": "Arrangementet har allerede alle de piloter, det skal bruge. Du kan stadig se, hvad der er planlagt."
       },
       "signUp": {
@@ -3924,6 +3930,7 @@
       "formerRider": "en tidligere passager",
       "note": "{who, select, you {Du} other {{actor}}} kommenterede",
       "pilotAssigned": "{who, select, you {Du} other {{actor}}} satte {name} på som pilot",
+      "pilotLeftChapter": "{who, select, you {Du} other {{actor}}} fjernede {name} fra afdelingen, som derfor ikke længere er pilot på turen",
       "pilotNoShow": "{who, select, you {Du} other {{actor}}} markerede {name} som udeblevet",
       "pilotShowed": "{who, select, you {Du} other {{actor}}} markerede, at {name} kørte",
       "pilotSignedUp": "{name} meldte sig som pilot",
@@ -4197,6 +4204,7 @@
         "rateLimited": "For mange forsøg. Prøv igen om et minut."
       },
       "google": "Fortsæt med Google",
+      "googleFailed": "Login med Google virkede ikke. Prøv igen, eller brug din e-mailadresse.",
       "label": "E-mail eller telefonnummer",
       "passkey": "Brug en adgangsnøgle",
       "placeholder": "dig@eksempel.dk",

@@ -192,7 +192,6 @@
         },
         "dragHint": "Drag the pin to fine-tune. The address follows.",
         "intro": "A name and an address are all it takes. Everything else can follow later.",
-        "logoPreview": "How it will look",
         "needCountryAdmin": "Ask a superadmin to add {country} first.",
         "optional": "Optional",
         "overlap": "Overlaps with {name}, {distance} away.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} is on the map.",
       "detail": {
-        "about": "About",
+        "about": "Public description",
         "back": "Back to chapters",
         "country": "Country",
         "createdLabel": "Started",
@@ -235,8 +234,7 @@
         "people": "People",
         "placeholders": {
           "careHome": "Add the care home",
-          "description": "Tell people what the chapter is about",
-          "logo": "Paste a logo web address"
+          "description": "Tell people what the chapter is about. Anyone can read this."
         },
         "properties": "Properties",
         "radius": "How far it rides",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Address",
+        "banner": "Picture",
+        "bannerHint": "Shown at the top of the public join page. A wide landscape picture works best, about 3:1 (for example 1800 × 600 px). Anything taller is cropped top and bottom.",
         "careHomeName": "Care home",
         "city": "City",
         "country": "Country",
-        "description": "Description",
+        "description": "Public description",
+        "descriptionHint": "Shown on the public join page that anyone with the link or QR code can open. Don't put door codes, key-box codes or other internal details here.",
         "latitude": "Latitude",
         "location": "Location",
-        "logo": "Logo web address",
         "longitude": "Longitude",
         "name": "Chapter name",
         "serviceRadiusKm": "How far it rides (km)",
@@ -407,11 +407,11 @@
       "countryDeleted": "{actor} deleted the country {name}",
       "emailSent": "An email went out — {template}",
       "fields": {
+        "bannerFileId": "the picture",
         "careHomeName": "the care home",
         "city": "the town",
         "description": "the description",
         "location": "the location",
-        "logo": "the logo",
         "name": "the name",
         "serviceRadiusKm": "how far it rides",
         "locale": "the language",
@@ -539,6 +539,8 @@
       "remove": "Remove from chapter",
       "removeBody": "Access to the chapter goes. The rides already ridden stay on the record.",
       "removed": "{name} has left the chapter.",
+      "removeRides": "{count, plural, one {This upcoming ride will then need another pilot:} other {These # upcoming rides will then need another pilot:}}",
+      "removeRidesMore": "{count, plural, one {+# more ride} other {+# more rides}}",
       "removeTitle": "Remove {name} from the chapter?",
       "title": "Everyone in the chapter",
       "training": {
@@ -3471,6 +3473,7 @@
     "rides": {
       "detail": {
         "about": "About this ride",
+        "bookedBy": "Booked by {name}",
         "call": "Call {name}",
         "cantMake": {
           "body": "Step back while there's still time, so your chapter can find someone else.",
@@ -3485,6 +3488,8 @@
         "completed": "This ride has taken place. Thanks for piloting it.",
         "crew": "Riding with you",
         "day": "Your ride",
+        "meetAt": "Riders meet you at {place}",
+        "message": "Message {name}",
         "noPlace": "No place set yet.",
         "noRiders": "Nobody is booked yet.",
         "note": "Note for pilots",
@@ -3496,7 +3501,6 @@
         "riders": "Riders",
         "solo": "Just you on this one.",
         "trishaws": "Trishaws",
-        "via": "via {name}",
         "withdraw": {
           "body": "Your chapter will be told and can look for someone else.",
           "bodyBoth": "You'll step back from both legs of the round trip, as far as there is still time. Your chapter will be told and can look for someone else.",
@@ -3530,6 +3534,8 @@
         "goneTitle": "No pilot needed here anymore",
         "goneBody": "Someone else may have taken it, or the ride was moved or cancelled. Your chapter's other open rides are on My rides.",
         "goneCta": "See open rides",
+        "removedTitle": "You're no longer on this ride",
+        "removedBody": "You're no longer a pilot at this chapter, so the ride is looking for someone else. Get in touch with the chapter if that comes as a surprise.",
         "staffed": "This event already has all the pilots it needs. You can still have a look at what's planned."
       },
       "signUp": {
@@ -3924,6 +3930,7 @@
       "formerRider": "a former rider",
       "note": "{who, select, you {You} other {{actor}}} commented",
       "pilotAssigned": "{who, select, you {You} other {{actor}}} put {name} on as pilot",
+      "pilotLeftChapter": "{who, select, you {You} other {{actor}}} removed {name} from the chapter, so they no longer pilot this ride",
       "pilotNoShow": "{who, select, you {You} other {{actor}}} marked {name} as a no-show",
       "pilotShowed": "{who, select, you {You} other {{actor}}} marked {name} as having piloted",
       "pilotSignedUp": "{name} signed up to pilot",
@@ -4197,6 +4204,7 @@
         "rateLimited": "Too many attempts. Try again in a minute."
       },
       "google": "Continue with Google",
+      "googleFailed": "Signing in with Google didn't work. Try again or use your email address.",
       "label": "Email or phone number",
       "passkey": "Use a passkey",
       "placeholder": "you@example.com",

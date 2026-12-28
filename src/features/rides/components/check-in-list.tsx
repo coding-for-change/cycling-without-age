@@ -1,6 +1,6 @@
 "use client";
 
-import { useOptimistic, useTransition } from "react";
+import { useOptimistic, useTransition, type ReactNode } from "react";
 import { Check, Phone, X } from "lucide-react";
 import { toast } from "sonner";
 import type { NotifyLabels } from "@/components/action-feedback";
@@ -21,7 +21,8 @@ export type CheckInEntry = {
   attendance: RosterAttendanceName;
   pickup?: string | null;
   phone?: string | null;
-  via?: string | null;
+  bookedBy?: string | null;
+  message?: ReactNode;
   avatar?: { svg: string; photoUrl: string | null };
 };
 
@@ -42,7 +43,7 @@ export type CheckInLabels = {
   noRiders: string;
   nobodyRode: string;
   call?: string;
-  via?: string;
+  bookedBy?: string;
   errors: NotifyLabels["errors"];
 };
 
@@ -189,9 +190,9 @@ export function CheckInList({
                   <span className="truncate text-2sm text-ink-soft">
                     {labels.walkUpBadge}
                   </span>
-                ) : entry.phone && entry.via && labels.via ? (
+                ) : entry.bookedBy && labels.bookedBy ? (
                   <span className="truncate text-2sm text-ink-soft">
-                    {say(labels.via, { name: entry.via })}
+                    {say(labels.bookedBy, { name: entry.bookedBy })}
                   </span>
                 ) : null}
               </span>
@@ -213,7 +214,9 @@ export function CheckInList({
                     className="size-4"
                   />
                 </a>
-              ) : null}
+              ) : (
+                (entry.message ?? null)
+              )}
               {open && entry.walkUp ? (
                 <ConfirmButton
                   iconOnly

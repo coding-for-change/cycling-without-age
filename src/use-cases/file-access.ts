@@ -1,3 +1,4 @@
+import { chapters } from "@/features/chapters";
 import { embeds } from "@/features/embeds";
 import { fleet } from "@/features/fleet";
 import { personProfiles } from "@/features/person-profiles";
@@ -20,6 +21,7 @@ export async function readableFile(
 
   const kind = await fileKindOf(fileId);
   if (!kind) return null;
+  if (kind === "chapterBanner") return chapters.publicBanner(fileId);
   if (kind === "trainingAttachment")
     return readableTrainingAttachment(viewer, fileId);
   const found =
@@ -34,7 +36,9 @@ export async function publicFile(
   fileId: string,
   now = new Date(),
 ): Promise<ReadableFile | null> {
-  if ((await fileKindOf(fileId)) !== "ridePhoto") return null;
+  const kind = await fileKindOf(fileId);
+  if (kind === "chapterBanner") return chapters.publicBanner(fileId);
+  if (kind !== "ridePhoto") return null;
   const current = await rides.publicEventPhoto(fileId, now);
   if (current) return current;
   const past = await rides.pastEventPhoto(fileId, embedPastSince(now), now);

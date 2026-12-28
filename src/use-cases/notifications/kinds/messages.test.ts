@@ -46,6 +46,7 @@ jest.mock("@/features/rides", () => ({
     getRideFacts: jest.fn(),
     listRideParticipants: jest.fn(),
     getRideScope: jest.fn(),
+    countUpcomingPilotOutings: jest.fn().mockResolvedValue(0),
   },
 }));
 jest.mock("@/features/passengers", () => ({
@@ -857,6 +858,43 @@ describe("the copy for a name nobody has filled in yet", () => {
       expect(kind.message(params, getEmailStrings("en"), "en").body).toContain(
         expected,
       );
+    },
+  );
+});
+
+describe("the message to someone removed from a chapter", () => {
+  const removal = {
+    ...EVENTS["member.roleChanged"],
+    change: "remove",
+    roles: [],
+  } as DomainEvent;
+  const kind = kinds.find((k) => k.event === "member.roleChanged")!;
+  const written = async (locale: Locale = "en") =>
+    kind.message(
+      kind.payload.parse(await kind.params(removal)),
+      getEmailStrings(locale),
+      locale,
+    );
+
+  it("says they were removed and by whom, not that they left", async () => {
+    const message = await written();
+    expect(message.heading).toBe("You've been removed from München");
+    expect(message.body).toMatch(/^Anke Weiss has removed you from München\./);
+  });
+
+  it("names the organisation when the admin has no name", async () => {
+    getProfile.mockResolvedValue({ name: " " });
+    expect((await written()).body).toMatch(/^Cycling Without Age has removed/);
+  });
+
+  it.each(locales)(
+    "tells a pilot about the rides they lose in %s",
+    async (locale) => {
+      (rides.countUpcomingPilotOutings as jest.Mock).mockResolvedValueOnce(3);
+      const { body } = await written(locale);
+      expect(body).toContain("3");
+      expect(body).not.toMatch(/\{\w+/);
+      expect(body).not.toBe((await written(locale)).body);
     },
   );
 });

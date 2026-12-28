@@ -259,6 +259,8 @@ Production never calls Tolgee.
 - **Languages**: `en`, `da`, `de`, `sv`, `nl`, `hr` (`locales` in `src/lib/i18n/locales.ts`).
 - **Locale**: `getLocale()` in `src/lib/i18n` — `NEXT_LOCALE` cookie, then Accept-Language.
   No locale in the URL. `User.locale` drives email, push and the calendar feed only.
+  The printed poster (`/join/[slug]/poster`) is the exception: it speaks the language of the
+  chapter's country (`localeOfCountry`), whoever prints it.
 - **Loading**: `loadMessages(locale)` in `src/lib/i18n/messages.ts` is the one loader.
   `getDictionary()` returns the typed raw messages for server components, which pass
   finished strings or raw slices to Client Components as props. It is wrapped in React
@@ -379,7 +381,7 @@ off, `user.onboarded` carries the welcome note into its payload,
 admin edits the row on the chapter's own page (`/admin/chapters/[chapterId]`, "My chapter" in
 the sidebar; `/admin/settings` only forwards there) through `app/admin/chapters/[chapterId]/actions`,
 behind `requireChapterAdmin(chapterId)` — the guard that makes these a chapter's own switches.
-The chapter's identity (name, logo, location, time zone) and its deletion stay behind
+The chapter's identity (name, picture, location, time zone) and its deletion stay behind
 `requireCountryAdminOfChapter` in `app/admin/chapters/actions`, so a chapter admin sees those
 read-only on the same page.
 
@@ -1001,6 +1003,44 @@ Apple requires a deleted account's tokens to be revoked. `deleteAccount` calls
 both client ids (the row does not record which one issued it). When Apple cannot be reached the
 deletion still goes ahead and a warning is logged.
 
+### Sign in with Google
+
+better-auth's `google` provider is configured from `lib/google.ts` only when `GOOGLE_CLIENT_ID`
+and `GOOGLE_CLIENT_SECRET` are set; otherwise the button is not rendered. The sign-in page hands
+the client only the public client IDs (`GoogleClientIds`), never the secret.
+
+The website signs in with better-auth's redirect, as before. Inside the apps that redirect cannot
+work: Google answers sign-ins from a WebView with `403 disallowed_useragent`, and a page that
+escapes to the system browser leaves its session there. So the apps sign in natively through
+`@/lib/native/google-sign-in` and the in-app `GoogleSignInPlugin`, and send the ID token to
+better-auth's ID-token sign-in, like Sign in with Apple. `googleSignInMode` decides per screen:
+the website redirects, an app with the plugin signs in natively, and an app build from before the
+plugin shows no Google button. The server tells "in the app" apart by the `CWA-Native` user agent
+(`isNativeUserAgent`), so the website renders the button right away.
+
+| Platform | Native sign-in | Token's `aud` |
+| --- | --- | --- |
+| Android | Credential Manager (`GoogleSignInPlugin.java`), asked with the website's client ID | `GOOGLE_CLIENT_ID` |
+| iOS | `ASWebAuthenticationSession` with PKCE against Google's authorization and token endpoints (`GoogleSignInPlugin.swift`), no Google SDK | `GOOGLE_IOS_CLIENT_ID` |
+
+`googleProviderOptions` therefore accepts both client IDs (the website's first, because
+better-auth starts the redirect with the first). Both apps hand Google the SHA-256 of a random
+nonce and better-auth the raw one; `requireRawNonce` (`lib/id-token-nonce.ts`, shared with Apple)
+refuses an ID token without that pair. The check only runs on the ID-token sign-in: better-auth's
+redirect callback reads the ID token it fetched from Google itself. `lib/social-providers.ts` puts
+`requireRawNonce` in front of better-auth's own signature, issuer, audience and age check for both
+providers; `social-providers.test.ts` runs exactly that wiring in a real better-auth instance
+against a simulated Google key set (forged, replayed, expired and foreign tokens, account linking).
+The iOS app turns `GOOGLE_IOS_CLIENT_ID` into its redirect scheme, so the server accepts only
+`<letters, digits, dashes>.apps.googleusercontent.com` and otherwise hides Google in the iOS app.
+
+Google Cloud needs three OAuth clients in the same project: the existing web client
+(`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`), an iOS client for the bundle ID
+`com.codingforchange.cwa` (`GOOGLE_IOS_CLIENT_ID`; without it only the iOS app hides Google) and
+an Android client for the package `com.codingforchange.cwa` with the SHA-1 of every signing key
+that installs the app (debug key, Play App Signing key). The Android client is only registered in
+Google Cloud; the app never sends its ID.
+
 ### Pilot status & celebration
 
 `/pilot` reads the facades rather than `session.access`, because a freshly approved pilot's
@@ -1074,10 +1114,13 @@ that legible afterwards on `/admin/members/[userId]`.
 
 ### The join page and the immutable slug
 
-`/join/<slug>` is the public face of a chapter: name, care-home name or city, description and
-logo, and nothing else — no address, no coordinates, no member counts. It is one route with
-three states (member, signed-in non-member, anonymous) plus a Book-a-ride CTA, and
-`/join/<slug>/poster` is the same data on A4 with a QR code.
+`/join/<slug>` is the public face of a chapter: name, care-home name or city, the public
+description and the picture, and nothing else — no address, no coordinates, no member counts.
+It is one route with three states (member, signed-in non-member, anonymous) plus a Book-a-ride
+CTA, and `/join/<slug>/poster` is name, place and a QR code on A4, without the description.
+The picture is an upload (`StoredFile` of kind `chapterBanner`, `Organization.bannerFileId`),
+cropped to 3:1 on the join page. `/api/files/[id]` serves it to anyone while a chapter shows it
+(`chapters.publicBanner`); only a country admin of the chapter can upload or change it.
 
 Anonymous visitors do not get a Server Action; they get a plain link to
 `/join/<slug>/start?role=passenger|pilot`, a Route Handler that writes the join-preset cookie
@@ -1399,8 +1442,8 @@ starts a new ride with) and `staffingCheckLeadHours` (one of 12, 24, 48, 72 or 1
   dispatches every outbox event, so one run checks at most 50 rides and the next carries on, and
   a ride whose check fails is logged and passed over. Moving a ride clears the stamp. A
   pilot stepping back clears the stamp of the legs they left, and a pilot demoted or removed
-  in the chapter clears it on every upcoming ride they were on (`use-cases/leave-ride-crews.ts`,
-  the `member.roleChanged` listener), so a seat that empties after the check is checked again. A
+  in the chapter clears it on every upcoming ride they were on and notes the removal in that
+  ride's history (`use-cases/leave-ride-crews.ts`, the `member.roleChanged` listener), so a seat that empties after the check is checked again. A
   ride scheduled already inside its window is stamped as it is scheduled (the admin sees what it
   is short of), and `20261013110000_ride_staffing_checked_backfill` stamps the rides already
   inside their window when this ships, so the first sweep does not flag them all at once.

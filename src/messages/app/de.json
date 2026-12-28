@@ -192,7 +192,6 @@
         },
         "dragHint": "Zieh den Pin, um nachzujustieren. Die Adresse folgt.",
         "intro": "Ein Name und eine Adresse reichen. Alles andere kann später kommen.",
-        "logoPreview": "So wird es aussehen",
         "needCountryAdmin": "Bitte einen Superadmin, zuerst {country} anzulegen.",
         "optional": "Optional",
         "overlap": "Überschneidet sich mit {name}, {distance} entfernt.",
@@ -210,7 +209,7 @@
       },
       "created": "{name} steht auf der Karte.",
       "detail": {
-        "about": "Über die Ortsgruppe",
+        "about": "Öffentliche Beschreibung",
         "back": "Zurück zu den Ortsgruppen",
         "country": "Land",
         "createdLabel": "Gegründet",
@@ -235,8 +234,7 @@
         "people": "Menschen",
         "placeholders": {
           "careHome": "Pflegeheim ergänzen",
-          "description": "Erzähl, worum es in der Ortsgruppe geht",
-          "logo": "Webadresse eines Logos einfügen"
+          "description": "Erzähl, worum es in der Ortsgruppe geht. Das kann jeder lesen."
         },
         "properties": "Eigenschaften",
         "radius": "Wie weit sie fährt",
@@ -261,13 +259,15 @@
       },
       "fields": {
         "address": "Adresse",
+        "banner": "Bild",
+        "bannerHint": "Steht oben auf der öffentlichen Beitrittsseite. Am besten passt ein breites Querformat, etwa 3:1 (zum Beispiel 1800 × 600 px). Alles, was höher ist, wird oben und unten abgeschnitten.",
         "careHomeName": "Pflegeheim",
         "city": "Stadt",
         "country": "Land",
-        "description": "Beschreibung",
+        "description": "Öffentliche Beschreibung",
+        "descriptionHint": "Steht auf der öffentlichen Beitrittsseite, die jeder mit dem Link oder QR-Code öffnen kann. Schreib hier keine Türcodes, Schlüsselkasten-Codes oder andere interne Infos rein.",
         "latitude": "Breitengrad",
         "location": "Standort",
-        "logo": "Webadresse des Logos",
         "longitude": "Längengrad",
         "name": "Name der Ortsgruppe",
         "serviceRadiusKm": "Wie weit sie fährt (km)",
@@ -407,11 +407,11 @@
       "countryDeleted": "{actor} hat das Land {name} gelöscht",
       "emailSent": "Eine E-Mail ist raus — {template}",
       "fields": {
+        "bannerFileId": "das Bild",
         "careHomeName": "das Pflegeheim",
         "city": "den Ort",
         "description": "die Beschreibung",
         "location": "den Standort",
-        "logo": "das Logo",
         "name": "den Namen",
         "serviceRadiusKm": "die Reichweite",
         "locale": "die Sprache",
@@ -539,6 +539,8 @@
       "remove": "Aus der Ortsgruppe entfernen",
       "removeBody": "Der Zugang zur Ortsgruppe ist damit weg. Gefahrene Ausfahrten bleiben im Protokoll.",
       "removed": "{name} ist nicht mehr in der Ortsgruppe.",
+      "removeRides": "{count, plural, one {Diese anstehende Ausfahrt braucht dann eine andere Pilot:in:} other {Diese # anstehenden Ausfahrten brauchen dann eine andere Pilot:in:}}",
+      "removeRidesMore": "{count, plural, one {+# weitere Ausfahrt} other {+# weitere Ausfahrten}}",
       "removeTitle": "{name} aus der Ortsgruppe entfernen?",
       "title": "Alle in der Ortsgruppe",
       "training": {
@@ -3471,6 +3473,7 @@
     "rides": {
       "detail": {
         "about": "Über diese Ausfahrt",
+        "bookedBy": "Gebucht von {name}",
         "call": "{name} anrufen",
         "cantMake": {
           "body": "Trag dich aus, solange noch Zeit ist, damit deine Ortsgruppe jemand anderen finden kann.",
@@ -3485,6 +3488,8 @@
         "completed": "Diese Ausfahrt hat stattgefunden. Danke, dass du sie gefahren bist.",
         "crew": "Mit dir unterwegs",
         "day": "Deine Fahrt",
+        "meetAt": "Die Fahrgäste treffen dich hier: {place}",
+        "message": "{name} schreiben",
         "noPlace": "Noch kein Ort festgelegt.",
         "noRiders": "Noch niemand gebucht.",
         "note": "Hinweis für Pilot:innen",
@@ -3496,7 +3501,6 @@
         "riders": "Fahrgäste",
         "solo": "Diesmal fährst du allein.",
         "trishaws": "Rikschas",
-        "via": "über {name}",
         "withdraw": {
           "body": "Deine Ortsgruppe erfährt es und kann jemand anderen suchen.",
           "bodyBoth": "Du trägst dich von beiden Strecken der Fahrt aus, soweit noch Zeit ist. Deine Ortsgruppe erfährt es und kann jemand anderen suchen.",
@@ -3530,6 +3534,8 @@
         "goneTitle": "Hier wird kein Pilot mehr gesucht",
         "goneBody": "Vielleicht hat schon jemand übernommen, oder die Fahrt wurde verschoben oder abgesagt. Die anderen offenen Fahrten deiner Ortsgruppe findest du unter Meine Ausfahrten.",
         "goneCta": "Offene Fahrten ansehen",
+        "removedTitle": "Du bist bei dieser Ausfahrt nicht mehr dabei",
+        "removedBody": "Du bist in dieser Ortsgruppe nicht mehr Pilot:in, deshalb wird für die Ausfahrt jemand anderes gesucht. Melde dich bei der Ortsgruppe, falls dich das überrascht.",
         "staffed": "Für diese Veranstaltung sind schon alle Piloten eingeteilt. Was geplant ist, kannst du dir trotzdem ansehen."
       },
       "signUp": {
@@ -3924,6 +3930,7 @@
       "formerRider": "einen ehemaligen Fahrgast",
       "note": "{who, select, you {Du hast} other {{actor} hat}} kommentiert",
       "pilotAssigned": "{who, select, you {Du hast} other {{actor} hat}} {name} als Pilot:in eingeteilt",
+      "pilotLeftChapter": "{who, select, you {Du hast} other {{actor} hat}} {name} aus der Ortsgruppe entfernt, damit auch als Pilot:in dieser Ausfahrt",
       "pilotNoShow": "{who, select, you {Du hast} other {{actor} hat}} {name} als nicht erschienen markiert",
       "pilotShowed": "{who, select, you {Du hast} other {{actor} hat}} {name} als gefahren markiert",
       "pilotSignedUp": "{name} hat sich als Pilot:in eingetragen",
@@ -4197,6 +4204,7 @@
         "rateLimited": "Zu viele Versuche. Versuch es in einer Minute erneut."
       },
       "google": "Weiter mit Google",
+      "googleFailed": "Die Anmeldung mit Google hat nicht geklappt. Versuch es erneut oder nutze deine E-Mail-Adresse.",
       "label": "E-Mail-Adresse oder Telefonnummer",
       "passkey": "Passkey verwenden",
       "placeholder": "sie@beispiel.de",

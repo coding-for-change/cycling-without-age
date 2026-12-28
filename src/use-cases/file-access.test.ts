@@ -1,3 +1,4 @@
+import { chapters } from "@/features/chapters";
 import { embeds } from "@/features/embeds";
 import { fleet } from "@/features/fleet";
 import { personProfiles } from "@/features/person-profiles";
@@ -7,6 +8,9 @@ import { publicFile, readableFile } from "./file-access";
 import { accessPerson } from "./person-access";
 import { readableTrainingAttachment } from "./training-access";
 
+jest.mock("@/features/chapters", () => ({
+  chapters: { publicBanner: jest.fn() },
+}));
 jest.mock("@/features/fleet", () => ({ fleet: { fileReadRule: jest.fn() } }));
 jest.mock("@/features/rides", () => ({
   rides: {
@@ -101,6 +105,13 @@ describe("publicFile", () => {
     (fileKindOf as jest.Mock).mockResolvedValue("ridePhoto");
     (rides.publicEventPhoto as jest.Mock).mockResolvedValue(photo);
     expect(await publicFile("file-1")).toBe(photo);
+  });
+
+  it("asks the chapters feature about a chapter picture", async () => {
+    (fileKindOf as jest.Mock).mockResolvedValue("chapterBanner");
+    (chapters.publicBanner as jest.Mock).mockResolvedValue(photo);
+    expect(await publicFile("file-1")).toBe(photo);
+    expect(rides.publicEventPhoto).not.toHaveBeenCalled();
   });
 
   it("never serves any other kind of file without a session", async () => {
