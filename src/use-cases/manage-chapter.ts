@@ -52,7 +52,7 @@ export async function updateChapter({
   // change would be written without a history line of its own.
   const patch = chapters.withDerivedTimeZone(input);
   const changes = chapters.diffChapter(before, patch);
-  const after = await chapters.updateChapter(chapterId, patch);
+  const after = await chapters.updateChapter(chapterId, patch, actorUserId);
   for (const change of changes) {
     await activity.record({
       userId: actorUserId,

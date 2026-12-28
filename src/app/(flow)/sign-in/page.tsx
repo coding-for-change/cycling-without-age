@@ -9,6 +9,8 @@ import { resolveLocale } from "@/lib/format";
 import { first, type SearchParams } from "@/lib/search-params";
 import { defaultCountryFor } from "@/lib/identity";
 import { isAppleSignInConfigured } from "@/lib/apple";
+import { googleCredentials } from "@/lib/google";
+import { isNativeUserAgent } from "@/lib/native/user-agent";
 import { legalLinks } from "@/lib/legal";
 import { guidesLink } from "@/lib/docs-auth";
 import { LegalLinks } from "@/components/legal-links";
@@ -67,9 +69,8 @@ async function Identifier({
       suspended={first(error) === SUSPENDED_CODE}
       language={language}
       defaultCountry={defaultCountryFor(locale)}
-      googleEnabled={Boolean(
-        process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
-      )}
+      google={googleCredentials?.clientIds ?? null}
+      inApp={isNativeUserAgent(head.get("user-agent"))}
       appleEnabled={isAppleSignInConfigured()}
       legal={
         <LegalLinks

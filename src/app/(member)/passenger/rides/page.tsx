@@ -5,7 +5,7 @@ import { RidesFallback } from "./_components/rides-fallback";
 
 export default function PassengerRidesPage() {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <Suspense fallback={<RidesFallback />}>
         <PassengerRides />
       </Suspense>

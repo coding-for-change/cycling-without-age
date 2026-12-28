@@ -1,3 +1,5 @@
+import { chapters } from "@/features/chapters";
+import { embeds } from "@/features/embeds";
 import { fleet } from "@/features/fleet";
 import { personProfiles } from "@/features/person-profiles";
 import { rides } from "@/features/rides";
@@ -6,10 +8,21 @@ import { publicFile, readableFile } from "./file-access";
 import { accessPerson } from "./person-access";
 import { readableTrainingAttachment } from "./training-access";
 
+jest.mock("@/features/chapters", () => ({
+  chapters: { publicBanner: jest.fn() },
+}));
 jest.mock("@/features/fleet", () => ({ fleet: { fileReadRule: jest.fn() } }));
 jest.mock("@/features/rides", () => ({
-  rides: { photoReadRule: jest.fn(), publicEventPhoto: jest.fn() },
+  rides: {
+    photoReadRule: jest.fn(),
+    publicEventPhoto: jest.fn(),
+    pastEventPhoto: jest.fn(),
+  },
 }));
+jest.mock("@/features/embeds", () => ({
+  embeds: { showsPastPhotos: jest.fn() },
+}));
+jest.mock("./public-embed", () => ({ embedPastSince: (now: Date) => now }));
 jest.mock("@/lib/storage", () => ({ fileKindOf: jest.fn() }));
 jest.mock("@/features/person-profiles", () => ({
   personProfiles: { findPhoto: jest.fn() },
@@ -94,9 +107,45 @@ describe("publicFile", () => {
     expect(await publicFile("file-1")).toBe(photo);
   });
 
+  it("asks the chapters feature about a chapter picture", async () => {
+    (fileKindOf as jest.Mock).mockResolvedValue("chapterBanner");
+    (chapters.publicBanner as jest.Mock).mockResolvedValue(photo);
+    expect(await publicFile("file-1")).toBe(photo);
+    expect(rides.publicEventPhoto).not.toHaveBeenCalled();
+  });
+
   it("never serves any other kind of file without a session", async () => {
     (fileKindOf as jest.Mock).mockResolvedValue("trishawPhoto");
     expect(await publicFile("file-1")).toBeNull();
     expect(rides.publicEventPhoto).not.toHaveBeenCalled();
+  });
+});
+
+describe("publicFile past event photos", () => {
+  beforeEach(() => {
+    (fileKindOf as jest.Mock).mockResolvedValue("ridePhoto");
+    (rides.publicEventPhoto as jest.Mock).mockResolvedValue(null);
+    (rides.pastEventPhoto as jest.Mock).mockResolvedValue({
+      file: photo,
+      chapterId: "chapter-1",
+    });
+  });
+
+  it("serves one when an embed of the chapter opted in", async () => {
+    (embeds.showsPastPhotos as jest.Mock).mockResolvedValue(true);
+    expect(await publicFile("file-1")).toEqual(photo);
+    expect(embeds.showsPastPhotos).toHaveBeenCalledWith("chapter-1");
+  });
+
+  it("keeps it private while no embed opted in", async () => {
+    (embeds.showsPastPhotos as jest.Mock).mockResolvedValue(false);
+    expect(await publicFile("file-1")).toBeNull();
+  });
+
+  it("keeps it private outside the window even with an opted-in embed", async () => {
+    (rides.pastEventPhoto as jest.Mock).mockResolvedValue(null);
+    (embeds.showsPastPhotos as jest.Mock).mockResolvedValue(true);
+    expect(await publicFile("file-1")).toBeNull();
+    expect(embeds.showsPastPhotos).not.toHaveBeenCalled();
   });
 });

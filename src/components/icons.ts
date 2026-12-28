@@ -1,4 +1,5 @@
 import {
+  AppWindow,
   Armchair,
   Bike,
   CalendarDays,
@@ -43,6 +44,7 @@ export const ICONS: Record<IconKey, LucideIcon> = {
   chapters: MapPinned,
   countries: Globe,
   admins: ShieldUser,
+  embeds: AppWindow,
   settings: Settings,
   help: CircleQuestionMark,
   admin: ShieldCheck,

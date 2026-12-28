@@ -26,6 +26,9 @@ export const activityType = z.enum([
   "riderHandedOver",
   "superadminGranted",
   "superadminRemoved",
+  "embedCreated",
+  "embedUpdated",
+  "embedDeleted",
 ]);
 export type ActivityType = z.infer<typeof activityType>;
 
@@ -35,6 +38,7 @@ export const recordEventInput = z.object({
   actorUserId: z.string().min(1).optional(),
   chapterId: z.string().min(1).optional(),
   passengerId: z.string().min(1).optional(),
+  embedId: z.string().min(1).optional(),
   payload: z.record(z.string(), z.string().max(500)).optional(),
 });
 export type RecordEventInput = z.infer<typeof recordEventInput>;

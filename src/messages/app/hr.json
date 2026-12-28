@@ -196,7 +196,6 @@
         },
         "dragHint": "Povuci pribadaču za fino podešavanje. Adresa je prati.",
         "intro": "Naziv i adresa sve su što treba. Ostalo može doći kasnije.",
-        "logoPreview": "Kako će izgledati",
         "needCountryAdmin": "Zamoli superadministratora da najprije doda državu {country}.",
         "optional": "Neobavezno",
         "overlap": "Preklapa se s ogrankom {name}, udaljenim {distance}.",
@@ -214,7 +213,7 @@
       },
       "created": "{name} je na karti.",
       "detail": {
-        "about": "O ogranku",
+        "about": "Javni opis",
         "back": "Natrag na ogranke",
         "country": "Država",
         "createdLabel": "Pokrenuto",
@@ -239,8 +238,7 @@
         "people": "Ljudi",
         "placeholders": {
           "careHome": "Dodaj dom za starije",
-          "description": "Reci ljudima čime se ogranak bavi",
-          "logo": "Zalijepi web-adresu logotipa"
+          "description": "Reci ljudima čime se ogranak bavi. Ovo može pročitati svatko."
         },
         "properties": "Svojstva",
         "radius": "Koliko daleko vozi",
@@ -265,13 +263,15 @@
       },
       "fields": {
         "address": "Adresa",
+        "banner": "Slika",
+        "bannerHint": "Prikazuje se na vrhu javne stranice za pridruživanje. Najbolje pristaje široka vodoravna slika, otprilike 3:1 (na primjer 1800 × 600 px). Sve što je više odrezat će se gore i dolje.",
         "careHomeName": "Dom za starije",
         "city": "Grad",
         "country": "Država",
-        "description": "Opis",
+        "description": "Javni opis",
+        "descriptionHint": "Prikazuje se na javnoj stranici za pridruživanje koju može otvoriti svatko s poveznicom ili QR kodom. Ovdje nemoj pisati šifre vrata, šifre sefa za ključeve ni druge interne podatke.",
         "latitude": "Geografska širina",
         "location": "Lokacija",
-        "logo": "Web-adresa logotipa",
         "longitude": "Geografska dužina",
         "name": "Naziv ogranka",
         "serviceRadiusKm": "Koliko daleko vozi (km)",
@@ -320,7 +320,8 @@
       "viewAsPassenger": "Prikaži kao putnik",
       "viewAsPilot": "Prikaži kao pilot",
       "newCourse": "Izradi tečaj obuke",
-      "inviteSuperadmin": "Pozovi superadministratora"
+      "inviteSuperadmin": "Pozovi superadministratora",
+      "newEmbed": "Izradi ugradnju za web-stranicu"
     },
     "countries": {
       "admins": "Administratori države",
@@ -390,7 +391,8 @@
       "lessons": "{count, plural, one {# lekcija} few {# lekcije} other {# lekcija}}",
       "questions": "{count, plural, one {# pitanje u kvizu} few {# pitanja u kvizu} other {# pitanja u kvizu}}",
       "enrollments": "{count, plural, one {napredak # pilota} few {napredak # pilota} other {napredak # pilota}}",
-      "completions": "{count, plural, one {# položen tečaj} few {# položena tečaja} other {# položenih tečajeva}}"
+      "completions": "{count, plural, one {# položen tečaj} few {# položena tečaja} other {# položenih tečajeva}}",
+      "embeds": "{count, plural, one {# ugradnja za web-stranicu} few {# ugradnje za web-stranicu} other {# ugradnji za web-stranicu}}"
     },
     "history": {
       "accountClaimed": "Ova je osoba preuzela račun",
@@ -409,13 +411,16 @@
       "countryDeleted": "{actor}: izbrisana država {name}",
       "emailSent": "Poslana je e-poruka — {template}",
       "fields": {
+        "bannerFileId": "sliku",
         "careHomeName": "dom za starije",
         "city": "mjesto",
         "description": "opis",
         "location": "lokacija",
-        "logo": "logotip",
         "name": "naziv",
-        "serviceRadiusKm": "doseg vožnji"
+        "serviceRadiusKm": "doseg vožnji",
+        "locale": "jezik",
+        "layout": "prikaz",
+        "showPastPhotos": "fotografije prošlih vožnji"
       },
       "invited": "{actor}: pozivnica poslana",
       "memberRemoved": "{actor}: ova osoba uklonjena iz ogranka",
@@ -473,6 +478,17 @@
       "trainingExemptionGranted": "{actor} oslobađa ovu osobu od {scope, select, all {svih tečajeva} other {tečaja {name}}}",
       "trainingExemptionRevoked": "{actor} povlači oslobođenje od {scope, select, all {svih tečajeva} other {tečaja {name}}}",
       "inPersonTrainingConfirmed": "{actor} potvrđuje obuku uživo",
+      "embedCreated": "{actor}: izrađena ugradnja za web-stranicu {name}",
+      "embedUpdated": "{actor} – promjena u ugradnji za web-stranicu {name}: {field}",
+      "embedDeleted": "{actor}: izbrisana ugradnja za web-stranicu {name}",
+      "embedValues": {
+        "list": "Popis",
+        "cards": "Kartice",
+        "calendar": "Kalendar",
+        "browser": "Jezik posjetitelja",
+        "on": "Uključeno",
+        "off": "Isključeno"
+      },
       "accountSuspended": "{actor}: račun suspendiran",
       "accountReinstated": "{actor}: suspenzija ukinuta"
     },
@@ -531,6 +547,8 @@
       "remove": "Ukloni iz ogranka",
       "removeBody": "Pristup ogranku se ukida. Već odvožene vožnje ostaju u evidenciji.",
       "removed": "{name} više nije u ogranku.",
+      "removeRides": "{count, plural, one {Ova nadolazeća vožnja tada treba drugog pilota:} few {Ove # nadolazeće vožnje tada trebaju drugog pilota:} other {Ovih # nadolazećih vožnji tada treba drugog pilota:}}",
+      "removeRidesMore": "{count, plural, one {+ još # vožnja} few {+ još # vožnje} other {+ još # vožnji}}",
       "removeTitle": "Ukloniti osobu {name} iz ogranka?",
       "title": "Svi u ogranku",
       "training": {
@@ -589,6 +607,7 @@
       "rides": "Vožnje",
       "myChapter": "Moj ogranak",
       "training": "Obuka",
+      "embeds": "Ugradnje za web-stranice",
       "moderation": "Moderiranje"
     },
     "navGroups": {
@@ -700,6 +719,10 @@
       "training": {
         "title": "Obuka",
         "body": "Tečajevi i videozapisi koji nove pilote pripremaju za vožnju."
+      },
+      "embeds": {
+        "title": "Ugradnje za web-stranice",
+        "body": "Prikaži najavljena događanja na vlastitoj web-stranici. Ovdje izradi ugradnju pa njezin kôd zalijepi na stranicu."
       }
     },
     "passengers": {
@@ -1185,6 +1208,16 @@
           "label": "Piloti se sami prijavljuju"
         },
         "title": "Raspored pilota"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Broj koji piloti i putnici zovu u vezi s vožnjom.",
+        "label": "Telefonski broj",
+        "hint": "Isprazni polje za povratak na osobni broj prvog administratora.",
+        "default": "Ovo je osobni broj koji koristi {name}. Vrijedi dok ne upišeš drugi.",
+        "placeholder": "Dodaj telefonski broj",
+        "missing": "Tvoj ogranak još nitko ne može nazvati: nijedan administrator nema telefonski broj na svom računu. Neposredno prije vožnje piloti se mogu odjaviti samo telefonom, pa dodaj broj.",
+        "invalid": "Taj telefonski broj ne radi. Provjeri ga ili počni s pozivnim brojem države."
       },
       "hours": {
         "title": "Vrijeme vožnji",
@@ -1847,6 +1880,126 @@
         "lastSuperadmin": "Platforma treba barem jednog superadministratora, pa ovaj ostaje.",
         "inviteClosed": "Ta je pozivnica već prihvaćena ili povučena.",
         "stepUpFailed": "Tvoj pristupni ključ nije potvrđen, pa se ništa nije promijenilo."
+      }
+    },
+    "embeds": {
+      "new": "Nova ugradnja",
+      "cancel": "Odustani",
+      "emptyTitle": "Vaša događanja na vašoj web-stranici",
+      "empty": "Ugradnja za web-stranicu prikazuje najavljena događanja ogranka ili države svima koji posjete vašu stranicu. Izradi je, kopiraj kôd i zalijepi ga na stranicu.",
+      "fields": {
+        "name": "Naziv",
+        "scope": "Prikazuje",
+        "kind": "Opseg",
+        "layout": "Početni prikaz",
+        "language": "Jezik",
+        "views": "Pregledi (30 dana)",
+        "created": "Izrađeno"
+      },
+      "scopes": {
+        "country": "Država",
+        "chapter": "Ogranak"
+      },
+      "layouts": {
+        "list": "Popis",
+        "cards": "Kartice",
+        "calendar": "Kalendar"
+      },
+      "browserLanguage": "Jezik posjetitelja",
+      "errors": {
+        "generic": "Nije uspjelo. Pokušaj ponovno.",
+        "unknownEmbed": "Ova ugradnja više ne postoji.",
+        "nameRequired": "Daj ugradnji naziv.",
+        "ownerRequired": "Odaberi čija događanja prikazuje."
+      },
+      "create": {
+        "title": "Nova ugradnja za web-stranicu",
+        "body": "Prikazuju se samo najavljena događanja. Osobne vožnje nikada.",
+        "namePlaceholder": "Ugradnja za naslovnicu",
+        "nameHint": "Ovaj naziv vide samo administratori.",
+        "scopeHint": "To se poslije ne može promijeniti.",
+        "country": "Država",
+        "chapter": "Ogranak",
+        "pickCountry": "Pretraži države",
+        "pickChapter": "Pretraži ogranke",
+        "noMatch": "Ništa nema taj naziv.",
+        "submit": "Izradi ugradnju",
+        "created": "{name}: spremno za vašu web-stranicu."
+      },
+      "detail": {
+        "back": "Natrag na ugradnje za web-stranice",
+        "edit": "Uredi",
+        "saved": "Spremljeno {when}",
+        "saving": "Spremanje",
+        "undo": "Poništi",
+        "undone": "Vraćeno.",
+        "savedToast": "Spremljeno.",
+        "properties": "Svojstva",
+        "createdBy": "Izradio/la",
+        "pastPhotos": "Fotografije prošlih vožnji",
+        "pastPhotosHint": "Prikazuje fotografije prošlih događanja svima na internetu. Uključi samo ako su svi na njima na to pristali.",
+        "preview": {
+          "title": "Pretpregled",
+          "body": "Ovo vide posjetitelji. Pregledi odavde se ne broje.",
+          "width": "Širina pretpregleda",
+          "desktop": "Računalo",
+          "tablet": "Tablet",
+          "phone": "Mobitel",
+          "frame": "Pretpregled: {name}"
+        },
+        "code": {
+          "title": "Kôd za vašu web-stranicu",
+          "body": "Zalijepi ga na bilo koju web-stranicu. Nove vožnje pojavljuju se same.",
+          "kind": "Vrsta kôda",
+          "auto": "Prilagođava visinu",
+          "fixed": "Stalna visina",
+          "autoHint": "Raste sa sadržajem.",
+          "fixedHint": "Za web-stranice koje blokiraju skripte. Pomiče se unutar svojeg okvira.",
+          "copy": "Kopiraj kôd",
+          "copied": "Kopirano",
+          "page": "Cijela stranica",
+          "pageBody": "Ista ugradnja kao zasebna stranica, za e-poštu ili društvene mreže.",
+          "copyLink": "Kopiraj poveznicu",
+          "open": "Otvori cijelu stranicu",
+          "help": {
+            "label": "Kako radi",
+            "how": "Kako radi",
+            "howBody": "Kôd prikazuje ovu ugradnju u okviru na vašoj stranici. Nove vožnje i promjene koje ovdje napraviš pojavljuju se same, pa ga lijepiš samo jednom.",
+            "add": "Dodaj na svoju web-stranicu",
+            "steps": {
+              "1": "Kopiraj kôd.",
+              "2": "Otvori stranicu u uređivaču web-stranice i dodaj blok za HTML.",
+              "3": "Zalijepi kôd i objavi stranicu."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "Blok se zove „Prilagođeni HTML”.",
+            "other": "Druge web-stranice",
+            "otherBody": "Potraži blok koji se zove „HTML”, „Code” ili „Embed”. Ako ugradnja ostane odrezana, koristi stalnu visinu."
+          }
+        },
+        "usage": {
+          "title": "Korištenje",
+          "body": "Zadnjih 30 dana. Brojke su približne i o posjetiteljima se ništa ne sprema.",
+          "views": "{count, plural, one {# pregled} few {# pregleda} other {# pregleda}}",
+          "empty": "Još je nitko nije vidio. Kad kôd bude na nekoj web-stranici, ona će se pojaviti ovdje.",
+          "lastSeen": "Zadnji put viđeno {date}",
+          "other": "Druge ili nepoznate web-stranice"
+        },
+        "history": "Povijest",
+        "historyEmpty": "Još nema ništa za ispričati. Svaka promjena ugradnje završi ovdje.",
+        "danger": "Izbriši",
+        "dangerHint": "Web-stranice koje još imaju kôd umjesto ugradnje prikazat će kratku obavijest.",
+        "delete": {
+          "body": "Web-stranice s kôdom umjesto ugradnje prikazat će kratku obavijest. To se ne može poništiti.",
+          "done": "{name}: izbrisano.",
+          "label": "Upiši {word} za potvrdu",
+          "open": "Izbriši ugradnju",
+          "submit": "Izbriši ugradnju",
+          "title": "Trajno izbrisati {name}?",
+          "word": "DELETE",
+          "consequences": "U zadnjih 30 dana prikazana je na:",
+          "more": "{count, plural, one {još # web-stranica} few {još # web-stranice} other {još # web-stranica}}"
+        }
       }
     },
     "moderation": {
@@ -3463,6 +3616,7 @@
     "rides": {
       "detail": {
         "about": "O ovoj vožnji",
+        "bookedBy": "Rezervirao/la: {name}",
         "call": "Nazovi: {name}",
         "cantMake": {
           "body": "Odjavi se dok još ima vremena, kako bi tvoj ogranak mogao naći nekoga drugog.",
@@ -3477,6 +3631,8 @@
         "completed": "Ova je vožnja održana. Hvala ti što si je vozio.",
         "crew": "S tobom na vožnji",
         "day": "Tvoja vožnja",
+        "meetAt": "Putnici te čekaju ovdje: {place}",
+        "message": "Poruka za: {name}",
         "noPlace": "Mjesto još nije određeno.",
         "noRiders": "Još nitko nije rezerviran.",
         "note": "Napomena za pilote",
@@ -3488,7 +3644,6 @@
         "riders": "Putnici",
         "solo": "Ovaj put voziš bez drugih pilota.",
         "trishaws": "Rikše",
-        "via": "putem: {name}",
         "withdraw": {
           "body": "Tvoj će ogranak dobiti obavijest i moći će potražiti nekoga drugog.",
           "bodyBoth": "Odjavljuješ se s obje dionice povratne vožnje, koliko još ima vremena. Tvoj će ogranak dobiti obavijest i moći će potražiti nekoga drugog.",
@@ -3498,7 +3653,8 @@
           "label": "Odjavi se s ove vožnje",
           "title": "Odjaviti se s ove vožnje?"
         },
-        "withdrawClosed": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se odjava rješava telefonom: nazovi ogranak {chapter}."
+        "withdrawClosed": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se odjava rješava telefonom: nazovi ogranak {chapter}.",
+        "withdrawClosedNoPhone": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se ovdje više ne možeš odjaviti. Javi ogranku {chapter} što prije."
       },
       "errors": {
         "notAssigned": "Više nisi na ovoj vožnji.",
@@ -3521,6 +3677,8 @@
         "goneTitle": "Ovdje više ne treba pilot",
         "goneBody": "Možda ju je preuzeo netko drugi ili je vožnja pomaknuta ili otkazana. Ostale otvorene vožnje tvog ogranka nalaze se u odjeljku Moje vožnje.",
         "goneCta": "Pogledaj otvorene vožnje",
+        "removedTitle": "Više nisi na ovoj vožnji",
+        "removedBody": "Više nisi pilot u ovom ogranku, pa se za vožnju traži netko drugi. Javi se ogranku ako te to iznenadilo.",
         "staffed": "Ovo događanje već ima sve pilote koji su mu potrebni. Svejedno možeš pogledati što je planirano."
       },
       "signUp": {
@@ -3915,6 +4073,7 @@
       "formerRider": "bivši putnik",
       "note": "{who, select, you {Ti} other {{actor}}}: komentar",
       "pilotAssigned": "{who, select, you {Ti} other {{actor}}}: pilot dodijeljen – {name}",
+      "pilotLeftChapter": "{who, select, you {Ti} other {{actor}}}: {name} više nije u ogranku ni pilot ove vožnje",
       "pilotNoShow": "{who, select, you {Ti} other {{actor}}}: pilot nije došao – {name}",
       "pilotShowed": "{who, select, you {Ti} other {{actor}}}: pilot je vozio – {name}",
       "pilotSignedUp": "{name}: prijava za pilota",
@@ -4188,6 +4347,7 @@
         "rateLimited": "Previše pokušaja. Pokušaj ponovno za minutu."
       },
       "google": "Nastavi s Googleom",
+      "googleFailed": "Prijava putem Googlea nije uspjela. Pokušaj ponovno ili upotrijebi svoju e-adresu.",
       "label": "E-adresa ili telefonski broj",
       "passkey": "Upotrijebi pristupni ključ (passkey)",
       "placeholder": "ti@primjer.hr",
@@ -4492,6 +4652,75 @@
       "passkeyRequired": "Prvo izradi pristupni ključ (passkey), a zatim prihvati.",
       "inviteClosed": "Ova je pozivnica već prihvaćena ili povučena.",
       "inviteExpired": "Ova je pozivnica istekla. Zatraži novu."
+    }
+  },
+  "embed": {
+    "title": "Vožnje: {place}",
+    "tense": {
+      "label": "Koje vožnje",
+      "upcoming": "Nadolazeće",
+      "past": "Prošle"
+    },
+    "views": {
+      "label": "Prikaz",
+      "list": "Popis",
+      "cards": "Kartice",
+      "calendar": "Kalendar"
+    },
+    "filters": {
+      "label": "Filtriraj vožnje",
+      "search": "Pretraži vožnje",
+      "searchPlaceholder": "Pretraži po nazivu ili mjestu",
+      "chapter": "Ogranak",
+      "allChapters": "Svi ogranci",
+      "month": "Mjesec",
+      "allMonths": "Svi mjeseci",
+      "seats": "Slobodna mjesta",
+      "apply": "Primijeni",
+      "clear": "Očisti filtre"
+    },
+    "card": {
+      "live": "Upravo traje",
+      "full": "Popunjeno",
+      "seatsLeft": "{count, plural, one {još # mjesto} few {još # mjesta} other {još # mjesta}}",
+      "eventIn": "Događanje: {chapter}"
+    },
+    "more": "Prikaži još vožnji",
+    "loading": "Učitavanje …",
+    "moreFailed": "Nije uspjelo. Pokušaj ponovno.",
+    "calendar": {
+      "previous": "Prethodni mjesec",
+      "next": "Sljedeći mjesec",
+      "today": "Ovaj mjesec",
+      "moreOnDay": "{count, plural, one {još #} few {još #} other {još #}}",
+      "emptyMonth": "Ovaj mjesec nema vožnji."
+    },
+    "empty": {
+      "upcomingTitle": "Još nema planiranih vožnji",
+      "upcoming": "Nove vožnje pojavit će se ovdje čim budu najavljene.",
+      "pastTitle": "Nema prošlih vožnji",
+      "past": "Ovdje se prikazuju vožnje iz zadnjih 12 mjeseci.",
+      "filteredTitle": "Ništa ne odgovara",
+      "filtered": "Pokušaj s drugom riječi ili s manje filtara.",
+      "busyTitle": "Samo trenutak",
+      "busy": "To je bilo puno pretraga. Pokušaj ponovno za minutu."
+    },
+    "detail": {
+      "back": "Sve vožnje",
+      "book": "Rezerviraj mjesto",
+      "newTab": "otvara se u novoj kartici",
+      "maps": "Otvori u kartama",
+      "when": "Kada",
+      "where": "Gdje",
+      "organiser": "Organizira {chapter}",
+      "pastNotice": "Ova je vožnja već održana.",
+      "unavailableTitle": "Ova vožnja više nije dostupna",
+      "unavailable": "Možda je otkazana ili premještena. Pogledaj ostale vožnje."
+    },
+    "unavailable": {
+      "title": "Ovaj kalendar više nije dostupan",
+      "description": "Ogranak ga je možda zamijenio. Vožnje i dalje možeš pronaći u aplikaciji Cycling Without Age.",
+      "open": "Otvori aplikaciju"
     }
   },
   "moderation": {

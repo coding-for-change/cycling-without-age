@@ -13,6 +13,7 @@ import { AsYouType, type CountryCode } from "libphonenumber-js";
 import { authClient } from "@/lib/auth-client";
 import { useCharacter } from "@/components/character";
 import { dialCodeOf, looksLikePhone, parseIdentity } from "@/lib/identity";
+import type { GoogleClientIds } from "@/lib/google";
 import { isAppleSignInAvailable } from "@/lib/native/apple-sign-in";
 import { haptics } from "@/lib/native/haptics";
 import { isNative } from "@/lib/native/platform";
@@ -38,6 +39,7 @@ type Strings = {
   apple: string;
   appleFailed: string;
   google: string;
+  googleFailed: string;
   passkey: string;
   separator: string;
   suspended: string;
@@ -50,7 +52,8 @@ export function IdentifierStep({
   suspended,
   language,
   defaultCountry,
-  googleEnabled,
+  google,
+  inApp,
   appleEnabled,
   legal,
 }: {
@@ -59,7 +62,8 @@ export function IdentifierStep({
   suspended: boolean;
   language: Locale;
   defaultCountry: CountryCode;
-  googleEnabled: boolean;
+  google: GoogleClientIds | null;
+  inApp: boolean;
   appleEnabled: boolean;
   legal: ReactNode;
 }) {
@@ -182,7 +186,14 @@ export function IdentifierStep({
                 failed={strings.appleFailed}
               />
             )}
-            {googleEnabled && <GoogleButton label={strings.google} />}
+            {google && (
+              <GoogleButton
+                clientIds={google}
+                inApp={inApp}
+                label={strings.google}
+                failed={strings.googleFailed}
+              />
+            )}
           </div>
           {legal}
         </div>

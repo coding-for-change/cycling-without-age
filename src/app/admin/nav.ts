@@ -16,6 +16,7 @@ export type NavKey =
   | "chapters"
   | "countries"
   | "admins"
+  | "embeds"
   | "myChapter"
   | "help";
 
@@ -112,6 +113,12 @@ export const NAV: readonly NavItem[] = [
     group: "organisation",
     icon: "admins",
     visible: (scope) => scope.global,
+  },
+  {
+    key: "embeds",
+    href: "/admin/embeds",
+    group: "organisation",
+    icon: "embeds",
   },
   {
     key: "myChapter",

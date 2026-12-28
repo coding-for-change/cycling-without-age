@@ -9,6 +9,7 @@ export const FILE_KINDS = [
   "ridePhoto",
   "profilePhoto",
   "trainingAttachment",
+  "chapterBanner",
 ] as const;
 export type FileKind = (typeof FILE_KINDS)[number];
 
@@ -36,6 +37,7 @@ export const FILE_LIMITS: Record<FileKind, Limit> = {
   entrancePhoto: IMAGE,
   damagePhoto: IMAGE,
   ridePhoto: IMAGE,
+  chapterBanner: IMAGE,
   profilePhoto: { ...IMAGE, square: 512 },
   typeManual: PDF,
   trainingAttachment: PDF,

@@ -47,7 +47,7 @@ export const rideDayErrors = (dict: Dictionary) => ({
 
 export const checkInStrings = (
   dict: Dictionary,
-  contact: { call?: string; via?: string } = {},
+  contact: { call?: string; bookedBy?: string } = {},
 ) => {
   const day = dict.rides.execution;
   return {
