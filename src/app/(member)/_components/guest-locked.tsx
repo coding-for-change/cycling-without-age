@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { BenchIllustration } from "@/components/illustrations";
 import { Button } from "@/components/ui/button";
 import { getDictionary } from "@/lib/i18n";
 import { signInHref } from "@/lib/redirects";
@@ -18,7 +18,13 @@ export async function GuestLocked({ page }: { page: GuestLockedPage }) {
 
   return (
     <section className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-12 text-center">
-      <BenchIllustration className="w-48" />
+      <Image
+        src="/illustrations/bench.svg"
+        alt=""
+        width={440}
+        height={326}
+        className="w-64"
+      />
       <h1 className="text-xl tracking-tight">{strings.title}</h1>
       <p className="max-w-sm text-ink-soft">{strings[page]}</p>
       <Button

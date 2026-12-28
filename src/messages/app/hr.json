@@ -1136,7 +1136,7 @@
         "body": "Što piloti vide kad završe vožnju: kamo vratiti rikšu, što provjeriti, koga nazvati.",
         "hint": "Markdown radi: **podebljano**, popisi, poveznice.",
         "label": "Upute nakon vožnje",
-        "placeholder": "Uključi punjač, obriši sjedalo i vrati ključ u sef.",
+        "placeholder": "Na primjer: uključi punjač, obriši sjedalo i vrati ključ u sef.",
         "title": "Nakon vožnje"
       },
       "reminders": {
@@ -1176,6 +1176,16 @@
           "label": "Piloti se sami prijavljuju"
         },
         "title": "Raspored pilota"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Broj koji piloti i putnici zovu u vezi s vožnjom.",
+        "label": "Telefonski broj",
+        "hint": "Isprazni polje za povratak na osobni broj prvog administratora.",
+        "default": "Ovo je osobni broj koji koristi {name}. Vrijedi dok ne upišeš drugi.",
+        "placeholder": "Dodaj telefonski broj",
+        "missing": "Tvoj ogranak još nitko ne može nazvati: nijedan administrator nema telefonski broj na svom računu. Neposredno prije vožnje piloti se mogu odjaviti samo telefonom, pa dodaj broj.",
+        "invalid": "Taj telefonski broj ne radi. Provjeri ga ili počni s pozivnim brojem države."
       },
       "hours": {
         "title": "Vrijeme vožnji",
@@ -1905,6 +1915,77 @@
       "rateLimited": "Pričekaj trenutak pa pošalji ponovno.",
       "tooLong": "To je dulje od 4000 znakova."
     },
+    "info": {
+      "aboveThreshold": "Iznad 100 osoba pisati možeš samo ti.",
+      "add": "{count, plural, one {Dodaj # osobu} few {Dodaj # osobe} other {Dodaj # osoba}}",
+      "added": "{count, plural, one {Dodana je # osoba.} few {Dodane su # osobe.} other {Dodano je # osoba.}}",
+      "addedOne": "{name} je ponovno u grupi.",
+      "addOne": "Dodaj",
+      "addOneLabel": "Dodaj: {name}",
+      "addPeople": "Dodaj osobe",
+      "announcement": "Pišu samo voditelji grupe",
+      "announcementBody": "Svi ostali čitaju i dobivaju svaku poruku.",
+      "cancel": "Odustani",
+      "edit": "Uredi",
+      "invalid": "Grupa treba ime.",
+      "lastManager": "Netko mora voditi grupu. Najprije odaberi tko preuzima.",
+      "lastPersonBody": "Ti si posljednja osoba u ovoj grupi. Ako izađeš, grupa i sve njezine poruke bit će izbrisane.",
+      "lastPersonTitle": "Izbrisati grupu?",
+      "leave": "Napusti grupu",
+      "leaveAndDelete": "Napusti i izbriši",
+      "leaveBody": "Više nećeš dobivati njezine poruke. Samo te voditelj grupe može ponovno dodati.",
+      "leaveConfirm": "Napusti",
+      "leaveTitle": "Napustiti ovu grupu?",
+      "makeManager": "Neka {name} vodi grupu",
+      "managerAdded": "{name} sada pomaže voditi grupu.",
+      "managerRemoved": "{name} više ne vodi grupu.",
+      "managersHint": "Grupu može voditi do {max} osoba: preimenovati je te dodavati i uklanjati osobe.",
+      "members": "{count, plural, one {# član} few {# člana} other {# članova}}",
+      "membership": "Tko je u grupi",
+      "membershipSaved": "Grupa je ažurirana.",
+      "missing": "{count, plural, one {Ova # osoba s ulogom nije u grupi jer je izašla ili je uklonjena:} few {Ove # osobe s ulogom nisu u grupi jer su izašle ili su uklonjene:} other {Ovih # osoba s ulogom nije u grupi jer su izašle ili su uklonjene:}}",
+      "more": "{count, plural, one {i još #} few {i još #} other {i još #}}",
+      "mutedForever": "Utišano",
+      "mutedUntil": "Utišano do {date}",
+      "muteFor1w": "Utišaj na tjedan dana",
+      "muteFor8h": "Utišaj na 8 sati",
+      "muteForever": "Utišaj dok to ponovno ne uključim",
+      "name": "Ime grupe",
+      "nameSaved": "Ime je spremljeno.",
+      "noSuccessor": "Nitko u grupi ne može je preuzeti. Najprije dodaj pilota ili administratora i postavi ga za voditelja.",
+      "noSuccessorTitle": "Prije nego što izađeš",
+      "notAdmin": "To mogu samo administratori ogranka.",
+      "notEligible": "Grupu mogu voditi samo piloti i administratori ogranka.",
+      "notifications": "Obavijesti",
+      "notMuted": "Uključeno",
+      "notOwner": "To mogu promijeniti samo voditelji grupe.",
+      "notReachable": "Grupi se mogu pridružiti samo osobe iz njezina ogranka.",
+      "open": "Podaci o grupi",
+      "owner": "Vodi grupu",
+      "refill": "Vrati ih sve",
+      "refilled": "{count, plural, one {Vratila se # osoba.} few {Vratile su se # osobe.} other {Vratilo se # osoba.}}",
+      "remove": "Ukloni: {name}",
+      "removeBody": "Ta osoba više neće dobivati poruke iz ove grupe i samo je voditelj može ponovno dodati.",
+      "removeConfirm": "Ukloni",
+      "removed": "Uklonjeno: {name}.",
+      "removeTitle": "Ukloniti: {name}?",
+      "stillManaged": "Netko već vodi ovu grupu.",
+      "successorBody": "Samo ti vodiš ovu grupu. Prije nego što izađeš, odaberi tko preuzima.",
+      "successorPlaceholder": "Odaberi osobu",
+      "successorTitle": "Tko od sada vodi grupu?",
+      "takeOver": "Preuzmi grupu",
+      "title": "Podaci o grupi",
+      "tookOver": "Sada ti vodiš grupu.",
+      "tooMany": "Grupa može imati najviše 1.000 osoba.",
+      "tooManyManagers": "Grupa ima najviše {max} voditelja.",
+      "unlinkHint": "Svi ostaju u grupi. Od sada se nitko ne pridružuje ni ne izlazi zbog svoje uloge.",
+      "unmakeManager": "{name} prestaje voditi grupu",
+      "unmanaged": "Ovu grupu trenutno nitko ne vodi.",
+      "unmanagedHint": "Administratori ogranka koji su u grupi mogu je preuzeti.",
+      "unmute": "Uključi zvuk",
+      "viaRole": "Dodano automatski",
+      "you": "Ti"
+    },
     "list": {
       "empty": {
         "body": "Piši kapetanu koji ti je odobrio vožnje ili pilotu s kojim je bila subotnja vožnja. Svi iz tvog ogranka udaljeni su jedan dodir.",
@@ -1927,6 +2008,7 @@
     "newChat": {
       "addPeople": "Dodaj osobe",
       "admin": "Admin",
+      "alsoAdd": "Ručno dodaj druge",
       "announcementBody": "Svi ostali čitaju i dobivaju svaku poruku.",
       "announcementHint": "Iznad 100 osoba pisati možeš samo ti. Svi ostali čitaju.",
       "announcementLabel": "Pišem samo ja",
@@ -1935,10 +2017,18 @@
       "createGroup": "Stvori grupu",
       "everyone": "Svi",
       "filterPlaceholder": "Filtriraj po imenu",
+      "followsAdmin": "Svi administratori",
+      "followsAdminHint": "U grupi su svi administratori ogranka. Novi administratori pridružuju se sami, a tko prestane biti administrator, izlazi. Osobe koje dodaš ručno ostaju.",
+      "followsPassenger": "Svi putnici",
+      "followsPassengerHint": "U grupi su svi putnici ogranka. Novi putnici pridružuju se sami, a tko prestane biti putnik, izlazi. Osobe koje dodaš ručno ostaju.",
+      "followsPilot": "Svi piloti",
+      "followsPilotHint": "U grupi su svi piloti ogranka. Novi piloti pridružuju se sami, a tko prestane biti pilot, izlazi. Osobe koje dodaš ručno ostaju.",
       "generic": "To nije uspjelo. Pokušaj ponovno.",
       "group": "Grupa",
       "groupTitle": "Naziv grupe",
       "groupTitlePlaceholder": "Subotnja ekipa",
+      "handPicked": "Ručno",
+      "membersMode": "Tko je u grupi",
       "noMatches": "Ovdje nema nikoga s tim imenom.",
       "notAllowed": "Grupe ovdje mogu pokrenuti samo piloti i admini.",
       "notFound": "Ovdje nema nikoga s tom e-poštom ili brojem.",
@@ -1951,6 +2041,7 @@
       "roleAdmin": "Admini",
       "rolePassenger": "Putnici",
       "rolePilot": "Piloti",
+      "rolesAdminOnly": "Samo administratori ogranka mogu povezati grupu s ulogom.",
       "rosterEmpty": "U ovom ogranku još nema nikoga drugog.",
       "rosterFailed": "Popis ogranka nije se učitao. I dalje možeš tražiti po imenu.",
       "searching": "Tražimo…",
@@ -1969,7 +2060,11 @@
       "continued": "{name} nastavlja razgovor",
       "departed": "{name} više nije ovdje",
       "joined": "{name} se pridružuje",
-      "left": "{name} napušta grupu"
+      "left": "{name} napušta grupu",
+      "madeManager": "{name} sada pomaže voditi grupu",
+      "renamed": "{name} preimenuje grupu",
+      "roleChanged": "{name} mijenja tko pripada ovoj grupi",
+      "unmadeManager": "{name} više ne vodi grupu"
     },
     "thread": {
       "announcementLocked": "Ovdje piše samo osoba koja je pokrenula grupu. I dalje dobivaš svaku objavu.",
@@ -2178,7 +2273,7 @@
     "finish": {
       "accessCode": "Pristupni kod",
       "accessNotes": "Kako ući",
-      "beforeYouLeave": "Prije nego što odeš",
+      "beforeYouLeave": "Nakon vožnje",
       "done": "Gotovo",
       "entrance": "Ulaz",
       "entrancePhoto": "Ulaz – {location}",
@@ -2848,6 +2943,19 @@
     "retry": "Pokušaj ponovno",
     "title": "Trenutačno nema veze"
   },
+  "nativeOffline": {
+    "checking": "Provjeravamo…",
+    "notYet": "Još ne. Nastavljamo pokušavati.",
+    "offline": {
+      "description": "Cycling Without Age treba internet da bi se otvorio. Čim se veza vrati, aplikacija će se otvoriti sama.",
+      "title": "Trenutačno nema veze"
+    },
+    "retry": "Pokušaj ponovno",
+    "unreachable": {
+      "description": "Cycling Without Age trenutačno ne odgovara. Nastavljamo pokušavati u pozadini, a aplikacija će se otvoriti sama čim ponovno bude dostupna.",
+      "title": "Uskoro se vraćamo"
+    }
+  },
   "passenger": {
     "browsing": "Razgledavaš ogranak {chapter}",
     "noChapter": "Ogranak još nije odabran",
@@ -3259,7 +3367,8 @@
           "label": "Odjavi se s ove vožnje",
           "title": "Odjaviti se s ove vožnje?"
         },
-        "withdrawClosed": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se odjava rješava telefonom: nazovi ogranak {chapter}."
+        "withdrawClosed": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se odjava rješava telefonom: nazovi ogranak {chapter}.",
+        "withdrawClosedNoPhone": "Do vožnje je manje od {hours, plural, one {# sata} few {# sata} other {# sati}}, pa se ovdje više ne možeš odjaviti. Javi ogranku {chapter} što prije."
       },
       "errors": {
         "notAssigned": "Više nisi na ovoj vožnji.",

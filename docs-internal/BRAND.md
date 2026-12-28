@@ -177,10 +177,12 @@ experiences." Mainly color, but **black and white is also allowed**.
 Imagery keeps its own colors and is never tinted or duotoned into the UI palette; the
 chrome around it carries the brand instead.
 
-There is no illustration system in this repo yet. If a surface needs artwork before
-photography is available, add it deliberately — flat SVG with line work in `--ink` (the
-same espresso as the type, per Colors above), mint vegetation and the CWA-red bench —
-rather than reaching for stock imagery or emoji.
+Illustrations are standalone files in `public/illustrations/**/*.svg`, never inline JSX. They
+are flat, outline-free scenes on one shared organic shape: warm cream sky, mint hills and
+vegetation, natural skin and clothing colors, and the trishaw as in the logo — passengers in
+front, red hood, dark cabin, pilot behind. Every scene is opaque because a file loaded as an
+image cannot see the `.dark` class; the same artwork must work on both themes. Animation
+inside a file sits behind `prefers-reduced-motion: no-preference`.
 
 ## Getting assets and answers from CWA
 

@@ -10,7 +10,7 @@ import { PushRegistrar } from "@/components/push-registrar";
 import { ServiceWorkerRegistrar } from "@/components/service-worker-registrar";
 import { TranslatorTools } from "@/components/translator-tools";
 import { translatorModeBuilt } from "@/lib/i18n/translator-mode";
-import { THEME_COLOR, themeScript } from "@/lib/theme";
+import { themeScript } from "@/lib/theme";
 import { daypartScript } from "@/lib/daypart";
 import "./globals.css";
 
@@ -31,10 +31,6 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
   colorScheme: "light dark",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: THEME_COLOR.light },
-    { media: "(prefers-color-scheme: dark)", color: THEME_COLOR.dark },
-  ],
 };
 
 const setLangScript = `(function(){try{var s=${JSON.stringify(locales)},m=document.cookie.match(/(?:^|; )${LOCALE_COOKIE}=([^;]*)/),l=m&&decodeURIComponent(m[1]);if(s.indexOf(l)<0){l=${JSON.stringify(defaultLocale)};var p=navigator.languages||[navigator.language];for(var i=0;i<p.length;i++){var c=(p[i]||"").slice(0,2).toLowerCase();if(s.indexOf(c)>=0){l=c;break}}}document.documentElement.lang=l}catch(e){}})();${daypartScript}`;
