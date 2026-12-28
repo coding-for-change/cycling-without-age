@@ -54,6 +54,10 @@ export function ProfileEditor({
 }) {
   const save = (patch: ProfilePatchInput) =>
     updatePersonProfileAction({ subject, patch });
+  const fieldLabels = {
+    ...labels,
+    errors: { ...labels.errors, flaggedWord: strings.errors.flaggedWord },
+  };
 
   return (
     <SaveStatusProvider>
@@ -63,7 +67,7 @@ export function ProfileEditor({
           name,
           onBehalf: permissions.onBehalf,
           strings,
-          labels,
+          labels: fieldLabels,
           language,
         }}
       >
@@ -95,7 +99,7 @@ export function ProfileEditor({
               maxLength={BIO_MAX}
               label={strings.bio.label}
               placeholder={strings.bio.placeholder}
-              labels={labels}
+              labels={fieldLabels}
               className="w-full justify-self-stretch text-center text-base"
               inputClassName="min-h-24 resize-none rounded-2xl bg-card px-4 py-3 text-center leading-relaxed"
               onSave={(next) => save({ bio: next })}

@@ -4,6 +4,7 @@ import { notifications } from "@/features/notifications";
 import { profile } from "@/features/profile";
 import { activity } from "@/lib/activity";
 import { MailRateLimitedError, sendMail } from "@/lib/mailer";
+import { phoneTempEmail } from "@/lib/identity";
 import { deliverEmail } from "@/use-cases/notifications/deliver-email";
 
 jest.mock("@/features/notifications", () => ({
@@ -261,9 +262,12 @@ describe("deliverEmail", () => {
     );
   });
 
-  it("skips an account with no email address", async () => {
+  it.each([
+    ["no email address", null],
+    ["only a phone number", phoneTempEmail("+4915112345678")],
+  ])("skips an account with %s", async (_label, email) => {
     getProfile.mockResolvedValue({
-      email: null,
+      email,
       locale: "en",
       notifyEmail: true,
     });

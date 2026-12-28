@@ -28,6 +28,7 @@ export const replyPreview = z.object({
   id: z.string().min(1),
   senderId: z.string().min(1).nullable(),
   text: z.string(),
+  flagged: z.boolean(),
 });
 export type ReplyPreview = z.infer<typeof replyPreview>;
 
@@ -38,6 +39,7 @@ export const chatMessageView = z.object({
   senderId: z.string().min(1).nullable(),
   kind: z.enum(["text", "system"]),
   text: z.string(),
+  flagged: z.boolean(),
   meta: systemMeta.nullable(),
   replyTo: replyPreview.nullable(),
   clientId: z.string().min(1).nullable(),
@@ -111,6 +113,8 @@ export const realtimeEvent = z.discriminatedUnion("type", [
   }),
   /** For the stream itself: whom the viewer may see online has changed. */
   z.object({ type: z.literal("contacts.changed") }),
+  /** For the stream itself: the viewer was signed out, so it closes. */
+  z.object({ type: z.literal("session.ended") }),
   z.object({
     type: z.literal("presence"),
     userId: z.string().min(1),

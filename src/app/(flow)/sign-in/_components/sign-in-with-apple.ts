@@ -7,6 +7,7 @@ import {
 import {
   createNonce,
   failedOrCanceled,
+  failedOrSuspended,
   type SignInOutcome,
 } from "./provider-sign-in";
 
@@ -35,7 +36,7 @@ export async function signInWithApple(): Promise<SignInOutcome> {
         : {}),
     },
   });
-  if (error) return "failed";
+  if (error) return failedOrSuspended(error);
 
   // Already signed in: without the refresh token only the revoke at account deletion is missing.
   await keepNativeAppleRefreshTokenAction(

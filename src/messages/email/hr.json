@@ -53,7 +53,8 @@
     "preview": "Poruke koje te čekaju",
     "someone": "Netko",
     "subjectDirect": "{name} ti piše",
-    "subjectGroup": "{count, plural, one {# nova poruka u razgovoru {title}} few {# nove poruke u razgovoru {title}} other {# novih poruka u razgovoru {title}}}"
+    "subjectGroup": "{count, plural, one {# nova poruka u razgovoru {title}} few {# nove poruke u razgovoru {title}} other {# novih poruka u razgovoru {title}}}",
+    "flagged": "Poruka je automatski označena"
   },
   "countryAdminAppointed": {
     "cta": "Otvori pregled",
@@ -564,5 +565,21 @@
       "ownProfile": "Uklonili smo sadržaj s tvog profila",
       "managedProfile": "Uklonili smo sadržaj s profila o kojem brineš"
     }
+  },
+  "accountSuspended": {
+    "subject": "Tvoj je račun suspendiran",
+    "heading": "Tvoj je račun suspendiran",
+    "intro": "Administrator je suspendirao tvoj račun u organizaciji Cycling Without Age. Zasad se ne možeš prijaviti.",
+    "preview": "Što se dogodilo i što možeš učiniti",
+    "cta": "Pročitaj uvjete",
+    "footer": "Ovu e-poruku primaš jer imaš račun u organizaciji Cycling Without Age."
+  },
+  "accountReinstated": {
+    "subject": "Tvoj je račun ponovno otvoren",
+    "heading": "Tvoj je račun ponovno otvoren",
+    "preview": "Možeš se ponovno prijaviti",
+    "cta": "Prijavi se",
+    "footer": "Ovu e-poruku primaš jer imaš račun u organizaciji Cycling Without Age.",
+    "body": "Suspenzija je ukinuta. Možeš se prijaviti kao i prije."
   }
 }

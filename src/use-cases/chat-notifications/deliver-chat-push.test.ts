@@ -85,6 +85,16 @@ beforeEach(() => {
 });
 
 describe("deliverChatPush", () => {
+  it("says that a message was flagged instead of what it says", async () => {
+    getMessage.mockResolvedValue({ ...(await getMessage()), flagged: true });
+
+    await deliverChatPush(job);
+
+    expect(push.mock.calls[0][0].body).toBe(
+      "Message was automatically flagged",
+    );
+  });
+
   it("stays silent when the recipient blocked the sender meanwhile", async () => {
     blockersOf.mockResolvedValue(new Set([job.recipientUserId]));
 

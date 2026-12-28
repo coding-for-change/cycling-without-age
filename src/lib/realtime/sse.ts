@@ -145,6 +145,7 @@ export function createChatStream({
 
       offs.push(
         subscribe(userChannel(userId), (event) => {
+          if (event.type === "session.ended") return stop(true);
           if (event.type === "contacts.changed") return reloadContacts();
           if (event.type === "conversation.created") reloadContacts();
           if (event.type === "member.left" && event.userId === userId) {

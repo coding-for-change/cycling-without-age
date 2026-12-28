@@ -53,7 +53,8 @@
     "preview": "Meddelandena som väntar på dig",
     "someone": "Någon",
     "subjectDirect": "{name} har skrivit till dig",
-    "subjectGroup": "{count, plural, one {# nytt meddelande i {title}} other {# nya meddelanden i {title}}}"
+    "subjectGroup": "{count, plural, one {# nytt meddelande i {title}} other {# nya meddelanden i {title}}}",
+    "flagged": "Meddelandet flaggades automatiskt"
   },
   "countryAdminAppointed": {
     "cta": "Öppna översikten",
@@ -564,5 +565,21 @@
       "ownProfile": "Vi har tagit bort innehåll från din profil",
       "managedProfile": "Vi har tagit bort innehåll från en profil du sköter"
     }
+  },
+  "accountSuspended": {
+    "subject": "Ditt konto är avstängt",
+    "heading": "Ditt konto är avstängt",
+    "intro": "En admin har stängt av ditt konto hos Cycling Without Age. Du kan inte logga in tills vidare.",
+    "preview": "Vad som har hänt och vad du kan göra",
+    "cta": "Läs villkoren",
+    "footer": "Du får det här mejlet eftersom du har ett konto hos Cycling Without Age."
+  },
+  "accountReinstated": {
+    "subject": "Ditt konto är öppet igen",
+    "heading": "Ditt konto är öppet igen",
+    "preview": "Du kan logga in igen",
+    "cta": "Logga in",
+    "footer": "Du får det här mejlet eftersom du har ett konto hos Cycling Without Age.",
+    "body": "Avstängningen är hävd. Du kan logga in som vanligt."
   }
 }

@@ -1301,6 +1301,45 @@ block. The same rule decides who may be reported.
 A block does not touch rides: both can still be on the same one. The way back is wherever the block
 was made, and "Blocked people" in the account, which shows only when there is somebody on it.
 
+## Word filter (T-13)
+
+`src/lib/content-filter` holds one function; the words come from `src/messages/filter`, one list per
+language, edited in Tolgee ([TRANSLATION.md](TRANSLATION.md)). `findFlaggedWord` compares whole words
+exactly, so a typo, an autocorrection or a longer word never counts. The lists are short on purpose
+and all apply to every text: a word stays off when any of our languages uses it for something harmless
+(Danish "slut" means "end"). `index.test.ts` runs every text of the app and the guides through the
+filter and expects silence, so run it after adding a word. Server code only: the list has no
+business in the browser.
+
+- **Chat:** `sendMessageAction` asks once and names the word; with `anyway` the message goes out.
+  Readers see it folded into one line, like messages of someone they blocked. Once opened, it can
+  be reported right below. Push and digest
+  mails say only that it was flagged. `flagged` is worked out whenever a message is read and never
+  stored, so taking a word off the list unfolds old messages too.
+- **Profile texts and group names** are refused by their facades. They show in lists, where nothing
+  can be folded away.
+
+## Suspending an account (T-13)
+
+A suspended account is better-auth's `banned` user: no way of signing in works, and the sign-in
+page says why (`?error=BANNED_USER`). `profile.suspend` sets it and ends every session;
+`use-cases/moderation/suspend-account` decides who may do that, forgets the push devices and
+writes one history line per chapter.
+
+- **Who:** an admin of *every* chapter the person belongs to, because the account works in all of
+  them. Admins are never suspended: their role is taken away first. Without a chapter it takes a
+  superadmin.
+- **Where:** suspending starts at a report. Taking it back works there and on the member page, since
+  the report is deleted after 60 days (`SuspensionPanel`).
+- **What the person hears:** a mail with the admin's note and how to object, and another when it is
+  taken back. The note lives in `User.banReason`, never in an event, a log or the history.
+- **At once:** better-auth trusts its session cookie for five more minutes, so `getSession` in
+  `lib/auth-guards` asks for the suspension itself (cached under the person's access tag, which both
+  Actions expire). Every page, Action and stream goes through it. An open chat stream closes on
+  `session.ended`, and `auth-blocked-paths` shuts the two endpoints that would renew the cookie.
+
+Planned rides stay as they are; the dialog reminds the admin to check them.
+
 ## Rides, trishaws and the calendar
 
 ### What a Ride is

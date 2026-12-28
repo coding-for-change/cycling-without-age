@@ -53,7 +53,8 @@
     "preview": "Die Nachrichten, die auf dich warten",
     "someone": "Jemand",
     "subjectDirect": "{name} hat dir geschrieben",
-    "subjectGroup": "{count, plural, one {# neue Nachricht in {title}} other {# neue Nachrichten in {title}}}"
+    "subjectGroup": "{count, plural, one {# neue Nachricht in {title}} other {# neue Nachrichten in {title}}}",
+    "flagged": "Nachricht wurde automatisch markiert"
   },
   "countryAdminAppointed": {
     "cta": "Dashboard öffnen",
@@ -564,5 +565,21 @@
       "ownProfile": "Wir haben Inhalte aus deinem Profil entfernt",
       "managedProfile": "Wir haben Inhalte aus einem Profil entfernt, um das du dich kümmerst"
     }
+  },
+  "accountSuspended": {
+    "subject": "Dein Konto ist gesperrt",
+    "heading": "Dein Konto ist gesperrt",
+    "intro": "Ein Admin hat dein Konto bei Cycling Without Age gesperrt. Du kannst dich vorerst nicht anmelden.",
+    "preview": "Was passiert ist und was du tun kannst",
+    "cta": "Bedingungen lesen",
+    "footer": "Du erhältst diese E-Mail, weil du ein Konto bei Cycling Without Age hast."
+  },
+  "accountReinstated": {
+    "subject": "Dein Konto ist wieder offen",
+    "heading": "Dein Konto ist wieder offen",
+    "preview": "Du kannst dich wieder anmelden",
+    "cta": "Anmelden",
+    "footer": "Du erhältst diese E-Mail, weil du ein Konto bei Cycling Without Age hast.",
+    "body": "Die Sperre wurde aufgehoben. Du kannst dich wie gewohnt anmelden."
   }
 }

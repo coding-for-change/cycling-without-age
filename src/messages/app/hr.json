@@ -468,7 +468,9 @@
         "rideNoDemand": "Nema rezervacija",
         "rideRosterRefilled": "Putnik opet sudjeluje",
         "adminInvite": "Pozivnica za administratora",
-        "superadminRemoved": "Superadministrator više nije na dužnosti"
+        "superadminRemoved": "Superadministrator više nije na dužnosti",
+        "accountSuspended": "Račun suspendiran",
+        "accountReinstated": "Suspenzija ukinuta"
       },
       "you": "Ti",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Prebacuješ} other {{actor} prebacuje}} {riderGone, select, yes {bivšeg putnika} other {putnika {rider}}} na ovaj račun od {previousGone, select, yes {bivšeg člana} other {člana {previous}}}} other {{self, select, yes {Prebacuješ} other {{actor} prebacuje}} {riderGone, select, yes {bivšeg putnika} other {putnika {rider}}} na {nextGone, select, yes {bivšeg člana} other {člana {next}}}}}",
@@ -486,7 +488,9 @@
         "browser": "Jezik posjetitelja",
         "on": "Uključeno",
         "off": "Isključeno"
-      }
+      },
+      "accountSuspended": "{actor}: račun suspendiran",
+      "accountReinstated": "{actor}: suspenzija ukinuta"
     },
     "members": {
       "actions": "Radnje: {name}",
@@ -2088,6 +2092,25 @@
         "contentGone": "Više nema ničega za ukloniti. Možeš zatvoriti prijavu.",
         "unknownReport": "Ova prijava više ne postoji."
       }
+    },
+    "suspension": {
+      "title": "Račun",
+      "active": "Račun je suspendiran ({name}): odjavljen je svugdje i prijava nije moguća.",
+      "suspend": {
+        "open": "Suspendiraj račun…",
+        "title": "Suspendirati račun osobe {name}?",
+        "body": "Osoba {name} bit će svugdje odjavljena i neće se moći prijaviti dok ne ukineš suspenziju. Planirane vožnje ostaju, pa ih provjeri. {name} dobiva e-poruku s tvojom bilješkom.",
+        "note": "Bilješka za osobu {name} (neobavezno)",
+        "submit": "Suspendiraj račun",
+        "done": "Račun je suspendiran"
+      },
+      "reinstate": {
+        "open": "Ukini suspenziju",
+        "done": "Suspenzija je ukinuta"
+      },
+      "errors": {
+        "unknownPerson": "Ovaj račun ne možeš mijenjati."
+      }
     }
   },
   "calendar": {
@@ -2153,7 +2176,8 @@
       "notMember": "Ovaj razgovor ne možeš otvoriti.",
       "rateLimited": "Pričekaj trenutak pa pošalji ponovno.",
       "tooLong": "To je dulje od 4000 znakova.",
-      "unavailable": "Ova se poruka ne može dostaviti."
+      "unavailable": "Ova se poruka ne može dostaviti.",
+      "flaggedWord": "Ovdje je riječ s našeg popisa uvredljivih riječi. Odaberi drugu."
     },
     "info": {
       "aboveThreshold": "Iznad 100 osoba pisati možeš samo ti.",
@@ -2335,7 +2359,8 @@
       "yesterday": "Jučer",
       "blockedMessage": "Skrivena poruka, šalje {name}",
       "blockedPreview": "Poruka osobe koju blokiraš",
-      "blockedShow": "Prikaži"
+      "flagged": "Automatski označeno",
+      "foldedShow": "Prikaži"
     },
     "message": {
       "copy": "Kopiraj",
@@ -2345,6 +2370,12 @@
       "deleteTitle": "Izbrisati ovu poruku?",
       "deleteBody": "Nestaje za sve u ovom chatu i ne možeš je vratiti.",
       "deleteConfirm": "Izbriši"
+    },
+    "flagged": {
+      "title": "Poruka je automatski označena",
+      "body": "„{word}” je na našem popisu uvredljivih riječi. Ako je ipak pošalješ, drugi će je najprije vidjeti skrivenu.",
+      "edit": "Uredi",
+      "sendAnyway": "Ipak pošalji"
     }
   },
   "common": {
@@ -4321,7 +4352,8 @@
       "passkey": "Upotrijebi pristupni ključ (passkey)",
       "placeholder": "ti@primjer.hr",
       "separator": "ili",
-      "title": "Koja je tvoja e-adresa ili telefonski broj?"
+      "title": "Koja je tvoja e-adresa ili telefonski broj?",
+      "suspended": "Ovaj je račun suspendiran, pa se ne možeš prijaviti. Ako misliš da je to pogreška, piši na support@cyklingudenalder.dk."
     },
     "role": {
       "passenger": {
@@ -4494,7 +4526,8 @@
       "invalid": "To ne izgleda ispravno.",
       "rateLimited": "Malo uspori i pokušaj ponovno za minutu.",
       "consentRequired": "Prvo daj privolu za dijeljenje podataka o zdravlju.",
-      "uploadRejected": "Ta fotografija nije uspjela. Pokušaj s JPG, PNG ili WebP datotekom manjom od 10 MB."
+      "uploadRejected": "Ta fotografija nije uspjela. Pokušaj s JPG, PNG ili WebP datotekom manjom od 10 MB.",
+      "flaggedWord": "Ovdje je riječ s našeg popisa uvredljivih riječi. Odaberi drugu."
     }
   },
   "setupChecklist": {

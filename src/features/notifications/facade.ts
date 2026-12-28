@@ -30,6 +30,7 @@ import {
   deleteDeviceOfUser,
   deleteDevicesByToken,
   deleteDevicesNotSeenSince,
+  deleteDevicesOfUser,
   findTokensOfUser,
   upsertDevice,
 } from "./services/devices";
@@ -82,6 +83,10 @@ export const registerDevice = (input: RegisterDeviceInput) =>
 
 export const unregisterDevice = async (userId: string, token: string) =>
   (await deleteDeviceOfUser(userId, deviceTokenSchema.parse(token))).count > 0;
+
+export const forgetDevicesOf = async (userId: string) => {
+  await deleteDevicesOfUser(userId);
+};
 
 export const listDeviceTokens = async (userId: string) =>
   (await findTokensOfUser(userId)).map((device) => device.token);

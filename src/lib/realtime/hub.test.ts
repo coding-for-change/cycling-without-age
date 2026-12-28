@@ -230,6 +230,7 @@ describe("publish", () => {
         senderId: "u1",
         kind: "text",
         text: "meet me behind the bike shed",
+        flagged: false,
         meta: null,
         replyTo: null,
         clientId: null,

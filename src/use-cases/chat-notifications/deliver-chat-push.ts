@@ -64,7 +64,9 @@ export async function deliverChatPush({
       conversation.kind === "group" && conversation.title
         ? `${senderName} · ${conversation.title}`
         : senderName,
-    body: previewOf(message.text),
+    body: message.flagged
+      ? strings.chatDigest.flagged
+      : previewOf(message.text),
     data: { href: `/chat/${conversationId}`, conversationId },
     collapseKey: conversationId,
     badge: unseen + unread,

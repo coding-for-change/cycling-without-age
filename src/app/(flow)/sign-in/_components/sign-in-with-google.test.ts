@@ -44,6 +44,7 @@ describe("signing in with Google on the website", () => {
     expect(social).toHaveBeenCalledWith({
       provider: "google",
       callbackURL: "/onboarding",
+      errorCallbackURL: "/sign-in",
     });
   });
 
@@ -87,6 +88,11 @@ describe("signing in with Google in the apps", () => {
   it("fails when the native sign-in fails", async () => {
     authorize.mockRejectedValue({ code: "FAILED" });
     await expect(signInWithGoogleInApp(clientIds)).resolves.toBe("failed");
+  });
+
+  it("says so when the account is suspended", async () => {
+    social.mockResolvedValue({ error: { status: 403, code: "BANNED_USER" } });
+    await expect(signInWithGoogleInApp(clientIds)).resolves.toBe("suspended");
   });
 
   it("fails when better-auth refuses the ID token", async () => {

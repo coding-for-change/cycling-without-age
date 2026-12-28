@@ -485,6 +485,16 @@ const EVENTS: Record<EventType, DomainEvent> = {
     tellReporter: true,
     tellReported: true,
   },
+  "account.suspended": {
+    type: "account.suspended",
+    userId: SUBJECT,
+    actorUserId: ACTOR,
+  },
+  "account.reinstated": {
+    type: "account.reinstated",
+    userId: SUBJECT,
+    actorUserId: ACTOR,
+  },
 };
 
 const VARIANTS: Partial<Record<EventType, DomainEvent[]>> = {
@@ -801,6 +811,8 @@ describe("the templates the history feed has to label", () => {
 
   it("are exactly these", async () => {
     expect(await collect()).toEqual([
+      "accountReinstated",
+      "accountSuspended",
       "adminInvite",
       "applicationSubmitted",
       "approval",

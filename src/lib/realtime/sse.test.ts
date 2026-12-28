@@ -160,6 +160,16 @@ describe("createChatStream", () => {
     expect(await chat.next()).toContain('"userId":"u9"');
   });
 
+  it("closes when the viewer is signed out", async () => {
+    const chat = harness();
+    await chat.next();
+
+    chat.emit("user:u1", { type: "session.ended" });
+
+    expect(await chat.next()).toBeNull();
+    expect(chat.unsubscribed).toContain("user:u1");
+  });
+
   it("shows someone lost as a contact offline, and never says why", async () => {
     const chat = harness({
       contactIds: ["u2"],

@@ -42,7 +42,7 @@ export function MessageRow({
   seenByEveryone,
   failed,
   replyName,
-  replyHidden,
+  replyNote,
   block,
   onReply,
   onReport,
@@ -62,7 +62,8 @@ export function MessageRow({
   seenByEveryone: boolean;
   failed: boolean;
   replyName: string | null;
-  replyHidden: boolean;
+  /** Stands in for a quote that is folded away. */
+  replyNote: string | null;
   block: BlockItem | null;
   onRetry: (message: ChatMessageView) => void;
   strings: ChatStrings;
@@ -194,9 +195,7 @@ export function MessageRow({
                     >
                       <span className="block font-medium">{replyName}</span>
                       <span className="block truncate">
-                        {replyHidden
-                          ? strings.thread.blockedPreview
-                          : stripPreview(quoted.text, 80)}
+                        {replyNote ?? stripPreview(quoted.text, 80)}
                       </span>
                     </button>
                   ) : null}

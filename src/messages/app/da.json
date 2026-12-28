@@ -468,7 +468,9 @@
         "rideNoDemand": "Ingen booket",
         "rideRosterRefilled": "Passager med igen",
         "adminInvite": "Admin-invitation",
-        "superadminRemoved": "Superadmin stoppet"
+        "superadminRemoved": "Superadmin stoppet",
+        "accountSuspended": "Konto suspenderet",
+        "accountReinstated": "Suspendering ophævet"
       },
       "you": "Du",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Du} other {{actor}}} overdrog {riderGone, select, yes {en tidligere passager} other {{rider}}} fra {previousGone, select, yes {et tidligere medlem} other {{previous}}} til denne konto} other {{self, select, yes {Du} other {{actor}}} overdrog {riderGone, select, yes {en tidligere passager} other {{rider}}} til {nextGone, select, yes {et tidligere medlem} other {{next}}}}}",
@@ -486,7 +488,9 @@
         "browser": "Den besøgendes sprog",
         "on": "Til",
         "off": "Fra"
-      }
+      },
+      "accountSuspended": "{actor} suspenderede kontoen",
+      "accountReinstated": "{actor} ophævede suspenderingen"
     },
     "members": {
       "actions": "Handlinger for {name}",
@@ -2088,6 +2092,25 @@
         "contentGone": "Der er ikke mere at fjerne. Du kan lukke anmeldelsen.",
         "unknownReport": "Denne anmeldelse findes ikke længere."
       }
+    },
+    "suspension": {
+      "title": "Konto",
+      "active": "{name} er suspenderet: logget ud overalt og kan ikke logge ind.",
+      "suspend": {
+        "open": "Suspendér kontoen…",
+        "title": "Vil du suspendere {name}?",
+        "body": "{name} bliver logget ud overalt og kan ikke logge ind, før du ophæver det. Planlagte ture bliver stående, så se dem igennem. {name} får en mail med din note.",
+        "note": "Note til {name} (valgfri)",
+        "submit": "Suspendér konto",
+        "done": "Kontoen er suspenderet"
+      },
+      "reinstate": {
+        "open": "Ophæv suspenderingen",
+        "done": "Suspenderingen er ophævet"
+      },
+      "errors": {
+        "unknownPerson": "Du kan ikke ændre denne konto."
+      }
     }
   },
   "calendar": {
@@ -2153,7 +2176,8 @@
       "notMember": "Denne samtale er ikke din at åbne.",
       "rateLimited": "Vent et øjeblik, og send så igen.",
       "tooLong": "Det er længere end 4.000 tegn.",
-      "unavailable": "Beskeden kan ikke leveres."
+      "unavailable": "Beskeden kan ikke leveres.",
+      "flaggedWord": "Her står et ord fra vores liste over krænkende ord. Vælg et andet."
     },
     "info": {
       "aboveThreshold": "Over 100 personer kan kun du skrive.",
@@ -2335,7 +2359,8 @@
       "yesterday": "I går",
       "blockedMessage": "Besked fra {name}, blokeret",
       "blockedPreview": "Besked fra en, du har blokeret",
-      "blockedShow": "Vis"
+      "flagged": "Automatisk markeret",
+      "foldedShow": "Vis"
     },
     "message": {
       "copy": "Kopiér",
@@ -2345,6 +2370,12 @@
       "deleteTitle": "Slet denne besked?",
       "deleteBody": "Den forsvinder for alle i chatten, og du kan ikke få den tilbage.",
       "deleteConfirm": "Slet"
+    },
+    "flagged": {
+      "title": "Beskeden blev automatisk markeret",
+      "body": "“{word}” står på vores liste over krænkende ord. Hvis du sender den alligevel, ser de andre først beskeden foldet sammen.",
+      "edit": "Rediger",
+      "sendAnyway": "Send alligevel"
     }
   },
   "common": {
@@ -4321,7 +4352,8 @@
       "passkey": "Brug en adgangsnøgle",
       "placeholder": "dig@eksempel.dk",
       "separator": "eller",
-      "title": "Hvad er din e-mail eller dit telefonnummer?"
+      "title": "Hvad er din e-mail eller dit telefonnummer?",
+      "suspended": "Denne konto er suspenderet, så du kan ikke logge ind. Hvis du mener, det er en fejl, så skriv til support@cyklingudenalder.dk."
     },
     "role": {
       "passenger": {
@@ -4494,7 +4526,8 @@
       "invalid": "Det ser ikke rigtigt ud.",
       "rateLimited": "Tag den med ro, og prøv igen om et minut.",
       "consentRequired": "Giv først samtykke til at dele helbredsoplysninger.",
-      "uploadRejected": "Det foto virkede ikke. Prøv en JPG, PNG eller WebP under 10 MB."
+      "uploadRejected": "Det foto virkede ikke. Prøv en JPG, PNG eller WebP under 10 MB.",
+      "flaggedWord": "Her står et ord fra vores liste over krænkende ord. Vælg et andet."
     }
   },
   "setupChecklist": {

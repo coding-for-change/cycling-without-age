@@ -10,6 +10,7 @@ jest.mock("@/lib/prisma", () => {
       update: jest.fn(),
       updateMany: jest.fn(),
     },
+    session: { deleteMany: jest.fn() },
     event: { create: jest.fn(async () => ({ id: "event-1" })) },
   };
   client.$transaction = jest.fn((run: (tx: unknown) => unknown) => run(client));
@@ -33,6 +34,7 @@ const db = prisma as unknown as {
     update: jest.Mock;
     updateMany: jest.Mock;
   };
+  session: { deleteMany: jest.Mock };
   event: { create: jest.Mock };
 };
 
@@ -45,6 +47,53 @@ const stamped = (count: number) =>
 beforeEach(() => {
   jest.clearAllMocks();
   stamped(1);
+});
+
+describe("suspending an account", () => {
+  const change = { userId: USER, actorUserId: "user-admin" };
+
+  it("shuts it, ends every session and announces it without the note", async () => {
+    await expect(
+      profile.suspend({ ...change, note: "Please write to us." }),
+    ).resolves.toBe(true);
+
+    expect(db.user.updateMany.mock.calls[0][0].data).toEqual({
+      banned: true,
+      banReason: "Please write to us.",
+      banExpires: null,
+    });
+    expect(db.session.deleteMany).toHaveBeenCalledWith({
+      where: { userId: USER },
+    });
+    const event = db.event.create.mock.calls[0][0].data;
+    expect(event.type).toBe("account.suspended");
+    expect(JSON.stringify(event)).not.toContain("write to us");
+  });
+
+  it("forgets the note when it is taken back", async () => {
+    await expect(profile.reinstate(change)).resolves.toBe(true);
+    expect(db.user.updateMany.mock.calls[0][0]).toEqual({
+      where: { id: USER, banned: true },
+      data: { banned: false, banReason: null, banExpires: null },
+    });
+  });
+
+  it("announces nothing when nothing changes", async () => {
+    stamped(0);
+    await expect(profile.suspend({ ...change, note: null })).resolves.toBe(
+      false,
+    );
+    await expect(profile.reinstate(change)).resolves.toBe(false);
+    expect(db.event.create).not.toHaveBeenCalled();
+    expect(db.session.deleteMany).not.toHaveBeenCalled();
+  });
+
+  it("knows who is suspended, and why", async () => {
+    db.user.findFirst.mockResolvedValue({ banReason: "Spam" });
+    expect(await profile.getSuspension(USER)).toEqual({ note: "Spam" });
+    db.user.findFirst.mockResolvedValue(null);
+    expect(await profile.isSuspended(USER)).toBe(false);
+  });
 });
 
 describe("completeOnboarding", () => {

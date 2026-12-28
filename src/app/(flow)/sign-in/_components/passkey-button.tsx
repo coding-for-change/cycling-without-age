@@ -1,12 +1,14 @@
 "use client";
 
 import { useSyncExternalStore, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { KeyRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { haptics } from "@/lib/native/haptics";
 import { isNative } from "@/lib/native/platform";
 import { signInWithPasskey } from "@/lib/passkey-client";
 import { finishSignIn } from "./finish-sign-in";
+import { SUSPENDED_CODE, SUSPENDED_HREF } from "./suspended";
 
 const NEVER_CHANGES = () => () => {};
 const hasPasskeys = () =>
@@ -18,6 +20,7 @@ export function PasskeyButton({ label }: { label: string }) {
     hasPasskeys,
     () => false,
   );
+  const router = useRouter();
   const [pending, startTransition] = useTransition();
 
   if (!available) return null;
@@ -30,6 +33,8 @@ export function PasskeyButton({ label }: { label: string }) {
         startTransition(async () => {
           const result = await signInWithPasskey();
 
+          if (result.error?.code === SUSPENDED_CODE)
+            return router.replace(SUSPENDED_HREF);
           if (result.error) return;
           haptics.success();
           await finishSignIn();

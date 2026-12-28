@@ -1,4 +1,7 @@
-export type SignInOutcome = "signedIn" | "redirecting" | "canceled" | "failed";
+import { SUSPENDED_CODE } from "./suspended";
+
+export type SignInOutcome =
+  "signedIn" | "redirecting" | "canceled" | "suspended" | "failed";
 
 const toHex = (bytes: ArrayBuffer) =>
   Array.from(new Uint8Array(bytes), (byte) =>
@@ -22,3 +25,7 @@ export const failedOrCanceled = (error: unknown): SignInOutcome =>
   (error as { code?: string } | null)?.code === "CANCELED"
     ? "canceled"
     : "failed";
+
+/** better-auth's refusal: a suspended account is told apart from any failure. */
+export const failedOrSuspended = (error: { code?: string }): SignInOutcome =>
+  error.code === SUSPENDED_CODE ? "suspended" : "failed";

@@ -7,6 +7,7 @@ import {
 import {
   createNonce,
   failedOrCanceled,
+  failedOrSuspended,
   type SignInOutcome,
 } from "./provider-sign-in";
 
@@ -32,6 +33,7 @@ export async function redirectToGoogle(): Promise<SignInOutcome> {
   const { error } = await authClient.signIn.social({
     provider: "google",
     callbackURL: "/onboarding",
+    errorCallbackURL: "/sign-in",
   });
   return error ? "failed" : "redirecting";
 }
@@ -55,5 +57,5 @@ export async function signInWithGoogleInApp(
     provider: "google",
     idToken: { token: authorization.idToken, nonce: nonce.raw },
   });
-  return error ? "failed" : "signedIn";
+  return error ? failedOrSuspended(error) : "signedIn";
 }

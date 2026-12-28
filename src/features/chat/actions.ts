@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 import { requireAuth } from "@/lib/auth-guards";
+import { findFlaggedWord } from "@/lib/content-filter";
 import { actionFailure } from "@/lib/domain-error";
 import { withinRateLimit } from "@/lib/rate-limit";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
@@ -86,13 +87,17 @@ const sendInput = z.object({
   text: z.string().trim().min(1),
   clientId: z.string().min(1).max(64),
   replyToId: id.optional(),
+  anyway: z.boolean().default(false),
 });
 
+export type SendFailure =
+  | { ok: false; error: ChatActionError }
+  | { ok: false; error: "flagged"; word: string };
+
+/** A flagged word is asked about once; with `anyway` the message goes out. */
 export async function sendMessageAction(
   input: z.input<typeof sendInput>,
-): Promise<
-  { ok: true; message: ChatMessageView } | { ok: false; error: ChatActionError }
-> {
+): Promise<{ ok: true; message: ChatMessageView } | SendFailure> {
   const session = await requireAuth();
   const parsed = sendInput.safeParse(input);
   if (!parsed.success) return GENERIC;
@@ -104,9 +109,13 @@ export async function sendMessageAction(
   )
     return RATE_LIMITED;
 
+  const { anyway, ...draft } = parsed.data;
+  const word = anyway ? null : findFlaggedWord(draft.text);
+  if (word) return { ok: false, error: "flagged", word };
+
   try {
     const message = await sendMessage({
-      ...parsed.data,
+      ...draft,
       senderId: session.user.id,
     });
     return { ok: true, message };
@@ -532,6 +541,7 @@ export type CreateGroupChatError =
   | "rolesAdminOnly"
   | "tooFew"
   | "tooMany"
+  | "flaggedWord"
   | "unavailable"
   | "rateLimited"
   | "generic";
@@ -588,6 +598,7 @@ export async function createGroupChatAction(
       notChapterMember: "rolesAdminOnly",
       notOwner: "notAllowed",
       unavailable: "unavailable",
+      flaggedWord: "flaggedWord",
     } as const);
   }
 }
@@ -605,6 +616,7 @@ export type GroupInfoError =
   | "notReachable"
   | "aboveThreshold"
   | "rateLimited"
+  | "flaggedWord"
   | "generic";
 
 const groupInfoFailed = (error: unknown) =>
@@ -622,6 +634,7 @@ const groupInfoFailed = (error: unknown) =>
     stillManaged: "stillManaged",
     notReachable: "notReachable",
     unavailable: "generic",
+    flaggedWord: "flaggedWord",
     aboveThreshold: "aboveThreshold",
     self: "generic",
   } as const);

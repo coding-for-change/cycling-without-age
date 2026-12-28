@@ -268,6 +268,23 @@ export function ConversationThread({
   const isHidden = (senderId: string | null) =>
     isGroup && senderId !== null && blocked.has(senderId);
 
+  const foldLabel = ({ senderId, flagged }: ChatMessageView) => {
+    if (senderId === viewerId) return null;
+    if (isHidden(senderId))
+      return formatMessage(
+        strings.thread.blockedMessage,
+        { name: nameOf(senderId) },
+        language,
+      );
+    return flagged ? strings.thread.flagged : null;
+  };
+
+  const quoteNote = ({ replyTo }: ChatMessageView) => {
+    if (!replyTo || replyTo.senderId === viewerId) return null;
+    if (isHidden(replyTo.senderId)) return strings.thread.blockedPreview;
+    return replyTo.flagged ? strings.thread.flagged : null;
+  };
+
   const blockItemFor = (senderId: string | null) => {
     const sender = senderId === null ? undefined : people.get(senderId);
     if (!isGroup || !sender || sender.userId === viewerId) return null;
@@ -499,6 +516,7 @@ export function ConversationThread({
                 const groupedWithNext =
                   next !== undefined && sameBlock(message, next, timeZone);
                 const { receipt, seenByEveryone } = receiptFor(message);
+                const folded = foldLabel(message);
                 const row = (
                   <FailedRow
                     message={message}
@@ -517,7 +535,7 @@ export function ConversationThread({
                     replyName={
                       message.replyTo ? nameOf(message.replyTo.senderId) : null
                     }
-                    replyHidden={isHidden(message.replyTo?.senderId ?? null)}
+                    replyNote={quoteNote(message)}
                     block={blockItemFor(message.senderId)}
                     onReply={setReplyTo}
                     onReport={reportMessage}
@@ -554,14 +572,18 @@ export function ConversationThread({
                       </Marker>
                     ) : null}
 
-                    {isHidden(message.senderId) ? (
+                    {folded ? (
                       <CollapsedMessage
-                        label={formatMessage(
-                          strings.thread.blockedMessage,
-                          { name: sender?.name ?? strings.deletedAccount },
-                          language,
-                        )}
-                        show={strings.thread.blockedShow}
+                        label={folded}
+                        show={strings.thread.foldedShow}
+                        report={
+                          isHidden(message.senderId)
+                            ? null
+                            : {
+                                label: strings.message.report,
+                                onSelect: () => reportMessage(message),
+                              }
+                        }
                       >
                         {row}
                       </CollapsedMessage>
@@ -640,9 +662,10 @@ export function ConversationThread({
           senderId={viewerId}
           replyTo={replyTo}
           replyName={replyTo ? nameOf(replyTo.senderId) : null}
-          onCancelReply={() => setReplyTo(null)}
+          onReplyChange={setReplyTo}
           disabled={frozenAt !== null}
           strings={strings.composer}
+          flaggedStrings={strings.flagged}
           markdown={markdown}
           errors={strings.errors}
           language={language}

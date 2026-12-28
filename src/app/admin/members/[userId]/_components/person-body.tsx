@@ -58,6 +58,7 @@ import { pilotTrainingProps } from "./pilot-training-props";
 import { MemberOverviewStrip } from "./member-overview-strip";
 import { memberOverviewProps } from "./member-overview-props";
 import { pickupLabel } from "../../../passengers/_components/pickup-label";
+import { SuspensionPanel } from "../../../_components/suspension-panel";
 import type { AdminSearchParams } from "../../../active-scope";
 
 export async function PersonBody({
@@ -287,6 +288,7 @@ export async function PersonBody({
         }
         sidebar={
           <>
+            <SuspensionPanel person={{ id: userId, name }} />
             <SidePanel title={dict.admin.person.roles}>
               {inScope.length > 0 ? (
                 <ul className="grid gap-4">

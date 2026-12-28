@@ -53,7 +53,8 @@
     "preview": "De berichten die op je wachten",
     "someone": "Iemand",
     "subjectDirect": "{name} heeft je geschreven",
-    "subjectGroup": "{count, plural, one {# nieuw bericht in {title}} other {# nieuwe berichten in {title}}}"
+    "subjectGroup": "{count, plural, one {# nieuw bericht in {title}} other {# nieuwe berichten in {title}}}",
+    "flagged": "Bericht is automatisch gemarkeerd"
   },
   "countryAdminAppointed": {
     "cta": "Open het overzicht",
@@ -564,5 +565,21 @@
       "ownProfile": "We hebben inhoud van je profiel verwijderd",
       "managedProfile": "We hebben inhoud verwijderd van een profiel dat jij beheert"
     }
+  },
+  "accountSuspended": {
+    "subject": "Je account is geschorst",
+    "heading": "Je account is geschorst",
+    "intro": "Een beheerder heeft je account bij Cycling Without Age geschorst. Je kunt voorlopig niet inloggen.",
+    "preview": "Wat er is gebeurd en wat je kunt doen",
+    "cta": "Lees de voorwaarden",
+    "footer": "Je ontvangt deze e-mail omdat je een account hebt bij Cycling Without Age."
+  },
+  "accountReinstated": {
+    "subject": "Je account is weer open",
+    "heading": "Je account is weer open",
+    "preview": "Je kunt weer inloggen",
+    "cta": "Inloggen",
+    "footer": "Je ontvangt deze e-mail omdat je een account hebt bij Cycling Without Age.",
+    "body": "De schorsing is opgeheven. Je kunt weer inloggen zoals eerst."
   }
 }
