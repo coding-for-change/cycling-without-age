@@ -7,10 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { PassengerRideDetailRow } from "@/features/rides";
 import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet";
+import { hasMapTarget } from "@/lib/geo";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
 import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
 import { calendarDate } from "@/lib/calendar";
+import type { ChapterContact } from "@/lib/chapter-contact";
 import { formatDateMedium, formatTime, type Locale } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
@@ -23,10 +25,7 @@ import {
 import { PersonalHeader } from "../../../../_components/ride-detail/personal-header";
 import { TimelineStop } from "../../../../_components/ride-detail/timeline-stop";
 import { ChapterMail } from "../../../../_components/chapter-mail";
-import {
-  ChapterPhones,
-  type ChapterPhone,
-} from "../../../../_components/chapter-phones";
+import { ChapterPhone } from "../../../../_components/chapter-phone";
 import { CancelRideButton } from "./cancel-ride-button";
 import type { PilotFace } from "./pilot-faces";
 
@@ -38,7 +37,7 @@ export function PersonalRide({
   phones,
   chatId,
   chapterEmail,
-  adminPhones,
+  contact,
   wayThereOpen,
   wayBackOpen,
   holdsSeat,
@@ -53,7 +52,7 @@ export function PersonalRide({
   phones: Record<string, string>;
   chatId: string | null;
   chapterEmail: string | null;
-  adminPhones: ChapterPhone[];
+  contact: ChapterContact | null;
   wayThereOpen: boolean;
   wayBackOpen: boolean;
   holdsSeat: boolean;
@@ -181,7 +180,7 @@ export function PersonalRide({
                       {startAddress}
                     </span>
                   ) : null}
-                  {map ? null : (
+                  {map || !hasMapTarget(pickupPlace) ? null : (
                     <OpenInMapsSheet
                       place={pickupPlace}
                       strings={dict.member.rides.map}
@@ -297,8 +296,8 @@ export function PersonalRide({
               words,
             )}
           </p>
-          <ChapterPhones
-            phones={adminPhones}
+          <ChapterPhone
+            contact={contact}
             call={detail.call}
             words={words}
           />

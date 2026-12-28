@@ -11,11 +11,13 @@ import { rideRequests, type RideRequestRow } from "@/features/ride-requests";
 import { requestedRiders } from "@/features/ride-requests/components/request-words";
 import { id as requestId } from "@/features/ride-requests/schemas";
 import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet";
+import { hasMapTarget } from "@/lib/geo";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
 import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
 import { requireAuth } from "@/lib/auth-guards";
 import { calendarDate } from "@/lib/calendar";
+import { chapterContact } from "@/lib/chapter-contact";
 import {
   formatDate,
   formatDateMedium,
@@ -28,7 +30,7 @@ import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { MEMBER_LIFE } from "../../../../../_components/instant";
 import { ChapterMail } from "../../../../../_components/chapter-mail";
-import { ChapterPhones } from "../../../../../_components/chapter-phones";
+import { ChapterPhone } from "../../../../../_components/chapter-phone";
 import { MemberTitle } from "../../../../../_components/member-title";
 import { DetailSection } from "../../../../../_components/ride-detail/detail-section";
 import {
@@ -82,6 +84,12 @@ async function OwnRequest({ id }: { id: string }) {
       : [],
   ]);
   const chapterEmail = settings.replyToEmail?.trim() || null;
+  const contact = chapterContact({
+    chapterName: request.chapter.name,
+    phoneNumber: settings.phoneNumber,
+    adminPhones,
+    viewerId: session.user.id,
+  });
 
   const strings = dict.passenger.request;
   const page = strings.page;
@@ -215,7 +223,7 @@ async function OwnRequest({ id }: { id: string }) {
                       {startAddress}
                     </span>
                   ) : null}
-                  {map ? null : (
+                  {map || !hasMapTarget(pickupPlace) ? null : (
                     <OpenInMapsSheet
                       place={pickupPlace}
                       strings={dict.member.rides.map}
@@ -327,10 +335,8 @@ async function OwnRequest({ id }: { id: string }) {
           <p className="text-sm text-ink-soft">
             {formatMessage(detail.contact, { chapter }, words)}
           </p>
-          <ChapterPhones
-            phones={adminPhones.filter(
-              (phone) => phone.userId !== session.user.id,
-            )}
+          <ChapterPhone
+            contact={contact}
             call={detail.call}
             words={words}
           />
