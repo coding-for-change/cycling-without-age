@@ -18,6 +18,8 @@ import {
 import { chapterRole } from "@/lib/access";
 import type { ChapterRole } from "@/lib/access";
 import { continueChat } from "@/use-cases/ride-chat";
+import { listMoreMembers } from "@/use-cases/chat/conversation-view";
+import type { ConversationMemberView } from "@/use-cases/chat/conversation-view";
 import {
   addGroupMembers,
   leaveGroupChat,
@@ -345,6 +347,34 @@ export async function loadMessagesAction(
       { beforeSeq: parsed.data.beforeSeq, afterSeq: parsed.data.afterSeq },
     );
     return { ok: true, messages };
+  } catch (error) {
+    return failed(error);
+  }
+}
+
+const loadMembersInput = z.object({
+  conversationId: id,
+  offset: z.number().int().min(0).max(GROUP_MAX_MEMBERS),
+});
+
+export async function loadGroupMembersAction(
+  input: z.input<typeof loadMembersInput>,
+): Promise<
+  | { ok: true; members: ConversationMemberView[]; total: number }
+  | { ok: false; error: ChatActionError }
+> {
+  const session = await requireAuth();
+  const parsed = loadMembersInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+
+  try {
+    const page = await listMoreMembers(
+      parsed.data.conversationId,
+      { user: session.user, access: session.access },
+      parsed.data.offset,
+    );
+    if (!page) return { ok: false, error: "notMember" };
+    return { ok: true, ...page };
   } catch (error) {
     return failed(error);
   }

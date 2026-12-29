@@ -3,4 +3,5 @@ export type {
   ConversationMemberView,
   ConversationView,
   GroupManagement,
+  GroupSuccessor,
 } from "@/use-cases/chat/conversation-view";
