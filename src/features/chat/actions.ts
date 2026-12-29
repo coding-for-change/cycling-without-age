@@ -19,6 +19,11 @@ import { chapterRole } from "@/lib/access";
 import type { ChapterRole } from "@/lib/access";
 import { continueChat } from "@/use-cases/ride-chat";
 import { listMoreMembers } from "@/use-cases/chat/conversation-view";
+import {
+  CHAT_PEOPLE_LIMIT,
+  resolveChatPeople,
+} from "@/use-cases/chat/chat-people";
+import type { ChatPerson } from "@/use-cases/chat/chat-people";
 import type { ConversationMemberView } from "@/use-cases/chat/conversation-view";
 import {
   addGroupMembers,
@@ -375,6 +380,40 @@ export async function loadGroupMembersAction(
     );
     if (!page) return { ok: false, error: "notMember" };
     return { ok: true, ...page };
+  } catch (error) {
+    return failed(error);
+  }
+}
+
+const resolvePeopleInput = z.object({
+  conversationId: id,
+  userIds: z.array(id).min(1).max(CHAT_PEOPLE_LIMIT),
+});
+
+export async function resolveChatPeopleAction(
+  input: z.input<typeof resolvePeopleInput>,
+): Promise<
+  { ok: true; people: ChatPerson[] } | { ok: false; error: ChatActionError }
+> {
+  const session = await requireAuth();
+  const parsed = resolvePeopleInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+  if (
+    !withinRateLimit(`chat-people:${session.user.id}`, {
+      max: 60,
+      windowMs: 60_000,
+    })
+  )
+    return RATE_LIMITED;
+
+  try {
+    const people = await resolveChatPeople(
+      parsed.data.conversationId,
+      session,
+      parsed.data.userIds,
+    );
+    if (!people) return { ok: false, error: "notMember" };
+    return { ok: true, people };
   } catch (error) {
     return failed(error);
   }

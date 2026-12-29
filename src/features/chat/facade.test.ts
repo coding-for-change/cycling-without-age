@@ -2266,3 +2266,41 @@ describe("groups without a manager", () => {
     });
   });
 });
+
+describe("knownPeopleAmong", () => {
+  it("names members and earlier senders, never strangers", async () => {
+    (prisma.conversationMember.findMany as jest.Mock).mockResolvedValueOnce([
+      { userId: "user-member" },
+    ]);
+    (prisma.chatMessage.findMany as jest.Mock).mockResolvedValueOnce([
+      { senderId: "user-former" },
+    ]);
+
+    await expect(
+      chat.knownPeopleAmong("conv-1", [
+        "user-member",
+        "user-former",
+        "user-stranger",
+      ]),
+    ).resolves.toEqual(["user-member", "user-former"]);
+    expect(prisma.chatMessage.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          conversationId: "conv-1",
+          senderId: { in: ["user-former", "user-stranger"] },
+        },
+      }),
+    );
+  });
+
+  it("asks nothing when everyone is a member", async () => {
+    (prisma.conversationMember.findMany as jest.Mock).mockResolvedValueOnce([
+      { userId: "user-member" },
+    ]);
+
+    await expect(
+      chat.knownPeopleAmong("conv-1", ["user-member"]),
+    ).resolves.toEqual(["user-member"]);
+    expect(prisma.chatMessage.findMany).not.toHaveBeenCalled();
+  });
+});

@@ -10,6 +10,7 @@ import { presence } from "@/lib/realtime";
 import type { Viewer } from "../person-access";
 import { eventOfChat } from "../ride-chat";
 import { displayOf, visiblePhotoUrls, type ChatDisplay } from "./chat-inbox";
+import { chatPeople, peopleInMessages, type ChatPerson } from "./chat-people";
 import { administersAny, chaptersOfGroup, mayRunGroups } from "./group-scope";
 
 export const MEMBER_PAGE_SIZE = 200;
@@ -35,6 +36,8 @@ export type ConversationView = {
   members: ConversationMemberView[];
   memberIds: string[];
   successors: GroupSuccessor[];
+  people: ChatPerson[];
+  reads: Record<string, number>;
   messages: ChatMessageView[];
   event: { cancelled: boolean } | null;
   management: GroupManagement | null;
@@ -137,8 +140,17 @@ export async function getConversationView(
       ? administersAny(viewer.access, chaptersOfGroup(conversation))
       : Promise.resolve(false),
   ]);
-  const { people, manages, handMade, eligible } = arranged;
+  const { manages, handMade, eligible } = arranged;
+  const names = arranged.people;
   const { views, photos } = await pageOf(viewer, arranged, 0);
+  const shownIds = new Set(views.map((member) => member.userId));
+  const people = await chatPeople(
+    viewer,
+    await chat.knownPeopleAmong(
+      conversationId,
+      peopleInMessages(messages).filter((id) => !shownIds.has(id)),
+    ),
+  );
   const heirIds =
     manages && eligible
       ? arranged.ordered
@@ -148,13 +160,17 @@ export async function getConversationView(
 
   return {
     conversation,
-    display: displayOf(conversation, people, photos),
+    display: displayOf(conversation, names, photos),
     members: views,
     memberIds: manages ? memberIds : [],
     successors: heirIds.map((heirId) => ({
       userId: heirId,
-      name: people.get(heirId)?.name ?? "",
+      name: names.get(heirId)?.name ?? "",
     })),
+    people,
+    reads: Object.fromEntries(
+      members.map((member) => [member.userId, member.lastReadSeq]),
+    ),
     messages,
     event,
     management: handMade
