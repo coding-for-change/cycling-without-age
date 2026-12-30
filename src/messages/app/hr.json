@@ -2056,7 +2056,9 @@
       "generic": "To nije uspjelo. Pokušaj ponovno.",
       "notMember": "Ovaj razgovor ne možeš otvoriti.",
       "rateLimited": "Pričekaj trenutak pa pošalji ponovno.",
-      "tooLong": "To je dulje od 4000 znakova."
+      "tooLong": "To je dulje od 4000 znakova.",
+      "notSender": "Možeš mijenjati samo svoje poruke.",
+      "editWindowClosed": "Poruke se mogu uređivati samo 15 minuta."
     },
     "info": {
       "aboveThreshold": "Iznad 100 osoba pisati možeš samo ti.",
@@ -2234,6 +2236,25 @@
       "typingOne": "{name} piše…",
       "typingTwo": "{first} i {second} pišu…",
       "yesterday": "Jučer"
+    },
+    "actions": {
+      "react": "Dodaj reakciju",
+      "moreReactions": "Više emojija",
+      "search": "Traži emoji",
+      "loading": "Učitavanje emojija…",
+      "empty": "Nema pronađenih emojija",
+      "copy": "Kopiraj tekst",
+      "copied": "Kopirano",
+      "edit": "Uredi",
+      "editLabel": "Uredi poruku",
+      "save": "Spremi",
+      "cancel": "Odustani",
+      "delete": "Izbriši",
+      "deleteTitle": "Izbrisati ovu poruku?",
+      "deleteBody": "Svi u razgovoru umjesto nje vide „Poruka izbrisana”.",
+      "more": "Više radnji",
+      "menu": "Radnje za poruku",
+      "reaction": "{emoji}, {count, plural, one {# reakcija} few {# reakcije} other {# reakcija}}"
     }
   },
   "common": {

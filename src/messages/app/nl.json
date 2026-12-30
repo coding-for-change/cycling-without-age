@@ -2056,7 +2056,9 @@
       "generic": "Dat is niet gelukt. Probeer het opnieuw.",
       "notMember": "Dit gesprek kun jij niet openen.",
       "rateLimited": "Wacht even en verstuur het dan opnieuw.",
-      "tooLong": "Dat is langer dan 4.000 tekens."
+      "tooLong": "Dat is langer dan 4.000 tekens.",
+      "notSender": "Je kunt alleen je eigen berichten wijzigen.",
+      "editWindowClosed": "Berichten kun je maar 15 minuten bewerken."
     },
     "info": {
       "aboveThreshold": "Boven de 100 mensen kun alleen jij schrijven.",
@@ -2234,6 +2236,25 @@
       "typingOne": "{name} typt…",
       "typingTwo": "{first} en {second} typen…",
       "yesterday": "Gisteren"
+    },
+    "actions": {
+      "react": "Reactie toevoegen",
+      "moreReactions": "Meer emoji",
+      "search": "Emoji zoeken",
+      "loading": "Emoji laden…",
+      "empty": "Geen emoji gevonden",
+      "copy": "Tekst kopiëren",
+      "copied": "Gekopieerd",
+      "edit": "Bewerken",
+      "editLabel": "Bericht bewerken",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "delete": "Verwijderen",
+      "deleteTitle": "Dit bericht verwijderen?",
+      "deleteBody": "Iedereen in de chat ziet in plaats daarvan ‘Bericht verwijderd’.",
+      "more": "Meer acties",
+      "menu": "Acties voor bericht",
+      "reaction": "{emoji}, {count, plural, one {# reactie} other {# reacties}}"
     }
   },
   "common": {

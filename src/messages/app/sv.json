@@ -2056,7 +2056,9 @@
       "generic": "Det gick inte. Försök igen.",
       "notMember": "Den här konversationen kan du inte öppna.",
       "rateLimited": "Vänta en liten stund och skicka sedan igen.",
-      "tooLong": "Det är längre än 4 000 tecken."
+      "tooLong": "Det är längre än 4 000 tecken.",
+      "notSender": "Du kan bara ändra dina egna meddelanden.",
+      "editWindowClosed": "Meddelanden kan bara redigeras i 15 minuter."
     },
     "info": {
       "aboveThreshold": "Över 100 personer kan bara du skriva.",
@@ -2234,6 +2236,25 @@
       "typingOne": "{name} skriver…",
       "typingTwo": "{first} och {second} skriver…",
       "yesterday": "I går"
+    },
+    "actions": {
+      "react": "Lägg till reaktion",
+      "moreReactions": "Fler emojier",
+      "search": "Sök emoji",
+      "loading": "Laddar emojier…",
+      "empty": "Ingen emoji hittades",
+      "copy": "Kopiera text",
+      "copied": "Kopierat",
+      "edit": "Redigera",
+      "editLabel": "Redigera meddelande",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "delete": "Radera",
+      "deleteTitle": "Radera det här meddelandet?",
+      "deleteBody": "Alla i chatten ser ”Meddelandet raderat” i stället.",
+      "more": "Fler åtgärder",
+      "menu": "Åtgärder för meddelande",
+      "reaction": "{emoji}, {count, plural, one {# reaktion} other {# reaktioner}}"
     }
   },
   "common": {

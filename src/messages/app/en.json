@@ -2056,7 +2056,9 @@
       "generic": "That didn't work. Try again.",
       "notMember": "This conversation isn't yours to open.",
       "rateLimited": "Give it a moment, then send again.",
-      "tooLong": "That is longer than 4,000 characters."
+      "tooLong": "That is longer than 4,000 characters.",
+      "notSender": "You can only change your own messages.",
+      "editWindowClosed": "Messages can only be edited for 15 minutes."
     },
     "info": {
       "aboveThreshold": "Above 100 people only you can write.",
@@ -2234,6 +2236,25 @@
       "typingOne": "{name} is typing…",
       "typingTwo": "{first} and {second} are typing…",
       "yesterday": "Yesterday"
+    },
+    "actions": {
+      "react": "Add reaction",
+      "moreReactions": "More emoji",
+      "search": "Search emoji",
+      "loading": "Loading emoji…",
+      "empty": "No emoji found",
+      "copy": "Copy text",
+      "copied": "Copied",
+      "edit": "Edit",
+      "editLabel": "Edit message",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteTitle": "Delete this message?",
+      "deleteBody": "Everyone in the chat sees “Message deleted” instead.",
+      "more": "More actions",
+      "menu": "Message actions",
+      "reaction": "{emoji}, {count, plural, one {# reaction} other {# reactions}}"
     }
   },
   "common": {

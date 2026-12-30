@@ -840,6 +840,7 @@ export async function editMessage(
   if (Date.now() - row.createdAt.getTime() > EDIT_WINDOW_MS)
     throw new DomainError("editWindowClosed");
   await requireMembership(row.conversationId, userId);
+  if (row.conversation.frozenAt) throw new DomainError("frozen");
 
   const dek = dekOf(row.conversation);
   const updated = await stampMessageEdited(
@@ -866,6 +867,7 @@ export async function deleteMessage(
   if (!row) throw new DomainError("unknownConversation");
   if (row.senderId !== userId) throw new DomainError("notSender");
   await requireMembership(row.conversationId, userId);
+  if (row.conversation.frozenAt) throw new DomainError("frozen");
 
   const updated = await stampMessageDeleted(messageId, EMPTY_BODY, new Date());
   const message = toMessageView(updated, dekOf(row.conversation));
@@ -886,6 +888,8 @@ export async function toggleReaction(
   const row = await findMessageById(messageId);
   if (!row) throw new DomainError("unknownConversation");
   await requireMembership(row.conversationId, userId);
+  if (row.conversation.frozenAt) throw new DomainError("frozen");
+  if (row.deletedAt !== null) throw new DomainError("unknownConversation");
 
   if (await findReaction(messageId, userId, emoji))
     await deleteReaction(messageId, userId, emoji);

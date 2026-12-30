@@ -35,6 +35,21 @@ Build order is by dependency and by what the review is most likely to send back 
 
 ### 2.1 Message actions: reply, react, edit, delete
 
+> **Built (2026-12-30, COD-475).** Long-press on a bubble (touch, 450 ms, or the touch
+> `contextmenu`) opens `MessageActionSheet`, a vaul drawer with the quick six, a `+` for the
+> picker and Reply / Copy text / Edit / Delete. On desktop `MessageHoverBar` sits beside the
+> bubble: React (popover with the quick six and the picker), Reply and a `…` menu. What a viewer
+> may do is the pure `permissionsFor` (`components/message-permissions.ts`): nothing on deleted,
+> unsent or system messages and nothing at all in a frozen chat; reactions stay open where only
+> managers write, Reply does not. Reactions toggle optimistically (`toggledReactions`) and roll
+> back on an error. Edit is the inline `MessageEditor` (Enter saves with a keyboard, ⌘↵ always,
+> Esc cancels); Delete confirms in `DeleteMessageDialog`. The server refuses edit, delete and
+> react in a frozen chat (`frozen`) and reactions on a deleted message. The picker is `frimousse`
+> behind `next/dynamic`; `scripts/copy-emoji-data.mjs` copies `emojibase-data` (en, de, da, sv,
+> nl; Croatian falls back to English) to `public/emoji/` before `dev` and `build`, the folder is
+> ignored by git and by the service worker's precache. Strings live under `chat.actions.*`.
+> The text below is the original plan.
+
 - **Where**: `components/message-row.tsx` (hover bar on desktop, long-press on mobile),
   new `components/message-actions.tsx`, new `components/reaction-picker.tsx`.
 - **Mobile**: long-press opens a vaul `Drawer` (so Android back closes it) with the quick six

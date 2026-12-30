@@ -2056,7 +2056,9 @@
       "generic": "Das hat nicht geklappt. Versuch es nochmal.",
       "notMember": "Dieses Gespräch gehört nicht dir.",
       "rateLimited": "Einen Moment, dann nochmal senden.",
-      "tooLong": "Das sind mehr als 4.000 Zeichen."
+      "tooLong": "Das sind mehr als 4.000 Zeichen.",
+      "notSender": "Du kannst nur deine eigenen Nachrichten ändern.",
+      "editWindowClosed": "Nachrichten lassen sich nur 15 Minuten lang bearbeiten."
     },
     "info": {
       "aboveThreshold": "Ab 100 Leuten schreibst nur noch du.",
@@ -2234,6 +2236,25 @@
       "typingOne": "{name} schreibt …",
       "typingTwo": "{first} und {second} schreiben …",
       "yesterday": "Gestern"
+    },
+    "actions": {
+      "react": "Reaktion hinzufügen",
+      "moreReactions": "Weitere Emojis",
+      "search": "Emoji suchen",
+      "loading": "Emojis werden geladen…",
+      "empty": "Kein Emoji gefunden",
+      "copy": "Text kopieren",
+      "copied": "Kopiert",
+      "edit": "Bearbeiten",
+      "editLabel": "Nachricht bearbeiten",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "deleteTitle": "Diese Nachricht löschen?",
+      "deleteBody": "Alle im Chat sehen stattdessen „Nachricht gelöscht“.",
+      "more": "Weitere Aktionen",
+      "menu": "Aktionen zur Nachricht",
+      "reaction": "{emoji}, {count, plural, one {# Reaktion} other {# Reaktionen}}"
     }
   },
   "common": {
