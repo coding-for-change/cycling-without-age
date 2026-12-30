@@ -93,6 +93,7 @@ import {
   findMessageById,
   findMessages,
   findMessagesByIds,
+  findSendersAmong,
   findReaction,
   findReactionsOfMessage,
   insertMessage,
@@ -726,6 +727,20 @@ export const listMembers = async (
 
 export const listMemberUserIds = (conversationId: string) =>
   findMemberUserIds(conversationId);
+
+export async function knownPeopleAmong(
+  conversationId: string,
+  userIds: string[],
+): Promise<string[]> {
+  const wanted = [...new Set(userIds)];
+  if (wanted.length === 0) return [];
+  const members = new Set(await findMemberUserIds(conversationId));
+  const strangers = wanted.filter((userId) => !members.has(userId));
+  const senders = new Set(
+    strangers.length ? await findSendersAmong(conversationId, strangers) : [],
+  );
+  return wanted.filter((userId) => members.has(userId) || senders.has(userId));
+}
 
 export const listContactUserIds = (userId: string) =>
   findContactUserIds(userId, CONTACT_LIMIT);

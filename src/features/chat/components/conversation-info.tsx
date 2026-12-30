@@ -367,15 +367,19 @@ function useAllMembers(
   useEffect(() => {
     if (!expanded || !incomplete) return;
     startLoading(async () => {
-      const rest = await fetchRest(members.length);
-      if (rest) setMore(rest);
+      const everyone = await fetchRest(0);
+      if (everyone) setMore(everyone);
+      else setExpanded(false);
     });
   }, [expanded, incomplete, members, fetchRest]);
 
   const shownIds = new Set(members.map((member) => member.userId));
   return {
     expanded,
-    more: expanded ? more.filter((member) => !shownIds.has(member.userId)) : [],
+    more:
+      expanded && incomplete
+        ? more.filter((member) => !shownIds.has(member.userId))
+        : [],
     loading,
     showAll: () => setExpanded(true),
   };

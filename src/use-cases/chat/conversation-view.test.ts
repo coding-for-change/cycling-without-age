@@ -11,6 +11,7 @@ jest.mock("@/features/chat", () => ({
     getConversation: jest.fn(),
     listMembers: jest.fn(),
     listMessages: jest.fn(async () => []),
+    knownPeopleAmong: jest.fn(async (_id: string, ids: string[]) => ids),
   },
 }));
 jest.mock("@/features/profile", () => ({
@@ -199,6 +200,36 @@ describe("getConversationView", () => {
 
       await expect(listMoreMembers("conv-1", viewer, 200)).resolves.toBeNull();
       expect(chat.listMembers).not.toHaveBeenCalled();
+    });
+
+    it("names a sender who is not among the members shown", async () => {
+      (chat.listMessages as jest.Mock).mockResolvedValueOnce([
+        { senderId: "user-99", replyTo: { senderId: "user-98" } },
+        { senderId: "user-1", replyTo: null },
+      ]);
+
+      const view = await getConversationView("conv-1", {
+        ...viewer,
+        user: { id: "user-0" },
+      } as typeof viewer);
+
+      const shown = new Set(view?.members.map((member) => member.userId));
+      expect(shown.has("user-99")).toBe(false);
+      expect(view?.people.map((person) => person.userId).sort()).toEqual([
+        "user-98",
+        "user-99",
+      ]);
+      expect(view?.people[0]).toMatchObject({ name: expect.any(String) });
+    });
+
+    it("hands over the read state of every member, not only those shown", async () => {
+      const view = await getConversationView("conv-1", {
+        ...viewer,
+        user: { id: "user-0" },
+      } as typeof viewer);
+
+      expect(Object.keys(view?.reads ?? {})).toHaveLength(250);
+      expect(view?.reads["user-249"]).toBe(0);
     });
 
     it("tells a plain member neither the full list nor the successors", async () => {

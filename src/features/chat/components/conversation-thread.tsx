@@ -63,6 +63,7 @@ import { MessageRow } from "./message-row";
 import { resendChatMessage } from "./send-message";
 import type { ChatStrings } from "./strings";
 import { TypingIndicator } from "./typing-indicator";
+import { useChatPeople } from "./use-chat-people";
 import type { ConversationView } from "./types";
 
 const GROUP_WINDOW_MS = 5 * 60_000;
@@ -126,11 +127,8 @@ export function ConversationThread({
   }, [rosterVersion, router]);
 
   const initialReads = useMemo(
-    () =>
-      new Map(
-        view.members.map((member) => [member.userId, member.lastReadSeq]),
-      ),
-    [view.members],
+    () => new Map(Object.entries(view.reads)),
+    [view.reads],
   );
 
   const live = useConversation(conversationId);
@@ -166,10 +164,19 @@ export function ConversationThread({
   const [loadingOlder, setLoadingOlder] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
 
-  const people = useMemo(
-    () => new Map(view.members.map((member) => [member.userId, member])),
-    [view.members],
+  const faces = useMemo(
+    () => [...view.members, ...view.people],
+    [view.members, view.people],
   );
+  const people = useChatPeople(conversationId, faces, [
+    ...messages.flatMap((message) => [
+      message.senderId,
+      message.replyTo?.senderId,
+      message.text ? null : message.meta?.actorUserId,
+    ]),
+    ...typingUserIds,
+    replyTo?.senderId,
+  ]);
 
   const nameOf = (userId: string | null) =>
     userId === null
@@ -180,12 +187,12 @@ export function ConversationThread({
     setMessages(conversationId, view.messages);
     setReads(
       conversationId,
-      view.members.map((member) => ({
-        userId: member.userId,
-        lastReadSeq: member.lastReadSeq,
+      Object.entries(view.reads).map(([userId, lastReadSeq]) => ({
+        userId,
+        lastReadSeq,
       })),
     );
-  }, [conversationId, view.messages, view.members]);
+  }, [conversationId, view.messages, view.reads]);
 
   const lastSeq = messages.reduce(
     (highest, message) => Math.max(highest, message.seq),
@@ -219,17 +226,18 @@ export function ConversationThread({
     return () => observer.disconnect();
   }, [conversationId, oldestSeq, hasOlder]);
 
-  const others = view.members.filter((member) => member.userId !== viewerId);
+  const others = Math.max(0, conversation.memberCount - 1);
   const lastOwn = [...messages]
     .reverse()
     .find((message) => message.senderId === viewerId && message.seq > 0);
 
   const receiptFor = (message: ChatMessageView) => {
-    if (message.senderId !== viewerId || others.length === 0)
+    if (message.senderId !== viewerId || others === 0)
       return { receipt: null, seenByEveryone: false };
-    const seen = others.filter(
-      (member) => (reads.get(member.userId) ?? 0) >= message.seq,
-    ).length;
+    let seen = 0;
+    for (const [userId, seq] of reads)
+      if (userId !== viewerId && seq >= message.seq) seen += 1;
+    seen = Math.min(seen, others);
     return {
       receipt:
         lastOwn?.id === message.id && seen > 0
@@ -237,7 +245,7 @@ export function ConversationThread({
             ? strings.thread.seen
             : formatMessage(strings.thread.seenBy, { count: seen }, language)
           : null,
-      seenByEveryone: seen === others.length,
+      seenByEveryone: seen === others,
     };
   };
 
