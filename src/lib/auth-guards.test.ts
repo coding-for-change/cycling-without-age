@@ -1,3 +1,4 @@
+import { io } from "next/cache";
 import { auth } from "@/lib/auth";
 import { chapters } from "@/features/chapters";
 import { admins } from "@/features/admins";
@@ -40,7 +41,11 @@ jest.mock("next/headers", () => ({
     },
   }),
 }));
-jest.mock("next/cache", () => ({ cacheLife: jest.fn(), cacheTag: jest.fn() }));
+jest.mock("next/cache", () => ({
+  cacheLife: jest.fn(),
+  cacheTag: jest.fn(),
+  io: jest.fn(async () => undefined),
+}));
 jest.mock("next/navigation", () => ({
   redirect: (url: string) => {
     throw new Error(`REDIRECT:${url}`);
@@ -164,6 +169,14 @@ describe("a visitor who is not signed in", () => {
 
   it("gets null from getSession without redirecting", async () => {
     await expect(getSession()).resolves.toBeNull();
+  });
+
+  it("leaves the prerender before better-auth reads the clock", async () => {
+    (io as jest.Mock).mockReturnValueOnce(new Promise(() => undefined));
+    void getSession();
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(io).toHaveBeenCalledTimes(1);
+    expect(getSessionMock).not.toHaveBeenCalled();
   });
 
   it("cannot reach anything behind a guard", async () => {

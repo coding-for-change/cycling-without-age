@@ -19,6 +19,7 @@ jest.mock("next/headers", () => ({ headers: async () => new Headers() }));
 jest.mock("next/cache", () => ({
   cacheLife: jest.fn(),
   cacheTag: jest.fn(),
+  io: jest.fn(async () => undefined),
   revalidateTag: jest.fn(),
   updateTag: jest.fn(),
 }));
