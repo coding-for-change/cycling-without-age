@@ -15,6 +15,9 @@ import { logger } from "@/lib/observability/logger";
  * silent, and a rider who arrived after the dialog opened is not swept along.
  * An admin can hand a rider over to someone else before, and they then stay.
  *
+ * A pilot comes off the rides still ahead first, so those are checked for
+ * pilots once more instead of silently running short.
+ *
  * Signing in with Apple is revoked at Apple too. When Apple cannot be reached
  * the deletion still goes ahead: nobody is kept from leaving over it.
  */
@@ -44,6 +47,7 @@ export async function deleteAccount(
 
   const leaving = [...goneWith, ...(own ? [own.id] : [])];
   await rides.cancelUpcomingBookings(leaving, actorUserId);
+  await rides.giveUpPilotSeats(userId, actorUserId);
   await rideRequests.withdrawOpenRequests(
     { requesterUserId: userId, passengerIds: leaving },
     actorUserId,

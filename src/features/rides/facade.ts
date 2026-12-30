@@ -117,6 +117,7 @@ import {
   findChaptersWithUncheckedRides,
   findStaffingCandidates,
   clearStaffingChecks,
+  deletePilotSeats,
   findUpcomingPilotSeats,
   findVacatedSeat,
   deleteRosterEntryById,
@@ -2107,6 +2108,25 @@ export const countUpcomingPilotOutings = async (
 export const leftCrewOf = async (rideId: string, userId: string) =>
   (await findVacatedSeat(rideId, userId)) !== null;
 
+async function noteEmptySeats(
+  tx: Tx,
+  rideIds: string[],
+  userId: string,
+  actorUserId: Actor,
+  detail: Prisma.InputJsonObject = {},
+) {
+  await clearStaffingChecks(rideIds, tx);
+  await insertRideLogEntries(
+    rideIds.map((rideId) => ({
+      rideId,
+      actorUserId,
+      type: "pilotUnassigned" as const,
+      payload: { userId, role: "pilot", ...detail },
+    })),
+    tx,
+  );
+}
+
 /**
  * Someone who no longer pilots in the chapter keeps their rows on its rides,
  * but each ride still ahead says so in its history and is checked for pilots
@@ -2124,16 +2144,33 @@ export async function vacatePilotSeats(
     ).map((seat) => seat.id);
     if (!rideIds.length) return 0;
     await lockRides(tx, rideIds);
-    await clearStaffingChecks(rideIds, tx);
-    await insertRideLogEntries(
-      rideIds.map((rideId) => ({
-        rideId,
-        actorUserId,
-        type: "pilotUnassigned" as const,
-        payload: { userId, role: "pilot", leftChapter: true },
-      })),
-      tx,
+    await noteEmptySeats(tx, rideIds, userId, actorUserId, {
+      leftChapter: true,
+    });
+    return rideIds.length;
+  });
+}
+
+/**
+ * A pilot whose account is about to be deleted comes off every ride still
+ * ahead first, in all their chapters. Were the rows left to the cascade, a
+ * ride already checked for pilots would stay checked with nobody on it. The
+ * seats go in the same write that reopens the check, so a sweep in between
+ * never counts the leaving pilot.
+ */
+export async function giveUpPilotSeats(
+  userId: string,
+  actorUserId: Actor,
+  now = new Date(),
+) {
+  return rideWrite(async (tx) => {
+    const rideIds = (await findUpcomingPilotSeats(userId, null, now, tx)).map(
+      (seat) => seat.id,
     );
+    if (!rideIds.length) return 0;
+    await lockRides(tx, rideIds);
+    await deletePilotSeats(rideIds, userId, tx);
+    await noteEmptySeats(tx, rideIds, userId, actorUserId);
     return rideIds.length;
   });
 }
