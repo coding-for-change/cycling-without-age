@@ -586,6 +586,7 @@ export function DataTable<TData>({
     [],
   );
 
+  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table returns a mutable instance the React Compiler cannot memoize; this component stays uncompiled on purpose
   const table = useReactTable({
     data,
     columns,

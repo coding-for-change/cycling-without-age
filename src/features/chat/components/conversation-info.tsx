@@ -61,7 +61,12 @@ import {
 import { followsHints } from "./group-picks";
 import { RoleModeToggle } from "./role-mode-toggle";
 import { ChatAvatar } from "./chat-avatar";
-import { patchConversation, removeConversation } from "./chat-store";
+import {
+  beginLeave,
+  endLeave,
+  patchConversation,
+  removeConversation,
+} from "./chat-store";
 import {
   GroupMemberPicker,
   useGroupRoster,
@@ -807,6 +812,7 @@ function MuteSection({
         toast.error(strings.errors.generic);
         return;
       }
+      haptics.success();
       patchConversation(conversation.id, {
         me: { ...conversation.me, mutedUntil: result.mutedUntil },
       });
@@ -874,19 +880,24 @@ function LeaveGroup({
 
   const leave = () => {
     haptics.tap();
+    beginLeave(conversation.id);
     startTransition(async () => {
-      const result = await leaveGroupAction({
-        conversationId: conversation.id,
-        successorUserId: handsOver ? successor : undefined,
-      });
-      if (!result.ok) {
-        haptics.error();
-        toast.error(errorText(strings, language, result.error));
-        return;
+      try {
+        const result = await leaveGroupAction({
+          conversationId: conversation.id,
+          successorUserId: handsOver ? successor : undefined,
+        });
+        if (!result.ok) {
+          haptics.error();
+          toast.error(errorText(strings, language, result.error));
+          return;
+        }
+        haptics.success();
+        setOpen(false);
+        onLeft();
+      } finally {
+        endLeave(conversation.id);
       }
-      haptics.success();
-      setOpen(false);
-      onLeft();
     });
   };
 

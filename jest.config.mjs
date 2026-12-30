@@ -32,7 +32,7 @@ const nextJestConfig = createJestConfig({
   moduleNameMapper: { "^@/(.*)$": "<rootDir>/src/$1" },
 });
 
-export default async () => {
+const jestConfig = async () => {
   const config = await nextJestConfig();
   return {
     ...config,
@@ -42,3 +42,5 @@ export default async () => {
     ],
   };
 };
+
+export default jestConfig;

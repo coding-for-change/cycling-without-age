@@ -2227,6 +2227,7 @@
       "offline": "Offline",
       "online": "Online",
       "reconnecting": "Forbinder igen …",
+      "removed": "Du er ikke længere med i denne chat.",
       "seen": "Set",
       "seenBy": "Set af {count}",
       "today": "I dag",

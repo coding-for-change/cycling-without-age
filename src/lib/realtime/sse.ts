@@ -124,6 +124,17 @@ export function createChatStream({
       write(`retry: ${RETRY_MS}\n\n`);
 
       let leaveFocus: (() => void) | null = null;
+      let activeFocus = focus;
+
+      const beat = () =>
+        void presence
+          .heartbeat(userId, activeFocus)
+          .catch((error) =>
+            log.warn(
+              { site: "heartbeat", reason: reasonOf(error) },
+              "chat stream heartbeat failed",
+            ),
+          );
 
       const reloadContacts = () =>
         refreshContacts &&
@@ -143,9 +154,11 @@ export function createChatStream({
         subscribe(userChannel(userId), (event) => {
           if (event.type === "conversation.created") reloadContacts();
           if (event.type === "member.left" && event.userId === userId) {
-            if (event.conversationId === focus && leaveFocus) {
-              leaveFocus();
+            if (event.conversationId === activeFocus) {
+              leaveFocus?.();
               leaveFocus = null;
+              activeFocus = null;
+              beat();
             }
             reloadContacts();
           }
@@ -172,14 +185,7 @@ export function createChatStream({
 
       ticker = setInterval(() => {
         write(": ping\n\n");
-        void presence
-          .heartbeat(userId, focus)
-          .catch((error) =>
-            log.warn(
-              { site: "heartbeat", reason: reasonOf(error) },
-              "chat stream heartbeat failed",
-            ),
-          );
+        beat();
       }, HEARTBEAT_MS);
 
       counted = true;

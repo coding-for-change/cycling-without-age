@@ -1,9 +1,12 @@
 import type { RealtimeEvent } from "@/lib/realtime/events";
 import type { ChatMessageView } from "../schemas";
 import {
+  acknowledgeRemoval,
   addOptimistic,
   applyEvent,
+  beginLeave,
   dropOptimistic,
+  endLeave,
   markFailed,
   prependMessages,
   reconcile,
@@ -320,5 +323,48 @@ describe("applyEvent", () => {
 
     applyEvent({ type: "presence", userId: "u2", online: false });
     expect(snapshot().presence.has("u2")).toBe(false);
+  });
+});
+
+describe("being removed from a conversation", () => {
+  const removedBy = (conversationId = "c1") =>
+    applyEvent({ type: "member.left", conversationId, userId: "me" });
+
+  it("remembers that someone else took the viewer out", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    removedBy();
+
+    expect(snapshot().removed.has("c1")).toBe(true);
+  });
+
+  it("stays quiet about a conversation the store never had", () => {
+    removedBy();
+
+    expect(snapshot().removed.has("c1")).toBe(false);
+  });
+
+  it("stays quiet when the viewer left on their own", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    beginLeave("c1");
+    removedBy();
+    endLeave("c1");
+
+    expect(snapshot().removed.has("c1")).toBe(false);
+  });
+
+  it("forgets the removal once acknowledged or added back", () => {
+    setConversations([
+      conversation({ kind: "group" }),
+      conversation({ id: "c2" }),
+    ]);
+    removedBy("c1");
+    removedBy("c2");
+
+    acknowledgeRemoval("c1");
+    applyEvent({ type: "conversation.created", conversationId: "c2" });
+
+    expect(snapshot().removed.size).toBe(0);
   });
 });
