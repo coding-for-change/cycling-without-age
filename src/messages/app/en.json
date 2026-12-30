@@ -35,6 +35,7 @@
       "link": "Your calendar link",
       "otherApps": "Another app? Copy the link and look for “Subscribe to calendar” or “Add from URL”.",
       "private": "Anyone with this link can see when and where your rides are. Keep it to yourself, and make a new one if it ever gets out.",
+      "providerCopy": "Your calendar provider, such as Google or Apple, gets a copy of your ride times and event locations.",
       "reset": {
         "body": "The current link stops working straight away. Calendars using it stop updating until you add the new one.",
         "confirm": "Make new link",

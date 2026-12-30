@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Otkazano: {title}",
     "description": "Tvoje vožnje s Cycling Without Age. Ažurira se samo.",
-    "descriptionCaretaker": "Vožnje osoba o kojima se brineš i tvoje vlastite, s Cycling Without Age. Ažurira se samo.",
-    "destination": "Odredište: {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Pojedinosti u aplikaciji: {url}",
+    "details": "Mjesto susreta i pojedinosti u aplikaciji: {url}",
     "models": {
       "event": "Vožnja na događanju",
       "functional": "Funkcionalna vožnja",
       "pleasure": "Vožnja iz užitka"
     },
     "name": "Cycling Without Age",
-    "pilot": "Pilot · {model}",
-    "riders": "{count, plural, =1 {Putnik} one {Putnici} few {Putnici} other {Putnici}}: {names}",
-    "trishaws": "Rikša: {names}"
+    "title": "Vožnja s Cycling Without Age"
   },
   "chatDigest": {
     "cta": "Otvori razgovor",

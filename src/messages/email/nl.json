@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Geannuleerd: {title}",
     "description": "Je ritten met Cycling Without Age. Blijft vanzelf up-to-date.",
-    "descriptionCaretaker": "De ritten van de mensen voor wie je zorgt, en die van jezelf, met Cycling Without Age. Blijft vanzelf up-to-date.",
-    "destination": "Naar {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Details in de app: {url}",
+    "details": "Ontmoetingsplek en details in de app: {url}",
     "models": {
       "event": "Evenementrit",
       "functional": "Functionele rit",
       "pleasure": "Plezierrit"
     },
     "name": "Cycling Without Age",
-    "pilot": "Piloot · {model}",
-    "riders": "{count, plural, one {Passagier} other {Passagiers}}: {names}",
-    "trishaws": "Riksja: {names}"
+    "title": "Rit met Cycling Without Age"
   },
   "chatDigest": {
     "cta": "Open het gesprek",

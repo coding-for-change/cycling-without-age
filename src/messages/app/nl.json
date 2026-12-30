@@ -35,6 +35,7 @@
       "link": "Je agendalink",
       "otherApps": "Een andere app? Kopieer de link en zoek naar “Abonneren op agenda” of “Toevoegen via URL”.",
       "private": "Iedereen met deze link kan zien wanneer en waar je ritten zijn. Houd hem voor jezelf, en maak een nieuwe als hij toch ergens terechtkomt.",
+      "providerCopy": "Je agenda-aanbieder, zoals Google of Apple, krijgt een kopie van je rittijden en de locaties van evenementritten.",
       "reset": {
         "body": "De huidige link werkt meteen niet meer. Agenda's die hem gebruiken worden niet meer bijgewerkt totdat je de nieuwe toevoegt.",
         "confirm": "Nieuwe link maken",

@@ -1801,7 +1801,7 @@ needs no migration later; nothing writes the contact columns yet.
   the link (through sign-in when needed) and is hidden from a signed-in non-member, who joins
   as a passenger on the form's join card; `/join/[slug]/ride` redirects there.
 - **The calendar file.** The scheduled mail carries `ride.ics`: one VEVENT per leg, the ride's
-  model and chapter as the summary, no one's name, and the same `ride-<id>@host` UID the
+  model and chapter as the summary, no one's name and no place (it may be a home), and the same `ride-<id>@host` UID the
   subscribed feed uses, so a calendar holding both shows one entry. `MailOptions.attachments`
   reaches Resend and Mailpit; a kind names `attachments` and `deliver-email` renders them with
   `lib/ics`.
@@ -1900,10 +1900,9 @@ own gate, like `/api/chat/stream`. What makes the address safe to keep showing:
   `log_skip /api/calendar/*`.
 
 **What a feed may contain** is the union of `/pilot` and `/passenger`, under the same rules.
-Piloted rides follow `/pilot` exactly: the reader must hold the pilot role in some chapter
-(`requirePerspective("pilot")`), and the ride must be in a chapter where they still hold the pilot role
-(`findRidesForPilot`). The use case reads both from `membership.listMembershipsOfUser` and hands
-the rides query a list of chapter ids, so a demoted or departed pilot drops out on the next poll
+Piloted rides follow `/pilot` exactly: the ride must be in a chapter where the reader still holds
+the pilot role (`findRidesForPilot`), so a pilot's link opens the ride. The use case reads the roles
+from `membership.listMembershipsOfUser` and hands the rides query a list of chapter ids, so a demoted or departed pilot drops out on the next poll
 even though their `RideAssignment` rows remain. Ridden rides are those rostering a `Passenger`
 the reader manages. It is one query (`rides.findRidesForCalendarFeed`, an `OR` over the two, and
 no query at all when both are empty — an empty `OR` would match every ride), over a window of 90
@@ -1920,13 +1919,22 @@ The account surface shows the section to anyone who could have rides (a pilot or
 perspective, or a `Passenger` they manage) **and** to anyone who already has a feed, so an
 address can always be turned off by its owner.
 
-**It names nobody.** A feed leaves the app for whichever provider hosts the reader's calendar,
-so `feedSelect` carries when, where, which trishaw and the chapter — and no rider names, no
-pilot names, no roster count, no cancellation reason (free text an admin typed). The event
-links back into the app for the who. `facade.test.ts` pins that select alongside the other
-three. A pilot's event reads *Pilot · Event ride*; a rider's reads *Event ride*; a cancelled one
-stays on the calendar as *Cancelled: …* with `STATUS:CANCELLED`, because the glossary keeps
-cancelled rides on the calendar.
+**It names nobody and shows no pickup address.** A feed leaves the app for whichever provider
+hosts the reader's calendar, so each event carries only a neutral title, the time and a
+link to the ride in the app (`/pilot/rides/<id>` or `/passenger/rides/<id>`), which asks for a
+sign-in. `feedSelect` reads no riders, destination, trishaws or notes, and `facade.test.ts` pins
+that select.
+
+The place is the ride's own only for an announced event, whose meeting point every rider of the
+chapter can already see. Any other ride may start at a rider's home (a request copies the pickup
+into the ride as free text, an admin can book one rider on an event, and nothing marks the place
+as private), so those carry no place: a wrong one would send a pilot to the wrong door. The
+description says that the meeting point is in the app. A
+cancelled ride stays on the calendar as *Cancelled: …* with `STATUS:CANCELLED`, because the
+glossary keeps cancelled rides on the calendar.
+
+The account surface says before and after the link is created that the calendar provider gets a
+copy (`account.calendar.providerCopy`).
 
 **The copy is sessionless.** A poll carries no cookie, so the feed speaks the owner's stored
 `User.locale` through `src/emails/strings` (`calendarFeed`), the same dictionary push and email

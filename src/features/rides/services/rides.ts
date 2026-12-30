@@ -455,37 +455,23 @@ export const findRideParticipants = (rideId: string) =>
   });
 
 /**
- * What a subscribed calendar is told: when, where, which bike. A feed leaves
- * the app for whichever provider the reader's calendar lives with, so the only
- * names on it are the reader's own riders — `roster` is narrowed to them, and
- * `assignments` to the reader, which is all that "am I the pilot here" needs.
+ * What a subscribed calendar is told: when and where. A feed leaves the app for
+ * whichever provider the reader's calendar lives with, so no rider is read at
+ * all, and `assignments` only answers whether the reader is a pilot here.
  */
-const feedSelect = (userId: string, passengerIds: string[]) =>
+const feedSelect = (userId: string) =>
   ({
     id: true,
     chapterId: true,
     model: true,
+    announced: true,
     status: true,
     startsAt: true,
     endsAt: true,
     updatedAt: true,
     locationName: true,
     locationAddress: true,
-    destinationName: true,
-    destinationAddress: true,
-    chapter: { select: { name: true } },
-    trishaws: {
-      orderBy: { trishaw: { name: "asc" } },
-      select: { trishaw: { select: { name: true } } },
-    },
     assignments: { where: { userId }, select: { role: true } },
-    roster: {
-      where: { passengerId: { in: passengerIds }, ...ACTIVE_SEAT },
-      orderBy: [{ position: "asc" }, { createdAt: "asc" }],
-      select: {
-        passenger: { select: { id: true, firstName: true, ...riderPickup } },
-      },
-    },
   }) satisfies Prisma.RideSelect;
 
 export type RideFeedRow = Prisma.RideGetPayload<{
@@ -534,7 +520,7 @@ export const findRidesForCalendarFeed = (
       ? [{ startsAt: "desc" }, { id: "desc" }]
       : [{ startsAt: "asc" }, { id: "asc" }],
     take,
-    select: feedSelect(userId, passengerIds),
+    select: feedSelect(userId),
   });
 
 export const findRideById = (
