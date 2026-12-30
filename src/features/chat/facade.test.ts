@@ -28,6 +28,7 @@ jest.mock("@/lib/prisma", () => {
     chatMessage: {
       findUnique: jest.fn(),
       findMany: jest.fn(),
+      groupBy: jest.fn(),
       create: jest.fn(),
       update: jest.fn(),
       deleteMany: jest.fn(),
@@ -2264,5 +2265,44 @@ describe("groups without a manager", () => {
         chat.takeOver(CONVERSATION, { userId: ME, name: "Anke" }),
       ).rejects.toMatchObject({ code: "notOwner" });
     });
+  });
+});
+
+describe("knownPeopleAmong", () => {
+  it("names members and earlier senders, never strangers", async () => {
+    (prisma.conversationMember.findMany as jest.Mock).mockResolvedValueOnce([
+      { userId: "user-member" },
+    ]);
+    (prisma.chatMessage.groupBy as jest.Mock).mockResolvedValueOnce([
+      { senderId: "user-former" },
+    ]);
+
+    await expect(
+      chat.knownPeopleAmong("conv-1", [
+        "user-member",
+        "user-former",
+        "user-stranger",
+      ]),
+    ).resolves.toEqual(["user-member", "user-former"]);
+    expect(prisma.chatMessage.groupBy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        by: ["senderId"],
+        where: {
+          conversationId: "conv-1",
+          senderId: { in: ["user-former", "user-stranger"] },
+        },
+      }),
+    );
+  });
+
+  it("asks nothing when everyone is a member", async () => {
+    (prisma.conversationMember.findMany as jest.Mock).mockResolvedValueOnce([
+      { userId: "user-member" },
+    ]);
+
+    await expect(
+      chat.knownPeopleAmong("conv-1", ["user-member"]),
+    ).resolves.toEqual(["user-member"]);
+    expect(prisma.chatMessage.groupBy).not.toHaveBeenCalled();
   });
 });

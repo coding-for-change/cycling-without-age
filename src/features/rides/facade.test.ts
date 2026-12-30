@@ -3146,6 +3146,54 @@ describe("the staffing check", () => {
     expect(db.ride.updateMany).not.toHaveBeenCalled();
   });
 
+  it("takes a pilot off every ride ahead before their account goes, and checks those again", async () => {
+    db.ride.findMany.mockResolvedValue([
+      { id: "ride-1", returnLegOfId: null },
+      { id: "ride-2", returnLegOfId: null },
+    ]);
+    expect(await rides.giveUpPilotSeats("p", "p", NOW)).toBe(2);
+    expect(db.ride.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          status: "scheduled",
+          startsAt: { gt: NOW },
+          assignments: { some: { userId: "p", role: "pilot" } },
+        },
+      }),
+    );
+    expect(db.rideAssignment.deleteMany).toHaveBeenCalledWith({
+      where: {
+        rideId: { in: ["ride-1", "ride-2"] },
+        userId: "p",
+        role: "pilot",
+      },
+    });
+    expect(db.ride.updateMany).toHaveBeenCalledWith({
+      where: {
+        id: { in: ["ride-1", "ride-2"] },
+        staffingCheckedAt: { not: null },
+      },
+      data: { staffingCheckedAt: null },
+    });
+    expect(db.rideLogEntry.createMany).toHaveBeenCalledWith({
+      data: ["ride-1", "ride-2"].map((rideId) => ({
+        rideId,
+        actorUserId: "p",
+        type: "pilotUnassigned",
+        payload: { userId: "p", role: "pilot" },
+      })),
+    });
+    expect((transaction as jest.Mock).mock.calls).toHaveLength(1);
+  });
+
+  it("leaves everything alone when the leaving account pilots no ride ahead", async () => {
+    db.ride.findMany.mockResolvedValue([]);
+    expect(await rides.giveUpPilotSeats("p", "p", NOW)).toBe(0);
+    expect(db.rideAssignment.deleteMany).not.toHaveBeenCalled();
+    expect(db.ride.updateMany).not.toHaveBeenCalled();
+    expect(db.rideLogEntry.createMany).not.toHaveBeenCalled();
+  });
+
   it("counts a round trip as one outing", () => {
     expect(
       rides.outingsOf([
