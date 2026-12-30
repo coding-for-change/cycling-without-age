@@ -12,6 +12,7 @@ export type ChatFace = {
 
 const BATCH = 100;
 const SETTLE_MS = 50;
+const RETRY_MS = [1_000, 5_000, 15_000];
 
 export function useChatPeople(
   conversationId: string,
@@ -23,11 +24,14 @@ export function useChatPeople(
     people: Map<string, ChatFace>;
   }>({ conversationId, people: new Map() });
   const requested = useRef(new Set<string>());
+  const [retry, setRetry] = useState({ conversationId, attempt: 0 });
+  const attempt = retry.conversationId === conversationId ? retry.attempt : 0;
 
   const people = useMemo(() => {
     const all = new Map(initial.map((person) => [person.userId, person]));
     if (resolved.conversationId === conversationId)
-      for (const [userId, person] of resolved.people) all.set(userId, person);
+      for (const [userId, person] of resolved.people)
+        if (!all.has(userId)) all.set(userId, person);
     return all;
   }, [initial, resolved, conversationId]);
 
@@ -42,26 +46,29 @@ export function useChatPeople(
     .join(",");
 
   useEffect(() => {
+    const keyOf = (userId: string) => `${conversationId}:${userId}`;
     const missing = missingKey
       .split(",")
-      .filter(
-        (userId) =>
-          userId && !requested.current.has(`${conversationId}:${userId}`),
-      );
+      .filter((userId) => userId && !requested.current.has(keyOf(userId)));
     if (missing.length === 0) return;
 
     const timer = setTimeout(() => {
-      for (const userId of missing)
-        requested.current.add(`${conversationId}:${userId}`);
+      for (const userId of missing) requested.current.add(keyOf(userId));
       void (async () => {
         for (let start = 0; start < missing.length; start += BATCH) {
+          const batch = missing.slice(start, start + BATCH);
           const result = await resolveChatPeopleAction({
             conversationId,
-            userIds: missing.slice(start, start + BATCH),
-          });
-          if (!result.ok) {
-            for (const userId of missing.slice(start, start + BATCH))
-              requested.current.delete(`${conversationId}:${userId}`);
+            userIds: batch,
+          }).catch(() => null);
+          if (!result?.ok) {
+            for (const userId of missing.slice(start))
+              requested.current.delete(keyOf(userId));
+            if (attempt < RETRY_MS.length)
+              setTimeout(
+                () => setRetry({ conversationId, attempt: attempt + 1 }),
+                RETRY_MS[attempt],
+              );
             return;
           }
           if (result.people.length === 0) continue;
@@ -78,7 +85,7 @@ export function useChatPeople(
       })();
     }, SETTLE_MS);
     return () => clearTimeout(timer);
-  }, [conversationId, missingKey]);
+  }, [conversationId, missingKey, attempt]);
 
   return people;
 }

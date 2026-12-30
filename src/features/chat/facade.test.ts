@@ -28,6 +28,7 @@ jest.mock("@/lib/prisma", () => {
     chatMessage: {
       findUnique: jest.fn(),
       findMany: jest.fn(),
+      groupBy: jest.fn(),
       create: jest.fn(),
       update: jest.fn(),
       deleteMany: jest.fn(),
@@ -2272,7 +2273,7 @@ describe("knownPeopleAmong", () => {
     (prisma.conversationMember.findMany as jest.Mock).mockResolvedValueOnce([
       { userId: "user-member" },
     ]);
-    (prisma.chatMessage.findMany as jest.Mock).mockResolvedValueOnce([
+    (prisma.chatMessage.groupBy as jest.Mock).mockResolvedValueOnce([
       { senderId: "user-former" },
     ]);
 
@@ -2283,8 +2284,9 @@ describe("knownPeopleAmong", () => {
         "user-stranger",
       ]),
     ).resolves.toEqual(["user-member", "user-former"]);
-    expect(prisma.chatMessage.findMany).toHaveBeenCalledWith(
+    expect(prisma.chatMessage.groupBy).toHaveBeenCalledWith(
       expect.objectContaining({
+        by: ["senderId"],
         where: {
           conversationId: "conv-1",
           senderId: { in: ["user-former", "user-stranger"] },
@@ -2301,6 +2303,6 @@ describe("knownPeopleAmong", () => {
     await expect(
       chat.knownPeopleAmong("conv-1", ["user-member"]),
     ).resolves.toEqual(["user-member"]);
-    expect(prisma.chatMessage.findMany).not.toHaveBeenCalled();
+    expect(prisma.chatMessage.groupBy).not.toHaveBeenCalled();
   });
 });

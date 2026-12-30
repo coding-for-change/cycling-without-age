@@ -55,10 +55,9 @@ export const findSendersAmong = async (
   db: Prisma.TransactionClient = prisma,
 ) =>
   (
-    await db.chatMessage.findMany({
+    await db.chatMessage.groupBy({
+      by: ["senderId"],
       where: { conversationId, senderId: { in: userIds } },
-      select: { senderId: true },
-      distinct: ["senderId"],
     })
   ).flatMap((row) => (row.senderId ? [row.senderId] : []));
 
