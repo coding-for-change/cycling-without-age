@@ -26,6 +26,7 @@ Dockerfile
 scripts
 !scripts/docker-runtime-deps.mjs
 !scripts/build-service-worker.mjs
+!scripts/copy-emoji-data.mjs
 docs
 coverage
 test-results
