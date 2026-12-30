@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, useTransition } from "react";
+import { useCallback, useEffect, useState, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   Loader2,
@@ -39,6 +39,7 @@ import { haptics } from "@/lib/native/haptics";
 import {
   addGroupMembersAction,
   leaveGroupAction,
+  loadGroupMembersAction,
   removeGroupMemberAction,
   renameGroupAction,
   setAnnouncementOnlyAction,
@@ -74,7 +75,11 @@ import {
 } from "./group-member-picker";
 import type { ChatStrings } from "./strings";
 import type { ConversationSummary } from "../schemas";
-import type { ConversationMemberView, GroupManagement } from "./types";
+import type {
+  ConversationMemberView,
+  GroupManagement,
+  GroupSuccessor,
+} from "./types";
 
 export const INFO_PARAM = "info";
 
@@ -96,6 +101,8 @@ export function useInfoParam() {
 export function ConversationInfo({
   conversation,
   members,
+  memberIds,
+  successors,
   management,
   viewerId,
   home,
@@ -104,6 +111,8 @@ export function ConversationInfo({
 }: {
   conversation: ConversationSummary;
   members: ConversationMemberView[];
+  memberIds: string[];
+  successors: GroupSuccessor[];
   management: GroupManagement | null;
   viewerId: string;
   home: string;
@@ -150,6 +159,7 @@ export function ConversationInfo({
           conversation={conversation}
           roster={roster}
           members={members}
+          memberIds={memberIds}
           viewerId={viewerId}
           owner={owner}
           adding={adding}
@@ -161,7 +171,7 @@ export function ConversationInfo({
         {owner ? (
           <SettingsSection
             conversation={conversation}
-            memberIds={members.map((member) => member.userId)}
+            memberIds={memberIds}
             viewerId={viewerId}
             language={language}
             roster={roster}
@@ -178,6 +188,7 @@ export function ConversationInfo({
           <LeaveGroup
             conversation={conversation}
             members={members}
+            successors={successors}
             viewerId={viewerId}
             strings={strings}
             language={language}
@@ -306,10 +317,75 @@ function NameSection({
   );
 }
 
+const rankOf = (member: ConversationMemberView, viewerId: string) =>
+  member.userId === viewerId
+    ? 0
+    : member.role === "owner"
+      ? 1
+      : member.canManage
+        ? 2
+        : 3;
+
+const byRankThenName =
+  (viewerId: string) =>
+  (a: ConversationMemberView, b: ConversationMemberView) =>
+    rankOf(a, viewerId) - rankOf(b, viewerId) || a.name.localeCompare(b.name);
+
+const MEMBERS_PREVIEW = 50;
+
+function useAllMembers(
+  conversationId: string,
+  members: ConversationMemberView[],
+  memberCount: number,
+  onError: () => void,
+) {
+  const [expanded, setExpanded] = useState(false);
+  const [more, setMore] = useState<ConversationMemberView[]>([]);
+  const [loading, startLoading] = useTransition();
+
+  const fetchRest = useCallback(
+    async (offset: number) => {
+      const rest: ConversationMemberView[] = [];
+      for (;;) {
+        const result = await loadGroupMembersAction({
+          conversationId,
+          offset: offset + rest.length,
+        });
+        if (!result.ok) {
+          onError();
+          return null;
+        }
+        rest.push(...result.members);
+        if (result.members.length === 0 || offset + rest.length >= result.total)
+          return rest;
+      }
+    },
+    [conversationId, onError],
+  );
+
+  const incomplete = members.length < memberCount;
+  useEffect(() => {
+    if (!expanded || !incomplete) return;
+    startLoading(async () => {
+      const rest = await fetchRest(members.length);
+      if (rest) setMore(rest);
+    });
+  }, [expanded, incomplete, members, fetchRest]);
+
+  const shownIds = new Set(members.map((member) => member.userId));
+  return {
+    expanded,
+    more: expanded ? more.filter((member) => !shownIds.has(member.userId)) : [],
+    loading,
+    showAll: () => setExpanded(true),
+  };
+}
+
 function MembersSection({
   conversation,
   roster,
   members,
+  memberIds,
   viewerId,
   owner,
   adding,
@@ -321,6 +397,7 @@ function MembersSection({
   conversation: ConversationSummary;
   roster: GroupRoster;
   members: ConversationMemberView[];
+  memberIds: string[];
   viewerId: string;
   owner: boolean;
   adding: boolean;
@@ -331,7 +408,16 @@ function MembersSection({
 }) {
   const info = strings.info;
   const [pending, startTransition] = useTransition();
-  const hidden = conversation.memberCount - members.length;
+  const onLoadError = useCallback(
+    () => toast.error(strings.errors.generic),
+    [strings.errors.generic],
+  );
+  const { expanded, more, loading, showAll } = useAllMembers(
+    conversation.id,
+    members,
+    conversation.memberCount,
+    onLoadError,
+  );
   const managers = members.filter((member) => member.role === "owner").length;
   const full = managers >= GROUP_MAX_MANAGERS;
 
@@ -350,13 +436,11 @@ function MembersSection({
       );
       if (report(result, strings, language, done)) onChanged();
     });
-  const sorted = [...members].sort((a, b) =>
-    a.userId === viewerId
-      ? -1
-      : b.userId === viewerId
-        ? 1
-        : a.name.localeCompare(b.name),
-  );
+  const everyone = [...members, ...more].sort(byRankThenName(viewerId));
+  const sorted = expanded ? everyone : everyone.slice(0, MEMBERS_PREVIEW);
+  const hidden = expanded
+    ? conversation.memberCount - everyone.length
+    : conversation.memberCount - sorted.length;
 
   return (
     <Section
@@ -382,7 +466,7 @@ function MembersSection({
         <AddMembers
           conversation={conversation}
           roster={roster}
-          memberIds={members.map((member) => member.userId)}
+          memberIds={memberIds}
           strings={strings}
           language={language}
           onDone={() => {
@@ -492,10 +576,23 @@ function MembersSection({
           </li>
         ))}
       </ul>
-      {hidden > 0 ? (
-        <p className="text-2sm text-ink-soft">
-          {formatMessage(info.more, { count: hidden }, language)}
+      {expanded && loading ? (
+        <p className="flex items-center gap-2 text-2sm text-ink-soft">
+          <Loader2
+            className="size-4 animate-spin"
+            aria-hidden
+          />
+          {formatMessage(info.loadingMembers, { count: hidden }, language)}
         </p>
+      ) : !expanded && hidden > 0 ? (
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={showAll}
+          className="self-start"
+        >
+          {formatMessage(info.showAll, { count: hidden }, language)}
+        </Button>
       ) : null}
       {owner ? (
         <p className="text-2sm text-ink-soft">
@@ -849,6 +946,7 @@ function MuteSection({
 function LeaveGroup({
   conversation,
   members,
+  successors,
   viewerId,
   strings,
   language,
@@ -857,6 +955,7 @@ function LeaveGroup({
 }: {
   conversation: ConversationSummary;
   members: ConversationMemberView[];
+  successors: GroupSuccessor[];
   viewerId: string;
   strings: ChatStrings;
   language: string;
@@ -867,15 +966,15 @@ function LeaveGroup({
   const [open, setOpen] = useState(false);
   const [successor, setSuccessor] = useState("");
   const [pending, startTransition] = useTransition();
-  const others = members.filter((member) => member.userId !== viewerId);
-  const heirs = others.filter((member) => member.canManage);
   const lastManager =
     conversation.origin === "manual" &&
     conversation.me.role === "owner" &&
-    others.length > 0 &&
-    !others.some((member) => member.role === "owner");
-  const handsOver = lastManager && heirs.length > 0;
-  const stuck = lastManager && heirs.length === 0;
+    conversation.memberCount > 1 &&
+    !members.some(
+      (member) => member.userId !== viewerId && member.role === "owner",
+    );
+  const handsOver = lastManager && successors.length > 0;
+  const stuck = lastManager && successors.length === 0;
   const alone = conversation.memberCount <= 1;
 
   const leave = () => {
@@ -950,7 +1049,7 @@ function LeaveGroup({
               <SelectValue placeholder={info.successorPlaceholder} />
             </SelectTrigger>
             <SelectContent>
-              {heirs.map((member) => (
+              {successors.map((member) => (
                 <SelectItem
                   key={member.userId}
                   value={member.userId}
