@@ -49,14 +49,15 @@
     "danger": {
       "body": "Als je uitlogt, blijft alles bewaard. Als je verwijdert, gaan je account, je afdelingen en je geschiedenis mee — ritten die al gereden zijn, blijven geregistreerd.",
       "delete": {
-        "blocked": "Je leidt nog een afdeling of een land. Draag dat eerst over aan iemand anders — daarna is deze knop van jou.",
         "body": "Je account, rollen, aanvragen en geschiedenis gaan mee. Ritten die al gereden zijn, blijven geregistreerd.",
         "done": "Je account is weg. Bedankt voor de wind in onze haren.",
         "errors": {
           "generic": "Dat is niet gelukt. Probeer het opnieuw.",
-          "handOverAdmin": "Draag eerst je beheerdersrol over.",
           "rateLimited": "Wacht even en probeer het dan opnieuw.",
-          "managesRiders": "Je zorgt inmiddels voor iemand die hier niet bij staat. Laad opnieuw en controleer het nog eens."
+          "managesRiders": "Je zorgt inmiddels voor iemand die hier niet bij staat. Laad opnieuw en controleer het nog eens.",
+          "lastSuperadmin": "Je bent de enige superadmin. Nodig er eerst nog een uit.",
+          "notChapterMember": "De persoon die je koos, zit niet meer in de afdeling. Laad opnieuw en kies iemand anders.",
+          "stepUpFailed": "Je passkey is niet bevestigd, dus er is niets gewijzigd."
         },
         "label": "Typ {word} om te bevestigen",
         "open": "Account verwijderen",
@@ -64,7 +65,30 @@
         "submit": "Account verwijderen",
         "title": "Je account voorgoed verwijderen?",
         "word": "DELETE",
-        "bodyWithRiders": "Je account, rollen, aanvragen en geschiedenis gaan mee. Ritten die al gereden zijn, blijven geregistreerd. Wil je dat de mensen voor wie je zorgt kunnen blijven meerijden, vraag hun afdeling dan om hen aan iemand anders over te dragen voordat je je account verwijdert."
+        "bodyWithRiders": "Je account, rollen, aanvragen en geschiedenis gaan mee. Ritten die al gereden zijn, blijven geregistreerd. Wil je dat de mensen voor wie je zorgt kunnen blijven meerijden, vraag hun afdeling dan om hen aan iemand anders over te dragen voordat je je account verwijdert.",
+        "lastSuperadmin": "Je bent de enige superadmin. Nodig er nog een uit onder Beheerders. Zodra die uitnodiging is geaccepteerd, kun je je account verwijderen.",
+        "adminRole": "Je geeft je beheerdersrol voor {names} op.",
+        "superadminRole": "Je geeft je superadminrol op.",
+        "successor": "{name} wordt beheerder van {chapter}.",
+        "chaptersWithoutAdmin": "{names} {count, plural, one {heeft} other {hebben}} daarna geen beheerder meer. Landbeheerders en superadmins krijgen automatisch bericht.",
+        "countriesWithoutAdmin": "{count, plural, one {Het land {names} heeft} other {De landen {names} hebben}} daarna geen beheerder meer. We laten het de superadmins weten, zodat ze iemand nieuw uitnodigen.",
+        "handOver": {
+          "title": "Wie neemt het over?",
+          "body": "Je bent de enige beheerder. Wie je kiest, wordt beheerder zodra je je account verwijdert.",
+          "search": "Zoek op naam",
+          "searching": "Zoeken…",
+          "empty": "Niemand hier met die naam.",
+          "failed": "Het zoeken is niet gelukt. Probeer het opnieuw.",
+          "remove": "{name} verwijderen",
+          "continue": "Verder",
+          "warning": {
+            "title": "Echt verwijderen zonder opvolger?",
+            "body": "Je hebt voor {places} niemand gekozen. Daar is dan geen beheerder tot er iemand nieuw wordt aangewezen.",
+            "back": "Opvolger kiezen",
+            "continue": "Verder zonder opvolger"
+          },
+          "country": "Een land kun je niet zelf overdragen. We laten het de superadmins weten, zodat ze iemand nieuw uitnodigen."
+        }
       },
       "title": "Uitloggen of verwijderen"
     },
@@ -465,7 +489,9 @@
         "rideNoDemand": "Niemand geboekt",
         "rideRosterRefilled": "Passagier doet weer mee",
         "adminInvite": "Uitnodiging voor beheerder",
-        "superadminRemoved": "Superadmin gestopt"
+        "superadminRemoved": "Superadmin gestopt",
+        "chapterWithoutAdmin": "Afdeling zonder beheerder",
+        "countryWithoutAdmin": "Land zonder beheerder"
       },
       "you": "Jij",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Je hebt} other {{actor} heeft}} {riderGone, select, yes {een voormalige passagier} other {{rider}}} van {previousGone, select, yes {een voormalig lid} other {{previous}}} aan dit account overgedragen} other {{self, select, yes {Je hebt} other {{actor} heeft}} {riderGone, select, yes {een voormalige passagier} other {{rider}}} overgedragen aan {nextGone, select, yes {een voormalig lid} other {{next}}}}}",

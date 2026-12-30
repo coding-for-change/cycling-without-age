@@ -90,6 +90,14 @@ export const eventSchema = z.discriminatedUnion("type", [
     actorUserId: z.string().min(1),
   }),
   z.object({
+    type: z.literal("chapter.adminLeft"),
+    chapterId: z.string().min(1),
+  }),
+  z.object({
+    type: z.literal("country.adminLeft"),
+    countryId: z.string().min(1),
+  }),
+  z.object({
     type: z.literal("adminInvite.created"),
     inviteId: z.string().min(1),
     kind: z.enum(["superadmin", "countryAdmin"]),

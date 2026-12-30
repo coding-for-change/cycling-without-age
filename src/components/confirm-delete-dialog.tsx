@@ -38,6 +38,9 @@ export type ConfirmDeleteLabels = {
   errors: NotifyLabels["errors"];
 };
 
+const DIALOG_ABOVE_KEYBOARD =
+  "max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-var(--keyboard-inset,0px))] overflow-y-auto max-sm:top-[calc(1rem+env(safe-area-inset-top))] max-sm:translate-y-0";
+
 export function ConfirmDeleteDialog<I>({
   name,
   consequences = [],
@@ -51,6 +54,7 @@ export function ConfirmDeleteDialog<I>({
   variant = "button",
   blocked,
   trigger,
+  stepBefore,
 }: {
   name: string;
   consequences?: string[];
@@ -64,11 +68,13 @@ export function ConfirmDeleteDialog<I>({
   variant?: "button" | "icon";
   blocked?: string;
   trigger?: ReactNode;
+  stepBefore?: (onContinue: () => void) => ReactNode;
 }) {
   const router = useRouter();
   const inputId = useId();
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
+  const [confirming, setConfirming] = useState(false);
   const [pending, startTransition] = useTransition();
   const word = confirmationWord(labels.word, name);
   const armed = matchesConfirmationWord(typed, word);
@@ -97,7 +103,9 @@ export function ConfirmDeleteDialog<I>({
       onOpenChange={(next) => {
         if (pending) return;
         setOpen(next);
-        if (!next) setTyped("");
+        if (next) return;
+        setTyped("");
+        setConfirming(false);
       }}
     >
       <DialogTrigger asChild>
@@ -126,86 +134,102 @@ export function ConfirmDeleteDialog<I>({
             </Button>
           ))}
       </DialogTrigger>
-      <DialogContent>
-        <form
-          onSubmit={submit}
-          aria-busy={pending}
-          className="grid gap-4"
-        >
-          <DialogHeader>
-            <DialogTitle>
-              {formatMessage(labels.title, { name }, locale)}
-            </DialogTitle>
-            <DialogDescription className="text-ink-soft">
-              {labels.body}
-            </DialogDescription>
-          </DialogHeader>
-          {consequences.length > 0 ? (
-            <div className="grid gap-2 rounded-md bg-red-tint p-3">
-              {labels.consequences ? (
-                <p className="text-2sm font-medium text-red-ink">
-                  {labels.consequences}
-                </p>
-              ) : null}
-              <ul className="grid gap-1 text-2sm text-ink">
-                {consequences.map((line) => (
-                  <li
-                    key={line}
-                    className="flex items-center gap-2"
+      <DialogContent className={DIALOG_ABOVE_KEYBOARD}>
+        {stepBefore && !confirming ? (
+          stepBefore(() => setConfirming(true))
+        ) : (
+          <form
+            onSubmit={submit}
+            aria-busy={pending}
+            className="grid gap-4"
+          >
+            <DialogHeader>
+              <DialogTitle>
+                {formatMessage(labels.title, { name }, locale)}
+              </DialogTitle>
+              <DialogDescription className="text-ink-soft">
+                {labels.body}
+              </DialogDescription>
+            </DialogHeader>
+            {consequences.length > 0 ? (
+              <div className="grid gap-2 rounded-md bg-red-tint p-3">
+                {labels.consequences ? (
+                  <p className="text-2sm font-medium text-red-ink">
+                    {labels.consequences}
+                  </p>
+                ) : null}
+                <ul className="grid gap-1 text-2sm text-ink">
+                  {consequences.map((line) => (
+                    <li
+                      key={line}
+                      className="flex items-start gap-2"
+                    >
+                      <span
+                        aria-hidden
+                        className="mt-2 size-1 shrink-0 rounded-full bg-red"
+                      />
+                      {line}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <Field>
+              <FieldLabel htmlFor={inputId}>
+                <span>
+                  {labelBefore}
+                  <code className="rounded-sm bg-canvas-deeper px-1 font-mono text-ink">
+                    {word}
+                  </code>
+                  {labelAfter}
+                </span>
+              </FieldLabel>
+              <Input
+                id={inputId}
+                required
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                placeholder={word}
+                value={typed}
+                onChange={(event) => setTyped(event.target.value)}
+                className="h-11 border-line text-base"
+              />
+            </Field>
+            <DialogFooter>
+              {stepBefore ? (
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={pending}
+                  className="min-h-11 border-line"
+                  onClick={() => setConfirming(false)}
+                >
+                  {cancel}
+                </Button>
+              ) : (
+                <DialogClose asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={pending}
+                    className="min-h-11 border-line"
                   >
-                    <span
-                      aria-hidden
-                      className="size-1 shrink-0 rounded-full bg-red"
-                    />
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          <Field>
-            <FieldLabel htmlFor={inputId}>
-              <span>
-                {labelBefore}
-                <code className="rounded-sm bg-canvas-deeper px-1 font-mono text-ink">
-                  {word}
-                </code>
-                {labelAfter}
-              </span>
-            </FieldLabel>
-            <Input
-              id={inputId}
-              required
-              autoComplete="off"
-              autoCapitalize="characters"
-              spellCheck={false}
-              placeholder={word}
-              value={typed}
-              onChange={(event) => setTyped(event.target.value)}
-              className="h-11 border-line text-base"
-            />
-          </Field>
-          <DialogFooter>
-            <DialogClose asChild>
+                    {cancel}
+                  </Button>
+                </DialogClose>
+              )}
               <Button
-                type="button"
-                variant="outline"
-                disabled={pending}
-                className="min-h-11 border-line"
+                type="submit"
+                disabled={pending || !armed}
+                variant="brand"
+                className="min-h-11"
               >
-                {cancel}
+                {labels.submit}
               </Button>
-            </DialogClose>
-            <Button
-              type="submit"
-              disabled={pending || !armed}
-              variant="brand"
-              className="min-h-11"
-            >
-              {labels.submit}
-            </Button>
-          </DialogFooter>
-        </form>
+            </DialogFooter>
+          </form>
+        )}
       </DialogContent>
     </Dialog>
   );

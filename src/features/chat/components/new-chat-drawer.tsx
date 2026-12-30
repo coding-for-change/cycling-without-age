@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppDrawer, submitOnCmdEnter } from "@/components/app-drawer";
+import { PeopleSearch } from "@/components/people-search";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -23,6 +24,7 @@ import { haptics } from "@/lib/native/haptics";
 import { formatMessage } from "@/lib/i18n/format";
 import {
   createGroupChatAction,
+  searchPeopleAction,
   startDirectChatAction,
   type CreateGroupChatError,
   type PeopleSearchError,
@@ -36,7 +38,6 @@ import {
   roleHolders,
   useGroupRoster,
 } from "./group-member-picker";
-import { PeopleSearch } from "./people-search";
 import type { ChatErrorStrings, ChatNewChatStrings } from "./strings";
 
 export function NewChatDrawer({
@@ -227,6 +228,7 @@ export function NewChatDrawer({
               ) : (
                 <PeopleSearch
                   id="chat-person"
+                  search={searchPeopleAction}
                   placeholder={strings.searchPlaceholder}
                   strings={searchStrings}
                   onPick={setSelected}

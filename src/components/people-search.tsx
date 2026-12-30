@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { PersonAvatar } from "@/components/person-avatar";
 import {
   Command,
   CommandInput,
@@ -9,13 +10,26 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
-import { searchPeopleAction, type PersonSuggestion } from "../actions";
-import { ChatAvatar } from "./chat-avatar";
 
 const DEBOUNCE_MS = 300;
 const MIN_CHARS = 2;
 
-type SearchResult = { query: string; people: PersonSuggestion[] };
+export type FoundPerson = {
+  userId: string;
+  name: string;
+  avatarSvg: string;
+  subtitle: string | null;
+};
+
+type SearchPeople = (input: {
+  query: string;
+  chapterId?: string;
+}) => Promise<
+  | { ok: true; people: FoundPerson[] }
+  | { ok: false; error: "rateLimited" | "generic" }
+>;
+
+type SearchResult = { query: string; people: FoundPerson[] };
 
 export function PeopleSearch({
   id,
@@ -23,6 +37,7 @@ export function PeopleSearch({
   strings,
   excludeUserIds = [],
   chapterId,
+  search,
   onPick,
   onError,
 }: {
@@ -31,7 +46,8 @@ export function PeopleSearch({
   strings: { searching: string; noMatches: string };
   excludeUserIds?: string[];
   chapterId?: string;
-  onPick: (person: PersonSuggestion) => void;
+  search: SearchPeople;
+  onPick: (person: FoundPerson) => void;
   onError: (error: "rateLimited" | "generic") => void;
 }) {
   const [query, setQuery] = useState("");
@@ -45,7 +61,7 @@ export function PeopleSearch({
     if (!active) return;
     const current = ++request.current;
     const timer = setTimeout(async () => {
-      const response = await searchPeopleAction({ query: trimmed, chapterId });
+      const response = await search({ query: trimmed, chapterId });
       if (current !== request.current) return;
       if (!response.ok) {
         setResult({ query: trimmed, people: [] });
@@ -55,14 +71,14 @@ export function PeopleSearch({
       setResult({ query: trimmed, people: response.people });
     }, DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [active, trimmed, chapterId, onError]);
+  }, [active, trimmed, chapterId, search, onError]);
 
   const settled = active && result?.query === trimmed;
   const people = settled
     ? result.people.filter((person) => !excludeUserIds.includes(person.userId))
     : [];
 
-  const pick = (person: PersonSuggestion) => {
+  const pick = (person: FoundPerson) => {
     onPick(person);
     setQuery("");
     setResult(null);
@@ -105,15 +121,16 @@ export function PeopleSearch({
                 onSelect={() => pick(person)}
                 className="gap-3 px-3 py-2"
               >
-                <ChatAvatar
+                <PersonAvatar
                   svg={person.avatarSvg}
                   size="sm"
+                  className="[&_svg]:size-full!"
                 />
                 <span className="min-w-0 flex-1 truncate text-sm">
                   {person.name}
                 </span>
                 {person.subtitle ? (
-                  <span className="max-w-32 truncate text-2sm text-ink-soft">
+                  <span className="max-w-1/2 truncate text-2sm text-ink-soft">
                     {person.subtitle}
                   </span>
                 ) : null}

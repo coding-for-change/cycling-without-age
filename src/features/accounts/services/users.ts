@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 
 export const findUserByEmail = (email: string) =>
   prisma.user.findUnique({ where: { email }, select: { id: true } });
@@ -52,8 +53,10 @@ export const markClaimed = (userId: string) =>
     data: { claimedAt: new Date() },
   });
 
-export const removeUser = (userId: string) =>
-  prisma.user.delete({ where: { id: userId } });
+export const removeUser = (
+  userId: string,
+  db: Prisma.TransactionClient = prisma,
+) => db.user.delete({ where: { id: userId } });
 
 export const findUserNames = (ids: string[]) =>
   prisma.user.findMany({

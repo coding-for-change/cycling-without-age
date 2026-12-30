@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
+import { PeopleSearch } from "@/components/people-search";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ChapterRole } from "@/lib/access";
 import { cn } from "@/lib/utils";
 import {
   listGroupCandidatesAction,
+  searchPeopleAction,
   type GroupCandidateView,
   type PeopleSearchError,
   type PersonSuggestion,
@@ -25,7 +27,6 @@ import {
   roleGroupLabels,
   rolePresets,
 } from "./group-picks";
-import { PeopleSearch } from "./people-search";
 import type { ChatNewChatStrings } from "./strings";
 
 export type GroupRoster =
@@ -347,6 +348,7 @@ function SearchFallback({
       <PeopleSearch
         id={id}
         chapterId={chapterId}
+        search={searchPeopleAction}
         placeholder={strings.searchPlaceholder}
         strings={{ searching: strings.searching, noMatches: strings.noMatches }}
         excludeUserIds={[

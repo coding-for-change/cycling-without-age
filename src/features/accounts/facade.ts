@@ -5,6 +5,7 @@ import {
   type AppleCredentials,
 } from "@/lib/apple";
 import { DomainError } from "@/lib/domain-error";
+import { transaction } from "@/lib/events";
 import { phoneTempEmail } from "@/lib/identity";
 import { NATIVE_APP } from "@/lib/native-app";
 import { contact as contactSchema } from "./schemas";
@@ -105,7 +106,22 @@ export async function claimAccount(userId: string) {
   });
 }
 
-export const deleteUser = (userId: string) => removeUser(userId);
+export type AdministeredPlaces = {
+  chapterIds: string[];
+  countryIds: string[];
+};
+
+export const deleteUser = (
+  userId: string,
+  administered: AdministeredPlaces,
+): Promise<void> =>
+  transaction(async (tx, emit) => {
+    await removeUser(userId, tx);
+    for (const chapterId of administered.chapterIds)
+      await emit({ type: "chapter.adminLeft", chapterId });
+    for (const countryId of administered.countryIds)
+      await emit({ type: "country.adminLeft", countryId });
+  });
 
 export const displayNames = async (
   ids: string[],

@@ -342,6 +342,13 @@ of the chapter, with a "departed" line, and deletes a group they were the last o
 `countryAdmin.removed` and `superadmin.removed` have a `reviewGroupManagers` listener of their
 own: whoever only ran a group through that role stops managing it. Nobody is ever promoted.
 
+**An admin deleting their account** emits `chapter.adminLeft` or `country.adminLeft` for each
+place they administered, in the transaction that deletes the user. Neither names the person: by
+the time the worker reads the event, the account is gone. The kinds in `kinds/admin-left.ts` look
+at who administers the place *then* and stay silent while anybody does. A chapter without an admin
+goes to its country admins and the superadmins, a country without one to the superadmins (push,
+mail always, essential).
+
 **A round trip is announced once.** When one change reaches both legs — cancelling the way
 there with the way back, moving the way there (which moves the way back), or scheduling a
 round trip with riders and pilots, or a pilot signing up for or stepping back from both legs —

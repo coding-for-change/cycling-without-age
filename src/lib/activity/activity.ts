@@ -1,3 +1,4 @@
+import { isMissingRelation } from "@/lib/domain-error";
 import { recordEventInput } from "./schemas";
 import type { RecordEventInput } from "./schemas";
 import {
@@ -35,7 +36,16 @@ const rowOf = (input: RecordEventInput) => {
   };
 };
 
-export const record = (input: RecordEventInput) => insertEvent(rowOf(input));
+export async function record(input: RecordEventInput) {
+  const row = rowOf(input);
+  try {
+    return await insertEvent(row);
+  } catch (error) {
+    const actorMayBeDeleted = row.actorUserId && isMissingRelation(error);
+    if (!actorMayBeDeleted) throw error;
+    return insertEvent({ ...row, actorUserId: null });
+  }
+}
 
 /** Several lines about one happening, written together or not at all. */
 export const recordMany = (inputs: RecordEventInput[]) =>

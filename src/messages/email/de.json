@@ -518,5 +518,21 @@
     "intro": "{actor} hat dir die Superadmin-Rolle entzogen. Dein Konto bleibt, wie es ist. Danke für alles, was du für die Bewegung getan hast.",
     "cta": "Cycling Without Age öffnen",
     "footer": "Du erhältst diese E-Mail, weil sich deine Rolle bei Cycling Without Age geändert hat."
+  },
+  "chapterWithoutAdmin": {
+    "subject": "{place} hat keinen Admin mehr",
+    "preview": "Eine Ortsgruppe braucht jemand Neuen",
+    "heading": "{place} braucht einen neuen Admin",
+    "intro": "{place} hat gerade keinen eigenen Admin mehr. Bitte mach ein Mitglied zum neuen Admin, damit Ausfahrten und Anfragen nicht liegen bleiben.",
+    "cta": "Ortsgruppe öffnen",
+    "footer": "Du erhältst diese E-Mail, weil du bei Cycling Without Age Admins ernennen kannst."
+  },
+  "countryWithoutAdmin": {
+    "subject": "{place} hat keinen Länder-Admin mehr",
+    "preview": "Ein Land braucht jemand Neuen",
+    "heading": "{place} braucht einen neuen Länder-Admin",
+    "intro": "{place} hat gerade keinen Länder-Admin mehr. Bitte lade jemand Neuen ein, der sich um die Ortsgruppen dort kümmert.",
+    "cta": "Länder öffnen",
+    "footer": "Du erhältst diese E-Mail, weil du Superadmin bei Cycling Without Age bist."
   }
 }

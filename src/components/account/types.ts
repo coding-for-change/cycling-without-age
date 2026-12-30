@@ -6,6 +6,7 @@ import type { Locale as UiLocale } from "@/lib/i18n/locales";
 import type { Perspective } from "@/lib/access";
 import type { PerspectiveChoice } from "@/lib/perspectives";
 import { PERSPECTIVE_HOME } from "@/lib/redirects";
+import type { AdminDeparture } from "@/use-cases/admin-departure";
 import type { OpenLegalDocument } from "./account-state";
 import type { AccountSectionKey } from "./sections";
 
@@ -29,7 +30,7 @@ export type AccountData = {
     gender: "female" | "male" | "other" | null;
   };
   perspectives: PerspectiveChoice[];
-  canDeleteAccount: boolean;
+  adminDeparture: AdminDeparture;
   ridersRemovedWithAccount: { id: string; name: string }[];
   notifications: {
     push: boolean;

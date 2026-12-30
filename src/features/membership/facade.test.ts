@@ -1,8 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { membership } from "@/features/membership";
+import { phoneTempEmail } from "@/lib/identity";
 
 jest.mock("@/lib/prisma", () => {
   const client: Record<string, unknown> = {
+    user: { findMany: jest.fn() },
     member: {
       findUnique: jest.fn(),
       findMany: jest.fn(),
@@ -35,6 +37,7 @@ jest.mock("@/lib/events/queues", () => ({
 }));
 
 const db = prisma as unknown as {
+  user: { findMany: jest.Mock };
   member: {
     findUnique: jest.Mock;
     findMany: jest.Mock;
@@ -443,5 +446,27 @@ describe("acknowledging an approval", () => {
     expect(await membership.markApprovalsSeen(USER)).toBe(false);
     db.chapterApplication.updateMany.mockResolvedValue({ count: 1 });
     expect(await membership.markApprovalsSeen(USER)).toBe(true);
+  });
+});
+
+describe("searchMembersByName", () => {
+  it("gives the phone number as contact for an account without an email", async () => {
+    const phoneNumber = "+4915112345678";
+    db.user.findMany.mockResolvedValue([
+      {
+        id: USER,
+        name: "Anna",
+        email: phoneTempEmail(phoneNumber),
+        phoneNumber,
+        members: [{ organizationId: CHAPTER }],
+      },
+    ]);
+
+    await expect(
+      membership.searchMembersByName([CHAPTER], "an", {
+        limit: 6,
+        excludeUserId: ADMIN,
+      }),
+    ).resolves.toMatchObject([{ userId: USER, contact: phoneNumber }]);
   });
 });

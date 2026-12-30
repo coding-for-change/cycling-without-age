@@ -1,6 +1,10 @@
 import { accounts } from "@/features/accounts";
-import { canDeleteOwnAccount } from "@/lib/access";
-import { requireAuth, requireChapterAdmin } from "@/lib/auth-guards";
+import {
+  requireAuth,
+  requireChapterAdmin,
+  requireSuperAdminStepUp,
+} from "@/lib/auth-guards";
+import { invalidateAccess } from "@/lib/cache-tags";
 import { DomainError } from "@/lib/domain-error";
 import { deleteAccount } from "@/use-cases/delete-account";
 import { provisionAssistedPassenger } from "@/use-cases/provision-assisted-passenger";
@@ -19,8 +23,8 @@ jest.mock("@/lib/cache-tags", () => ({
 jest.mock("@/lib/auth-guards", () => ({
   requireAuth: jest.fn(),
   requireChapterAdmin: jest.fn(),
+  requireSuperAdminStepUp: jest.fn(),
 }));
-jest.mock("@/lib/access", () => ({ canDeleteOwnAccount: jest.fn() }));
 jest.mock("@/features/accounts", () => ({
   accounts: { keepNativeAppleRefreshToken: jest.fn() },
 }));
@@ -45,10 +49,10 @@ const provision = provisionAssistedPassenger as jest.Mock;
 const signedIn = requireAuth as jest.Mock;
 const removeAccount = deleteAccount as jest.Mock;
 
-const signInAs = (id: string) =>
+const signInAs = (id: string, role: string | null = null) =>
   signedIn.mockResolvedValue({
     user: { id },
-    access: { role: null, countryAdminOf: [], memberships: [] },
+    access: { role, countryAdminOf: [], memberships: [] },
   });
 
 const ADMINS_CHAPTER = "chapter-muenchen";
@@ -79,7 +83,6 @@ beforeEach(() => {
     return { user: { id: "admin-1" } };
   });
   provision.mockResolvedValue({ userId: "user-hilde", outcome: "sent" });
-  (canDeleteOwnAccount as jest.Mock).mockReturnValue(true);
   removeAccount.mockResolvedValue(undefined);
 });
 
@@ -123,7 +126,7 @@ describe("deleteOwnAccountAction", () => {
     expect(removeAccount).toHaveBeenCalledWith(
       "daughter-lena",
       "daughter-lena",
-      { removeRiders: ["managed-greta"] },
+      { removeRiders: ["managed-greta"], successors: [] },
     );
   });
 
@@ -133,7 +136,75 @@ describe("deleteOwnAccountAction", () => {
     await expect(deleteOwnAccountAction()).resolves.toEqual({ ok: true });
     expect(removeAccount).toHaveBeenCalledWith("pilot-anna", "pilot-anna", {
       removeRiders: [],
+      successors: [],
     });
+  });
+
+  it("hands a chapter to the successor its admin picked", async () => {
+    signInAs("admin-tom");
+    const successors = [{ chapterId: ADMINS_CHAPTER, userId: "pilot-anna" }];
+
+    await expect(deleteOwnAccountAction({ successors })).resolves.toEqual({
+      ok: true,
+    });
+    expect(guard).toHaveBeenCalledWith(ADMINS_CHAPTER);
+    expect(removeAccount).toHaveBeenCalledWith("admin-tom", "admin-tom", {
+      removeRiders: [],
+      successors,
+    });
+    expect(invalidateAccess).toHaveBeenCalledWith({
+      userIds: ["admin-tom", "pilot-anna"],
+    });
+  });
+
+  it("changes nothing when one successor is for a chapter the person does not run", async () => {
+    signInAs("admin-tom");
+
+    await expect(
+      deleteOwnAccountAction({
+        successors: [
+          { chapterId: ADMINS_CHAPTER, userId: "pilot-anna" },
+          { chapterId: "chapter-koebenhavn", userId: "accomplice" },
+        ],
+      }),
+    ).rejects.toThrow("forbidden");
+    expect(removeAccount).not.toHaveBeenCalled();
+  });
+
+  it.each(["lastSuperadmin", "notChapterMember"] as const)(
+    "tells the person about %s",
+    async (code) => {
+      signInAs("admin-tom");
+      removeAccount.mockRejectedValue(new DomainError(code));
+
+      await expect(deleteOwnAccountAction()).resolves.toEqual({
+        ok: false,
+        error: code,
+      });
+    },
+  );
+
+  it("deletes a superadmin only after a fresh passkey confirmation", async () => {
+    const stepUp = requireSuperAdminStepUp as jest.Mock;
+    signInAs("superadmin-anke", "superadmin");
+
+    stepUp.mockResolvedValue({ fresh: false });
+    await expect(deleteOwnAccountAction()).resolves.toEqual({
+      ok: false,
+      error: "stepUp",
+    });
+    expect(removeAccount).not.toHaveBeenCalled();
+
+    stepUp.mockResolvedValue({ fresh: true });
+    await expect(deleteOwnAccountAction()).resolves.toEqual({ ok: true });
+    expect(removeAccount).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks nobody else for a passkey", async () => {
+    signInAs("pilot-anna");
+
+    await deleteOwnAccountAction();
+    expect(requireSuperAdminStepUp).not.toHaveBeenCalled();
   });
 
   it("deletes nothing when the confirmed riders are not a list of ids", async () => {

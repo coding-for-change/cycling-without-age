@@ -49,14 +49,15 @@
     "danger": {
       "body": "Logger du ud, bliver alt stående. Sletter du, følger din konto, dine afdelinger og din historik med — ture, der allerede er kørt, bliver stående.",
       "delete": {
-        "blocked": "Du står stadig for en afdeling eller et land. Giv det videre til en anden først — så er knappen din.",
         "body": "Din konto, dine roller, dine ansøgninger og din historik forsvinder. Ture, der allerede er kørt, bliver stående.",
         "done": "Din konto er væk. Tak for vinden i håret.",
         "errors": {
           "generic": "Det virkede ikke. Prøv igen.",
-          "handOverAdmin": "Giv din adminrolle videre først.",
           "rateLimited": "Vent et øjeblik, og prøv igen.",
-          "managesRiders": "Du tager dig nu af en, der ikke står her. Genindlæs og tjek igen."
+          "managesRiders": "Du tager dig nu af en, der ikke står her. Genindlæs og tjek igen.",
+          "lastSuperadmin": "Du er den eneste superadmin. Inviter en mere først.",
+          "notChapterMember": "Den person, du valgte, er ikke længere i afdelingen. Genindlæs og vælg en anden.",
+          "stepUpFailed": "Din adgangsnøgle blev ikke bekræftet, så intet er ændret."
         },
         "label": "Skriv {word} for at bekræfte",
         "open": "Slet konto",
@@ -64,7 +65,30 @@
         "submit": "Slet konto",
         "title": "Slet din konto for altid?",
         "word": "DELETE",
-        "bodyWithRiders": "Din konto, dine roller, dine ansøgninger og din historik forsvinder. Ture, der allerede er kørt, bliver stående. Skal dem, du tager dig af, blive ved med at køre, så bed deres afdeling om at overdrage dem til en anden, før du sletter din konto."
+        "bodyWithRiders": "Din konto, dine roller, dine ansøgninger og din historik forsvinder. Ture, der allerede er kørt, bliver stående. Skal dem, du tager dig af, blive ved med at køre, så bed deres afdeling om at overdrage dem til en anden, før du sletter din konto.",
+        "lastSuperadmin": "Du er den eneste superadmin. Inviter en mere under Admins. Når invitationen er accepteret, kan du slette din konto.",
+        "adminRole": "Du opgiver din adminrolle for {names}.",
+        "superadminRole": "Du opgiver din superadmin-rolle.",
+        "successor": "{name} bliver admin for {chapter}.",
+        "chaptersWithoutAdmin": "{names} {count, plural, one {har} other {har}} derefter ingen admin. Landeadmins og superadmins får automatisk besked.",
+        "countriesWithoutAdmin": "{count, plural, one {Landet {names} har} other {Landene {names} har}} derefter ingen admin. Vi giver superadmins besked, så de kan invitere en ny.",
+        "handOver": {
+          "title": "Hvem tager over?",
+          "body": "Du er den eneste admin. Den, du vælger, bliver admin, når du sletter din konto.",
+          "search": "Søg på navn",
+          "searching": "Søger…",
+          "empty": "Ingen her med det navn.",
+          "failed": "Søgningen virkede ikke. Prøv igen.",
+          "remove": "Fjern {name}",
+          "continue": "Fortsæt",
+          "warning": {
+            "title": "Vil du slette uden efterfølger?",
+            "body": "Du har ikke valgt nogen til {places}. Der er så ingen admin, før en ny bliver udpeget.",
+            "back": "Vælg efterfølger",
+            "continue": "Fortsæt uden"
+          },
+          "country": "Et land kan du ikke selv overdrage. Vi giver superadmins besked, så de kan invitere en ny."
+        }
       },
       "title": "Log ud eller slet"
     },
@@ -465,7 +489,9 @@
         "rideNoDemand": "Ingen booket",
         "rideRosterRefilled": "Passager med igen",
         "adminInvite": "Admin-invitation",
-        "superadminRemoved": "Superadmin stoppet"
+        "superadminRemoved": "Superadmin stoppet",
+        "chapterWithoutAdmin": "Afdeling uden admin",
+        "countryWithoutAdmin": "Land uden admin"
       },
       "you": "Du",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Du} other {{actor}}} overdrog {riderGone, select, yes {en tidligere passager} other {{rider}}} fra {previousGone, select, yes {et tidligere medlem} other {{previous}}} til denne konto} other {{self, select, yes {Du} other {{actor}}} overdrog {riderGone, select, yes {en tidligere passager} other {{rider}}} til {nextGone, select, yes {et tidligere medlem} other {{next}}}}}",

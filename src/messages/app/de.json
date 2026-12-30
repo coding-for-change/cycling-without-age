@@ -49,14 +49,15 @@
     "danger": {
       "body": "Beim Abmelden bleibt alles erhalten. Beim Löschen gehen Konto, Ortsgruppen und Verlauf mit — gefahrene Ausfahrten bleiben im Protokoll.",
       "delete": {
-        "blocked": "Du führst noch eine Ortsgruppe oder ein Land. Gib das zuerst ab — dann gehört dieser Knopf dir.",
         "body": "Konto, Rollen, Anfragen und Verlauf gehen damit weg. Gefahrene Ausfahrten bleiben im Protokoll.",
         "done": "Das Konto ist gelöscht. Danke für den Wind in unseren Haaren.",
         "errors": {
           "generic": "Das hat nicht geklappt. Versuch es noch mal.",
-          "handOverAdmin": "Gib zuerst deine Adminrolle ab.",
           "rateLimited": "Einen Moment noch, dann versuch es erneut.",
-          "managesRiders": "Du betreust inzwischen jemanden, der hier nicht steht. Lade neu und prüfe es noch einmal."
+          "managesRiders": "Du betreust inzwischen jemanden, der hier nicht steht. Lade neu und prüfe es noch einmal.",
+          "lastSuperadmin": "Du bist der einzige Superadmin. Lade zuerst jemanden dazu ein.",
+          "notChapterMember": "Die gewählte Person ist nicht mehr in der Ortsgruppe. Lade neu und wähle jemand anderen.",
+          "stepUpFailed": "Dein Passkey wurde nicht bestätigt, es hat sich nichts geändert."
         },
         "label": "Tipp {word} zur Bestätigung",
         "open": "Konto löschen",
@@ -64,7 +65,30 @@
         "submit": "Konto löschen",
         "title": "Konto endgültig löschen?",
         "word": "DELETE",
-        "bodyWithRiders": "Konto, Rollen, Anfragen und Verlauf gehen damit weg. Gefahrene Ausfahrten bleiben im Protokoll. Damit die Personen, die du betreust, weiter mitfahren können, bitte ihre Ortsgruppe, sie vorher an jemand anderen zu übergeben."
+        "bodyWithRiders": "Konto, Rollen, Anfragen und Verlauf gehen damit weg. Gefahrene Ausfahrten bleiben im Protokoll. Damit die Personen, die du betreust, weiter mitfahren können, bitte ihre Ortsgruppe, sie vorher an jemand anderen zu übergeben.",
+        "lastSuperadmin": "Du bist der einzige Superadmin. Lade unter „Admins“ jemanden dazu ein. Sobald die Einladung angenommen ist, kannst du dein Konto löschen.",
+        "adminRole": "Du gibst deine Adminrolle für {names} auf.",
+        "superadminRole": "Du gibst deine Superadmin-Rolle auf.",
+        "successor": "{name} wird Admin von {chapter}.",
+        "chaptersWithoutAdmin": "{names} {count, plural, one {hat} other {haben}} danach keinen Admin mehr. Länder-Admins und Superadmins bekommen automatisch Bescheid.",
+        "countriesWithoutAdmin": "{count, plural, one {Das Land {names} hat} other {Die Länder {names} haben}} danach keinen Admin mehr. Wir sagen den Superadmins Bescheid, damit sie jemand Neuen einladen.",
+        "handOver": {
+          "title": "Wer übernimmt?",
+          "body": "Du bist der einzige Admin. Wen du auswählst, wird Admin, sobald du dein Konto löschst.",
+          "search": "Nach Namen suchen",
+          "searching": "Suche…",
+          "empty": "Niemand hier mit diesem Namen.",
+          "failed": "Die Suche hat nicht geklappt. Versuch es noch mal.",
+          "remove": "{name} entfernen",
+          "continue": "Weiter",
+          "warning": {
+            "title": "Wirklich ohne Nachfolge löschen?",
+            "body": "Du hast für {places} niemanden ausgewählt. Dort gibt es dann keinen Admin, bis jemand neu ernannt wird.",
+            "back": "Nachfolge auswählen",
+            "continue": "Ohne Nachfolge weiter"
+          },
+          "country": "Ein Land kannst du nicht selbst übergeben. Wir sagen den Superadmins Bescheid, damit sie jemand Neuen einladen."
+        }
       },
       "title": "Abmelden oder löschen"
     },
@@ -465,7 +489,9 @@
         "rideNoDemand": "Niemand gebucht",
         "rideRosterRefilled": "Fahrgast wieder dabei",
         "adminInvite": "Admin-Einladung",
-        "superadminRemoved": "Superadmin ausgeschieden"
+        "superadminRemoved": "Superadmin ausgeschieden",
+        "chapterWithoutAdmin": "Ortsgruppe ohne Admin",
+        "countryWithoutAdmin": "Land ohne Admin"
       },
       "you": "Du",
       "riderHandedOver": "{direction, select, in {{self, select, yes {Du hast} other {{actor} hat}} {riderGone, select, yes {einen ehemaligen Fahrgast} other {{rider}}} von {previousGone, select, yes {einem ehemaligen Mitglied} other {{previous}}} an dieses Konto übergeben} other {{self, select, yes {Du hast} other {{actor} hat}} {riderGone, select, yes {einen ehemaligen Fahrgast} other {{rider}}} an {nextGone, select, yes {ein ehemaliges Mitglied} other {{next}}} übergeben}}",

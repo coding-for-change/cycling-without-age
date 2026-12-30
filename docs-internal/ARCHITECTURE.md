@@ -501,7 +501,9 @@ cache (`refreshSessionCookie`), because `user.role` travels in the 5-minute cook
 
 `admins.removeSuperadmin` locks every superadmin row (`SELECT … FOR UPDATE`) and refuses to
 remove the last one, including oneself; it also withdraws the open invites the removed person
-sent. Granting (sending a superadmin invite) and removing need a **passkey step-up**:
+sent. Deleting a superadmin's account goes through the same lock and the same refusal
+(`admins.releaseSuperadminBeforeDeletion`). Granting (sending a superadmin invite), removing and
+deleting one's own account as a superadmin need a **passkey step-up**:
 `lib/auth.ts` stamps `session.passkeyVerifiedAt` when better-auth's
 `/passkey/verify-authentication` opens a session, and `requireSuperAdminStepUp` accepts only
 a session stamped within `STEP_UP_WINDOW_MS` (5 minutes) whose user is still a superadmin in
@@ -861,6 +863,10 @@ the same second would both pass an unlocked count and leave the chapter orphaned
 `removeFromChapter` is defined as `withRoles(…, () => [])` precisely so removal cannot
 sidestep the same check. Callbacks inside the lock stay DB-only — the decision email is sent
 by the use case afterwards, never inside the transaction.
+
+Deleting an account is the one exception: nobody is kept from leaving, so the only admin of a
+chapter may go. They can name a successor first; if they do not, `chapter.adminLeft` tells the
+admins above that the chapter needs a new one.
 
 ### Activity feed (`lib/activity`)
 

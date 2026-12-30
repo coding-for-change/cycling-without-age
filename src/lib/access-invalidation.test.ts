@@ -72,7 +72,6 @@ jest.mock("@/lib/auth-guards", () => {
     readNextPath: jest.fn(async () => null),
   };
 });
-jest.mock("@/lib/access", () => ({ canDeleteOwnAccount: () => true }));
 jest.mock("@/lib/avatar", () => ({
   avatarSeed: jest.fn(),
   avatarSvg: jest.fn(),

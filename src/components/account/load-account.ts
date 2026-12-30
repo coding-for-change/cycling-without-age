@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { headers } from "next/headers";
 import { calendarFeeds } from "@/features/calendar-feeds";
-import { availablePerspectives, canDeleteOwnAccount } from "@/lib/access";
+import { availablePerspectives } from "@/lib/access";
 import { calendarFeedUrl } from "@/lib/app-url";
 import { getSession } from "@/lib/auth-guards";
 import { docsEntryHref } from "@/lib/docs-auth";
@@ -12,21 +12,24 @@ import { profile as profileFacade } from "@/features/profile";
 import { resolveLocale, toIsoDateUtc } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { perspectiveChoices } from "@/lib/perspectives";
+import { adminDeparture } from "@/use-cases/admin-departure";
 import type { AccountData } from "./types";
 
 export const loadAccount = cache(async (): Promise<AccountData | null> => {
   const session = await getSession();
   if (!session) return null;
 
-  const [person, own, dict, language, head, feed, riders] = await Promise.all([
-    profileFacade.getProfile(session.user.id),
-    personProfiles.getProfile({ kind: "user", id: session.user.id }),
-    getDictionary(),
-    getLocale(),
-    headers(),
-    calendarFeeds.getFeed(session.user.id),
-    passengers.listPassengersManagedBy(session.user.id),
-  ]);
+  const [person, own, dict, language, head, feed, riders, departure] =
+    await Promise.all([
+      profileFacade.getProfile(session.user.id),
+      personProfiles.getProfile({ kind: "user", id: session.user.id }),
+      getDictionary(),
+      getLocale(),
+      headers(),
+      calendarFeeds.getFeed(session.user.id),
+      passengers.listPassengersManagedBy(session.user.id),
+      adminDeparture(session.user.id, session.access),
+    ]);
   const goneWith = passengers.othersOf(riders).map((rider) => ({
     id: rider.id,
     name: `${rider.firstName} ${rider.lastName}`.trim(),
@@ -68,7 +71,7 @@ export const loadAccount = cache(async (): Promise<AccountData | null> => {
       gender: person?.gender ?? null,
     },
     perspectives: perspectiveChoices(session.access, dict),
-    canDeleteAccount: canDeleteOwnAccount(session.access),
+    adminDeparture: departure,
     ridersRemovedWithAccount: goneWith,
     notifications: {
       push: person?.notifyPush ?? false,

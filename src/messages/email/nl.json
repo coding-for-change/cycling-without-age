@@ -518,5 +518,21 @@
     "intro": "{actor} heeft je rol als superadmin verwijderd. Je account blijft zoals het is. Bedankt voor alles wat je voor de beweging hebt gedaan.",
     "cta": "Open Cycling Without Age",
     "footer": "Je ontvangt deze e-mail omdat je rol bij Cycling Without Age is gewijzigd."
+  },
+  "chapterWithoutAdmin": {
+    "subject": "{place} heeft geen beheerder meer",
+    "preview": "Een afdeling heeft iemand nieuws nodig",
+    "heading": "{place} heeft een nieuwe beheerder nodig",
+    "intro": "{place} heeft geen eigen beheerder meer. Maak een van de leden de nieuwe beheerder, zodat ritten en aanvragen niet blijven liggen.",
+    "cta": "Open de afdeling",
+    "footer": "Je ontvangt deze e-mail omdat je beheerders kunt aanwijzen bij Cycling Without Age."
+  },
+  "countryWithoutAdmin": {
+    "subject": "{place} heeft geen landbeheerder meer",
+    "preview": "Een land heeft iemand nieuws nodig",
+    "heading": "{place} heeft een nieuwe landbeheerder nodig",
+    "intro": "{place} heeft geen landbeheerder meer. Nodig iemand nieuws uit om voor de afdelingen te zorgen.",
+    "cta": "Open landen",
+    "footer": "Je ontvangt deze e-mail omdat je superadmin bent bij Cycling Without Age."
   }
 }

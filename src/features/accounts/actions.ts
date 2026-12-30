@@ -8,8 +8,12 @@ import {
 } from "@/lib/cache-tags";
 import { actionFailure } from "@/lib/domain-error";
 import { z } from "zod";
-import { requireAuth, requireChapterAdmin } from "@/lib/auth-guards";
-import { canDeleteOwnAccount } from "@/lib/access";
+import { isSuperAdmin } from "@/lib/access";
+import {
+  requireAuth,
+  requireChapterAdmin,
+  requireSuperAdminStepUp,
+} from "@/lib/auth-guards";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
 import { getLocale } from "@/lib/i18n";
 import { withinRateLimit } from "@/lib/rate-limit";
@@ -37,14 +41,26 @@ export type DeleteOwnAccountResult =
   | { ok: true }
   | {
       ok: false;
-      error: "handOverAdmin" | "managesRiders" | "rateLimited" | "generic";
+      error:
+        | "lastSuperadmin"
+        | "managesRiders"
+        | "notChapterMember"
+        | "rateLimited"
+        | "stepUp"
+        | "generic";
     };
+
+const id = z.string().min(1).max(64);
 
 const deleteOwnInput = z
   .object({
-    removeRiders: z.array(z.string().min(1).max(64)).max(50).default([]),
+    removeRiders: z.array(id).max(50).default([]),
+    successors: z
+      .array(z.object({ chapterId: id, userId: id }))
+      .max(50)
+      .default([]),
   })
-  .default({ removeRiders: [] });
+  .default({ removeRiders: [], successors: [] });
 
 const ADD_LIMIT = { max: 60, windowMs: 60 * 60_000 };
 
@@ -118,6 +134,8 @@ export async function previewAvatar(email: unknown): Promise<string | null> {
 /**
  * `removeRiders` names the riders the account holder was shown and agreed to
  * remove; an account that looks after anyone else is not deleted.
+ * `successors` names who becomes admin of a chapter the account holder runs.
+ * A superadmin confirms with their passkey, as for any change to that role.
  */
 export async function deleteOwnAccountAction(
   input?: unknown,
@@ -125,9 +143,13 @@ export async function deleteOwnAccountAction(
   const parsed = deleteOwnInput.safeParse(input);
   if (!parsed.success) return { ok: false, error: "generic" };
   const session = await requireAuth();
+  if (isSuperAdmin(session.access)) {
+    const { fresh } = await requireSuperAdminStepUp();
+    if (!fresh) return { ok: false, error: "stepUp" };
+  }
 
-  if (!canDeleteOwnAccount(session.access))
-    return { ok: false, error: "handOverAdmin" };
+  const { successors } = parsed.data;
+  for (const { chapterId } of successors) await requireChapterAdmin(chapterId);
 
   const allowed = withinRateLimit(`delete-account:${session.user.id}`, {
     max: 3,
@@ -141,9 +163,15 @@ export async function deleteOwnAccountAction(
     invalidateReports();
     return { ok: true };
   } catch (error) {
-    return actionFailure(error, { managesRiders: "managesRiders" } as const);
+    return actionFailure(error, {
+      lastSuperadmin: "lastSuperadmin",
+      managesRiders: "managesRiders",
+      notChapterMember: "notChapterMember",
+    } as const);
   } finally {
-    invalidateAccess({ userIds: [session.user.id] });
+    invalidateAccess({
+      userIds: [session.user.id, ...successors.map(({ userId }) => userId)],
+    });
     expirePasskeys(session.user.id);
   }
 }

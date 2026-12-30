@@ -255,6 +255,36 @@ describe("revoking an invite", () => {
   });
 });
 
+describe("releasing a superadmin whose account is being deleted", () => {
+  it("takes the role and their open invites without announcing it to them", async () => {
+    db.$queryRaw.mockResolvedValue([
+      { id: ANKE, role: "superadmin" },
+      { id: BO, role: "superadmin" },
+    ]);
+    await admins.releaseSuperadminBeforeDeletion(ANKE);
+    expect(db.user.update).toHaveBeenCalledWith({
+      where: { id: ANKE },
+      data: { role: "user" },
+    });
+    expect(db.adminInvite.updateMany).toHaveBeenCalled();
+    expect(emittedTypes()).toEqual([]);
+  });
+
+  it("holds on to the last superadmin", async () => {
+    db.$queryRaw.mockResolvedValue([{ id: ANKE, role: "superadmin" }]);
+    await expect(
+      admins.releaseSuperadminBeforeDeletion(ANKE),
+    ).rejects.toMatchObject({ code: "lastSuperadmin" });
+    expect(db.user.update).not.toHaveBeenCalled();
+  });
+
+  it("lets everyone else pass", async () => {
+    db.$queryRaw.mockResolvedValue([{ id: ANKE, role: "superadmin" }]);
+    await admins.releaseSuperadminBeforeDeletion(BO);
+    expect(db.user.update).not.toHaveBeenCalled();
+  });
+});
+
 describe("removing a superadmin", () => {
   it("never removes the last superadmin, not even oneself", async () => {
     db.$queryRaw.mockResolvedValue([{ id: ANKE, role: "superadmin" }]);
@@ -312,6 +342,19 @@ describe("removing a superadmin", () => {
     await expect(
       admins.removeSuperadmin("user-cara", ANKE),
     ).rejects.toMatchObject({ code: "notFound" });
+  });
+});
+
+describe("isLastSuperadmin", () => {
+  it.each([
+    ["the only superadmin", [ANKE], true],
+    ["one of two superadmins", [ANKE, BO], false],
+    ["someone who is no superadmin", [BO], false],
+  ])("answers for %s", async (_, superadminIds, expected) => {
+    db.user.findMany.mockResolvedValue(
+      superadminIds.map((id) => ({ id, role: "superadmin" })),
+    );
+    await expect(admins.isLastSuperadmin(ANKE)).resolves.toBe(expected);
   });
 });
 

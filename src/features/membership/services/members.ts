@@ -66,6 +66,7 @@ export const findMembersMatchingName = (
       id: true,
       name: true,
       email: true,
+      phoneNumber: true,
       members: {
         where: { organizationId: { in: chapterIds } },
         orderBy: { createdAt: "asc" },
