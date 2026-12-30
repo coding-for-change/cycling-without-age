@@ -2227,6 +2227,7 @@
       "offline": "Offline",
       "online": "Online",
       "reconnecting": "Opnieuw verbinden…",
+      "removed": "Je zit niet meer in deze chat.",
       "seen": "Gezien",
       "seenBy": "Gezien door {count}",
       "today": "Vandaag",

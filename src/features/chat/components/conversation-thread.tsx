@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ChevronLeft, Info, Megaphone } from "lucide-react";
+import { toast } from "sonner";
 import type { MarkdownToolLabels } from "@/components/markdown-editor";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
 import {
@@ -34,6 +35,7 @@ import { ConversationInfo, useInfoParam } from "./conversation-info";
 import { RelativeTime } from "./local-time";
 import { formatMessageDay, messageDayKey } from "./message-day";
 import {
+  acknowledgeRemoval,
   markRead,
   prependMessages,
   setMessages,
@@ -44,6 +46,7 @@ import {
   useIsOnline,
   useMessages,
   useReads,
+  useRemovedFrom,
   useRosterVersion,
   useTypingUsers,
 } from "./chat-store";
@@ -123,6 +126,15 @@ export function ConversationThread({
   );
 
   const live = useConversation(conversationId);
+  const removed = useRemovedFrom(conversationId);
+  const removedNotice = strings.thread.removed;
+
+  useEffect(() => {
+    if (!removed) return;
+    acknowledgeRemoval(conversationId);
+    toast(removedNotice);
+    router.replace(`${home}/chat`, { transitionTypes: ["pop"] });
+  }, [removed, conversationId, removedNotice, home, router]);
   const conversation = live ?? view.conversation;
   const messages = useMessages(conversationId, view.messages);
   const reads = useReads(conversationId, initialReads);

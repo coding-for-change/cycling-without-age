@@ -2227,6 +2227,7 @@
       "offline": "Offline",
       "online": "Online",
       "reconnecting": "Reconnecting…",
+      "removed": "You're no longer in this chat.",
       "seen": "Seen",
       "seenBy": "Seen by {count}",
       "today": "Today",
