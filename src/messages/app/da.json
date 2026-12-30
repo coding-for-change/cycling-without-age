@@ -2056,7 +2056,9 @@
       "generic": "Det virkede ikke. Prøv igen.",
       "notMember": "Denne samtale er ikke din at åbne.",
       "rateLimited": "Vent et øjeblik, og send så igen.",
-      "tooLong": "Det er længere end 4.000 tegn."
+      "tooLong": "Det er længere end 4.000 tegn.",
+      "notSender": "Du kan kun ændre dine egne beskeder.",
+      "editWindowClosed": "Beskeder kan kun redigeres i 15 minutter."
     },
     "info": {
       "aboveThreshold": "Over 100 personer kan kun du skrive.",
@@ -2235,6 +2237,25 @@
       "typingOne": "{name} skriver …",
       "typingTwo": "{first} og {second} skriver …",
       "yesterday": "I går"
+    },
+    "actions": {
+      "react": "Tilføj reaktion",
+      "moreReactions": "Flere emojis",
+      "search": "Søg emoji",
+      "loading": "Indlæser emojis…",
+      "empty": "Ingen emoji fundet",
+      "copy": "Kopiér tekst",
+      "copied": "Kopieret",
+      "edit": "Redigér",
+      "editLabel": "Redigér besked",
+      "save": "Gem",
+      "cancel": "Annullér",
+      "delete": "Slet",
+      "deleteTitle": "Slet denne besked?",
+      "deleteBody": "Alle i chatten ser i stedet “Besked slettet”.",
+      "more": "Flere handlinger",
+      "menu": "Handlinger for besked",
+      "reaction": "{emoji}, {count, plural, one {# reaktion} other {# reaktioner}}"
     }
   },
   "common": {

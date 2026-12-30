@@ -9,6 +9,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { ArrowDown, ChevronLeft, Info, Megaphone } from "lucide-react";
 import { toast } from "sonner";
 import type { MarkdownToolLabels } from "@/components/markdown-editor";
@@ -51,6 +52,14 @@ import {
   useTypingUsers,
 } from "./chat-store";
 import { KeepChattingButton } from "./keep-chatting-button";
+import {
+  DeleteMessageDialog,
+  MessageActionSheet,
+  permissionsFor,
+  useMessageCommands,
+  type MessageActionHandlers,
+  type MessagePermissions,
+} from "./message-actions";
 import { MessageRow } from "./message-row";
 import { resendChatMessage } from "./send-message";
 import type { ChatStrings } from "./strings";
@@ -148,6 +157,13 @@ export function ConversationThread({
   );
 
   const [replyTo, setReplyTo] = useState<ChatMessageView | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<{
+    message: ChatMessageView;
+    allowed: MessagePermissions;
+  } | null>(null);
+  const [deleting, setDeleting] = useState<ChatMessageView | null>(null);
+  const commands = useMessageCommands(viewerId, strings);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
 
@@ -233,6 +249,32 @@ export function ConversationThread({
   const frozenAt = conversation.frozenAt;
   const locked =
     conversation.announcementOnly && conversation.me.role !== "owner";
+  const canWrite = !locked && !frozenAt;
+  const allowedFor = (message: ChatMessageView, now: number) =>
+    permissionsFor(message, {
+      viewerId,
+      frozen: frozenAt !== null,
+      canWrite,
+      now,
+    });
+  const [renderedAt] = useState(() => Date.now());
+
+  const handlers: MessageActionHandlers = {
+    onReact: (message, emoji) => void commands.react(message, emoji),
+    onReply: setReplyTo,
+    onCopy: (message) => void commands.copy(message),
+    onEdit: (message) => {
+      if (allowedFor(message, Date.now()).edit) setEditingId(message.id);
+      else toast.error(strings.errors.editWindowClosed);
+    },
+    onDelete: setDeleting,
+  };
+
+  const openActions = (message: ChatMessageView) => {
+    if (message.deletedAt !== null || message.seq < 0) return;
+    setSheet({ message, allowed: allowedFor(message, Date.now()) });
+  };
+
   const shutForGood =
     view.event?.cancelled === true && conversation.me.role !== "owner";
 
@@ -435,7 +477,15 @@ export function ConversationThread({
                           ? nameOf(message.replyTo.senderId)
                           : null
                       }
-                      onReply={setReplyTo}
+                      viewerId={viewerId}
+                      allowed={allowedFor(message, renderedAt)}
+                      editing={editingId === message.id}
+                      handlers={handlers}
+                      onOpenActions={openActions}
+                      onSave={commands.save}
+                      onCancelEdit={() => setEditingId(null)}
+                      nameOf={(userId) => nameOf(userId)}
+                      language={language}
                       onRetry={(failedMessage) =>
                         void resendChatMessage(failedMessage, viewerId)
                       }
@@ -463,6 +513,21 @@ export function ConversationThread({
           </MessageScrollerButton>
         </MessageScroller>
       </MessageScrollerProvider>
+
+      <MessageActionSheet
+        target={sheet}
+        onClose={() => setSheet(null)}
+        viewerId={viewerId}
+        language={language}
+        strings={strings}
+        handlers={handlers}
+      />
+      <DeleteMessageDialog
+        target={deleting}
+        onClose={() => setDeleting(null)}
+        onConfirm={commands.remove}
+        strings={strings}
+      />
 
       {frozenAt ? (
         <div className="flex shrink-0 flex-wrap items-center gap-3 border-t border-line bg-canvas-deep px-4 py-3">
