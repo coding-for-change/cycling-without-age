@@ -3883,6 +3883,7 @@
         "hint": "Een evenementrit heeft een titel nodig en het aantal passagiers dat mee kan.",
         "title": "Titel",
         "capacity": "Plekken voor passagiers",
+        "capacityRange": "Het moeten tussen de {min} en {max} plekken zijn.",
         "confirm": "Evenementrit maken",
         "saving": "Opslaan…",
         "cancel": "Annuleren"
@@ -4044,6 +4045,7 @@
       "destinationPlaceholder": "Dokter, winkel, adres of plaats",
       "eventTitle": "Titel van het evenement",
       "fewerPilots": "Eén piloot minder",
+      "fewerPilotsBlocked": "Verwijder eerst een gekozen piloot.",
       "mapLabel": "Kaart van de rit",
       "mapUnavailable": "De kaart is nu niet beschikbaar.",
       "model": "Type rit",

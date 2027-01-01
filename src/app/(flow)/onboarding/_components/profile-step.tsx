@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Button } from "@/components/ui/button";
+import { ReasonButton } from "@/components/reason-button";
 import { Input } from "@/components/ui/input";
 import { Field, GenderChoice, type Gender } from "@/components/person-fields";
 import { useCharacter } from "@/components/character";
@@ -76,14 +76,15 @@ export function ProfileStep({
       action={
         <>
           {error && <StepError>{error}</StepError>}
-          <Button
-            disabled={!complete || pending}
+          <ReasonButton
+            disabled={pending}
+            reason={complete ? null : strings.errors.incomplete}
             onClick={send}
             variant="brand"
             size="hero"
           >
             {continueLabel}
-          </Button>
+          </ReasonButton>
         </>
       }
     >

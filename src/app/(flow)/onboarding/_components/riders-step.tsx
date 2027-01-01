@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ReasonButton } from "@/components/reason-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useCharacter } from "@/components/character";
@@ -148,8 +148,9 @@ export function RidersStep({
       action={
         <>
           {error && <StepError>{error}</StepError>}
-          <Button
-            disabled={!complete || pending}
+          <ReasonButton
+            disabled={pending}
+            reason={complete ? null : strings.errors.incomplete}
             onClick={submit}
             variant="brand"
             size="hero"
@@ -157,7 +158,7 @@ export function RidersStep({
             {riders.length > 0
               ? formatMessage(strings.submit, { count: riders.length }, locale)
               : continueLabel}
-          </Button>
+          </ReasonButton>
         </>
       }
     >

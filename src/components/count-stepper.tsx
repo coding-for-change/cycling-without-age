@@ -1,11 +1,12 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import { ReasonButton } from "@/components/reason-button";
 import { haptics } from "@/lib/native/haptics";
 import { cn } from "@/lib/utils";
 
 const STEP_BUTTON =
-  "inline-flex h-full w-9 items-center justify-center text-ink-soft transition-colors first:rounded-l-lg last:rounded-r-lg hover:bg-canvas-deep focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40";
+  "h-full w-9 rounded-none text-ink-soft first:rounded-l-lg last:rounded-r-lg hover:bg-canvas-deep focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none";
 
 export function CountStepper({
   value,
@@ -15,6 +16,7 @@ export function CountStepper({
   label,
   fewer,
   more,
+  minReason,
   className,
 }: {
   value: number;
@@ -24,6 +26,7 @@ export function CountStepper({
   label: string;
   fewer: string;
   more: string;
+  minReason?: string | null;
   className?: string;
 }) {
   const step = (by: number) => {
@@ -40,10 +43,13 @@ export function CountStepper({
         className,
       )}
     >
-      <button
+      <ReasonButton
         type="button"
+        variant="ghost"
+        size="icon"
         aria-label={fewer}
-        disabled={value <= min}
+        disabled={value <= min && !minReason}
+        reason={value <= min ? minReason : null}
         onClick={() => step(-1)}
         className={STEP_BUTTON}
       >
@@ -51,15 +57,17 @@ export function CountStepper({
           aria-hidden
           className="size-3.5"
         />
-      </button>
+      </ReasonButton>
       <span
         aria-live="polite"
         className="min-w-8 text-center tabular-nums"
       >
         {value}
       </span>
-      <button
+      <ReasonButton
         type="button"
+        variant="ghost"
+        size="icon"
         aria-label={more}
         disabled={value >= max}
         onClick={() => step(1)}
@@ -69,7 +77,7 @@ export function CountStepper({
           aria-hidden
           className="size-3.5"
         />
-      </button>
+      </ReasonButton>
     </div>
   );
 }

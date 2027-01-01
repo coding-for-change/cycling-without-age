@@ -3883,6 +3883,7 @@
         "hint": "An event ride needs a title and how many riders can come along.",
         "title": "Title",
         "capacity": "Places for riders",
+        "capacityRange": "Places must be between {min} and {max}.",
         "confirm": "Make event ride",
         "saving": "Saving…",
         "cancel": "Cancel"
@@ -4044,6 +4045,7 @@
       "destinationPlaceholder": "Doctor, shop, address or place",
       "eventTitle": "Event title",
       "fewerPilots": "One pilot fewer",
+      "fewerPilotsBlocked": "Remove a picked pilot first.",
       "mapLabel": "Map of the ride",
       "mapUnavailable": "The map isn't available right now.",
       "model": "Model",
