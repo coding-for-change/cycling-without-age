@@ -17,7 +17,6 @@ import {
   riderContact,
   riderPickup,
 } from "@/features/rides/components/ride-presentation";
-import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
 import {
   riderListStrings,
@@ -58,7 +57,14 @@ import {
   type PersonFace,
 } from "../../../../_components/person-faces";
 import { DetailSection } from "../../../../_components/ride-detail/detail-section";
-import { DetailLayout } from "../../../../_components/ride-detail/detail-layout";
+import {
+  DetailLead,
+  DetailLayout,
+} from "../../../../_components/ride-detail/detail-layout";
+import {
+  DetailMap,
+  hasDetailMap,
+} from "../../../../_components/ride-detail/detail-map";
 import { EventHeader } from "../../../../_components/ride-detail/event-header";
 import { EventHero } from "../../../../_components/ride-detail/event-hero";
 import { PersonalHeader } from "../../../../_components/ride-detail/personal-header";
@@ -252,110 +258,142 @@ export async function PilotRide({
     </DetailSection>
   );
 
-  return (
+  const mapLeads = !event || (!ride.photos.length && hasDetailMap(startPlace));
+
+  const note = ride.note?.trim() ? (
+    <section
+      aria-label={strings.note}
+      className="flex items-start gap-3 rounded-2xl bg-mint-tint p-4"
+    >
+      <StickyNote
+        aria-hidden
+        className="mt-0.5 size-5 shrink-0 text-ink"
+      />
+      <div className="flex min-w-0 flex-col gap-1">
+        <p className="text-2sm font-medium">{strings.note}</p>
+        <RichText
+          text={ride.note}
+          className="text-sm"
+        />
+      </div>
+    </section>
+  ) : null;
+
+  const lead = (
     <>
-      <MemberTitle title={headline} />
-      <DetailLayout
-        media={
-          event ? (
-            <EventHero
-              rideId={ride.id}
-              title={headline}
-              photos={ride.photos}
-            />
-          ) : null
-        }
-      >
-        {event ? (
-          <>
-            <EventHeader
-              eyebrow={ride.chapter.name}
-              title={headline}
-              startsAt={ride.startsAt}
-              endsAt={ride.endsAt}
-              timeZone={zone}
-              locale={locale}
-              after={relative}
-            />
-          </>
-        ) : (
-          <PersonalHeader
-            badge={
-              cancelled || over ? (
-                <Badge
-                  className={cn(
-                    "w-fit",
-                    cancelled
-                      ? "bg-canvas-deeper text-ink"
-                      : "bg-mint-tint text-ink",
-                  )}
-                >
-                  {dict.calendar.statuses[shownStatus(ride, now)]}
-                </Badge>
-              ) : null
-            }
+      {event ? (
+        <>
+          <EventHeader
+            eyebrow={ride.chapter.name}
             title={headline}
             startsAt={ride.startsAt}
             endsAt={ride.endsAt}
             timeZone={zone}
             locale={locale}
             after={relative}
-          >
-            <p className="text-2sm text-ink-soft">
-              {[dict.calendar.models[ride.model], ride.chapter.name].join(
-                " · ",
-              )}
-            </p>
-            {cancelled ? null : (
-              <TripDistance
-                legs={legsOfRides([
-                  ride,
-                  otherLegOpen && otherLeg?.status !== "cancelled"
-                    ? otherLeg
-                    : null,
-                ])}
-                copy={dict.common.trip}
-                language={language}
-                notation={locale}
-                className="gap-2 pt-1 text-sm font-medium text-ink"
-              />
-            )}
-          </PersonalHeader>
-        )}
-
-        {onTheDay ? ridersSection : null}
-
-        <PilotRideState
-          ride={ride}
-          over={over}
-          strings={strings}
-          reasons={dict.rides.reasons}
-        />
-
-        {canWrapUp ? (
-          <Link
-            href={`/pilot/rides/${ride.id}/finish`}
-            transitionTypes={["push"]}
-            className="flex items-center gap-4 rounded-2xl border border-line p-4 transition-colors hover:bg-canvas-deep motion-reduce:transition-none"
-          >
-            <Bike
-              aria-hidden
-              className="size-5 shrink-0 text-ink"
+          />
+        </>
+      ) : (
+        <PersonalHeader
+          badge={
+            cancelled || over ? (
+              <Badge
+                className={cn(
+                  "w-fit",
+                  cancelled
+                    ? "bg-canvas-deeper text-ink"
+                    : "bg-mint-tint text-ink",
+                )}
+              >
+                {dict.calendar.statuses[shownStatus(ride, now)]}
+              </Badge>
+            ) : null
+          }
+          title={headline}
+          startsAt={ride.startsAt}
+          endsAt={ride.endsAt}
+          timeZone={zone}
+          locale={locale}
+          after={relative}
+        >
+          <p className="text-2sm text-ink-soft">
+            {[dict.calendar.models[ride.model], ride.chapter.name].join(" · ")}
+          </p>
+          {cancelled ? null : (
+            <TripDistance
+              legs={legsOfRides([
+                ride,
+                otherLegOpen && otherLeg?.status !== "cancelled"
+                  ? otherLeg
+                  : null,
+              ])}
+              copy={dict.common.trip}
+              language={language}
+              notation={locale}
+              className="gap-2 pt-1 text-sm font-medium text-ink"
             />
-            <span className="min-w-0">
-              <span className="block font-medium">
-                {dict.fleet.finish.title}
-              </span>
-              <span className="block text-sm text-ink-soft">
-                {dict.fleet.finish.homeCard.body}
-              </span>
+          )}
+        </PersonalHeader>
+      )}
+
+      {onTheDay ? ridersSection : null}
+
+      <PilotRideState
+        ride={ride}
+        over={over}
+        strings={strings}
+        reasons={dict.rides.reasons}
+      />
+
+      {canWrapUp ? (
+        <Link
+          href={`/pilot/rides/${ride.id}/finish`}
+          transitionTypes={["push"]}
+          className="flex items-center gap-4 rounded-2xl border border-line p-4 transition-colors hover:bg-canvas-deep motion-reduce:transition-none"
+        >
+          <Bike
+            aria-hidden
+            className="size-5 shrink-0 text-ink"
+          />
+          <span className="min-w-0">
+            <span className="block font-medium">{dict.fleet.finish.title}</span>
+            <span className="block text-sm text-ink-soft">
+              {dict.fleet.finish.homeCard.body}
             </span>
-            <ArrowRight
-              aria-hidden
-              className="ml-auto size-4 shrink-0 text-ink-soft"
+          </span>
+          <ArrowRight
+            aria-hidden
+            className="ml-auto size-4 shrink-0 text-ink-soft"
+          />
+        </Link>
+      ) : null}
+
+      {event ? null : note}
+    </>
+  );
+
+  return (
+    <>
+      <MemberTitle title={headline} />
+      <DetailLayout
+        media={
+          mapLeads ? (
+            <DetailMap
+              place={startPlace}
+              mapOf={dict.passenger.rides.detail.mapOf}
+              strings={dict.member.rides.map}
+              words={words}
             />
-          </Link>
-        ) : null}
+          ) : (
+            <EventHero
+              rideId={ride.id}
+              title={headline}
+              photos={ride.photos}
+            />
+          )
+        }
+      >
+        <DetailLead active={mapLeads}>{lead}</DetailLead>
 
         {event ? (
           <PlaceCard
@@ -363,6 +401,7 @@ export async function PilotRide({
             mapOf={dict.passenger.rides.detail.mapOf}
             strings={dict.member.rides.map}
             words={words}
+            map={!mapLeads}
           />
         ) : null}
 
@@ -373,24 +412,7 @@ export async function PilotRide({
           />
         ) : null}
 
-        {ride.note?.trim() ? (
-          <section
-            aria-label={strings.note}
-            className="flex items-start gap-3 rounded-2xl bg-mint-tint p-4"
-          >
-            <StickyNote
-              aria-hidden
-              className="mt-0.5 size-5 shrink-0 text-ink"
-            />
-            <div className="flex min-w-0 flex-col gap-1">
-              <p className="text-2sm font-medium">{strings.note}</p>
-              <RichText
-                text={ride.note}
-                className="text-sm"
-              />
-            </div>
-          </section>
-        ) : null}
+        {event ? note : null}
 
         <RideDay
           ride={ride}
@@ -672,94 +694,76 @@ function RideDay({
     ) : null;
 
   return (
-    <>
-      {!event && map && start ? (
-        <OpenInMapsSheet
-          place={startPlace}
-          strings={dict.member.rides.map}
-          words={words}
-        >
-          <StaticMap
-            lat={ride.latitude}
-            lng={ride.longitude}
-            label={formatMessage(detail.mapOf, { place: start }, words)}
-          />
-        </OpenInMapsSheet>
-      ) : null}
-      <section className="flex flex-col gap-4">
-        <h2 className="text-base">{strings.day}</h2>
-        <ol className="flex flex-col">
-          {event ? null : (
-            <TimelineStop
-              kind="pickup"
-              title={formatMessage(
-                detail.pickupAt,
-                { time: formatTime(ride.startsAt, locale, zone) },
-                words,
-              )}
-            >
-              {start ? (
-                <>
-                  <span>{start}</span>
-                  {startAddress ? (
-                    <span className="text-2sm text-ink-soft">
-                      {startAddress}
-                    </span>
-                  ) : null}
-                  {map ? null : mapsLink(startPlace)}
-                </>
-              ) : (
-                <span className="text-ink-soft">{strings.noPlace}</span>
-              )}
-            </TimelineStop>
-          )}
-          {destination ? (
-            <TimelineStop
-              kind="arrive"
-              title={formatMessage(detail.arriveAt, { destination }, words)}
-            >
-              {ride.destinationName?.trim() &&
-              ride.destinationAddress?.trim() ? (
-                <span className="text-2sm text-ink-soft">
-                  {ride.destinationAddress}
-                </span>
-              ) : null}
-              {mapsLink(destinationPlace)}
-            </TimelineStop>
-          ) : null}
-          {otherLeg ? (
-            <TimelineStop
-              kind={ride.returnLeg ? "return" : "pickup"}
-              title={formatMessage(
-                ride.returnLeg ? detail.returnAt : detail.wayThereAt,
-                { time: formatTime(otherLeg.startsAt, locale, zone) },
-                words,
-              )}
-              href={`/pilot/rides/${otherLeg.id}`}
-            >
-              {sameDay(otherLeg.startsAt, ride.startsAt, zone) &&
-              otherLeg.status !== "cancelled" ? null : (
-                <span className="text-2sm text-ink-soft">
-                  {[
-                    sameDay(otherLeg.startsAt, ride.startsAt, zone)
-                      ? null
-                      : formatShortDateWithWeekday(
-                          calendarDate(otherLeg.startsAt, zone),
-                          locale,
-                        ),
-                    otherLeg.status === "cancelled"
-                      ? dict.calendar.statuses.cancelled
-                      : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </span>
-              )}
-            </TimelineStop>
-          ) : null}
-        </ol>
-      </section>
-    </>
+    <section className="flex flex-col gap-4">
+      <h2 className="text-base">{strings.day}</h2>
+      <ol className="flex flex-col">
+        {event ? null : (
+          <TimelineStop
+            kind="pickup"
+            title={formatMessage(
+              detail.pickupAt,
+              { time: formatTime(ride.startsAt, locale, zone) },
+              words,
+            )}
+          >
+            {start ? (
+              <>
+                <span>{start}</span>
+                {startAddress ? (
+                  <span className="text-2sm text-ink-soft">{startAddress}</span>
+                ) : null}
+                {map ? null : mapsLink(startPlace)}
+              </>
+            ) : (
+              <span className="text-ink-soft">{strings.noPlace}</span>
+            )}
+          </TimelineStop>
+        )}
+        {destination ? (
+          <TimelineStop
+            kind="arrive"
+            title={formatMessage(detail.arriveAt, { destination }, words)}
+          >
+            {ride.destinationName?.trim() && ride.destinationAddress?.trim() ? (
+              <span className="text-2sm text-ink-soft">
+                {ride.destinationAddress}
+              </span>
+            ) : null}
+            {mapsLink(destinationPlace)}
+          </TimelineStop>
+        ) : null}
+        {otherLeg ? (
+          <TimelineStop
+            kind={ride.returnLeg ? "return" : "pickup"}
+            title={formatMessage(
+              ride.returnLeg ? detail.returnAt : detail.wayThereAt,
+              { time: formatTime(otherLeg.startsAt, locale, zone) },
+              words,
+            )}
+            href={`/pilot/rides/${otherLeg.id}`}
+          >
+            {sameDay(otherLeg.startsAt, ride.startsAt, zone) &&
+            otherLeg.status !== "cancelled" ? null : (
+              <span className="text-2sm text-ink-soft">
+                {[
+                  sameDay(otherLeg.startsAt, ride.startsAt, zone)
+                    ? null
+                    : formatShortDateWithWeekday(
+                        calendarDate(otherLeg.startsAt, zone),
+                        locale,
+                      ),
+                  otherLeg.status === "cancelled"
+                    ? dict.calendar.statuses.cancelled
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </span>
+            )}
+          </TimelineStop>
+        ) : null}
+      </ol>
+    </section>
   );
 }
 

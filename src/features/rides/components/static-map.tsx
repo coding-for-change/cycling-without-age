@@ -1,12 +1,52 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { useResolvedTheme } from "@/lib/theme/client";
 import { START_MARKER } from "@/lib/map-markers";
 import { cn } from "@/lib/utils";
-import { HEIGHT, WIDTH, staticMapUrl } from "./static-map-url";
+import {
+  staticMapSize,
+  staticMapUrl,
+  type StaticMapSize,
+} from "./static-map-url";
 
-const noop = () => () => {};
+const SETTLE_MS = 250;
+
+function useStaticMapSize(element: HTMLElement | null) {
+  const [size, setSize] = useState<StaticMapSize | null>(null);
+
+  useEffect(() => {
+    if (!element) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let measured = false;
+
+    const measure = () => {
+      const { offsetWidth, offsetHeight } = element;
+      if (!offsetWidth || !offsetHeight) return;
+      measured = true;
+      const next = staticMapSize(offsetWidth, offsetHeight);
+      setSize((current) =>
+        current?.width === next.width && current.height === next.height
+          ? current
+          : next,
+      );
+    };
+
+    const observer = new ResizeObserver(() => {
+      clearTimeout(timer);
+      if (measured) timer = setTimeout(measure, SETTLE_MS);
+      else measure();
+    });
+    observer.observe(element);
+
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [element]);
+
+  return size;
+}
 
 export function StaticMap({
   lat,
@@ -22,31 +62,29 @@ export function StaticMap({
   className?: string;
 }) {
   const theme = useResolvedTheme();
-  const hydrated = useSyncExternalStore(
-    noop,
-    () => true,
-    () => false,
-  );
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
+  const size = useStaticMapSize(element);
   const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
   if (!token || lat == null || lng == null) return null;
 
   return (
     <div
+      ref={setElement}
       className={cn(
         "relative aspect-2/1 w-full overflow-hidden rounded-(--r-cover) bg-canvas-deep",
         className,
       )}
     >
-      {hydrated ? (
+      {size ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={staticMapUrl({ lat, lng, zoom, theme, token })}
+          src={staticMapUrl({ lat, lng, zoom, theme, token, size })}
           alt={label}
-          width={WIDTH}
-          height={HEIGHT}
+          width={size.width}
+          height={size.height}
           loading="lazy"
           decoding="async"
-          className="size-full object-cover motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+          className="absolute inset-0 size-full object-cover motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
         />
       ) : null}
       <span

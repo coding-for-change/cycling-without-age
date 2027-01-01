@@ -8,7 +8,9 @@ export function RequestDetailFallback() {
   return (
     <>
       <DetailLayout
-        media={<Skeleton className="aspect-2/1 w-full rounded-2xl" />}
+        media={
+          <Skeleton className="aspect-2/1 w-full rounded-2xl desktop:aspect-auto desktop:h-full" />
+        }
       >
         <DetailLead>
           <header className="flex flex-col gap-1.25">

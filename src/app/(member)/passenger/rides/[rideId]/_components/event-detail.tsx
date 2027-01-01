@@ -8,7 +8,14 @@ import type { Locale } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { MemberTitle } from "../../../../_components/member-title";
-import { DetailLayout } from "../../../../_components/ride-detail/detail-layout";
+import {
+  DetailLayout,
+  DetailLead,
+} from "../../../../_components/ride-detail/detail-layout";
+import {
+  DetailMap,
+  hasDetailMap,
+} from "../../../../_components/ride-detail/detail-map";
 import { EventHeader } from "../../../../_components/ride-detail/event-header";
 import { EventHero } from "../../../../_components/ride-detail/event-hero";
 import { PlaceCard } from "../../../../_components/ride-detail/place-card";
@@ -53,34 +60,47 @@ export function EventDetail({
   children?: ReactNode;
 }) {
   const strings = dict.passenger.rides.events;
+  const mapLeads = !event.photos.length && hasDetailMap(event.place);
   return (
     <>
       <MemberTitle title={event.title} />
       <DetailLayout
         media={
-          <EventHero
-            rideId={event.id}
-            title={event.title}
-            photos={event.photos}
-          />
+          mapLeads ? (
+            <DetailMap
+              place={event.place}
+              mapOf={dict.passenger.rides.detail.mapOf}
+              strings={dict.member.rides.map}
+              words={words}
+            />
+          ) : (
+            <EventHero
+              rideId={event.id}
+              title={event.title}
+              photos={event.photos}
+            />
+          )
         }
       >
-        <EventHeader
-          eyebrow={event.chapterName}
-          title={event.title}
-          startsAt={event.startsAt}
-          endsAt={event.endsAt}
-          timeZone={event.timeZone}
-          locale={locale}
-        />
+        <DetailLead active={mapLeads}>
+          <EventHeader
+            eyebrow={event.chapterName}
+            title={event.title}
+            startsAt={event.startsAt}
+            endsAt={event.endsAt}
+            timeZone={event.timeZone}
+            locale={locale}
+          />
 
-        {state}
+          {state}
+        </DetailLead>
 
         <PlaceCard
           place={event.place}
           mapOf={dict.passenger.rides.detail.mapOf}
           strings={dict.member.rides.map}
           words={words}
+          map={!mapLeads}
         />
 
         {event.description?.trim() ? (
