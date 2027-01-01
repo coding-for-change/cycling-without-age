@@ -25,9 +25,10 @@ import { deleteAccount } from "@/use-cases/delete-account";
 
 export type AccountActionResult =
   | { ok: true; outcome: "created" | "sent" }
+  | { ok: false; error: "invalid"; fields: string[] }
   | {
       ok: false;
-      error: "exists" | "tooMany" | "invalid" | "generic";
+      error: "exists" | "tooMany" | "generic";
     };
 
 export type InviteActionResult =
@@ -52,7 +53,14 @@ export async function addAssistedPassenger(
   input: unknown,
 ): Promise<AccountActionResult> {
   const parsed = assistedPassengerInput.safeParse(input);
-  if (!parsed.success) return { ok: false, error: "invalid" };
+  if (!parsed.success)
+    return {
+      ok: false,
+      error: "invalid",
+      fields: [
+        ...new Set(parsed.error.issues.map((issue) => issue.path.join("."))),
+      ],
+    };
 
   const session = await requireChapterAdmin(parsed.data.chapterId);
   if (!withinRateLimit(`add-passenger:${session.user.id}`, ADD_LIMIT))

@@ -17,6 +17,9 @@ jest.mock("@/lib/auth-guards", () => ({
 jest.mock("@/features/membership", () => ({ membership: {} }));
 jest.mock("@/features/person-profiles", () => ({ PILOT_STEPS: ["training"] }));
 jest.mock("@/use-cases/delete-account", () => ({ deleteAccount: jest.fn() }));
+jest.mock("@/use-cases/change-member-role", () => ({
+  changeMemberRole: jest.fn(),
+}));
 jest.mock("@/use-cases/pilot-steps", () => ({
   confirmPilotStep: jest.fn(),
   revokePilotStep: jest.fn(),

@@ -3,7 +3,6 @@
 import { useId, useMemo, useState, useTransition } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
-import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -23,7 +22,6 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { RIDER_NOTE_MAX } from "@/features/passengers/schemas";
 import { addAssistedPassenger } from "@/features/accounts/actions";
-import { gender as genderSchema } from "@/features/profile/schemas";
 import {
   looksLikePhone,
   parseIdentity,
@@ -37,60 +35,22 @@ import { notify } from "@/components/action-feedback";
 import { useDrawerParam } from "../../_components/use-drawer-param";
 import { TextField } from "../../_components/text-field";
 import {
+  EARLIEST_BIRTHDAY,
+  FIELD_OF_INPUT,
+  GENDERS,
+  schemaOf,
+  serverMessage,
+  type AddPassengerFieldErrors,
+  type FormValues,
+} from "./add-passenger-form";
+import {
   PickupField,
   pickupPayload,
   type PickupStrings,
   type PickupValue,
 } from "./pickup-field";
 
-const GENDERS = genderSchema.options;
-
-const schemaOf = (country: CountryCode, invalid: string) => {
-  const text = z.string().trim().min(1, invalid);
-  return z
-    .object({
-      firstName: text,
-      lastName: text,
-      birthDate: text,
-      gender: genderSchema,
-      contact: z.string().trim(),
-      withHelper: z.boolean(),
-      helperName: z.string().trim(),
-      helperRelationship: z.string().trim(),
-      helperContact: z.string().trim(),
-      needsWheelchairBike: z.boolean(),
-      riderNote: z.string().trim().max(RIDER_NOTE_MAX),
-    })
-    .superRefine((values, ctx) => {
-      if (!values.withHelper) {
-        if (!parseIdentity(values.contact, country).ok)
-          ctx.addIssue({ code: "custom", message: invalid, path: ["contact"] });
-        return;
-      }
-      if (!values.helperName)
-        ctx.addIssue({
-          code: "custom",
-          message: invalid,
-          path: ["helperName"],
-        });
-      if (!values.helperRelationship)
-        ctx.addIssue({
-          code: "custom",
-          message: invalid,
-          path: ["helperRelationship"],
-        });
-      if (!parseIdentity(values.helperContact, country).ok)
-        ctx.addIssue({
-          code: "custom",
-          message: invalid,
-          path: ["helperContact"],
-        });
-    });
-};
-
 const CARE_HOME: PickupValue = { residence: "careHome" };
-
-type FormValues = z.infer<ReturnType<typeof schemaOf>>;
 
 const normalise = (value: string, country: CountryCode) => {
   const parsed = parseIdentity(value, country);
@@ -102,6 +62,8 @@ export type AddPassengerLabels = {
   title: string;
   body: string;
   contact: string;
+  contactHint: string;
+  choose: string;
   helper: string;
   helperName: string;
   helperRelationship: string;
@@ -123,6 +85,7 @@ export type AddPassengerLabels = {
     invalid: string;
     generic: string;
   };
+  fieldErrors: AddPassengerFieldErrors;
 };
 
 export type RiderNeedsLabels = {
@@ -165,8 +128,8 @@ export function AddPassengerDrawer({
   const [pickupMissing, setPickupMissing] = useState(false);
   const [pending, startTransition] = useTransition();
   const schema = useMemo(
-    () => schemaOf(country, labels.errors.invalid),
-    [country, labels.errors.invalid],
+    () => schemaOf(country, labels.fieldErrors),
+    [country, labels.fieldErrors],
   );
 
   const form = useForm<FormValues>({
@@ -214,60 +177,80 @@ export function AddPassengerDrawer({
     channel: looksLikePhone(helperContact) ? "phone" : "email",
   };
 
-  const submit = form.handleSubmit((data) => {
-    const identity = data.withHelper ? null : normalise(data.contact, country);
-    if (!data.withHelper && !identity) return;
-    const place = pickupPayload(pickup);
-    if (!place) {
-      setPickupMissing(true);
-      return;
+  const showServerErrors = (fields: string[]) => {
+    for (const path of fields) {
+      if (path.startsWith("pickup")) setPickupMissing(true);
+      if (!(path in FIELD_OF_INPUT)) continue;
+      const field = FIELD_OF_INPUT[path as keyof typeof FIELD_OF_INPUT];
+      form.setError(field, {
+        message: serverMessage(field, labels.fieldErrors),
+      });
     }
-    startTransition(async () => {
-      const result = await addAssistedPassenger({
-        chapterId,
-        firstName: data.firstName,
-        lastName: data.lastName,
-        birthDate: data.birthDate,
-        gender: data.gender,
-        ...(identity ? { contact: identity } : {}),
-        helper: data.withHelper
-          ? {
-              name: data.helperName,
-              relationship: data.helperRelationship,
-              contact:
-                normalise(data.helperContact, country) ?? data.helperContact,
-            }
-          : undefined,
-        pickup: place,
-        needs: {
-          needsWheelchairBike: data.needsWheelchairBike,
-          note: data.riderNote || null,
-        },
-      });
-      notify(result, {
-        done: formatMessage(
-          !result.ok || result.outcome === "created"
-            ? labels.added
-            : labels.sent,
-          {
-            name: `${data.firstName} ${data.lastName}`.trim(),
-            helper: data.helperName.trim(),
-            channel: looksLikePhone(data.helperContact) ? "phone" : "email",
-          },
-          locale,
-        ),
-        errors: labels.errors,
-      });
-      if (!result.ok) return;
-      if (!another) {
-        close();
+  };
+
+  const submit = form.handleSubmit(
+    (data) => {
+      const identity = data.withHelper
+        ? null
+        : normalise(data.contact, country);
+      const place = pickupPayload(pickup);
+      if (!place) {
+        setPickupMissing(true);
         return;
       }
-      form.reset();
-      resetPickup();
-      form.setFocus("firstName");
-    });
-  });
+      startTransition(async () => {
+        const result = await addAssistedPassenger({
+          chapterId,
+          firstName: data.firstName,
+          lastName: data.lastName,
+          birthDate: data.birthDate,
+          gender: data.gender,
+          ...(identity ? { contact: identity } : {}),
+          helper: data.withHelper
+            ? {
+                name: data.helperName,
+                relationship: data.helperRelationship,
+                contact:
+                  normalise(data.helperContact, country) ?? data.helperContact,
+              }
+            : undefined,
+          pickup: place,
+          needs: {
+            needsWheelchairBike: data.needsWheelchairBike,
+            note: data.riderNote || null,
+          },
+        });
+        notify(result, {
+          done: formatMessage(
+            !result.ok || result.outcome === "created"
+              ? labels.added
+              : labels.sent,
+            {
+              name: `${data.firstName} ${data.lastName}`.trim(),
+              helper: data.helperName.trim(),
+              channel: looksLikePhone(data.helperContact) ? "phone" : "email",
+            },
+            locale,
+          ),
+          errors: labels.errors,
+        });
+        if (!result.ok) {
+          if (result.error === "invalid") showServerErrors(result.fields);
+          return;
+        }
+        if (!another) {
+          close();
+          return;
+        }
+        form.reset();
+        resetPickup();
+        form.setFocus("firstName");
+      });
+    },
+    () => {
+      if (!pickupPayload(pickup)) setPickupMissing(true);
+    },
+  );
 
   return (
     <AdminDrawer
@@ -322,6 +305,7 @@ export function AddPassengerDrawer({
               control={form.control}
               name="firstName"
               label={person.firstName}
+              aria-required
               autoFocus
               autoComplete="off"
             />
@@ -329,6 +313,7 @@ export function AddPassengerDrawer({
               control={form.control}
               name="lastName"
               label={person.lastName}
+              aria-required
               autoComplete="off"
             />
             <TextField
@@ -336,7 +321,9 @@ export function AddPassengerDrawer({
               name="birthDate"
               label={person.birthDate}
               type="date"
+              min={EARLIEST_BIRTHDAY}
               max={today}
+              aria-required
             />
             <FormField
               control={form.control}
@@ -346,10 +333,12 @@ export function AddPassengerDrawer({
                   <FormLabel>{person.gender}</FormLabel>
                   <FormControl>
                     <NativeSelect
+                      ref={field.ref}
                       value={field.value ?? ""}
                       onChange={(event) => field.onChange(event.target.value)}
                       onBlur={field.onBlur}
                       name={field.name}
+                      aria-required
                       wrapperClassName="w-full"
                       className="h-11 border-line text-base"
                     >
@@ -357,7 +346,7 @@ export function AddPassengerDrawer({
                         value=""
                         disabled
                       >
-                        —
+                        {labels.choose}
                       </NativeSelectOption>
                       {GENDERS.map((option) => (
                         <NativeSelectOption
@@ -391,6 +380,7 @@ export function AddPassengerDrawer({
                   control={form.control}
                   name="contact"
                   label={labels.contact}
+                  hint={labels.contactHint}
                   autoComplete="off"
                 />
               </div>
@@ -473,6 +463,7 @@ export function AddPassengerDrawer({
                     <FormControl>
                       <Input
                         {...field}
+                        aria-required
                         autoComplete="off"
                         className="h-11 border-line bg-canvas text-base"
                       />
@@ -489,10 +480,12 @@ export function AddPassengerDrawer({
                     <FormLabel>{labels.helperRelationship}</FormLabel>
                     <FormControl>
                       <NativeSelect
+                        ref={field.ref}
                         value={field.value}
                         onChange={(event) => field.onChange(event.target.value)}
                         onBlur={field.onBlur}
                         name={field.name}
+                        aria-required
                         wrapperClassName="w-full"
                         className="h-11 border-line bg-canvas text-base"
                       >
@@ -500,7 +493,7 @@ export function AddPassengerDrawer({
                           value=""
                           disabled
                         >
-                          —
+                          {labels.choose}
                         </NativeSelectOption>
                         {Object.entries(relationships).map(([value, label]) => (
                           <NativeSelectOption
@@ -526,6 +519,7 @@ export function AddPassengerDrawer({
                       <FormControl>
                         <Input
                           {...field}
+                          aria-required
                           autoComplete="off"
                           className="h-11 border-line bg-canvas text-base"
                         />

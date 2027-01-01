@@ -104,6 +104,44 @@ describe("addAssistedPassenger", () => {
     expect(provision).not.toHaveBeenCalled();
   });
 
+  it("adds a resident with neither a contact nor a helper", async () => {
+    provision.mockResolvedValue({ userId: "admin-1", outcome: "created" });
+    const resident = {
+      ...input(ADMINS_CHAPTER),
+      contact: undefined,
+      helper: undefined,
+    };
+
+    await expect(addAssistedPassenger(resident)).resolves.toEqual({
+      ok: true,
+      outcome: "created",
+    });
+    expect(provision).toHaveBeenCalledWith({
+      adminUserId: "admin-1",
+      input: expect.not.objectContaining({
+        contact: expect.anything(),
+        helper: expect.anything(),
+      }),
+    });
+  });
+
+  it("names the fields it refused, without asking who is signed in", async () => {
+    await expect(
+      addAssistedPassenger({
+        ...input(ADMINS_CHAPTER),
+        firstName: "",
+        gender: "unknown",
+        helper: { name: "", relationship: "child", contact: "nope" },
+      }),
+    ).resolves.toEqual({
+      ok: false,
+      error: "invalid",
+      fields: ["firstName", "gender", "helper.name", "helper.contact"],
+    });
+    expect(guard).not.toHaveBeenCalled();
+    expect(provision).not.toHaveBeenCalled();
+  });
+
   it("does not reveal that a contact belongs to another chapter", async () => {
     provision.mockRejectedValue(new DomainError("passengerChapterMismatch"));
     await expect(addAssistedPassenger(input(ADMINS_CHAPTER))).resolves.toEqual({
