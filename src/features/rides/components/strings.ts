@@ -49,7 +49,7 @@ export const checkInStrings = (
   dict: Dictionary,
   contact: {
     call?: string;
-    via?: string;
+    bookedBy?: string;
     wheelchair?: string;
     note?: string;
   } = {},

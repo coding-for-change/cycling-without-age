@@ -35,6 +35,7 @@
       "link": "Je agendalink",
       "otherApps": "Een andere app? Kopieer de link en zoek naar “Abonneren op agenda” of “Toevoegen via URL”.",
       "private": "Iedereen met deze link kan zien wanneer en waar je ritten zijn. Houd hem voor jezelf, en maak een nieuwe als hij toch ergens terechtkomt.",
+      "providerCopy": "Je agenda-aanbieder, zoals Google of Apple, krijgt een kopie van je rittijden en de locaties van evenementritten.",
       "reset": {
         "body": "De huidige link werkt meteen niet meer. Agenda's die hem gebruiken worden niet meer bijgewerkt totdat je de nieuwe toevoegt.",
         "confirm": "Nieuwe link maken",
@@ -192,7 +193,6 @@
         },
         "dragHint": "Versleep de speld om het precies goed te zetten. Het adres volgt.",
         "intro": "Een naam en een adres zijn genoeg. Al het andere kan later.",
-        "logoPreview": "Zo komt het eruit te zien",
         "needCountryAdmin": "Vraag een superadmin om eerst {country} toe te voegen.",
         "optional": "Optioneel",
         "overlap": "Overlapt met {name}, op {distance} afstand.",
@@ -210,7 +210,7 @@
       },
       "created": "{name} staat op de kaart.",
       "detail": {
-        "about": "Over de afdeling",
+        "about": "Openbare beschrijving",
         "back": "Terug naar afdelingen",
         "country": "Land",
         "createdLabel": "Gestart",
@@ -235,8 +235,7 @@
         "people": "Mensen",
         "placeholders": {
           "careHome": "Voeg het zorgcentrum toe",
-          "description": "Vertel waar de afdeling om draait",
-          "logo": "Plak het webadres van een logo"
+          "description": "Vertel waar de afdeling om draait. Iedereen kan dit lezen."
         },
         "properties": "Eigenschappen",
         "radius": "Hoe ver ze rijdt",
@@ -261,13 +260,15 @@
       },
       "fields": {
         "address": "Adres",
+        "banner": "Foto",
+        "bannerHint": "Staat bovenaan de openbare aanmeldpagina. Een brede liggende foto werkt het best, ongeveer 3:1 (bijvoorbeeld 1800 × 600 px). Alles wat hoger is, wordt boven en onder afgesneden.",
         "careHomeName": "Zorgcentrum",
         "city": "Plaats",
         "country": "Land",
-        "description": "Beschrijving",
+        "description": "Openbare beschrijving",
+        "descriptionHint": "Staat op de openbare aanmeldpagina die iedereen met de link of QR-code kan openen. Zet hier geen deurcodes, sleutelkastcodes of andere interne info.",
         "latitude": "Breedtegraad",
         "location": "Locatie",
-        "logo": "Webadres van het logo",
         "longitude": "Lengtegraad",
         "name": "Naam van de afdeling",
         "serviceRadiusKm": "Hoe ver ze rijdt (km)",
@@ -316,7 +317,8 @@
       "viewAsPassenger": "Bekijken als passagier",
       "viewAsPilot": "Bekijken als piloot",
       "newCourse": "Een trainingscursus aanmaken",
-      "inviteSuperadmin": "Een superadmin uitnodigen"
+      "inviteSuperadmin": "Een superadmin uitnodigen",
+      "newEmbed": "Een website-embed maken"
     },
     "countries": {
       "admins": "Landbeheerders",
@@ -386,7 +388,8 @@
       "lessons": "{count, plural, one {1 les} other {# lessen}}",
       "questions": "{count, plural, one {1 quizvraag} other {# quizvragen}}",
       "enrollments": "{count, plural, one {de voortgang van 1 piloot} other {de voortgang van # piloten}}",
-      "completions": "{count, plural, one {1 behaalde cursus} other {# behaalde cursussen}}"
+      "completions": "{count, plural, one {1 behaalde cursus} other {# behaalde cursussen}}",
+      "embeds": "{count, plural, one {1 website-embed} other {# website-embeds}}"
     },
     "history": {
       "accountClaimed": "Deze persoon heeft het account overgenomen",
@@ -405,13 +408,16 @@
       "countryDeleted": "{actor} heeft het land {name} verwijderd",
       "emailSent": "Er is een e-mail verstuurd — {template}",
       "fields": {
+        "bannerFileId": "de foto",
         "careHomeName": "het zorgcentrum",
         "city": "de plaats",
         "description": "de beschrijving",
         "location": "de locatie",
-        "logo": "het logo",
         "name": "de naam",
-        "serviceRadiusKm": "het bereik"
+        "serviceRadiusKm": "het bereik",
+        "locale": "de taal",
+        "layout": "de weergave",
+        "showPastPhotos": "foto's bij eerdere ritten"
       },
       "invited": "{actor} heeft een uitnodiging verstuurd",
       "memberRemoved": "{actor} heeft deze persoon uit de afdeling verwijderd",
@@ -466,7 +472,18 @@
       "trainingPassed": "{actor} heeft de cursus {name} gehaald",
       "trainingExemptionGranted": "{actor} heeft deze persoon vrijgesteld van {scope, select, all {alle cursussen} other {de cursus {name}}}",
       "trainingExemptionRevoked": "{actor} heeft de vrijstelling van {scope, select, all {alle cursussen} other {de cursus {name}}} ingetrokken",
-      "inPersonTrainingConfirmed": "{actor} heeft de praktijktraining bevestigd"
+      "inPersonTrainingConfirmed": "{actor} heeft de praktijktraining bevestigd",
+      "embedCreated": "{actor} heeft de website-embed {name} gemaakt",
+      "embedUpdated": "{actor} wijzigde {field} van de website-embed {name}",
+      "embedDeleted": "{actor} heeft de website-embed {name} verwijderd",
+      "embedValues": {
+        "list": "Lijst",
+        "cards": "Kaarten",
+        "calendar": "Kalender",
+        "browser": "De taal van de bezoeker",
+        "on": "Aan",
+        "off": "Uit"
+      }
     },
     "members": {
       "actions": "Acties voor {name}",
@@ -523,6 +540,8 @@
       "remove": "Uit de afdeling verwijderen",
       "removeBody": "De toegang tot de afdeling vervalt. De ritten die al gereden zijn, blijven bewaard.",
       "removed": "{name} heeft de afdeling verlaten.",
+      "removeRides": "{count, plural, one {Deze geplande rit heeft dan een andere piloot nodig:} other {Deze # geplande ritten hebben dan een andere piloot nodig:}}",
+      "removeRidesMore": "{count, plural, one {+# rit meer} other {+# ritten meer}}",
       "removeTitle": "{name} uit de afdeling verwijderen?",
       "title": "Iedereen in de afdeling",
       "training": {
@@ -580,7 +599,8 @@
       "reports": "Rapporten",
       "rides": "Ritten",
       "myChapter": "Mijn afdeling",
-      "training": "Training"
+      "training": "Training",
+      "embeds": "Website-embeds"
     },
     "navGroups": {
       "footer": "Account",
@@ -691,6 +711,10 @@
       "training": {
         "title": "Training",
         "body": "Cursussen en video's waarmee nieuwe piloten klaar zijn om te rijden."
+      },
+      "embeds": {
+        "title": "Website-embeds",
+        "body": "Laat jullie aangekondigde evenementen op jullie eigen website zien. Maak hier een embed en plak de code op een pagina."
       }
     },
     "passengers": {
@@ -1136,7 +1160,7 @@
         "body": "Wat piloten zien als ze een rit afronden: waar de riksja terug moet, wat ze controleren, wie ze bellen.",
         "hint": "Markdown werkt: **vet**, lijsten, links.",
         "label": "Instructies na de rit",
-        "placeholder": "Sluit de lader aan, veeg de zitting af en leg de sleutel terug in de kluis.",
+        "placeholder": "Bijvoorbeeld: sluit de lader aan, veeg de zitting af en leg de sleutel terug in de kluis.",
         "title": "Na de rit"
       },
       "reminders": {
@@ -1176,6 +1200,16 @@
           "label": "Piloten melden zichzelf aan"
         },
         "title": "Bezetting"
+      },
+      "contact": {
+        "title": "Contact",
+        "body": "Het nummer dat piloten en passagiers bellen over een rit.",
+        "label": "Telefoonnummer",
+        "hint": "Maak het veld leeg om terug te gaan naar het eigen nummer van de eerste beheerder.",
+        "default": "Dit is het eigen nummer van {name}. Het geldt tot je een ander nummer invult.",
+        "placeholder": "Voeg een telefoonnummer toe",
+        "missing": "Niemand kan je afdeling nog bellen: geen van de beheerders heeft een telefoonnummer in hun account. Kort voor een rit kunnen piloten zich alleen telefonisch afmelden, dus voeg er een toe.",
+        "invalid": "Dat telefoonnummer werkt niet. Controleer het of begin met de landcode."
       },
       "hours": {
         "title": "Rijtijden",
@@ -1839,6 +1873,126 @@
         "inviteClosed": "Die uitnodiging is al geaccepteerd of ingetrokken.",
         "stepUpFailed": "Je passkey is niet bevestigd, dus er is niets gewijzigd."
       }
+    },
+    "embeds": {
+      "new": "Nieuwe embed",
+      "cancel": "Annuleren",
+      "emptyTitle": "Jullie evenementen op jullie eigen website",
+      "empty": "Een website-embed toont de aangekondigde evenementen van een afdeling of land aan iedereen die jullie website bezoekt. Maak er een, kopieer de code en plak die op een pagina.",
+      "fields": {
+        "name": "Naam",
+        "scope": "Toont",
+        "kind": "Bereik",
+        "layout": "Startweergave",
+        "language": "Taal",
+        "views": "Weergaven (30 dagen)",
+        "created": "Gemaakt"
+      },
+      "scopes": {
+        "country": "Land",
+        "chapter": "Afdeling"
+      },
+      "layouts": {
+        "list": "Lijst",
+        "cards": "Kaarten",
+        "calendar": "Kalender"
+      },
+      "browserLanguage": "Taal van de bezoeker",
+      "errors": {
+        "generic": "Dat lukte niet. Probeer het opnieuw.",
+        "unknownEmbed": "Deze embed bestaat niet meer.",
+        "nameRequired": "Geef de embed een naam.",
+        "ownerRequired": "Kies wiens evenementen hij toont."
+      },
+      "create": {
+        "title": "Nieuwe website-embed",
+        "body": "Alleen aangekondigde evenementen verschijnen. Persoonlijke ritten nooit.",
+        "namePlaceholder": "Embed voor de homepage",
+        "nameHint": "Alleen beheerders zien deze naam.",
+        "scopeHint": "Dit kun je later niet wijzigen.",
+        "country": "Land",
+        "chapter": "Afdeling",
+        "pickCountry": "Landen zoeken",
+        "pickChapter": "Afdelingen zoeken",
+        "noMatch": "Niets heeft die naam.",
+        "submit": "Embed maken",
+        "created": "{name} is klaar voor jullie website."
+      },
+      "detail": {
+        "back": "Terug naar website-embeds",
+        "edit": "Bewerken",
+        "saved": "Opgeslagen {when}",
+        "saving": "Opslaan",
+        "undo": "Ongedaan maken",
+        "undone": "Teruggezet.",
+        "savedToast": "Opgeslagen.",
+        "properties": "Eigenschappen",
+        "createdBy": "Gemaakt door",
+        "pastPhotos": "Foto's bij eerdere ritten",
+        "pastPhotosHint": "Toont de foto's van eerdere evenementen aan iedereen op internet. Zet dit alleen aan als iedereen op de foto's daarmee heeft ingestemd.",
+        "preview": {
+          "title": "Voorbeeld",
+          "body": "Dit zien bezoekers. Weergaven vanaf hier tellen niet mee.",
+          "width": "Breedte van het voorbeeld",
+          "desktop": "Computer",
+          "tablet": "Tablet",
+          "phone": "Telefoon",
+          "frame": "Voorbeeld van {name}"
+        },
+        "code": {
+          "title": "Code voor jullie website",
+          "body": "Plak hem op elke website. Nieuwe ritten verschijnen vanzelf.",
+          "kind": "Soort code",
+          "auto": "Past de hoogte aan",
+          "fixed": "Vaste hoogte",
+          "autoHint": "Groeit mee met de inhoud.",
+          "fixedHint": "Voor websites die scripts blokkeren. Scrolt binnen zijn kader.",
+          "copy": "Code kopiëren",
+          "copied": "Gekopieerd",
+          "page": "Volledige pagina",
+          "pageBody": "Dezelfde embed als eigen pagina, voor e-mails of sociale media.",
+          "copyLink": "Link kopiëren",
+          "open": "Volledige pagina openen",
+          "help": {
+            "label": "Zo werkt het",
+            "how": "Zo werkt het",
+            "howBody": "De code toont deze embed in een kader op jullie pagina. Nieuwe ritten en wijzigingen die je hier maakt verschijnen vanzelf, dus je plakt hem maar één keer.",
+            "add": "Op jullie website zetten",
+            "steps": {
+              "1": "Kopieer de code.",
+              "2": "Open de pagina in de editor van jullie website en voeg een blok voor HTML toe.",
+              "3": "Plak de code en publiceer de pagina."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "Het blok heet \"Aangepaste HTML\".",
+            "other": "Andere websites",
+            "otherBody": "Zoek een blok met de naam \"HTML\", \"Code\" of \"Embed\". Blijft de embed afgesneden, gebruik dan de vaste hoogte."
+          }
+        },
+        "usage": {
+          "title": "Gebruik",
+          "body": "De laatste 30 dagen. De cijfers zijn een benadering en er wordt niets over de bezoekers opgeslagen.",
+          "views": "{count, plural, one {# weergave} other {# weergaven}}",
+          "empty": "Nog niemand heeft hem gezien. Zodra de code op een website staat, verschijnt die hier.",
+          "lastSeen": "Laatst gezien {date}",
+          "other": "Andere of onbekende websites"
+        },
+        "history": "Geschiedenis",
+        "historyEmpty": "Nog niets te vertellen. Elke wijziging van de embed komt hier te staan.",
+        "danger": "Verwijderen",
+        "dangerHint": "Websites die de code nog hebben, tonen in plaats daarvan een korte melding.",
+        "delete": {
+          "body": "Websites met de code tonen in plaats daarvan een korte melding. Dit kun je niet ongedaan maken.",
+          "done": "{name} is weg.",
+          "label": "Typ {word} om te bevestigen",
+          "open": "Embed verwijderen",
+          "submit": "Embed verwijderen",
+          "title": "{name} voorgoed verwijderen?",
+          "word": "DELETE",
+          "consequences": "In de laatste 30 dagen was hij te zien op:",
+          "more": "{count, plural, one {nog 1 website} other {nog # websites}}"
+        }
+      }
     }
   },
   "calendar": {
@@ -1903,7 +2057,81 @@
       "generic": "Dat is niet gelukt. Probeer het opnieuw.",
       "notMember": "Dit gesprek kun jij niet openen.",
       "rateLimited": "Wacht even en verstuur het dan opnieuw.",
-      "tooLong": "Dat is langer dan 4.000 tekens."
+      "tooLong": "Dat is langer dan 4.000 tekens.",
+      "notSender": "Je kunt alleen je eigen berichten wijzigen.",
+      "editWindowClosed": "Berichten kun je maar 15 minuten bewerken."
+    },
+    "info": {
+      "aboveThreshold": "Boven de 100 mensen kun alleen jij schrijven.",
+      "add": "{count, plural, one {1 persoon toevoegen} other {# mensen toevoegen}}",
+      "added": "{count, plural, one {1 persoon toegevoegd.} other {# mensen toegevoegd.}}",
+      "addedOne": "{name} is er weer bij.",
+      "addOne": "Toevoegen",
+      "addOneLabel": "{name} toevoegen",
+      "addPeople": "Mensen toevoegen",
+      "announcement": "Alleen beheerders van de groep schrijven",
+      "announcementBody": "Alle anderen lezen mee en krijgen elk bericht.",
+      "cancel": "Annuleren",
+      "edit": "Bewerken",
+      "invalid": "Een groep heeft een naam nodig.",
+      "lastManager": "Iemand moet de groep beheren. Kies eerst wie het overneemt.",
+      "lastPersonBody": "Je bent de laatste in deze groep. Als je vertrekt, worden de groep en al haar berichten verwijderd.",
+      "lastPersonTitle": "Groep verwijderen?",
+      "leave": "Groep verlaten",
+      "leaveAndDelete": "Verlaten en verwijderen",
+      "leaveBody": "Je krijgt geen berichten meer. Alleen een beheerder kan je weer toevoegen.",
+      "leaveConfirm": "Verlaten",
+      "leaveTitle": "Deze groep verlaten?",
+      "loadingMembers": "{count, plural, one {Nog 1 laden …} other {Nog # laden …}}",
+      "makeManager": "Laat {name} de groep beheren",
+      "managerAdded": "{name} helpt nu mee de groep te beheren.",
+      "managerRemoved": "{name} beheert de groep niet meer.",
+      "managersHint": "Tot {max} mensen kunnen een groep beheren: de naam wijzigen, mensen toevoegen en verwijderen.",
+      "members": "{count, plural, one {1 lid} other {# leden}}",
+      "membership": "Wie erin zit",
+      "membershipSaved": "Groep bijgewerkt.",
+      "missing": "{count, plural, one {Deze persoon met de rol zit niet in de groep, omdat die is vertrokken of verwijderd:} other {Deze # mensen met de rol zitten niet in de groep, omdat ze zijn vertrokken of verwijderd:}}",
+      "mutedForever": "Gedempt",
+      "mutedUntil": "Gedempt tot {date}",
+      "muteFor1w": "Een week dempen",
+      "muteFor8h": "8 uur dempen",
+      "muteForever": "Dempen tot ik het weer aanzet",
+      "name": "Groepsnaam",
+      "nameSaved": "Naam opgeslagen.",
+      "noSuccessor": "Niemand in de groep kan het overnemen. Voeg eerst een piloot of een beheerder toe en maak die beheerder van de groep.",
+      "noSuccessorTitle": "Voordat je vertrekt",
+      "notAdmin": "Alleen de beheerders van de afdeling kunnen dat doen.",
+      "notEligible": "Alleen piloten en beheerders van de afdeling kunnen een groep beheren.",
+      "notifications": "Meldingen",
+      "notMuted": "Aan",
+      "notOwner": "Alleen de beheerders van de groep kunnen dat wijzigen.",
+      "notReachable": "Alleen mensen van de afdeling van de groep kunnen erbij.",
+      "open": "Groepsinfo",
+      "owner": "Beheert de groep",
+      "refill": "Iedereen weer toevoegen",
+      "refilled": "{count, plural, one {1 persoon is er weer bij.} other {# mensen zijn er weer bij.}}",
+      "remove": "{name} verwijderen",
+      "removeBody": "Die krijgt geen berichten meer uit deze groep, en alleen een beheerder kan die weer toevoegen.",
+      "removeConfirm": "Verwijderen",
+      "removed": "{name} is verwijderd.",
+      "removeTitle": "{name} verwijderen?",
+      "showAll": "{count, plural, one {Nog 1 tonen} other {Alle # anderen tonen}}",
+      "stillManaged": "Iemand beheert deze groep al.",
+      "successorBody": "Je bent de enige die deze groep beheert. Kies iemand die het overneemt voordat je vertrekt.",
+      "successorPlaceholder": "Kies een persoon",
+      "successorTitle": "Wie beheert de groep vanaf nu?",
+      "takeOver": "Groep overnemen",
+      "title": "Groepsinfo",
+      "tookOver": "Je beheert de groep nu.",
+      "tooMany": "Een groep heeft maximaal 1.000 mensen.",
+      "tooManyManagers": "Een groep heeft maximaal {max} beheerders.",
+      "unlinkHint": "Iedereen blijft in de groep. Vanaf nu komt of gaat niemand meer vanwege zijn rol.",
+      "unmakeManager": "{name} stopt met het beheren van de groep",
+      "unmanaged": "Niemand beheert deze groep op dit moment.",
+      "unmanagedHint": "Beheerders van de afdeling die in de groep zitten, kunnen het overnemen.",
+      "unmute": "Dempen opheffen",
+      "viaRole": "Automatisch toegevoegd",
+      "you": "Jij"
     },
     "list": {
       "empty": {
@@ -1927,6 +2155,7 @@
     "newChat": {
       "addPeople": "Mensen toevoegen",
       "admin": "Beheerder",
+      "alsoAdd": "Anderen met de hand toevoegen",
       "announcementBody": "Alle anderen lezen mee en krijgen elk bericht.",
       "announcementHint": "Boven de 100 mensen kun alleen jij schrijven. Alle anderen lezen mee.",
       "announcementLabel": "Alleen ik schrijf",
@@ -1935,10 +2164,18 @@
       "createGroup": "Groep aanmaken",
       "everyone": "Iedereen",
       "filterPlaceholder": "Filter op naam",
+      "followsAdmin": "Alle beheerders",
+      "followsAdminHint": "Alle beheerders van de afdeling zitten erin. Nieuwe beheerders komen er vanzelf bij, en wie geen beheerder meer is, gaat eruit. Mensen die je met de hand toevoegt, blijven.",
+      "followsPassenger": "Alle passagiers",
+      "followsPassengerHint": "Alle passagiers van de afdeling zitten erin. Nieuwe passagiers komen er vanzelf bij, en wie geen passagier meer is, gaat eruit. Mensen die je met de hand toevoegt, blijven.",
+      "followsPilot": "Alle piloten",
+      "followsPilotHint": "Alle piloten van de afdeling zitten erin. Nieuwe piloten komen er vanzelf bij, en wie geen piloot meer is, gaat eruit. Mensen die je met de hand toevoegt, blijven.",
       "generic": "Dat is niet gelukt. Probeer het opnieuw.",
       "group": "Groep",
       "groupTitle": "Groepsnaam",
       "groupTitlePlaceholder": "Zaterdagploeg",
+      "handPicked": "Met de hand",
+      "membersMode": "Wie erin zit",
       "noMatches": "Niemand hier met die naam.",
       "notAllowed": "Alleen piloten en beheerders kunnen hier groepen starten.",
       "notFound": "Niemand hier met dat e-mailadres of nummer.",
@@ -1951,6 +2188,7 @@
       "roleAdmin": "Beheerders",
       "rolePassenger": "Passagiers",
       "rolePilot": "Piloten",
+      "rolesAdminOnly": "Alleen beheerders van de afdeling kunnen een groep aan een rol koppelen.",
       "rosterEmpty": "Nog niemand anders in deze afdeling.",
       "rosterFailed": "De lijst van de afdeling is niet geladen. Je kunt nog steeds op naam zoeken.",
       "searching": "Zoeken…",
@@ -1969,7 +2207,11 @@
       "continued": "{name} heeft het gesprek weer opgepakt",
       "departed": "{name} doet niet meer mee",
       "joined": "{name} doet nu mee",
-      "left": "{name} heeft de groep verlaten"
+      "left": "{name} heeft de groep verlaten",
+      "madeManager": "{name} helpt nu mee de groep te beheren",
+      "renamed": "{name} heeft de groep een andere naam gegeven",
+      "roleChanged": "{name} heeft gewijzigd wie er in deze groep hoort",
+      "unmadeManager": "{name} beheert de groep niet meer"
     },
     "thread": {
       "announcementLocked": "Alleen wie deze groep is gestart, schrijft hier. Je krijgt nog steeds elke mededeling.",
@@ -1989,6 +2231,7 @@
       "offline": "Offline",
       "online": "Online",
       "reconnecting": "Opnieuw verbinden…",
+      "removed": "Je zit niet meer in deze chat.",
       "seen": "Gezien",
       "seenBy": "Gezien door {count}",
       "today": "Vandaag",
@@ -1996,6 +2239,25 @@
       "typingOne": "{name} typt…",
       "typingTwo": "{first} en {second} typen…",
       "yesterday": "Gisteren"
+    },
+    "actions": {
+      "react": "Reactie toevoegen",
+      "moreReactions": "Meer emoji",
+      "search": "Emoji zoeken",
+      "loading": "Emoji laden…",
+      "empty": "Geen emoji gevonden",
+      "copy": "Tekst kopiëren",
+      "copied": "Gekopieerd",
+      "edit": "Bewerken",
+      "editLabel": "Bericht bewerken",
+      "save": "Opslaan",
+      "cancel": "Annuleren",
+      "delete": "Verwijderen",
+      "deleteTitle": "Dit bericht verwijderen?",
+      "deleteBody": "Iedereen in de chat ziet in plaats daarvan ‘Bericht verwijderd’.",
+      "more": "Meer acties",
+      "menu": "Acties voor bericht",
+      "reaction": "{emoji}, {count, plural, one {# reactie} other {# reacties}}"
     }
   },
   "common": {
@@ -2178,7 +2440,7 @@
     "finish": {
       "accessCode": "Toegangscode",
       "accessNotes": "Zo kom je binnen",
-      "beforeYouLeave": "Voordat je weggaat",
+      "beforeYouLeave": "Na de rit",
       "done": "Klaar",
       "entrance": "Ingang",
       "entrancePhoto": "Ingang van {location}",
@@ -2848,6 +3110,19 @@
     "retry": "Opnieuw proberen",
     "title": "Nu even geen verbinding"
   },
+  "nativeOffline": {
+    "checking": "Controleren…",
+    "notYet": "Nog niet. We blijven het proberen.",
+    "offline": {
+      "description": "Cycling Without Age heeft internet nodig om te openen. Zodra je weer online bent, opent de app vanzelf.",
+      "title": "Nu even geen verbinding"
+    },
+    "retry": "Opnieuw proberen",
+    "unreachable": {
+      "description": "Cycling Without Age reageert nu even niet. We blijven het op de achtergrond proberen, en de app opent vanzelf zodra alles weer werkt.",
+      "title": "We zijn zo terug"
+    }
+  },
   "passenger": {
     "browsing": "Je bekijkt {chapter}",
     "noChapter": "Nog geen afdeling gekozen",
@@ -3223,6 +3498,7 @@
     "rides": {
       "detail": {
         "about": "Over deze rit",
+        "bookedBy": "Geboekt door {name}",
         "call": "{name} bellen",
         "cantMake": {
           "body": "Meld je af zolang er nog tijd is, zodat je afdeling iemand anders kan vinden.",
@@ -3237,6 +3513,8 @@
         "completed": "Deze rit heeft plaatsgevonden. Bedankt dat je hem hebt gereden.",
         "crew": "Rijden met je mee",
         "day": "Jouw rit",
+        "meetAt": "De passagiers ontmoeten je bij {place}",
+        "message": "Bericht aan {name}",
         "noPlace": "Nog geen plek vastgelegd.",
         "noRiders": "Er is nog niemand geboekt.",
         "note": "Opmerking voor piloten",
@@ -3248,7 +3526,6 @@
         "riders": "Passagiers",
         "solo": "Deze keer alleen jij.",
         "trishaws": "Riksja's",
-        "via": "via {name}",
         "withdraw": {
           "body": "Je afdeling krijgt bericht en kan iemand anders zoeken.",
           "bodyBoth": "Je meldt je af voor de heen- en de terugrit, voor zover er nog tijd is. Je afdeling krijgt bericht en kan iemand anders zoeken.",
@@ -3258,7 +3535,8 @@
           "label": "Afmelden voor deze rit",
           "title": "Afmelden voor deze rit?"
         },
-        "withdrawClosed": "Met minder dan {hours, plural, one {# uur} other {# uur}} te gaan kun je je alleen nog telefonisch afmelden: bel {chapter}."
+        "withdrawClosed": "Met minder dan {hours, plural, one {# uur} other {# uur}} te gaan kun je je alleen nog telefonisch afmelden: bel {chapter}.",
+        "withdrawClosedNoPhone": "Met minder dan {hours, plural, one {# uur} other {# uur}} te gaan kun je je hier niet meer afmelden. Laat het {chapter} zo snel mogelijk weten."
       },
       "errors": {
         "notAssigned": "Je staat niet meer op deze rit.",
@@ -3281,6 +3559,8 @@
         "goneTitle": "Hier is geen piloot meer nodig",
         "goneBody": "Misschien heeft iemand anders de rit genomen, of is hij verplaatst of geannuleerd. De andere open ritten van je afdeling staan onder Mijn ritten.",
         "goneCta": "Open ritten bekijken",
+        "removedTitle": "Je doet niet meer mee aan deze rit",
+        "removedBody": "Je bent geen piloot meer bij deze afdeling, dus voor de rit wordt iemand anders gezocht. Neem contact op met de afdeling als dat je verrast.",
         "staffed": "Dit evenement heeft al alle piloten die het nodig heeft. Je kunt nog wel bekijken wat er gepland is."
       },
       "signUp": {
@@ -3682,6 +3962,7 @@
       "formerRider": "een voormalige passagier",
       "note": "{who, select, you {Je hebt} other {{actor} heeft}} gereageerd",
       "pilotAssigned": "{who, select, you {Je hebt} other {{actor} heeft}} {name} als piloot ingezet",
+      "pilotLeftChapter": "{who, select, you {Je hebt} other {{actor} heeft}} {name} uit de afdeling verwijderd, en daarmee als piloot van deze rit",
       "pilotNoShow": "{who, select, you {Je hebt} other {{actor} heeft}} {name} als niet gekomen gemarkeerd",
       "pilotShowed": "{who, select, you {Je hebt} other {{actor} heeft}} gemarkeerd dat {name} heeft gereden",
       "pilotSignedUp": "{name} heeft zich aangemeld als piloot",
@@ -3955,6 +4236,7 @@
         "rateLimited": "Te veel pogingen. Probeer het over een minuut opnieuw."
       },
       "google": "Ga verder met Google",
+      "googleFailed": "Inloggen met Google is niet gelukt. Probeer het opnieuw of gebruik je e-mailadres.",
       "label": "E-mailadres of telefoonnummer",
       "passkey": "Een passkey gebruiken",
       "placeholder": "jij@voorbeeld.nl",
@@ -4257,6 +4539,75 @@
       "passkeyRequired": "Maak eerst een passkey aan en accepteer daarna.",
       "inviteClosed": "Deze uitnodiging is al geaccepteerd of ingetrokken.",
       "inviteExpired": "Deze uitnodiging is verlopen. Vraag om een nieuwe."
+    }
+  },
+  "embed": {
+    "title": "Ritten in {place}",
+    "tense": {
+      "label": "Welke ritten",
+      "upcoming": "Komende",
+      "past": "Eerdere"
+    },
+    "views": {
+      "label": "Weergave",
+      "list": "Lijst",
+      "cards": "Kaarten",
+      "calendar": "Kalender"
+    },
+    "filters": {
+      "label": "Ritten filteren",
+      "search": "Ritten zoeken",
+      "searchPlaceholder": "Zoek op naam of plaats",
+      "chapter": "Afdeling",
+      "allChapters": "Alle afdelingen",
+      "month": "Maand",
+      "allMonths": "Alle maanden",
+      "seats": "Plaatsen vrij",
+      "apply": "Toepassen",
+      "clear": "Filters wissen"
+    },
+    "card": {
+      "live": "Nu bezig",
+      "full": "Volgeboekt",
+      "seatsLeft": "{count, plural, one {Nog 1 plaats} other {Nog # plaatsen}}",
+      "eventIn": "Evenement in {chapter}"
+    },
+    "more": "Meer ritten tonen",
+    "loading": "Laden …",
+    "moreFailed": "Dat lukte niet. Probeer het opnieuw.",
+    "calendar": {
+      "previous": "Vorige maand",
+      "next": "Volgende maand",
+      "today": "Deze maand",
+      "moreOnDay": "{count, plural, one {nog 1} other {nog #}}",
+      "emptyMonth": "Geen ritten deze maand."
+    },
+    "empty": {
+      "upcomingTitle": "Nog geen ritten gepland",
+      "upcoming": "Nieuwe ritten verschijnen hier zodra ze zijn aangekondigd.",
+      "pastTitle": "Geen eerdere ritten",
+      "past": "Ritten van de afgelopen 12 maanden verschijnen hier.",
+      "filteredTitle": "Niets gevonden",
+      "filtered": "Probeer een ander woord of minder filters.",
+      "busyTitle": "Een ogenblik",
+      "busy": "Dat waren veel zoekopdrachten. Probeer het over een minuut opnieuw."
+    },
+    "detail": {
+      "back": "Alle ritten",
+      "book": "Een plaats boeken",
+      "newTab": "opent in een nieuw tabblad",
+      "maps": "Openen in kaarten",
+      "when": "Wanneer",
+      "where": "Waar",
+      "organiser": "Georganiseerd door {chapter}",
+      "pastNotice": "Deze rit heeft al plaatsgevonden.",
+      "unavailableTitle": "Deze rit is niet meer beschikbaar",
+      "unavailable": "Misschien is hij geannuleerd of verplaatst. Bekijk de andere ritten."
+    },
+    "unavailable": {
+      "title": "Deze kalender is niet meer beschikbaar",
+      "description": "Misschien heeft de afdeling hem vervangen. In de app van Cycling Without Age vind je nog steeds ritten.",
+      "open": "App openen"
     }
   }
 }

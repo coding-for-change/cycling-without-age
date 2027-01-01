@@ -99,7 +99,12 @@ export function CalendarSection({
     return (
       <SettingsGroup
         label={label}
-        footer={strings.body}
+        footer={
+          <>
+            <p>{strings.body}</p>
+            <p>{strings.providerCopy}</p>
+          </>
+        }
       >
         <SettingsRow
           icon={CalendarPlus}
@@ -196,6 +201,7 @@ function FeedDetails({
           <>
             {phone && <p>{strings.googleOnPhone}</p>}
             <p>{strings.otherApps}</p>
+            <p>{strings.providerCopy}</p>
           </>
         }
       >

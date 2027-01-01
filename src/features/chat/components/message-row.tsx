@@ -1,6 +1,12 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
 import { Check, CheckCheck, Reply } from "lucide-react";
 import { RichText } from "@/components/markdown";
 import { Bubble, BubbleContent } from "@/components/ui/bubble";
@@ -17,6 +23,13 @@ import type { Locale } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { ChatMessageView } from "../schemas";
 import { ChatAvatar } from "./chat-avatar";
+import {
+  BubbleReactions,
+  MessageHoverBar,
+  type MessageActionHandlers,
+  type MessagePermissions,
+} from "./message-actions";
+import { MessageEditor } from "./message-editor";
 import { LocalTime } from "./local-time";
 import { stripPreview } from "./preview";
 import type { ChatStrings } from "./strings";
@@ -24,6 +37,7 @@ import type { ChatStrings } from "./strings";
 const SWIPE_INTENT_PX = 8;
 const SWIPE_MAX_PX = 72;
 const SWIPE_ARM_PX = 56;
+const LONG_PRESS_MS = 450;
 
 export function MessageRow({
   message,
@@ -37,10 +51,18 @@ export function MessageRow({
   seenByEveryone,
   failed,
   replyName,
-  onReply,
   onRetry,
   strings,
   notation,
+  viewerId,
+  allowed,
+  editing,
+  handlers,
+  onOpenActions,
+  onSave,
+  onCancelEdit,
+  nameOf,
+  language,
 }: {
   message: ChatMessageView;
   own: boolean;
@@ -53,22 +75,65 @@ export function MessageRow({
   seenByEveryone: boolean;
   failed: boolean;
   replyName: string | null;
-  onReply: (message: ChatMessageView) => void;
   onRetry: (message: ChatMessageView) => void;
   strings: ChatStrings;
   notation: Locale;
+  viewerId: string;
+  allowed: MessagePermissions;
+  editing: boolean;
+  handlers: MessageActionHandlers;
+  onOpenActions: (message: ChatMessageView) => void;
+  onSave: (message: ChatMessageView, text: string) => Promise<boolean>;
+  onCancelEdit: () => void;
+  nameOf: (userId: string) => string;
+  language: string;
 }) {
   const { scrollToMessage } = useMessageScroller();
   const [offset, setOffset] = useState(0);
   const armed = useRef(false);
   const origin = useRef<{ x: number; y: number } | null>(null);
   const horizontal = useRef(false);
+  const press = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const pressed = useRef(false);
+  const touch = useRef(false);
+
+  const cancelPress = () => {
+    if (press.current) clearTimeout(press.current);
+    press.current = null;
+  };
+
+  useEffect(() => cancelPress, []);
+
+  const openActions = () => {
+    cancelPress();
+    pressed.current = true;
+    origin.current = null;
+    setOffset(0);
+    onOpenActions(message);
+  };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "mouse") return;
+    touch.current = event.pointerType !== "mouse";
+    if (!touch.current || editing) return;
     origin.current = { x: event.clientX, y: event.clientY };
     horizontal.current = false;
     armed.current = false;
+    pressed.current = false;
+    cancelPress();
+    press.current = setTimeout(openActions, LONG_PRESS_MS);
+  };
+
+  const onContextMenu = (event: MouseEvent<HTMLDivElement>) => {
+    if (!touch.current || editing) return;
+    event.preventDefault();
+    if (!pressed.current) openActions();
+  };
+
+  const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
+    if (!pressed.current) return;
+    pressed.current = false;
+    event.preventDefault();
+    event.stopPropagation();
   };
 
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
@@ -76,6 +141,9 @@ export function MessageRow({
     if (!start) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
+    if (Math.abs(dx) > SWIPE_INTENT_PX || Math.abs(dy) > SWIPE_INTENT_PX)
+      cancelPress();
+    if (!allowed.reply) return;
 
     if (!horizontal.current) {
       if (Math.abs(dy) > SWIPE_INTENT_PX && Math.abs(dy) > Math.abs(dx)) {
@@ -96,7 +164,8 @@ export function MessageRow({
   };
 
   const onPointerEnd = () => {
-    if (armed.current) onReply(message);
+    cancelPress();
+    if (armed.current) handlers.onReply(message);
     armed.current = false;
     horizontal.current = false;
     origin.current = null;
@@ -122,6 +191,8 @@ export function MessageRow({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
+        onContextMenu={onContextMenu}
+        onClickCapture={onClickCapture}
         style={{ transform: `translateX(${offset}px)` }}
         className={cn(
           "touch-pan-y",
@@ -131,7 +202,10 @@ export function MessageRow({
       >
         <Message align={own ? "end" : "start"}>
           <MessageAvatar
-            className={cn("bg-transparent", !showAvatar && "invisible")}
+            className={cn(
+              "bg-transparent group-has-data-[slot=bubble-reactions]/message:-translate-y-8",
+              !showAvatar && "invisible",
+            )}
           >
             <ChatAvatar
               svg={senderAvatarSvg}
@@ -144,73 +218,105 @@ export function MessageRow({
               <MessageHeader>{senderName}</MessageHeader>
             ) : null}
 
-            <Bubble
-              variant={own ? "default" : "secondary"}
-              className={cn(
-                own
-                  ? "*:data-[slot=bubble-content]:bg-mint-deep *:data-[slot=bubble-content]:text-white"
-                  : "*:data-[slot=bubble-content]:bg-canvas-deep *:data-[slot=bubble-content]:text-ink",
-                pending && "opacity-70",
-              )}
-            >
-              <BubbleContent
+            {editing ? (
+              <MessageEditor
+                initial={message.text}
+                onSave={(text) => onSave(message, text)}
+                onCancel={onCancelEdit}
+                strings={strings.actions}
+              />
+            ) : (
+              <Bubble
+                variant={own ? "default" : "secondary"}
                 className={cn(
-                  "rounded-[1.25rem] px-3 py-1.5 leading-normal",
-                  own && "[&_a]:text-white [&_a]:underline",
-                  "[&_code]:bg-current/10",
+                  "pointer-coarse:select-none [-webkit-touch-callout:none]",
+                  own
+                    ? "*:data-[slot=bubble-content]:bg-mint-deep *:data-[slot=bubble-content]:text-white"
+                    : "*:data-[slot=bubble-content]:bg-canvas-deep *:data-[slot=bubble-content]:text-ink",
+                  pending && "opacity-70",
                 )}
               >
-                {quoted ? (
-                  <button
-                    type="button"
-                    onClick={() => scrollToMessage(quoted.id)}
-                    className="mb-1 block w-full border-l-2 border-current/40 pl-2 text-left text-2sm opacity-80"
-                  >
-                    <span className="block font-medium">{replyName}</span>
-                    <span className="block truncate">
-                      {stripPreview(quoted.text, 80)}
-                    </span>
-                  </button>
-                ) : null}
+                <BubbleContent
+                  className={cn(
+                    "rounded-[1.25rem] px-3 py-1.5 leading-normal",
+                    own && "[&_a]:text-white [&_a]:underline",
+                    "[&_code]:bg-current/10",
+                  )}
+                >
+                  {quoted ? (
+                    <button
+                      type="button"
+                      onClick={() => scrollToMessage(quoted.id)}
+                      className="mb-1 block w-full border-l-2 border-current/40 pl-2 text-left text-2sm opacity-80"
+                    >
+                      <span className="block font-medium">{replyName}</span>
+                      <span className="block truncate">
+                        {stripPreview(quoted.text, 80)}
+                      </span>
+                    </button>
+                  ) : null}
 
-                <div className="flex flex-wrap items-end justify-end gap-x-2">
-                  <div className="min-w-0">
-                    {deleted ? (
-                      <span className="italic opacity-70">
-                        {strings.thread.deleted}
-                      </span>
-                    ) : (
-                      <RichText
-                        text={message.text}
-                        variant="chat"
+                  <div className="flex flex-wrap items-end justify-end gap-x-2">
+                    <div className="min-w-0 grow">
+                      {deleted ? (
+                        <span className="italic opacity-70">
+                          {strings.thread.deleted}
+                        </span>
+                      ) : (
+                        <RichText
+                          text={message.text}
+                          variant="chat"
+                        />
+                      )}
+                    </div>
+                    <span className="ml-auto flex shrink-0 items-center gap-1 text-xs leading-4 opacity-70 select-none">
+                      {message.editedAt && !deleted ? (
+                        <span>{strings.thread.edited}</span>
+                      ) : null}
+                      <LocalTime
+                        value={message.createdAt}
+                        notation={notation}
                       />
-                    )}
+                      {own && !pending && !failed ? (
+                        <span
+                          title={receipt ?? undefined}
+                          aria-label={receipt ?? undefined}
+                          className="inline-flex"
+                        >
+                          {seenByEveryone ? (
+                            <CheckCheck className="size-3.5" />
+                          ) : (
+                            <Check className="size-3.5" />
+                          )}
+                        </span>
+                      ) : null}
+                    </span>
                   </div>
-                  <span className="ml-auto flex shrink-0 items-center gap-1 text-xs leading-4 opacity-70 select-none">
-                    {message.editedAt ? (
-                      <span>{strings.thread.edited}</span>
-                    ) : null}
-                    <LocalTime
-                      value={message.createdAt}
-                      notation={notation}
-                    />
-                    {own && !pending && !failed ? (
-                      <span
-                        title={receipt ?? undefined}
-                        aria-label={receipt ?? undefined}
-                        className="inline-flex"
-                      >
-                        {seenByEveryone ? (
-                          <CheckCheck className="size-3.5" />
-                        ) : (
-                          <Check className="size-3.5" />
-                        )}
-                      </span>
-                    ) : null}
-                  </span>
-                </div>
-              </BubbleContent>
-            </Bubble>
+                </BubbleContent>
+                <MessageHoverBar
+                  message={message}
+                  own={own}
+                  viewerId={viewerId}
+                  allowed={allowed}
+                  language={language}
+                  strings={strings}
+                  handlers={handlers}
+                />
+              </Bubble>
+            )}
+
+            {deleted || editing ? null : (
+              <BubbleReactions
+                reactions={message.reactions}
+                viewerId={viewerId}
+                own={own}
+                disabled={!allowed.react}
+                onToggle={(emoji) => handlers.onReact(message, emoji)}
+                nameOf={nameOf}
+                language={language}
+                strings={strings.actions}
+              />
+            )}
 
             {failed ? (
               <MessageFooter className="gap-1.5 text-ink-faint">
@@ -225,22 +331,6 @@ export function MessageRow({
               </MessageFooter>
             ) : null}
           </MessageContent>
-
-          <div
-            className={cn(
-              "absolute top-1 opacity-0 transition-opacity group-focus-within/row:opacity-100 group-hover/row:opacity-100",
-              own ? "right-full mr-1" : "left-full ml-1",
-            )}
-          >
-            <button
-              type="button"
-              onClick={() => onReply(message)}
-              aria-label={strings.composer.reply}
-              className="hidden size-7 place-items-center rounded-full text-ink-soft hover:bg-canvas-deep hover:text-ink md:grid"
-            >
-              <Reply className="size-4" />
-            </button>
-          </div>
         </Message>
       </div>
     </div>

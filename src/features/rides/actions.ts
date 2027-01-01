@@ -8,6 +8,7 @@ import {
   requireAuth,
   requireChapterAdmin,
 } from "@/lib/auth-guards";
+import { expirePublicEvents } from "@/lib/cache-tags";
 import { createAttempt, type ActionResult } from "@/lib/domain-error";
 import { wordsLocale } from "@/lib/format";
 import { getDictionary, getLocale } from "@/lib/i18n";
@@ -164,6 +165,7 @@ async function onRide<
   if (!admin) return { ok: false, error: "unknownRide" };
   return attempt<T>(async () => {
     const result = await run(parsed.data, admin.ride, admin.actorUserId);
+    expirePublicEvents(admin.ride.chapterId);
     return reply?.(result);
   });
 }
@@ -178,6 +180,7 @@ export async function scheduleRideAction(
   const session = await requireChapterAdmin(parsed.data.chapterId);
   return attempt(async () => {
     const ride = await scheduleRideAt(parsed.data, session.user.id);
+    expirePublicEvents(parsed.data.chapterId);
     return { id: ride.id };
   });
 }
@@ -243,9 +246,15 @@ export async function cancelRideAction(
   if (!parsed.success) return INVALID;
   const admin = await adminOfRide(parsed.data.rideId);
   if (!admin) return { ok: false, error: "unknownRide" };
-  return attempt(() =>
-    rides.cancelRide(admin.ride.id, parsed.data.cancel, admin.actorUserId),
-  );
+  return attempt(async () => {
+    const result = await rides.cancelRide(
+      admin.ride.id,
+      parsed.data.cancel,
+      admin.actorUserId,
+    );
+    expirePublicEvents(admin.ride.chapterId);
+    return result;
+  });
 }
 
 export async function deleteRideAction(rideId: string): Promise<RideResult> {
@@ -420,9 +429,12 @@ export async function estimateRouteAction(
  * never narrows what they may record. Anyone else is turned away by the admin
  * guard.
  */
-async function executorOfRide(
-  rideId: string,
-): Promise<{ rideId: string; actorUserId: string; as: Executor } | null> {
+async function executorOfRide(rideId: string): Promise<{
+  rideId: string;
+  chapterId: string;
+  actorUserId: string;
+  as: Executor;
+} | null> {
   const session = await requireAuth();
   const ride = await rides.getRide(rideId);
   if (!ride) return null;
@@ -431,9 +443,19 @@ async function executorOfRide(
     !isChapterAdmin(session.access, ride.chapterId, ride.chapter.countryId) &&
     (await rides.pilotCanRun(ride.id, actorUserId))
   )
-    return { rideId: ride.id, actorUserId, as: "pilot" };
+    return {
+      rideId: ride.id,
+      chapterId: ride.chapterId,
+      actorUserId,
+      as: "pilot",
+    };
   await requireChapterAdmin(ride.chapterId);
-  return { rideId: ride.id, actorUserId, as: "admin" };
+  return {
+    rideId: ride.id,
+    chapterId: ride.chapterId,
+    actorUserId,
+    as: "admin",
+  };
 }
 
 async function onRideDay<
@@ -461,6 +483,7 @@ async function onRideDay<
     return { ok: false, error: "rateLimited" };
   return attempt<T>(async () => {
     const result = await run(parsed.data, executor);
+    expirePublicEvents(executor.chapterId);
     return reply?.(result);
   });
 }

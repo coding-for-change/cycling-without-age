@@ -7,6 +7,7 @@ import { membership } from "@/features/membership";
 import { passengers } from "@/features/passengers";
 import { rides, type PassengerRideDetailRow } from "@/features/rides";
 import { perspectiveViewerSession } from "@/lib/auth-guards";
+import { chapterContact } from "@/lib/chapter-contact";
 import { signInHref } from "@/lib/redirects";
 import { resolveLocale, wordsLocale } from "@/lib/format";
 import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
@@ -153,6 +154,26 @@ async function PassengerRide({ rideId }: { rideId: string }) {
         locale={locale}
         words={words}
         chatId={chatId}
+        action={
+          ahead ? (
+            <EventBookingBar
+              rideId={ride.id}
+              seatsLeft={rides.seatsLeft(ride)}
+              bookable={
+                ride.announced
+                  ? moreRiders.map((rider) => ({
+                      id: rider.id,
+                      name: fullName(rider),
+                    }))
+                  : []
+              }
+              going={holdsSeat}
+              language={language}
+              labels={dict.passenger.rides.events.bar}
+              seatLabels={seatLabels(dict)}
+            />
+          ) : null
+        }
         state={
           <RideState
             ride={ride}
@@ -161,24 +182,6 @@ async function PassengerRide({ rideId }: { rideId: string }) {
         }
       >
         {seats}
-        {ahead ? (
-          <EventBookingBar
-            rideId={ride.id}
-            seatsLeft={rides.seatsLeft(ride)}
-            bookable={
-              ride.announced
-                ? moreRiders.map((rider) => ({
-                    id: rider.id,
-                    name: fullName(rider),
-                  }))
-                : []
-            }
-            going={holdsSeat}
-            language={language}
-            labels={dict.passenger.rides.events.bar}
-            seatLabels={seatLabels(dict)}
-          />
-        ) : null}
       </EventDetail>
     );
   }
@@ -196,9 +199,12 @@ async function PassengerRide({ rideId }: { rideId: string }) {
       phones={phones}
       chatId={chatId}
       chapterEmail={settings.replyToEmail?.trim() || null}
-      adminPhones={adminPhones.filter(
-        (phone) => phone.userId !== session.user.id,
-      )}
+      contact={chapterContact({
+        chapterName: ride.chapter.name,
+        phoneNumber: settings.phoneNumber,
+        adminPhones,
+        viewerId: session.user.id,
+      })}
       wayThereOpen={wayThereOpen}
       wayBackOpen={wayBackOpen}
       holdsSeat={holdsSeat}

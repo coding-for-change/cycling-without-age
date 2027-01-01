@@ -23,10 +23,7 @@ const MIRRORED = {
 const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 
 const css = stripComments(readFileSync(CSS, "utf8"));
-const root = css.slice(
-  css.indexOf(":root"),
-  css.indexOf("}", css.indexOf(":root")),
-);
+const root = css.match(/^:root\s*\{([^}]*)\}/m)?.[1] ?? "";
 const tokens = Object.fromEntries(
   [...root.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map(([, k, v]) => [
     k,

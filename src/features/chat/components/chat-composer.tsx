@@ -43,7 +43,7 @@ const subscribePointer = (onChange: () => void) => {
   return () => query.removeEventListener("change", onChange);
 };
 
-const usePointerFine = () =>
+export const usePointerFine = () =>
   useSyncExternalStore(
     subscribePointer,
     () => pointerFine().matches,

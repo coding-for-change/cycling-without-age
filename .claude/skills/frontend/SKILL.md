@@ -53,7 +53,9 @@ the two in full, with page references. Don't cite the book for a rule it doesn't
    (`docs/BRAND.md` has the table) and this app deviates on both, deliberately — see
    BRAND.md. **Headlines differ by weight, not typeface**: `h1`–`h4` default to
    `--font-display` at 700, elsewhere use the `font-display` utility. Do not add a
-   second font — adding one is a brand decision, not a styling one.
+   second font — adding one is a brand decision, not a styling one. The one
+   exception, decided for the website embeds: code snippets use JetBrains Mono through
+   `admin/embeds/[embedId]/_components/code-font.ts`.
 6. **Whitespace is a feature** ("We love space. Less is definitely more."): one clear
    hero action per screen, calm sections, never justify text.
 7. **Tone**: light-hearted, fun, engaging, authentic. Storytelling copy, concrete detail
@@ -279,10 +281,10 @@ needs one, give it its own module in its own slice rather than growing this one.
 
 ## What is deliberately not here yet
 
-There is no illustration system beyond the character. The one hook for artwork is
-`EmptyState`'s optional `illustration` prop (`@/components/empty-state`): a public URL such as
-`/illustrations/chat/no-conversations.svg` replaces the lucide icon, and the icon stays the
-fallback while the file does not exist. Every empty state in the app goes through that one
+Artwork is `.svg` files under `public/illustrations/` (style in `docs-internal/BRAND.md`), all
+440×326, shown with `next/image` and `alt=""`, never drawn as JSX. `EmptyState`'s optional
+`illustration` prop (`@/components/empty-state`) takes such a URL and replaces the lucide icon.
+Every empty state in the app goes through that one
 component — chat's wrappers in `features/chat/components/chat-empty-*.tsx` only bind strings
 and file names. If a task needs something new, build it in the right layer per `AGENTS.md`
 and extend this skill in the same change.

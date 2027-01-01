@@ -267,9 +267,12 @@ export function RideHistory({
               : say(labels.pilotAssigned, { ...actor, name });
             break;
           case "pilotUnassigned":
-            sentence = self
-              ? say(labels.pilotSteppedBack, { name })
-              : say(labels.pilotUnassigned, { ...actor, name });
+            sentence =
+              payload.leftChapter === true
+                ? say(labels.pilotLeftChapter, { ...actor, name })
+                : self
+                  ? say(labels.pilotSteppedBack, { name })
+                  : say(labels.pilotUnassigned, { ...actor, name });
             break;
           case "riderBooked":
             sentence = say(labels.riderBooked, { ...actor, name });

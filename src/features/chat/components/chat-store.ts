@@ -29,6 +29,8 @@ type ChatState = {
   reads: Map<string, Map<string, number>>;
   drafts: Map<string, string>;
   failed: Set<string>;
+  rosters: Map<string, number>;
+  removed: Set<string>;
 };
 
 const emptyState = (): ChatState => ({
@@ -44,11 +46,14 @@ const emptyState = (): ChatState => ({
   reads: new Map(),
   drafts: new Map(),
   failed: new Set(),
+  rosters: new Map(),
+  removed: new Set(),
 });
 
 let state = emptyState();
 
 const listeners = new Set<() => void>();
+const leaving = new Set<string>();
 const typingTimers = new Map<string, ReturnType<typeof setTimeout>>();
 
 const NO_MESSAGES: ChatMessageView[] = [];
@@ -87,10 +92,14 @@ const sortConversations = (items: InboxItem[]): InboxItem[] =>
   });
 
 const withConversations = (conversations: Map<string, InboxItem>) => {
+  const removed = [...state.removed].some((id) => conversations.has(id))
+    ? new Set([...state.removed].filter((id) => !conversations.has(id)))
+    : state.removed;
   state = {
     ...state,
     conversations,
     order: sortConversations([...conversations.values()]),
+    removed,
   };
 };
 
@@ -154,6 +163,29 @@ export function removeConversation(conversationId: string): void {
   state = { ...state, messages };
   notify();
 }
+
+export function beginLeave(conversationId: string): void {
+  leaving.add(conversationId);
+}
+
+export function endLeave(conversationId: string): void {
+  leaving.delete(conversationId);
+}
+
+export function acknowledgeRemoval(conversationId: string): void {
+  if (!state.removed.has(conversationId)) return;
+  const removed = new Set(state.removed);
+  removed.delete(conversationId);
+  state = { ...state, removed };
+  notify();
+}
+
+const markRemoved = (conversationId: string) => {
+  const removed = new Set(state.removed);
+  removed.add(conversationId);
+  state = { ...state, removed };
+  notify();
+};
 
 export function setMessages(
   conversationId: string,
@@ -415,6 +447,13 @@ export function setDraft(conversationId: string, text: string): void {
   notify();
 }
 
+const touchRoster = (conversationId: string) => {
+  const rosters = new Map(state.rosters);
+  rosters.set(conversationId, (rosters.get(conversationId) ?? 0) + 1);
+  state = { ...state, rosters };
+  notify();
+};
+
 export function applyEvent(event: RealtimeEvent): void {
   switch (event.type) {
     case "message.created":
@@ -440,16 +479,36 @@ export function applyEvent(event: RealtimeEvent): void {
         ...(event.patch.memberCount !== undefined
           ? { memberCount: event.patch.memberCount }
           : {}),
+        ...(event.patch.followsRole !== undefined
+          ? { followsRole: event.patch.followsRole }
+          : {}),
       });
+      if (event.patch.memberCount !== undefined)
+        touchRoster(event.conversationId);
       return;
     }
     case "conversation.created":
+      acknowledgeRemoval(event.conversationId);
       return;
+    case "member.role": {
+      touchRoster(event.conversationId);
+      if (event.userId !== state.viewerId) return;
+      const current = state.conversations.get(event.conversationId);
+      if (!current) return;
+      patchConversation(event.conversationId, {
+        me: { ...current.me, role: event.role },
+      });
+      return;
+    }
     case "member.left": {
       if (event.userId === state.viewerId) {
+        const known = state.conversations.has(event.conversationId);
         removeConversation(event.conversationId);
+        if (known && !leaving.has(event.conversationId))
+          markRemoved(event.conversationId);
         return;
       }
+      touchRoster(event.conversationId);
       const current = state.conversations.get(event.conversationId);
       if (!current) return;
       patchConversation(event.conversationId, {
@@ -477,6 +536,7 @@ export function applyEvent(event: RealtimeEvent): void {
 export function resetChatStore(): void {
   for (const timer of typingTimers.values()) clearTimeout(timer);
   typingTimers.clear();
+  leaving.clear();
   state = emptyState();
   notify();
 }
@@ -507,6 +567,9 @@ export const useConversation = (
 ): InboxItem | undefined =>
   useSlice((value) => value.conversations.get(conversationId));
 
+export const useRemovedFrom = (conversationId: string): boolean =>
+  useSlice((value) => value.removed.has(conversationId));
+
 export const useMessages = (
   conversationId: string,
   initial: ChatMessageView[] = NO_MESSAGES,
@@ -527,6 +590,9 @@ export const useReads = (
   initial: Map<string, number> = NO_READS,
 ): Map<string, number> =>
   useSlice((value) => value.reads.get(conversationId) ?? initial);
+
+export const useRosterVersion = (conversationId: string): number =>
+  useSlice((value) => value.rosters.get(conversationId) ?? 0);
 
 export const useDraft = (conversationId: string): string =>
   useSlice((value) => value.drafts.get(conversationId) ?? "");

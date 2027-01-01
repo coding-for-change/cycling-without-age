@@ -35,6 +35,7 @@
       "link": "Din kalenderlänk",
       "otherApps": "En annan app? Kopiera länken och leta efter ”Prenumerera på kalender” eller ”Lägg till från URL”.",
       "private": "Alla som har den här länken kan se när och var dina turer är. Behåll den för dig själv, och skapa en ny om den skulle komma på avvägar.",
+      "providerCopy": "Din kalenderleverantör, till exempel Google eller Apple, får en kopia av dina turtider och platserna för evenemangsturer.",
       "reset": {
         "body": "Den nuvarande länken slutar fungera direkt. Kalendrar som använder den slutar uppdateras tills du lägger till den nya.",
         "confirm": "Skapa ny länk",
@@ -192,7 +193,6 @@
         },
         "dragHint": "Dra i nålen för att finjustera. Adressen följer med.",
         "intro": "Ett namn och en adress är allt som behövs. Resten kan komma senare.",
-        "logoPreview": "Så här kommer det att se ut",
         "needCountryAdmin": "Be en superadmin att lägga till {country} först.",
         "optional": "Valfritt",
         "overlap": "Överlappar med {name}, {distance} bort.",
@@ -210,7 +210,7 @@
       },
       "created": "{name} finns på kartan.",
       "detail": {
-        "about": "Om avdelningen",
+        "about": "Offentlig beskrivning",
         "back": "Tillbaka till avdelningar",
         "country": "Land",
         "createdLabel": "Startad",
@@ -235,8 +235,7 @@
         "people": "Människor",
         "placeholders": {
           "careHome": "Lägg till vårdboendet",
-          "description": "Berätta vad avdelningen handlar om",
-          "logo": "Klistra in webbadressen till en logotyp"
+          "description": "Berätta vad avdelningen handlar om. Alla kan läsa det."
         },
         "properties": "Egenskaper",
         "radius": "Hur långt den cyklar",
@@ -261,13 +260,15 @@
       },
       "fields": {
         "address": "Adress",
+        "banner": "Bild",
+        "bannerHint": "Visas högst upp på den offentliga anslutningssidan. En bred liggande bild fungerar bäst, ungefär 3:1 (till exempel 1800 × 600 px). Allt som är högre beskärs upptill och nedtill.",
         "careHomeName": "Vårdboende",
         "city": "Ort",
         "country": "Land",
-        "description": "Beskrivning",
+        "description": "Offentlig beskrivning",
+        "descriptionHint": "Visas på den offentliga anslutningssidan som alla med länken eller QR-koden kan öppna. Skriv inga dörrkoder, nyckelskåpskoder eller andra interna uppgifter här.",
         "latitude": "Latitud",
         "location": "Plats",
-        "logo": "Logotypens webbadress",
         "longitude": "Longitud",
         "name": "Avdelningens namn",
         "serviceRadiusKm": "Hur långt den cyklar (km)",
@@ -316,7 +317,8 @@
       "viewAsPassenger": "Visa som passagerare",
       "viewAsPilot": "Visa som pilot",
       "newCourse": "Skapa en utbildningskurs",
-      "inviteSuperadmin": "Bjud in en superadmin"
+      "inviteSuperadmin": "Bjud in en superadmin",
+      "newEmbed": "Skapa en webbplatsinbäddning"
     },
     "countries": {
       "admins": "Landsadmins",
@@ -386,7 +388,8 @@
       "lessons": "{count, plural, one {1 lektion} other {# lektioner}}",
       "questions": "{count, plural, one {1 quizfråga} other {# quizfrågor}}",
       "enrollments": "{count, plural, one {framstegen för 1 pilot} other {framstegen för # piloter}}",
-      "completions": "{count, plural, one {1 godkänd kurs} other {# godkända kurser}}"
+      "completions": "{count, plural, one {1 godkänd kurs} other {# godkända kurser}}",
+      "embeds": "{count, plural, one {1 webbplatsinbäddning} other {# webbplatsinbäddningar}}"
     },
     "history": {
       "accountClaimed": "Personen tog själv över kontot",
@@ -405,13 +408,16 @@
       "countryDeleted": "{actor} raderade landet {name}",
       "emailSent": "Ett mejl skickades — {template}",
       "fields": {
+        "bannerFileId": "bilden",
         "careHomeName": "vårdboendet",
         "city": "orten",
         "description": "beskrivningen",
         "location": "platsen",
-        "logo": "logotypen",
         "name": "namnet",
-        "serviceRadiusKm": "räckvidden"
+        "serviceRadiusKm": "räckvidden",
+        "locale": "språket",
+        "layout": "layouten",
+        "showPastPhotos": "foton på tidigare turer"
       },
       "invited": "{actor} skickade en inbjudan",
       "memberRemoved": "{actor} tog bort personen från avdelningen",
@@ -466,7 +472,18 @@
       "trainingPassed": "{actor} klarade kursen {name}",
       "trainingExemptionGranted": "{actor} befriade personen från {scope, select, all {alla kurser} other {kursen {name}}}",
       "trainingExemptionRevoked": "{actor} tog tillbaka befrielsen från {scope, select, all {alla kurser} other {kursen {name}}}",
-      "inPersonTrainingConfirmed": "{actor} bekräftade utbildningen på plats"
+      "inPersonTrainingConfirmed": "{actor} bekräftade utbildningen på plats",
+      "embedCreated": "{actor} skapade webbplatsinbäddningen {name}",
+      "embedUpdated": "{actor} ändrade {field} för webbplatsinbäddningen {name}",
+      "embedDeleted": "{actor} raderade webbplatsinbäddningen {name}",
+      "embedValues": {
+        "list": "Lista",
+        "cards": "Kort",
+        "calendar": "Kalender",
+        "browser": "Besökarens språk",
+        "on": "På",
+        "off": "Av"
+      }
     },
     "members": {
       "actions": "Åtgärder för {name}",
@@ -523,6 +540,8 @@
       "remove": "Ta bort från avdelningen",
       "removeBody": "Åtkomsten till avdelningen försvinner. De turer som redan har körts finns kvar i historiken.",
       "removed": "{name} har lämnat avdelningen.",
+      "removeRides": "{count, plural, one {Den här kommande turen behöver då en annan pilot:} other {De här # kommande turerna behöver då en annan pilot:}}",
+      "removeRidesMore": "{count, plural, one {+# tur till} other {+# turer till}}",
       "removeTitle": "Ta bort {name} från avdelningen?",
       "title": "Alla i avdelningen",
       "training": {
@@ -580,7 +599,8 @@
       "reports": "Rapporter",
       "rides": "Turer",
       "myChapter": "Min avdelning",
-      "training": "Utbildning"
+      "training": "Utbildning",
+      "embeds": "Webbplatsinbäddningar"
     },
     "navGroups": {
       "footer": "Konto",
@@ -691,6 +711,10 @@
       "training": {
         "title": "Utbildning",
         "body": "Kurser och videor som gör nya piloter redo att cykla."
+      },
+      "embeds": {
+        "title": "Webbplatsinbäddningar",
+        "body": "Visa era utannonserade evenemang på er egen webbplats. Skapa en inbäddning här och klistra in koden på en sida."
       }
     },
     "passengers": {
@@ -1136,7 +1160,7 @@
         "body": "Det piloterna ser när de avslutar en tur: var rickshawn ska lämnas, vad som ska kollas, vem man ringer.",
         "hint": "Markdown fungerar: **fetstil**, listor, länkar.",
         "label": "Instruktioner efter turen",
-        "placeholder": "Sätt i laddaren, torka av sätet och lägg tillbaka nyckeln i nyckelskåpet.",
+        "placeholder": "Till exempel: sätt i laddaren, torka av sätet och lägg tillbaka nyckeln i nyckelskåpet.",
         "title": "Efter turen"
       },
       "reminders": {
@@ -1176,6 +1200,16 @@
           "label": "Piloter anmäler sig själva"
         },
         "title": "Bemanning"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Numret som piloter och passagerare ringer om en tur.",
+        "label": "Telefonnummer",
+        "hint": "Töm fältet för att gå tillbaka till den första administratörens eget nummer.",
+        "default": "Det här är numret till {name} personligen. Det används tills du anger ett annat.",
+        "placeholder": "Lägg till ett telefonnummer",
+        "missing": "Ingen kan ringa din avdelning än: ingen av administratörerna har ett telefonnummer på sitt konto. Nära en tur kan piloter bara hoppa av per telefon, så lägg till ett.",
+        "invalid": "Det telefonnumret fungerar inte. Kontrollera det eller börja med landskoden."
       },
       "hours": {
         "title": "Turtider",
@@ -1839,6 +1873,126 @@
         "inviteClosed": "Den inbjudan har redan accepterats eller dragits tillbaka.",
         "stepUpFailed": "Din passkey bekräftades inte, så inget har ändrats."
       }
+    },
+    "embeds": {
+      "new": "Ny inbäddning",
+      "cancel": "Avbryt",
+      "emptyTitle": "Era evenemang på er egen webbplats",
+      "empty": "En webbplatsinbäddning visar en avdelnings eller ett lands utannonserade evenemang för alla som besöker er webbplats. Skapa en, kopiera koden och klistra in den på en sida.",
+      "fields": {
+        "name": "Namn",
+        "scope": "Visar",
+        "kind": "Omfattning",
+        "layout": "Standardlayout",
+        "language": "Språk",
+        "views": "Visningar (30 dagar)",
+        "created": "Skapad"
+      },
+      "scopes": {
+        "country": "Land",
+        "chapter": "Avdelning"
+      },
+      "layouts": {
+        "list": "Lista",
+        "cards": "Kort",
+        "calendar": "Kalender"
+      },
+      "browserLanguage": "Besökarens språk",
+      "errors": {
+        "generic": "Det fungerade inte. Försök igen.",
+        "unknownEmbed": "Inbäddningen finns inte längre.",
+        "nameRequired": "Ge inbäddningen ett namn.",
+        "ownerRequired": "Välj vems evenemang den ska visa."
+      },
+      "create": {
+        "title": "Ny webbplatsinbäddning",
+        "body": "Bara utannonserade evenemang visas. Personliga turer visas aldrig.",
+        "namePlaceholder": "Inbäddning för startsidan",
+        "nameHint": "Bara administratörer ser namnet.",
+        "scopeHint": "Det går inte att ändra senare.",
+        "country": "Land",
+        "chapter": "Avdelning",
+        "pickCountry": "Sök länder",
+        "pickChapter": "Sök avdelningar",
+        "noMatch": "Inget har det namnet.",
+        "submit": "Skapa inbäddning",
+        "created": "{name} är redo för er webbplats."
+      },
+      "detail": {
+        "back": "Tillbaka till webbplatsinbäddningar",
+        "edit": "Redigera",
+        "saved": "Sparat {when}",
+        "saving": "Sparar",
+        "undo": "Ångra",
+        "undone": "Återställt.",
+        "savedToast": "Sparat.",
+        "properties": "Egenskaper",
+        "createdBy": "Skapad av",
+        "pastPhotos": "Foton på tidigare turer",
+        "pastPhotosHint": "Visar fotona från tidigare evenemang för alla på internet. Slå bara på det om alla på bilderna har sagt ja.",
+        "preview": {
+          "title": "Förhandsvisning",
+          "body": "Så här ser det ut för besökare. Visningar härifrån räknas inte.",
+          "width": "Förhandsvisningens bredd",
+          "desktop": "Dator",
+          "tablet": "Surfplatta",
+          "phone": "Telefon",
+          "frame": "Förhandsvisning av {name}"
+        },
+        "code": {
+          "title": "Kod till er webbplats",
+          "body": "Klistra in den på vilken webbplats som helst. Nya turer dyker upp av sig själva.",
+          "kind": "Typ av kod",
+          "auto": "Anpassar höjden",
+          "fixed": "Fast höjd",
+          "autoHint": "Växer med innehållet.",
+          "fixedHint": "För webbplatser som blockerar skript. Rullar inuti sin ram.",
+          "copy": "Kopiera kod",
+          "copied": "Kopierat",
+          "page": "Hel sida",
+          "pageBody": "Samma inbäddning som en egen sida, för e-post eller sociala medier.",
+          "copyLink": "Kopiera länk",
+          "open": "Öppna hel sida",
+          "help": {
+            "label": "Så fungerar det",
+            "how": "Så fungerar det",
+            "howBody": "Koden visar inbäddningen i en ram på er sida. Nya turer och ändringar du gör här dyker upp av sig själva, så du klistrar bara in den en gång.",
+            "add": "Lägg till den på er webbplats",
+            "steps": {
+              "1": "Kopiera koden.",
+              "2": "Öppna sidan i webbplatsens redigerare och lägg till ett block för HTML.",
+              "3": "Klistra in koden och publicera sidan."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "Blocket heter \"Anpassad HTML\".",
+            "other": "Andra webbplatser",
+            "otherBody": "Leta efter ett block som heter \"HTML\", \"Kod\" eller \"Embed\". Om inbäddningen fortfarande är avklippt, använd den fasta höjden."
+          }
+        },
+        "usage": {
+          "title": "Användning",
+          "body": "De senaste 30 dagarna. Siffrorna är ungefärliga och inget om besökarna sparas.",
+          "views": "{count, plural, one {# visning} other {# visningar}}",
+          "empty": "Ingen har sett den än. När koden finns på en webbplats dyker den upp här.",
+          "lastSeen": "Senast sedd {date}",
+          "other": "Andra eller okända webbplatser"
+        },
+        "history": "Historik",
+        "historyEmpty": "Inget att berätta än. Varje ändring av inbäddningen hamnar här.",
+        "danger": "Radera",
+        "dangerHint": "Webbplatser som fortfarande har koden visar ett kort meddelande i stället.",
+        "delete": {
+          "body": "Webbplatser med koden visar ett kort meddelande i stället. Det går inte att ångra.",
+          "done": "{name} är borta.",
+          "label": "Skriv {word} för att bekräfta",
+          "open": "Radera inbäddning",
+          "submit": "Radera inbäddning",
+          "title": "Vill du radera {name} för gott?",
+          "word": "DELETE",
+          "consequences": "De senaste 30 dagarna har den synts på:",
+          "more": "{count, plural, one {1 webbplats till} other {# webbplatser till}}"
+        }
+      }
     }
   },
   "calendar": {
@@ -1903,7 +2057,81 @@
       "generic": "Det gick inte. Försök igen.",
       "notMember": "Den här konversationen kan du inte öppna.",
       "rateLimited": "Vänta en liten stund och skicka sedan igen.",
-      "tooLong": "Det är längre än 4 000 tecken."
+      "tooLong": "Det är längre än 4 000 tecken.",
+      "notSender": "Du kan bara ändra dina egna meddelanden.",
+      "editWindowClosed": "Meddelanden kan bara redigeras i 15 minuter."
+    },
+    "info": {
+      "aboveThreshold": "Över 100 personer kan bara du skriva.",
+      "add": "{count, plural, one {Lägg till 1 person} other {Lägg till # personer}}",
+      "added": "{count, plural, one {1 person tillagd.} other {# personer tillagda.}}",
+      "addedOne": "{name} är tillbaka.",
+      "addOne": "Lägg till",
+      "addOneLabel": "Lägg till {name}",
+      "addPeople": "Lägg till personer",
+      "announcement": "Bara de som hanterar gruppen skriver",
+      "announcementBody": "Alla andra läser med och får varje meddelande.",
+      "cancel": "Avbryt",
+      "edit": "Redigera",
+      "invalid": "En grupp behöver ett namn.",
+      "lastManager": "Någon måste hantera gruppen. Välj först vem som tar över.",
+      "lastPersonBody": "Du är den sista i gruppen. Om du lämnar raderas gruppen och alla dess meddelanden.",
+      "lastPersonTitle": "Radera gruppen?",
+      "leave": "Lämna gruppen",
+      "leaveAndDelete": "Lämna och radera",
+      "leaveBody": "Du slutar få dess meddelanden. Bara någon som hanterar gruppen kan lägga till dig igen.",
+      "leaveConfirm": "Lämna",
+      "leaveTitle": "Lämna gruppen?",
+      "loadingMembers": "{count, plural, one {Hämtar 1 till …} other {Hämtar # till …}}",
+      "makeManager": "Låt {name} hantera gruppen",
+      "managerAdded": "{name} hjälper nu till att hantera gruppen.",
+      "managerRemoved": "{name} hanterar inte längre gruppen.",
+      "managersHint": "Upp till {max} personer kan hantera en grupp: byta namn på den, lägga till och ta bort personer.",
+      "members": "{count, plural, one {1 medlem} other {# medlemmar}}",
+      "membership": "Vem som är med",
+      "membershipSaved": "Gruppen är uppdaterad.",
+      "missing": "{count, plural, one {Den här personen med rollen är inte med i gruppen eftersom hen har lämnat eller tagits bort:} other {De här # personerna med rollen är inte med i gruppen eftersom de har lämnat eller tagits bort:}}",
+      "mutedForever": "Ljudlös",
+      "mutedUntil": "Ljudlös till {date}",
+      "muteFor1w": "Stäng av ljudet i en vecka",
+      "muteFor8h": "Stäng av ljudet i 8 timmar",
+      "muteForever": "Stäng av ljudet tills jag slår på det igen",
+      "name": "Gruppnamn",
+      "nameSaved": "Namnet är sparat.",
+      "noSuccessor": "Ingen i gruppen kan ta över den. Lägg först till en pilot eller en admin och låt hen hantera gruppen.",
+      "noSuccessorTitle": "Innan du lämnar",
+      "notAdmin": "Bara avdelningens admins kan göra det.",
+      "notEligible": "Bara avdelningens piloter och admins kan hantera en grupp.",
+      "notifications": "Aviseringar",
+      "notMuted": "På",
+      "notOwner": "Bara de som hanterar gruppen kan ändra det.",
+      "notReachable": "Bara personer från gruppens avdelning kan gå med.",
+      "open": "Gruppinfo",
+      "owner": "Hanterar gruppen",
+      "refill": "Lägg tillbaka alla",
+      "refilled": "{count, plural, one {1 person är tillbaka.} other {# personer är tillbaka.}}",
+      "remove": "Ta bort {name}",
+      "removeBody": "Hen slutar få meddelanden från gruppen, och bara någon som hanterar gruppen kan lägga till hen igen.",
+      "removeConfirm": "Ta bort",
+      "removed": "{name} har tagits bort.",
+      "removeTitle": "Ta bort {name}?",
+      "showAll": "{count, plural, one {Visa 1 till} other {Visa alla # till}}",
+      "stillManaged": "Någon hanterar redan den här gruppen.",
+      "successorBody": "Du är den enda som hanterar gruppen. Välj någon som tar över innan du lämnar.",
+      "successorPlaceholder": "Välj en person",
+      "successorTitle": "Vem hanterar gruppen från och med nu?",
+      "takeOver": "Ta över gruppen",
+      "title": "Gruppinfo",
+      "tookOver": "Nu hanterar du gruppen.",
+      "tooMany": "En grupp rymmer högst 1 000 personer.",
+      "tooManyManagers": "En grupp har högst {max} personer som hanterar den.",
+      "unlinkHint": "Alla stannar kvar i gruppen. Från och med nu går ingen med eller lämnar på grund av sin roll.",
+      "unmakeManager": "{name} slutar hantera gruppen",
+      "unmanaged": "Ingen hanterar den här gruppen just nu.",
+      "unmanagedHint": "Avdelningens admins som är med i gruppen kan ta över den.",
+      "unmute": "Slå på ljudet",
+      "viaRole": "Tillagd automatiskt",
+      "you": "Du"
     },
     "list": {
       "empty": {
@@ -1927,6 +2155,7 @@
     "newChat": {
       "addPeople": "Lägg till personer",
       "admin": "Admin",
+      "alsoAdd": "Lägg till andra för hand",
       "announcementBody": "Alla andra läser med och får varje meddelande.",
       "announcementHint": "Över 100 personer kan bara du skriva. Alla andra läser med.",
       "announcementLabel": "Bara jag skriver",
@@ -1935,10 +2164,18 @@
       "createGroup": "Skapa grupp",
       "everyone": "Alla",
       "filterPlaceholder": "Filtrera på namn",
+      "followsAdmin": "Alla admins",
+      "followsAdminHint": "Alla avdelningens admins är med. Nya admins går med av sig själva, och den som slutar vara admin lämnar. Personer du lägger till för hand stannar.",
+      "followsPassenger": "Alla passagerare",
+      "followsPassengerHint": "Alla avdelningens passagerare är med. Nya passagerare går med av sig själva, och den som slutar vara passagerare lämnar. Personer du lägger till för hand stannar.",
+      "followsPilot": "Alla piloter",
+      "followsPilotHint": "Alla avdelningens piloter är med. Nya piloter går med av sig själva, och den som slutar vara pilot lämnar. Personer du lägger till för hand stannar.",
       "generic": "Det gick inte. Försök igen.",
       "group": "Grupp",
       "groupTitle": "Gruppnamn",
       "groupTitlePlaceholder": "Lördagsgänget",
+      "handPicked": "För hand",
+      "membersMode": "Vem som är med",
       "noMatches": "Ingen här med det namnet.",
       "notAllowed": "Här kan bara piloter och admins starta grupper.",
       "notFound": "Ingen här med den e-postadressen eller det numret.",
@@ -1951,6 +2188,7 @@
       "roleAdmin": "Admins",
       "rolePassenger": "Passagerare",
       "rolePilot": "Piloter",
+      "rolesAdminOnly": "Bara avdelningens admins kan knyta en grupp till en roll.",
       "rosterEmpty": "Ingen annan i den här avdelningen än.",
       "rosterFailed": "Avdelningens lista laddades inte. Du kan fortfarande söka på namn.",
       "searching": "Söker…",
@@ -1969,7 +2207,11 @@
       "continued": "{name} tog upp konversationen igen",
       "departed": "{name} är inte längre med",
       "joined": "{name} gick med",
-      "left": "{name} lämnade gruppen"
+      "left": "{name} lämnade gruppen",
+      "madeManager": "{name} hjälper nu till att hantera gruppen",
+      "renamed": "{name} bytte namn på gruppen",
+      "roleChanged": "{name} ändrade vilka som hör till gruppen",
+      "unmadeManager": "{name} hanterar inte längre gruppen"
     },
     "thread": {
       "announcementLocked": "Bara den som startade gruppen skriver här. Du får fortfarande alla meddelanden.",
@@ -1989,6 +2231,7 @@
       "offline": "Offline",
       "online": "Online",
       "reconnecting": "Återansluter…",
+      "removed": "Du är inte längre med i den här chatten.",
       "seen": "Sett",
       "seenBy": "Sett av {count}",
       "today": "I dag",
@@ -1996,6 +2239,25 @@
       "typingOne": "{name} skriver…",
       "typingTwo": "{first} och {second} skriver…",
       "yesterday": "I går"
+    },
+    "actions": {
+      "react": "Lägg till reaktion",
+      "moreReactions": "Fler emojier",
+      "search": "Sök emoji",
+      "loading": "Laddar emojier…",
+      "empty": "Ingen emoji hittades",
+      "copy": "Kopiera text",
+      "copied": "Kopierat",
+      "edit": "Redigera",
+      "editLabel": "Redigera meddelande",
+      "save": "Spara",
+      "cancel": "Avbryt",
+      "delete": "Radera",
+      "deleteTitle": "Radera det här meddelandet?",
+      "deleteBody": "Alla i chatten ser ”Meddelandet raderat” i stället.",
+      "more": "Fler åtgärder",
+      "menu": "Åtgärder för meddelande",
+      "reaction": "{emoji}, {count, plural, one {# reaktion} other {# reaktioner}}"
     }
   },
   "common": {
@@ -2178,7 +2440,7 @@
     "finish": {
       "accessCode": "Åtkomstkod",
       "accessNotes": "Så kommer du in",
-      "beforeYouLeave": "Innan du går",
+      "beforeYouLeave": "Efter turen",
       "done": "Klar",
       "entrance": "Ingång",
       "entrancePhoto": "Ingången till {location}",
@@ -2848,6 +3110,19 @@
     "retry": "Försök igen",
     "title": "Ingen anslutning just nu"
   },
+  "nativeOffline": {
+    "checking": "Kontrollerar…",
+    "notYet": "Inte än. Vi fortsätter försöka.",
+    "offline": {
+      "description": "Cycling Without Age behöver internet för att öppnas. Så fort du är online igen öppnas appen av sig själv.",
+      "title": "Ingen anslutning just nu"
+    },
+    "retry": "Försök igen",
+    "unreachable": {
+      "description": "Cycling Without Age svarar inte just nu. Vi fortsätter försöka i bakgrunden, och appen öppnas av sig själv så fort den är tillbaka.",
+      "title": "Vi är snart tillbaka"
+    }
+  },
   "passenger": {
     "browsing": "Du tittar på {chapter}",
     "noChapter": "Ingen avdelning vald ännu",
@@ -3223,6 +3498,7 @@
     "rides": {
       "detail": {
         "about": "Om den här turen",
+        "bookedBy": "Bokad av {name}",
         "call": "Ring {name}",
         "cantMake": {
           "body": "Hoppa av medan det fortfarande finns tid, så att din avdelning kan hitta någon annan.",
@@ -3237,6 +3513,8 @@
         "completed": "Den här turen har genomförts. Tack för att du körde den.",
         "crew": "Med dig på turen",
         "day": "Din tur",
+        "meetAt": "Passagerarna möter dig vid {place}",
+        "message": "Skriv till {name}",
         "noPlace": "Ingen plats bestämd än.",
         "noRiders": "Ingen är bokad än.",
         "note": "Meddelande till piloterna",
@@ -3248,7 +3526,6 @@
         "riders": "Passagerare",
         "solo": "Bara du den här gången.",
         "trishaws": "Rickshaws",
-        "via": "via {name}",
         "withdraw": {
           "body": "Din avdelning får besked och kan leta efter någon annan.",
           "bodyBoth": "Du hoppar av båda sträckorna på tur- och returresan, så långt det fortfarande finns tid. Din avdelning får besked och kan leta efter någon annan.",
@@ -3258,7 +3535,8 @@
           "label": "Hoppa av den här turen",
           "title": "Hoppa av den här turen?"
         },
-        "withdrawClosed": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar hoppar du av per telefon: ring {chapter}."
+        "withdrawClosed": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar hoppar du av per telefon: ring {chapter}.",
+        "withdrawClosedNoPhone": "Med mindre än {hours, plural, one {# timme} other {# timmar}} kvar kan du inte längre hoppa av här. Meddela {chapter} så snart du kan."
       },
       "errors": {
         "notAssigned": "Du är inte längre med på den här turen.",
@@ -3281,6 +3559,8 @@
         "goneTitle": "Här behövs ingen pilot längre",
         "goneBody": "Någon annan kan ha tagit den, eller så har turen flyttats eller ställts in. Din avdelnings andra öppna turer finns under Mina turer.",
         "goneCta": "Visa öppna turer",
+        "removedTitle": "Du är inte längre med på den här turen",
+        "removedBody": "Du är inte längre pilot i avdelningen, så turen behöver någon annan. Hör av dig till avdelningen om det kommer som en överraskning.",
         "staffed": "Det här evenemanget har redan alla piloter det behöver. Du kan ändå titta på vad som är planerat."
       },
       "signUp": {
@@ -3682,6 +3962,7 @@
       "formerRider": "en tidigare passagerare",
       "note": "{who, select, you {Du} other {{actor}}} kommenterade",
       "pilotAssigned": "{who, select, you {Du} other {{actor}}} satte in {name} som pilot",
+      "pilotLeftChapter": "{who, select, you {Du} other {{actor}}} tog bort {name} från avdelningen, som därför inte längre är pilot på turen",
       "pilotNoShow": "{who, select, you {Du} other {{actor}}} markerade {name} som utebliven",
       "pilotShowed": "{who, select, you {Du} other {{actor}}} markerade att {name} körde",
       "pilotSignedUp": "{name} anmälde sig som pilot",
@@ -3955,6 +4236,7 @@
         "rateLimited": "För många försök. Försök igen om en minut."
       },
       "google": "Fortsätt med Google",
+      "googleFailed": "Det gick inte att logga in med Google. Försök igen eller använd din e-postadress.",
       "label": "E-post eller telefonnummer",
       "passkey": "Använd en passkey",
       "placeholder": "du@exempel.se",
@@ -4257,6 +4539,75 @@
       "passkeyRequired": "Skapa en passkey först och tacka sedan ja.",
       "inviteClosed": "Den här inbjudan har redan accepterats eller dragits tillbaka.",
       "inviteExpired": "Den här inbjudan har gått ut. Be om en ny."
+    }
+  },
+  "embed": {
+    "title": "Turer i {place}",
+    "tense": {
+      "label": "Vilka turer",
+      "upcoming": "Kommande",
+      "past": "Tidigare"
+    },
+    "views": {
+      "label": "Layout",
+      "list": "Lista",
+      "cards": "Kort",
+      "calendar": "Kalender"
+    },
+    "filters": {
+      "label": "Filtrera turerna",
+      "search": "Sök turer",
+      "searchPlaceholder": "Sök på namn eller plats",
+      "chapter": "Avdelning",
+      "allChapters": "Alla avdelningar",
+      "month": "Månad",
+      "allMonths": "Alla månader",
+      "seats": "Lediga platser",
+      "apply": "Använd",
+      "clear": "Rensa filter"
+    },
+    "card": {
+      "live": "Pågår nu",
+      "full": "Fullbokad",
+      "seatsLeft": "{count, plural, one {1 plats kvar} other {# platser kvar}}",
+      "eventIn": "Evenemang i {chapter}"
+    },
+    "more": "Visa fler turer",
+    "loading": "Läser in …",
+    "moreFailed": "Det fungerade inte. Försök igen.",
+    "calendar": {
+      "previous": "Föregående månad",
+      "next": "Nästa månad",
+      "today": "Den här månaden",
+      "moreOnDay": "{count, plural, one {1 till} other {# till}}",
+      "emptyMonth": "Inga turer den här månaden."
+    },
+    "empty": {
+      "upcomingTitle": "Inga turer planerade än",
+      "upcoming": "Nya turer dyker upp här så snart de har utannonserats.",
+      "pastTitle": "Inga tidigare turer",
+      "past": "Turer från de senaste 12 månaderna visas här.",
+      "filteredTitle": "Inget matchar",
+      "filtered": "Prova ett annat ord eller färre filter.",
+      "busyTitle": "Ett ögonblick",
+      "busy": "Det var många sökningar. Försök igen om en minut."
+    },
+    "detail": {
+      "back": "Alla turer",
+      "book": "Boka en plats",
+      "newTab": "öppnas i en ny flik",
+      "maps": "Öppna i kartor",
+      "when": "När",
+      "where": "Var",
+      "organiser": "Arrangeras av {chapter}",
+      "pastNotice": "Den här turen har redan ägt rum.",
+      "unavailableTitle": "Den här turen är inte längre tillgänglig",
+      "unavailable": "Den kan ha ställts in eller flyttats. Ta en titt på de andra turerna."
+    },
+    "unavailable": {
+      "title": "Den här kalendern är inte längre tillgänglig",
+      "description": "Avdelningen kan ha ersatt den. Du hittar fortfarande turer i Cycling Without Age-appen.",
+      "open": "Öppna appen"
     }
   }
 }

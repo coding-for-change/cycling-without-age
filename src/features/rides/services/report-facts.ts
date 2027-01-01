@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import { Prisma } from "@/generated/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import type { ReportScope, ReportSide } from "../report-zones";
 
 const datetime = (instant: Date) =>

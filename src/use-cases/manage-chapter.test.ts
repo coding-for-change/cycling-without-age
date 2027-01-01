@@ -38,7 +38,7 @@ const AARHUS = {
   address: "Randersvej 1",
   careHomeName: null,
   description: "",
-  logo: null,
+  bannerFileId: null,
   latitude: 56.17,
   longitude: 10.2,
   serviceRadiusKm: 10,
@@ -66,10 +66,11 @@ describe("updating a chapter", () => {
       actorUserId: "admin",
       input: { name: "Aarhus Nord", serviceRadiusKm: 12 },
     });
-    expect(chapters.updateChapter).toHaveBeenCalledWith("ch1", {
-      name: "Aarhus Nord",
-      serviceRadiusKm: 12,
-    });
+    expect(chapters.updateChapter).toHaveBeenCalledWith(
+      "ch1",
+      { name: "Aarhus Nord", serviceRadiusKm: 12 },
+      "admin",
+    );
     expect(record).toHaveBeenCalledTimes(1);
     expect(record).toHaveBeenCalledWith({
       userId: "admin",
@@ -159,7 +160,7 @@ it("diffs and writes the same patch, so a derived zone is recorded", async () =>
   await updateChapter({ chapterId: "ch1", input, actorUserId: "admin" });
 
   expect(diffChapter).toHaveBeenCalledWith(AARHUS, patch);
-  expect(chapters.updateChapter).toHaveBeenCalledWith("ch1", patch);
+  expect(chapters.updateChapter).toHaveBeenCalledWith("ch1", patch, "admin");
   expect(record).toHaveBeenCalledWith(
     expect.objectContaining({
       type: "chapterUpdated",

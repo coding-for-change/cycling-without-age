@@ -1,3 +1,4 @@
+import { admins } from "@/features/admins";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
@@ -10,11 +11,15 @@ import {
   startDirectChatWithUser,
 } from "@/use-cases/chat/start-direct-chat";
 
+jest.mock("@/features/admins", () => ({
+  admins: { superadminsAmong: jest.fn(async () => new Set()) },
+}));
 jest.mock("@/features/chapters", () => ({
   chapters: {
     getChapterCountryId: jest.fn(),
     getChapters: jest.fn(),
     listChapters: jest.fn(),
+    listCountryAdmins: jest.fn(async () => []),
   },
 }));
 jest.mock("@/features/chat", () => ({
@@ -24,6 +29,7 @@ jest.mock("@/features/membership", () => ({
   membership: {
     listMembershipsOfUser: jest.fn(),
     searchMembersByName: jest.fn(),
+    getMembersRoles: jest.fn(async () => new Map()),
   },
 }));
 jest.mock("@/features/profile", () => ({
@@ -316,22 +322,22 @@ describe("searchPeople", () => {
   });
 
   describe("inside one chapter", () => {
-    const inChapter = (query: string, viewerAccess: Access) =>
+    const getMembersRoles = membership.getMembersRoles as jest.Mock;
+    const superadminsAmong = admins.superadminsAmong as jest.Mock;
+    const inChapter = (query: string) =>
       searchPeople({
         viewerUserId: VIEWER,
-        viewerAccess,
+        viewerAccess: access(),
         query,
         chapterId: MUENCHEN,
       });
-    const pilotHere = access({
-      memberships: [
-        { chapterId: MUENCHEN, roles: ["pilot"] },
-        { chapterId: AARHUS, roles: ["pilot"] },
-      ],
-    });
+    const holds = (roles: string[]) =>
+      getMembersRoles.mockResolvedValue(new Map([[VIEWER, roles]]));
 
     it("searches only the chosen chapter", async () => {
-      await inChapter("Ma", pilotHere);
+      holds(["pilot"]);
+
+      await inChapter("Ma");
 
       expect(searchMembersByName).toHaveBeenCalledWith([MUENCHEN], "Ma", {
         limit: 5,
@@ -341,7 +347,10 @@ describe("searchPeople", () => {
     });
 
     it("keeps a superadmin to the chosen chapter too", async () => {
-      await inChapter("Ma", access({ role: "superadmin" }));
+      getMembersRoles.mockResolvedValue(new Map());
+      superadminsAmong.mockResolvedValueOnce(new Set([VIEWER]));
+
+      await inChapter("Ma");
 
       expect(searchProfilesByName).not.toHaveBeenCalled();
       expect(searchMembersByName).toHaveBeenCalledWith(
@@ -351,24 +360,21 @@ describe("searchPeople", () => {
       );
     });
 
-    it("finds nothing for someone who may not run groups there", async () => {
-      await expect(
-        inChapter(
-          "Ma",
-          access({
-            memberships: [{ chapterId: MUENCHEN, roles: ["passenger"] }],
-          }),
-        ),
-      ).resolves.toEqual([]);
-      await expect(inChapter("Ma", access())).resolves.toEqual([]);
+    it("finds nothing for a passenger there or someone outside it", async () => {
+      holds(["passenger"]);
+      await expect(inChapter("Ma")).resolves.toEqual([]);
+
+      getMembersRoles.mockResolvedValue(new Map());
+      await expect(inChapter("Ma")).resolves.toEqual([]);
+
       expect(searchMembersByName).not.toHaveBeenCalled();
     });
 
-    it("finds nothing in a chapter that does not exist", async () => {
-      getChapterCountryId.mockResolvedValue(null);
+    it("asks nothing below two characters", async () => {
+      holds(["pilot"]);
 
-      await expect(inChapter("Ma", pilotHere)).resolves.toEqual([]);
-      expect(searchMembersByName).not.toHaveBeenCalled();
+      await expect(inChapter("M")).resolves.toEqual([]);
+      expect(getMembersRoles).not.toHaveBeenCalled();
     });
   });
 

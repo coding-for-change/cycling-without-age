@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 
 export const insertChapter = (data: Prisma.OrganizationUncheckedCreateInput) =>
   prisma.organization.create({ data });
@@ -80,4 +80,17 @@ export const findChapterCountryIds = (ids: string[]) =>
   prisma.organization.findMany({
     where: { id: { in: ids } },
     select: { id: true, countryId: true },
+  });
+
+export const findBannerFile = (id: string) =>
+  prisma.storedFile.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      key: true,
+      kind: true,
+      mime: true,
+      uploadedByUserId: true,
+      chapterBanner: { select: { id: true } },
+    },
   });

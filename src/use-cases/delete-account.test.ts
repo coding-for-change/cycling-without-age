@@ -23,7 +23,7 @@ jest.mock("@/features/passengers", () => ({
   },
 }));
 jest.mock("@/features/rides", () => ({
-  rides: { cancelUpcomingBookings: jest.fn() },
+  rides: { cancelUpcomingBookings: jest.fn(), giveUpPilotSeats: jest.fn() },
 }));
 jest.mock("@/features/ride-requests", () => ({
   rideRequests: { withdrawOpenRequests: jest.fn() },
@@ -52,6 +52,9 @@ beforeEach(() => {
   });
   (rides.cancelUpcomingBookings as jest.Mock).mockImplementation(async () => {
     order.push("cancel");
+  });
+  (rides.giveUpPilotSeats as jest.Mock).mockImplementation(async () => {
+    order.push("leaveCrews");
   });
   (rideRequests.withdrawOpenRequests as jest.Mock).mockImplementation(
     async () => {
@@ -100,6 +103,7 @@ describe("deleteAccount", () => {
     expect(order).toEqual([
       "handOver",
       "cancel",
+      "leaveCrews",
       "withdraw",
       "removeRiders",
       "revokeApple",
@@ -143,6 +147,15 @@ describe("deleteAccount", () => {
     );
   });
 
+  it("takes a pilot off the rides still ahead, in the name of whoever deletes the account", async () => {
+    await deleteAccount("daughter-lena", "admin-1", REMOVE);
+
+    expect(rides.giveUpPilotSeats).toHaveBeenCalledWith(
+      "daughter-lena",
+      "admin-1",
+    );
+  });
+
   it("hands riders with their own account back to themselves before deleting", async () => {
     await deleteAccount("daughter-lena", "daughter-lena", REMOVE);
 
@@ -162,6 +175,7 @@ describe("deleteAccount", () => {
     expect(await run.catch(domainCode)).toBe("managesRiders");
     expect(passengers.handRidersToTheirOwnAccounts).not.toHaveBeenCalled();
     expect(rides.cancelUpcomingBookings).not.toHaveBeenCalled();
+    expect(rides.giveUpPilotSeats).not.toHaveBeenCalled();
     expect(rideRequests.withdrawOpenRequests).not.toHaveBeenCalled();
     expect(passengers.removeRidersWithoutAccount).not.toHaveBeenCalled();
     expect(accounts.deleteUser).not.toHaveBeenCalled();

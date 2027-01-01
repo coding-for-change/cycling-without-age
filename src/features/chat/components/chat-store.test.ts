@@ -1,9 +1,12 @@
 import type { RealtimeEvent } from "@/lib/realtime/events";
 import type { ChatMessageView } from "../schemas";
 import {
+  acknowledgeRemoval,
   addOptimistic,
   applyEvent,
+  beginLeave,
   dropOptimistic,
+  endLeave,
   markFailed,
   prependMessages,
   reconcile,
@@ -45,6 +48,7 @@ const conversation = (over: Partial<InboxItem> = {}): InboxItem => ({
   lastMessageAt: "2026-09-17T10:00:00.000Z",
   otherUserId: "u2",
   memberCount: 2,
+  followsRole: null,
   lastMessage: message(),
   me: { role: "member", lastReadSeq: 0, mutedUntil: null },
   display: { name: "Anna", avatarSvg: null },
@@ -214,6 +218,75 @@ describe("applyEvent", () => {
     expect(snapshot().conversations.get("c1")?.memberCount).toBe(3);
   });
 
+  it("makes the viewer a manager when they are handed the group", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    applyEvent({
+      type: "member.role",
+      conversationId: "c1",
+      userId: "me",
+      role: "owner",
+    });
+
+    expect(snapshot().conversations.get("c1")?.me.role).toBe("owner");
+  });
+
+  it("ignores someone else becoming a manager", () => {
+    setConversations([conversation({ kind: "group" })]);
+    const before = snapshot().conversations.get("c1");
+
+    applyEvent({
+      type: "member.role",
+      conversationId: "c1",
+      userId: "u2",
+      role: "owner",
+    });
+
+    expect(snapshot().conversations.get("c1")).toBe(before);
+  });
+
+  it("follows the role a group ties itself to", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    applyEvent({
+      type: "conversation.updated",
+      conversationId: "c1",
+      patch: { followsRole: "pilot" },
+    });
+
+    expect(snapshot().conversations.get("c1")?.followsRole).toBe("pilot");
+  });
+
+  it("marks the member list stale when roles or members change", () => {
+    setConversations([conversation({ kind: "group", memberCount: 4 })]);
+    const version = () => snapshot().rosters.get("c1") ?? 0;
+
+    applyEvent({
+      type: "member.role",
+      conversationId: "c1",
+      userId: "u2",
+      role: "owner",
+    });
+    expect(version()).toBe(1);
+
+    applyEvent({ type: "member.left", conversationId: "c1", userId: "u2" });
+    expect(version()).toBe(2);
+
+    applyEvent({
+      type: "conversation.updated",
+      conversationId: "c1",
+      patch: { memberCount: 5 },
+    });
+    expect(version()).toBe(3);
+
+    applyEvent({
+      type: "conversation.updated",
+      conversationId: "c1",
+      patch: { title: "Sunday crew" },
+    });
+    expect(version()).toBe(3);
+  });
+
   it("patches only the fields the event carries", () => {
     setConversations([conversation({ kind: "group", title: "Saturday crew" })]);
 
@@ -250,5 +323,48 @@ describe("applyEvent", () => {
 
     applyEvent({ type: "presence", userId: "u2", online: false });
     expect(snapshot().presence.has("u2")).toBe(false);
+  });
+});
+
+describe("being removed from a conversation", () => {
+  const removedBy = (conversationId = "c1") =>
+    applyEvent({ type: "member.left", conversationId, userId: "me" });
+
+  it("remembers that someone else took the viewer out", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    removedBy();
+
+    expect(snapshot().removed.has("c1")).toBe(true);
+  });
+
+  it("stays quiet about a conversation the store never had", () => {
+    removedBy();
+
+    expect(snapshot().removed.has("c1")).toBe(false);
+  });
+
+  it("stays quiet when the viewer left on their own", () => {
+    setConversations([conversation({ kind: "group" })]);
+
+    beginLeave("c1");
+    removedBy();
+    endLeave("c1");
+
+    expect(snapshot().removed.has("c1")).toBe(false);
+  });
+
+  it("forgets the removal once acknowledged or added back", () => {
+    setConversations([
+      conversation({ kind: "group" }),
+      conversation({ id: "c2" }),
+    ]);
+    removedBy("c1");
+    removedBy("c2");
+
+    acknowledgeRemoval("c1");
+    applyEvent({ type: "conversation.created", conversationId: "c2" });
+
+    expect(snapshot().removed.size).toBe(0);
   });
 });

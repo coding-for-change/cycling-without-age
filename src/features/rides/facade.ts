@@ -1,7 +1,8 @@
 import { DomainError, mapping } from "@/lib/domain-error";
 import { transaction, type DomainEvent } from "@/lib/events";
 import type { FileReadRule } from "@/lib/access";
-import type { $Enums, Prisma } from "@/generated/prisma";
+import { dayKey } from "@/lib/calendar";
+import type { $Enums, Prisma } from "@/generated/prisma/client";
 import {
   CHECK_IN_LEAD_MINUTES,
   OPEN_RIDES_DAYS,
@@ -13,6 +14,8 @@ import {
   type WalkUpInput,
   cancelRideInput,
   modelLimits,
+  publicEventsMonthQuery,
+  publicEventsQuery,
   reorderRosterInput,
   rescheduleInput,
   rideListPageInput,
@@ -25,6 +28,8 @@ import {
   slotWindow,
   trishawIdList,
   type CancelRideInput,
+  type PublicEventsMonthQuery,
+  type PublicEventsQuery,
   type ReorderRosterInput,
   type RescheduleInput,
   type RideData,
@@ -102,13 +107,19 @@ import {
   findRideParticipants,
   findAnnouncedEvent,
   findPublicEvent,
+  findPublicEventInScope,
+  findPublicEvents,
+  findPublicEventsBetween,
   findAnnouncedEvents,
   findBookingsOn,
   findOpenRide,
   findOpenRidesFor,
   findChaptersWithUncheckedRides,
   findStaffingCandidates,
-  clearStaffingChecksOfPilot,
+  clearStaffingChecks,
+  deletePilotSeats,
+  findUpcomingPilotSeats,
+  findVacatedSeat,
   deleteRosterEntryById,
   findChaptersWithRidesDue,
   findDebrief,
@@ -123,6 +134,7 @@ import {
   type RideDebriefRow,
   type RideMarker,
   type AnnouncedEventRow,
+  type PublicEventRow,
   type FeedAudience,
   type OpenRideQueryRow,
   type RideCursor,
@@ -156,6 +168,7 @@ import {
 import type { ReportScope } from "./report-zones";
 
 export type {
+  PublicEventRow,
   RideMarker,
   AnnouncedEventRow,
   FeedAudience,
@@ -1647,8 +1660,26 @@ export async function publicEventPhoto(fileId: string, now = new Date()) {
     ride.model === "event" &&
     ride.announced &&
     ride.status === "scheduled" &&
-    ride.startsAt > now
+    ride.endsAt > now
     ? file
+    : null;
+}
+
+export async function pastEventPhoto(
+  fileId: string,
+  pastSince: Date,
+  now = new Date(),
+) {
+  const file = await findRidePhotoFile(fileId);
+  const ride = file?.kind === "ridePhoto" ? file.ridePhotos[0]?.ride : null;
+  return file &&
+    ride &&
+    ride.model === "event" &&
+    ride.announced &&
+    ride.status !== "cancelled" &&
+    ride.endsAt <= now &&
+    ride.endsAt >= pastSince
+    ? { file, chapterId: ride.chapterId }
     : null;
 }
 
@@ -2051,11 +2082,98 @@ export const listStaffingCandidates = async (
  * upcoming rides they were on are checked again: the next sweep warns about
  * those now short and quietly stamps the rest.
  */
-export const reopenStaffingChecksOf = async (
+export const listUpcomingPilotSeats = (
   userId: string,
   chapterId: string,
   now = new Date(),
-) => (await clearStaffingChecksOfPilot(userId, chapterId, now)).count;
+) => findUpcomingPilotSeats(userId, chapterId, now);
+
+export const outingsOf = <
+  T extends { id: string; returnLegOfId: string | null },
+>(
+  seats: T[],
+) => {
+  const ids = new Set(seats.map((seat) => seat.id));
+  return seats.filter(
+    (seat) => !seat.returnLegOfId || !ids.has(seat.returnLegOfId),
+  );
+};
+
+export const countUpcomingPilotOutings = async (
+  userId: string,
+  chapterId: string,
+  now = new Date(),
+) => outingsOf(await findUpcomingPilotSeats(userId, chapterId, now)).length;
+
+export const leftCrewOf = async (rideId: string, userId: string) =>
+  (await findVacatedSeat(rideId, userId)) !== null;
+
+async function noteEmptySeats(
+  tx: Tx,
+  rideIds: string[],
+  userId: string,
+  actorUserId: Actor,
+  detail: Prisma.InputJsonObject = {},
+) {
+  await clearStaffingChecks(rideIds, tx);
+  await insertRideLogEntries(
+    rideIds.map((rideId) => ({
+      rideId,
+      actorUserId,
+      type: "pilotUnassigned" as const,
+      payload: { userId, role: "pilot", ...detail },
+    })),
+    tx,
+  );
+}
+
+/**
+ * Someone who no longer pilots in the chapter keeps their rows on its rides,
+ * but each ride still ahead says so in its history and is checked for pilots
+ * once more.
+ */
+export async function vacatePilotSeats(
+  userId: string,
+  chapterId: string,
+  actorUserId: Actor,
+  now = new Date(),
+) {
+  return rideWrite(async (tx) => {
+    const rideIds = (
+      await findUpcomingPilotSeats(userId, chapterId, now, tx)
+    ).map((seat) => seat.id);
+    if (!rideIds.length) return 0;
+    await lockRides(tx, rideIds);
+    await noteEmptySeats(tx, rideIds, userId, actorUserId, {
+      leftChapter: true,
+    });
+    return rideIds.length;
+  });
+}
+
+/**
+ * A pilot whose account is about to be deleted comes off every ride still
+ * ahead first, in all their chapters. Were the rows left to the cascade, a
+ * ride already checked for pilots would stay checked with nobody on it. The
+ * seats go in the same write that reopens the check, so a sweep in between
+ * never counts the leaving pilot.
+ */
+export async function giveUpPilotSeats(
+  userId: string,
+  actorUserId: Actor,
+  now = new Date(),
+) {
+  return rideWrite(async (tx) => {
+    const rideIds = (await findUpcomingPilotSeats(userId, null, now, tx)).map(
+      (seat) => seat.id,
+    );
+    if (!rideIds.length) return 0;
+    await lockRides(tx, rideIds);
+    await deletePilotSeats(rideIds, userId, tx);
+    await noteEmptySeats(tx, rideIds, userId, actorUserId);
+    return rideIds.length;
+  });
+}
 
 /**
  * Lifecycle 3D: the check runs once per ride. The stamp and the warning are
@@ -2201,6 +2319,92 @@ export const seatsLeft = (ride: {
   ride.capacity === null
     ? null
     : Math.max(0, ride.capacity - ride._count.roster);
+
+const PUBLIC_SCAN_BATCH = 100;
+const PUBLIC_SCAN_BATCHES = 4;
+const PUBLIC_MONTH_MAX = 500;
+
+const paddedMonth = (month: string) => {
+  const [year, number] = month.split("-").map(Number);
+  return {
+    from: new Date(Date.UTC(year, number - 1, 0)),
+    to: new Date(Date.UTC(year, number, 2)),
+  };
+};
+
+const startsInMonth = (row: PublicEventRow, month: string) =>
+  dayKey(row.startsAt, row.chapter.timeZone).startsWith(month);
+
+export async function listPublicEvents(
+  input: PublicEventsQuery,
+  pastSince: Date,
+  now = new Date(),
+): Promise<{ events: PublicEventRow[]; nextCursor: string | null }> {
+  const { chapterIds, q, tense, month, seatsOnly, cursor, limit } =
+    publicEventsQuery.parse(input);
+  if (!chapterIds.length) return { events: [], nextCursor: null };
+
+  const wantsSeats = seatsOnly && tense === "upcoming";
+  const matches = (row: PublicEventRow) =>
+    (!month || startsInMonth(row, month)) &&
+    (!wantsSeats || seatsLeft(row) !== 0);
+  const take = month || wantsSeats ? PUBLIC_SCAN_BATCH : limit + 1;
+
+  const events: PublicEventRow[] = [];
+  let after = decodeCursor(cursor);
+  for (let batch = 0; batch < PUBLIC_SCAN_BATCHES; batch++) {
+    const rows = await findPublicEvents({
+      chapterIds,
+      tense,
+      window: { now, pastSince },
+      q,
+      between: month ? paddedMonth(month) : undefined,
+      after,
+      take,
+    });
+    for (const row of rows) {
+      if (!matches(row)) continue;
+      if (events.length === limit)
+        return { events, nextCursor: encodeCursor(events[limit - 1]) };
+      events.push(row);
+    }
+    if (rows.length < take) return { events, nextCursor: null };
+    after = rows[rows.length - 1];
+  }
+  return { events, nextCursor: after && encodeCursor(after) };
+}
+
+export async function listPublicEventsInMonth(
+  input: PublicEventsMonthQuery,
+  pastSince: Date,
+  now = new Date(),
+): Promise<PublicEventRow[]> {
+  const { chapterIds, q, month, seatsOnly } =
+    publicEventsMonthQuery.parse(input);
+  if (!chapterIds.length) return [];
+  const rows = await findPublicEventsBetween({
+    chapterIds,
+    window: { now, pastSince },
+    q,
+    between: paddedMonth(month),
+    take: PUBLIC_MONTH_MAX,
+  });
+  return rows.filter(
+    (row) =>
+      startsInMonth(row, month) &&
+      (!seatsOnly || (row.endsAt > now && seatsLeft(row) !== 0)),
+  );
+}
+
+export const getPublicEventInScope = (
+  rideId: string,
+  chapterIds: string[],
+  pastSince: Date,
+  now = new Date(),
+) =>
+  chapterIds.length
+    ? findPublicEventInScope(rideId, chapterIds, { now, pastSince })
+    : Promise.resolve(null);
 
 /**
  * Lifecycle 4B-b: riders enrol themselves on an announced event. The ride is

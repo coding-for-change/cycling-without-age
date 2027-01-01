@@ -255,7 +255,7 @@ describe("a scheduled request", () => {
     expect(await rideRequestScheduled.recipients(scheduled)).toEqual([]);
   });
 
-  it("carries one calendar event per leg, and nobody's name", async () => {
+  it("carries one calendar event per leg, and nobody's name or address", async () => {
     const params = await rideRequestScheduled.hydrate!(
       await rideRequestScheduled.params(scheduled),
     );
@@ -274,6 +274,9 @@ describe("a scheduled request", () => {
     expect(ics).toContain(`UID:${rideUid("ride-2")}`);
     expect(ics).not.toContain("Erna");
     expect(ics).not.toContain("Huber");
+    expect(ics).not.toContain("Lindenweg");
+    expect(ics).not.toContain("Weber");
+    expect(ics).not.toContain("LOCATION:");
   });
 
   it("carries a single calendar event for a ride one way", async () => {
@@ -290,43 +293,6 @@ describe("a scheduled request", () => {
     expect(legsIn(ics)).toHaveLength(1);
     expect(legOf(ics, "ride-1")).toContain("DTSTART:20261027T080000Z");
     expect(legOf(ics, "ride-2")).toBeUndefined();
-  });
-
-  it("puts each leg where it is picked up", async () => {
-    (rides.getRideFacts as jest.Mock).mockImplementation(async (id: string) =>
-      id === "ride-2"
-        ? { ...legs["ride-2"], locationName: "Praxis Weber Hintereingang" }
-        : (legs[id] ?? null),
-    );
-    const params = await rideRequestScheduled.hydrate!(
-      await rideRequestScheduled.params(scheduled),
-    );
-    const ics = renderIcs(
-      rideRequestScheduled.attachments!(params, getEmailStrings("en"), "en")[0]
-        .calendar,
-    );
-
-    expect(legOf(ics, "ride-1")).toContain("LOCATION:Lindenweg 3\r\n");
-    expect(legOf(ics, "ride-2")).toContain(
-      "LOCATION:Praxis Weber Hintereingang\r\n",
-    );
-  });
-
-  it("starts the way back where the way there ended when it names no place", async () => {
-    (rides.getRideFacts as jest.Mock).mockImplementation(async (id: string) =>
-      id === "ride-2"
-        ? { ...legs["ride-2"], locationName: null }
-        : (legs[id] ?? null),
-    );
-    const params = await rideRequestScheduled.hydrate!(
-      await rideRequestScheduled.params(scheduled),
-    );
-    const ics = renderIcs(
-      rideRequestScheduled.attachments!(params, getEmailStrings("en"), "en")[0]
-        .calendar,
-    );
-
-    expect(legOf(ics, "ride-2")).toContain("LOCATION:Hausarzt Dr. Weber\r\n");
   });
 
   it("says when the way back leaves", async () => {

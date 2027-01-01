@@ -20,6 +20,7 @@ import { deletionConsequences } from "../../../_components/deletion-consequences
 import { JoinLinkActions } from "../../../_components/join-link-actions";
 import { activity } from "@/lib/activity";
 import { chapters } from "@/features/chapters";
+import { embeds } from "@/features/embeds";
 import { fleet } from "@/features/fleet";
 import { joinUrl } from "@/lib/app-url";
 import { resolveLocale } from "@/lib/format";
@@ -50,6 +51,7 @@ export async function ChapterBody({
     chapter,
     footprint,
     fleetFootprint,
+    embedCount,
     events,
     all,
     dict,
@@ -59,6 +61,7 @@ export async function ChapterBody({
     chapters.getChapter(chapterId),
     chapters.getChapterFootprint(chapterId),
     fleet.getChapterFleetFootprint(chapterId),
+    embeds.countForChapter(chapterId),
     activity.listForChapter(chapterId, historyTake(shown)),
     chapters.listChapters(),
     getDictionary(),
@@ -178,7 +181,7 @@ export async function ChapterBody({
         careHomeName={chapter.careHomeName}
         address={chapter.address}
         description={chapter.description}
-        logo={chapter.logo}
+        bannerFileId={chapter.bannerFileId}
         countryName={country?.name ?? ""}
         coords={{ lat: chapter.latitude, lng: chapter.longitude }}
         radiusKm={chapter.serviceRadiusKm}
@@ -198,7 +201,9 @@ export async function ChapterBody({
             name: strings.fields.name,
             careHomeName: strings.fields.careHomeName,
             description: strings.fields.description,
-            logo: strings.fields.logo,
+            descriptionHint: strings.fields.descriptionHint,
+            banner: strings.fields.banner,
+            bannerHint: strings.fields.bannerHint,
           },
           placeholders: detail.placeholders,
           properties: detail.properties,
@@ -207,6 +212,7 @@ export async function ChapterBody({
           createdLabel: detail.createdLabel,
           location: detail.location,
           about: detail.about,
+          gallery: { ...dict.common.gallery, errors: strings.errors },
           address: strings.create.address,
           map: { label: strings.mapLabel, unavailable: strings.mapUnavailable },
           radius: detail.radius,
@@ -228,6 +234,7 @@ export async function ChapterBody({
                   pending: footprint.pendingApplications,
                   rides: footprint.rides,
                   ...fleetFootprint,
+                  embeds: embedCount,
                 },
                 dict.admin.deletion,
                 language,

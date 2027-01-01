@@ -91,6 +91,18 @@ Observability:
 - Counters and histograms come from `@/lib/observability/metrics` (`web.*`, `worker.*`). `pino` and `prom-client` may only be imported inside `src/lib/observability/**`.
 - Capture only at boundaries: Actions (`actionFailure`), route handlers (`onRequestError`), the Worker and Use Cases. Facades and Services throw and never report. The `chat-notifications/*` use-cases never log, tag or capture message content.
 
+## Worktrees (parallel tickets)
+
+`.agentastic/setup.sh` prepares every new worktree, on the Mac and on a remote machine: its own
+MySQL database, Redis index and ports, written to the worktree's `.env.local`. The Docker services
+are shared and run once per machine.
+
+- Start the app with `npx dotenv -e .env.local -- npm run dev` (worker: `npm run dev:worker`). A
+  plain `npm run dev` ignores the worktree's `PORT`. The URL is `BETTER_AUTH_URL` in `.env.local`.
+- Never run `docker compose down` or `docker compose up` from a worktree; other tickets use the
+  same services.
+- Only one open ticket at a time changes `prisma/schema.prisma`.
+
 ## 7. NATIVE (CAPACITOR) RULES
 The iOS/Android apps are thin Capacitor shells whose WebView loads https://cwa.codingforchange.com.
 
@@ -138,6 +150,12 @@ client-only: call them from client components; the wrappers are SSR-safe
   `authClient.signIn.social({ provider: "apple" })` directly but `signInWithApple`
   (`src/app/(flow)/sign-in/_components/sign-in-with-apple.ts`). The button exists only in the
   iOS app, before Google.
+- Google refuses sign-ins inside the WebView, so in the apps Google goes through
+  `@/lib/native/google-sign-in` (`isGoogleSignInAvailable`, `authorizeWithGoogle`), backed by the
+  in-app `GoogleSignInPlugin` (Credential Manager on Android, `ASWebAuthenticationSession` with
+  PKCE on iOS). UI never calls `authClient.signIn.social({ provider: "google" })` directly but
+  `sign-in-with-google.ts` (`googleSignInMode`, `redirectToGoogle` on the web,
+  `signInWithGoogleInApp` in the apps). An app build without the plugin shows no Google button.
 - The iOS tab bar goes through `@/lib/native/navigation` (`configureNativeNavigation`,
   `setNativeTabs`, `hideNativeTabs`, `onTabSelect`); it is a no-op off iOS. `<NativeTabBar />` is
   its only caller. Tab rows and SF Symbols come from `MEMBER_NAV` in `src/app/(member)/nav.ts`.
@@ -159,3 +177,25 @@ client-only: call them from client components; the wrappers are SSR-safe
   writes the keyboard height to `--keyboard-inset`, and a full-screen surface with a bottom
   composer pads itself with it and calls `lockWebViewScroll()` while mounted, so the header stays
   put (chat thread). The form accessory bar is hidden.
+- The native offline page is written in `native/offline-page/` and shown as `server.errorPath`.
+  `scripts/build-native-offline-page.mjs`, the `capacitor:copy:before` hook, bundles it with its
+  strings, colours, logos and icons into one self-contained `native/build/index.html` (the `webDir`),
+  so `npx cap sync` rebuilds it — never hand-edit or commit `native/build/`; change the sources, the
+  `nativeOffline` messages or the tokens instead. An icon is written as `<i data-icon="WifiOff"></i>`
+  (the `lucide-react` export name) and rendered from `lucide-react`, the app's one icon set; never
+  paste SVG markup into the page. It must stay one file: with a remote `server.url`
+  Android serves only the exact error URL from the app, so a linked stylesheet, script or image
+  never loads offline. It appears for a
+  main-frame 502–599 and for an app load that hangs 20 s before any app page has shown
+  (`OfflinePageWebViewClient` on Android, `OfflinePageNavigationDelegate` on iOS), never in the
+  middle of using the app. It probes `/api/health` and reopens the app only on a 200, so it waits
+  through a proxy's 502 or a 503 instead of bouncing. `/api/health` therefore keeps
+  `Access-Control-Allow-Origin: *`; never narrow it to a list of app origins.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

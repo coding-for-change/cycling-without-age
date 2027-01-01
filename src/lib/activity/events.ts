@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/prisma";
-import type { Prisma } from "@/generated/prisma";
+import type { Prisma } from "@/generated/prisma/client";
 
 export const insertEvent = (data: Prisma.ActivityEventUncheckedCreateInput) =>
   prisma.activityEvent.create({ data });
@@ -53,6 +53,14 @@ export const insertEvents = (data: Prisma.ActivityEventCreateManyInput[]) =>
 export const findEventsOfPassenger = (passengerId: string, take: number) =>
   prisma.activityEvent.findMany({
     where: { passengerId, ...ONCE_PER_HAND_OVER },
+    orderBy: { createdAt: "desc" },
+    include: { actor: { select: { name: true, email: true } } },
+    take,
+  });
+
+export const findEventsOfEmbed = (embedId: string, take: number) =>
+  prisma.activityEvent.findMany({
+    where: { embedId },
     orderBy: { createdAt: "desc" },
     include: { actor: { select: { name: true, email: true } } },
     take,

@@ -1,9 +1,5 @@
-import {
-  createHash,
-  createPrivateKey,
-  sign,
-  type KeyObject,
-} from "node:crypto";
+import { createPrivateKey, sign, type KeyObject } from "node:crypto";
+import { requireRawNonce, type IdTokenCheck } from "@/lib/id-token-nonce";
 import { NATIVE_APP } from "@/lib/native-app";
 import { logger } from "@/lib/observability/logger";
 
@@ -88,26 +84,6 @@ export function appleClientSecret(
   });
   return `${unsigned}.${signature.toString("base64url")}`;
 }
-
-export type IdTokenCheck<Context = unknown> = (
-  token: string,
-  nonce?: string,
-  context?: Context,
-) => Promise<boolean>;
-
-const sha256Hex = (value: string) =>
-  createHash("sha256").update(value).digest("hex");
-
-/**
- * better-auth on its own also lets an identity token through with no nonce, or
- * with the token's own nonce claim sent back, so a leaked token could sign in
- * again. The iOS app sends the raw nonce, which only the device and this
- * server ever see, while Apple signs its SHA-256: only that pair passes.
- */
-export const requireRawNonce =
-  <Context>(check: IdTokenCheck<Context>): IdTokenCheck<Context> =>
-  async (token, nonce, context) =>
-    nonce ? check(token, sha256Hex(nonce), context) : false;
 
 /**
  * `checkIdToken` is better-auth's own signature, issuer and audience check,

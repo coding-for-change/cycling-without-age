@@ -35,6 +35,7 @@
       "link": "Dein Kalender-Link",
       "otherApps": "Andere App? Kopier den Link und such nach „Kalender abonnieren“ oder „Per URL hinzufügen“.",
       "private": "Wer diesen Link hat, sieht, wann und wo deine Fahrten sind. Behalte ihn für dich – und erstell einen neuen, falls er doch mal in Umlauf gerät.",
+      "providerCopy": "Dein Kalenderanbieter, etwa Google oder Apple, bekommt eine Kopie deiner Fahrtzeiten und der Orte von Gruppenfahrten.",
       "reset": {
         "body": "Der aktuelle Link funktioniert sofort nicht mehr. Kalender, die ihn nutzen, bleiben stehen, bis du den neuen hinzufügst.",
         "confirm": "Neuen Link erstellen",
@@ -192,7 +193,6 @@
         },
         "dragHint": "Zieh den Pin, um nachzujustieren. Die Adresse folgt.",
         "intro": "Ein Name und eine Adresse reichen. Alles andere kann später kommen.",
-        "logoPreview": "So wird es aussehen",
         "needCountryAdmin": "Bitte einen Superadmin, zuerst {country} anzulegen.",
         "optional": "Optional",
         "overlap": "Überschneidet sich mit {name}, {distance} entfernt.",
@@ -210,7 +210,7 @@
       },
       "created": "{name} steht auf der Karte.",
       "detail": {
-        "about": "Über die Ortsgruppe",
+        "about": "Öffentliche Beschreibung",
         "back": "Zurück zu den Ortsgruppen",
         "country": "Land",
         "createdLabel": "Gegründet",
@@ -235,8 +235,7 @@
         "people": "Menschen",
         "placeholders": {
           "careHome": "Pflegeheim ergänzen",
-          "description": "Erzähl, worum es in der Ortsgruppe geht",
-          "logo": "Webadresse eines Logos einfügen"
+          "description": "Erzähl, worum es in der Ortsgruppe geht. Das kann jeder lesen."
         },
         "properties": "Eigenschaften",
         "radius": "Wie weit sie fährt",
@@ -261,13 +260,15 @@
       },
       "fields": {
         "address": "Adresse",
+        "banner": "Bild",
+        "bannerHint": "Steht oben auf der öffentlichen Beitrittsseite. Am besten passt ein breites Querformat, etwa 3:1 (zum Beispiel 1800 × 600 px). Alles, was höher ist, wird oben und unten abgeschnitten.",
         "careHomeName": "Pflegeheim",
         "city": "Stadt",
         "country": "Land",
-        "description": "Beschreibung",
+        "description": "Öffentliche Beschreibung",
+        "descriptionHint": "Steht auf der öffentlichen Beitrittsseite, die jeder mit dem Link oder QR-Code öffnen kann. Schreib hier keine Türcodes, Schlüsselkasten-Codes oder andere interne Infos rein.",
         "latitude": "Breitengrad",
         "location": "Standort",
-        "logo": "Webadresse des Logos",
         "longitude": "Längengrad",
         "name": "Name der Ortsgruppe",
         "serviceRadiusKm": "Wie weit sie fährt (km)",
@@ -316,7 +317,8 @@
       "viewAsPassenger": "Als Passagier ansehen",
       "viewAsPilot": "Als Pilot ansehen",
       "newCourse": "Schulungskurs anlegen",
-      "inviteSuperadmin": "Superadmin einladen"
+      "inviteSuperadmin": "Superadmin einladen",
+      "newEmbed": "Website-Embed erstellen"
     },
     "countries": {
       "admins": "Länder-Admins",
@@ -386,7 +388,8 @@
       "lessons": "{count, plural, one {1 Lektion} other {# Lektionen}}",
       "questions": "{count, plural, one {1 Quizfrage} other {# Quizfragen}}",
       "enrollments": "{count, plural, one {den Fortschritt von 1 Pilot*in} other {den Fortschritt von # Pilot*innen}}",
-      "completions": "{count, plural, one {1 bestandenen Kurs} other {# bestandene Kurse}}"
+      "completions": "{count, plural, one {1 bestandenen Kurs} other {# bestandene Kurse}}",
+      "embeds": "{count, plural, one {1 Website-Embed} other {# Website-Embeds}}"
     },
     "history": {
       "accountClaimed": "Diese Person hat das Konto übernommen",
@@ -405,13 +408,16 @@
       "countryDeleted": "{actor} hat das Land {name} gelöscht",
       "emailSent": "Eine E-Mail ist raus — {template}",
       "fields": {
+        "bannerFileId": "das Bild",
         "careHomeName": "das Pflegeheim",
         "city": "den Ort",
         "description": "die Beschreibung",
         "location": "den Standort",
-        "logo": "das Logo",
         "name": "den Namen",
-        "serviceRadiusKm": "die Reichweite"
+        "serviceRadiusKm": "die Reichweite",
+        "locale": "die Sprache",
+        "layout": "das Layout",
+        "showPastPhotos": "die Fotos vergangener Fahrten"
       },
       "invited": "{actor} hat eine Einladung geschickt",
       "memberRemoved": "{actor} hat diese Person aus der Ortsgruppe entfernt",
@@ -466,7 +472,18 @@
       "trainingPassed": "{actor} hat den Kurs {name} bestanden",
       "trainingExemptionGranted": "{actor} hat diese Person von {scope, select, all {allen Schulungen} other {dem Kurs {name}}} befreit",
       "trainingExemptionRevoked": "{actor} hat die Befreiung von {scope, select, all {allen Schulungen} other {dem Kurs {name}}} zurückgenommen",
-      "inPersonTrainingConfirmed": "{actor} hat die Präsenzschulung bestätigt"
+      "inPersonTrainingConfirmed": "{actor} hat die Präsenzschulung bestätigt",
+      "embedCreated": "{actor} hat das Website-Embed {name} erstellt",
+      "embedUpdated": "{actor} hat {field} im Website-Embed {name} geändert",
+      "embedDeleted": "{actor} hat das Website-Embed {name} gelöscht",
+      "embedValues": {
+        "list": "Liste",
+        "cards": "Karten",
+        "calendar": "Kalender",
+        "browser": "Sprache der Besucher",
+        "on": "An",
+        "off": "Aus"
+      }
     },
     "members": {
       "actions": "Aktionen für {name}",
@@ -523,6 +540,8 @@
       "remove": "Aus der Ortsgruppe entfernen",
       "removeBody": "Der Zugang zur Ortsgruppe ist damit weg. Gefahrene Ausfahrten bleiben im Protokoll.",
       "removed": "{name} ist nicht mehr in der Ortsgruppe.",
+      "removeRides": "{count, plural, one {Diese anstehende Ausfahrt braucht dann eine andere Pilot:in:} other {Diese # anstehenden Ausfahrten brauchen dann eine andere Pilot:in:}}",
+      "removeRidesMore": "{count, plural, one {+# weitere Ausfahrt} other {+# weitere Ausfahrten}}",
       "removeTitle": "{name} aus der Ortsgruppe entfernen?",
       "title": "Alle in der Ortsgruppe",
       "training": {
@@ -580,7 +599,8 @@
       "reports": "Berichte",
       "rides": "Ausfahrten",
       "myChapter": "Meine Ortsgruppe",
-      "training": "Training"
+      "training": "Training",
+      "embeds": "Website-Embeds"
     },
     "navGroups": {
       "footer": "Konto",
@@ -691,6 +711,10 @@
       "training": {
         "title": "Training",
         "body": "Kurse und Videos, mit denen neue Pilot:innen startklar werden."
+      },
+      "embeds": {
+        "title": "Website-Embeds",
+        "body": "Zeig eure angekündigten Ausfahrten auf eurer eigenen Website. Erstelle hier ein Embed und füge den Code in eine Seite ein."
       }
     },
     "passengers": {
@@ -1136,7 +1160,7 @@
         "body": "Was Pilot:innen sehen, wenn sie eine Fahrt beenden: wohin mit der Rikscha, was zu prüfen ist, wen man anruft.",
         "hint": "Markdown möglich: **fett**, Listen, Links.",
         "label": "Hinweise nach der Fahrt",
-        "placeholder": "Ladegerät einstecken, Sitz abwischen und den Schlüssel zurück in den Tresor legen.",
+        "placeholder": "Zum Beispiel: Ladegerät einstecken, Sitz abwischen und den Schlüssel zurück in den Tresor legen.",
         "title": "Nach der Fahrt"
       },
       "reminders": {
@@ -1176,6 +1200,16 @@
           "label": "Piloten tragen sich selbst ein"
         },
         "title": "Besetzung"
+      },
+      "contact": {
+        "title": "Kontakt",
+        "body": "Die Nummer, die Pilot:innen und Fahrgäste wegen einer Fahrt anrufen.",
+        "label": "Telefonnummer",
+        "hint": "Leere das Feld, um wieder die eigene Nummer der ersten Admin-Person zu verwenden.",
+        "default": "Das ist die eigene Nummer von {name}. Sie gilt, bis du eine andere einträgst.",
+        "placeholder": "Telefonnummer hinzufügen",
+        "missing": "Deine Ortsgruppe ist noch nicht telefonisch erreichbar: Keine Admin-Person hat eine Telefonnummer im Konto. Kurz vor einer Fahrt können Pilot:innen nur noch telefonisch absagen, also trag bitte eine ein.",
+        "invalid": "Diese Telefonnummer funktioniert nicht. Prüf sie oder beginne mit der Ländervorwahl."
       },
       "hours": {
         "title": "Fahrzeiten",
@@ -1839,6 +1873,126 @@
         "inviteClosed": "Diese Einladung wurde schon angenommen oder zurückgezogen.",
         "stepUpFailed": "Dein Passkey wurde nicht bestätigt, es hat sich nichts geändert."
       }
+    },
+    "embeds": {
+      "new": "Neues Embed",
+      "cancel": "Abbrechen",
+      "emptyTitle": "Eure Ausfahrten auf eurer eigenen Website",
+      "empty": "Ein Website-Embed zeigt allen, die eure Website besuchen, die angekündigten Ausfahrten einer Ortsgruppe oder eines Landes. Erstelle eins, kopiere den Code und füge ihn in eine Seite ein.",
+      "fields": {
+        "name": "Name",
+        "scope": "Zeigt",
+        "kind": "Bereich",
+        "layout": "Standardlayout",
+        "language": "Sprache",
+        "views": "Aufrufe (30 Tage)",
+        "created": "Erstellt"
+      },
+      "scopes": {
+        "country": "Land",
+        "chapter": "Ortsgruppe"
+      },
+      "layouts": {
+        "list": "Liste",
+        "cards": "Karten",
+        "calendar": "Kalender"
+      },
+      "browserLanguage": "Sprache der Besucher",
+      "errors": {
+        "generic": "Das hat nicht geklappt. Versuch es noch einmal.",
+        "unknownEmbed": "Dieses Embed gibt es nicht mehr.",
+        "nameRequired": "Gib dem Embed einen Namen.",
+        "ownerRequired": "Wähle aus, wessen Ausfahrten es zeigt."
+      },
+      "create": {
+        "title": "Neues Website-Embed",
+        "body": "Nur angekündigte Ausfahrten erscheinen. Persönliche Fahrten nie.",
+        "namePlaceholder": "Embed für die Startseite",
+        "nameHint": "Nur Admins sehen diesen Namen.",
+        "scopeHint": "Das lässt sich später nicht ändern.",
+        "country": "Land",
+        "chapter": "Ortsgruppe",
+        "pickCountry": "Länder suchen",
+        "pickChapter": "Ortsgruppen suchen",
+        "noMatch": "Nichts trägt diesen Namen.",
+        "submit": "Embed erstellen",
+        "created": "{name} ist bereit für eure Website."
+      },
+      "detail": {
+        "back": "Zurück zu den Website-Embeds",
+        "edit": "Bearbeiten",
+        "saved": "Gespeichert {when}",
+        "saving": "Speichert",
+        "undo": "Rückgängig",
+        "undone": "Zurückgesetzt.",
+        "savedToast": "Gespeichert.",
+        "properties": "Eigenschaften",
+        "createdBy": "Erstellt von",
+        "pastPhotos": "Fotos vergangener Fahrten",
+        "pastPhotosHint": "Zeigt die Fotos vergangener Ausfahrten allen im Internet. Schalte das nur ein, wenn alle Abgebildeten zugestimmt haben.",
+        "preview": {
+          "title": "Vorschau",
+          "body": "Das sehen Besucher. Aufrufe von hier zählen nicht mit.",
+          "width": "Breite der Vorschau",
+          "desktop": "Computer",
+          "tablet": "Tablet",
+          "phone": "Handy",
+          "frame": "Vorschau von {name}"
+        },
+        "code": {
+          "title": "Code für eure Website",
+          "body": "Auf jeder Website einfügen. Neue Fahrten erscheinen von selbst.",
+          "kind": "Art des Codes",
+          "auto": "Passt die Höhe an",
+          "fixed": "Feste Höhe",
+          "autoHint": "Wächst mit dem Inhalt.",
+          "fixedHint": "Für Websites, die Skripte blockieren. Scrollt im eigenen Rahmen.",
+          "copy": "Code kopieren",
+          "copied": "Kopiert",
+          "page": "Ganze Seite",
+          "pageBody": "Dasselbe Embed als eigene Seite, für E-Mails oder soziale Medien.",
+          "copyLink": "Link kopieren",
+          "open": "Ganze Seite öffnen",
+          "help": {
+            "label": "So funktioniert’s",
+            "how": "So funktioniert’s",
+            "howBody": "Der Code zeigt dieses Embed in einem Rahmen auf eurer Seite. Neue Fahrten und Änderungen, die du hier machst, erscheinen von selbst. Du fügst ihn also nur einmal ein.",
+            "add": "Auf eurer Website einbauen",
+            "steps": {
+              "1": "Kopiere den Code.",
+              "2": "Öffne die Seite im Editor eurer Website und füge einen Block für HTML hinzu.",
+              "3": "Setze den Code ein und veröffentliche die Seite."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "Der Block heißt „Individuelles HTML“.",
+            "other": "Andere Websites",
+            "otherBody": "Such nach einem Block namens „HTML“, „Code“ oder „Embed“. Bleibt das Embed abgeschnitten, nimm die feste Höhe."
+          }
+        },
+        "usage": {
+          "title": "Nutzung",
+          "body": "Die letzten 30 Tage. Die Zahlen sind ungefähr, und über die Besucher wird nichts gespeichert.",
+          "views": "{count, plural, one {# Aufruf} other {# Aufrufe}}",
+          "empty": "Noch hat es niemand gesehen. Sobald der Code auf einer Website steht, erscheint sie hier.",
+          "lastSeen": "Zuletzt gesehen {date}",
+          "other": "Andere oder unbekannte Websites"
+        },
+        "history": "Verlauf",
+        "historyEmpty": "Noch nichts zu erzählen. Jede Änderung am Embed landet hier.",
+        "danger": "Löschen",
+        "dangerHint": "Websites, die den Code noch enthalten, zeigen stattdessen einen kurzen Hinweis.",
+        "delete": {
+          "body": "Websites mit dem Code zeigen stattdessen einen kurzen Hinweis. Das lässt sich nicht rückgängig machen.",
+          "done": "{name} ist weg.",
+          "label": "Gib zur Bestätigung {word} ein",
+          "open": "Embed löschen",
+          "submit": "Embed löschen",
+          "title": "{name} endgültig löschen?",
+          "word": "DELETE",
+          "consequences": "In den letzten 30 Tagen war es zu sehen auf:",
+          "more": "{count, plural, one {1 weitere Website} other {# weitere Websites}}"
+        }
+      }
     }
   },
   "calendar": {
@@ -1898,12 +2052,86 @@
     },
     "deletedAccount": "Gelöschtes Konto",
     "errors": {
-      "announcementOnly": "Hier schreibt nur, wer die Gruppe gestartet hat.",
+      "announcementOnly": "Hier schreiben nur die Verwalter:innen der Gruppe.",
       "frozen": "Dieser Chat ist abgeschlossen. Nimm ihn wieder auf, um zu schreiben.",
       "generic": "Das hat nicht geklappt. Versuch es nochmal.",
       "notMember": "Dieses Gespräch gehört nicht dir.",
       "rateLimited": "Einen Moment, dann nochmal senden.",
-      "tooLong": "Das sind mehr als 4.000 Zeichen."
+      "tooLong": "Das sind mehr als 4.000 Zeichen.",
+      "notSender": "Du kannst nur deine eigenen Nachrichten ändern.",
+      "editWindowClosed": "Nachrichten lassen sich nur 15 Minuten lang bearbeiten."
+    },
+    "info": {
+      "aboveThreshold": "Ab 100 Leuten schreibst nur noch du.",
+      "add": "{count, plural, one {1 Person hinzufügen} other {# Leute hinzufügen}}",
+      "added": "{count, plural, one {1 Person hinzugefügt.} other {# Leute hinzugefügt.}}",
+      "addedOne": "{name} ist wieder dabei.",
+      "addOne": "Hinzufügen",
+      "addOneLabel": "{name} hinzufügen",
+      "addPeople": "Leute hinzufügen",
+      "announcement": "Nur Verwalter:innen schreiben",
+      "announcementBody": "Alle anderen lesen mit und bekommen jede Nachricht.",
+      "cancel": "Abbrechen",
+      "edit": "Bearbeiten",
+      "invalid": "Eine Gruppe braucht einen Namen.",
+      "lastManager": "Jemand muss die Gruppe verwalten. Wähle zuerst, wer übernimmt.",
+      "lastPersonBody": "Du bist als Letzte:r in der Gruppe. Wenn du gehst, wird die Gruppe mit allen Nachrichten gelöscht.",
+      "lastPersonTitle": "Gruppe löschen?",
+      "leave": "Gruppe verlassen",
+      "leaveAndDelete": "Verlassen und löschen",
+      "leaveBody": "Du bekommst keine Nachrichten mehr daraus. Nur Verwalter:innen können dich wieder hinzufügen.",
+      "leaveConfirm": "Verlassen",
+      "leaveTitle": "Diese Gruppe verlassen?",
+      "loadingMembers": "{count, plural, one {Lade 1 weitere Person …} other {Lade # weitere …}}",
+      "makeManager": "{name} mitverwalten lassen",
+      "managerAdded": "{name} verwaltet die Gruppe jetzt mit.",
+      "managerRemoved": "{name} verwaltet die Gruppe nicht mehr.",
+      "managersHint": "Bis zu {max} Leute können eine Gruppe verwalten: umbenennen, Leute hinzufügen und entfernen.",
+      "members": "{count, plural, one {1 Mitglied} other {# Mitglieder}}",
+      "membership": "Wer ist drin",
+      "membershipSaved": "Gruppe aktualisiert.",
+      "missing": "{count, plural, one {Diese Person mit der Rolle ist nicht in der Gruppe, weil sie ausgetreten ist oder entfernt wurde:} other {Diese # Personen mit der Rolle sind nicht in der Gruppe, weil sie ausgetreten sind oder entfernt wurden:}}",
+      "mutedForever": "Stumm",
+      "mutedUntil": "Stumm bis {date}",
+      "muteFor1w": "1 Woche stumm",
+      "muteFor8h": "8 Stunden stumm",
+      "muteForever": "Stumm, bis ich es wieder einschalte",
+      "name": "Gruppenname",
+      "nameSaved": "Name gespeichert.",
+      "noSuccessor": "Niemand in der Gruppe kann sie übernehmen. Füge zuerst eine Pilot:in oder einen Admin hinzu und mach sie zur Verwalter:in.",
+      "noSuccessorTitle": "Bevor du gehst",
+      "notAdmin": "Nur Admins der Ortsgruppe können das.",
+      "notEligible": "Nur Pilot:innen und Admins der Ortsgruppe können eine Gruppe verwalten.",
+      "notifications": "Benachrichtigungen",
+      "notMuted": "An",
+      "notOwner": "Das können nur die Verwalter:innen der Gruppe ändern.",
+      "notReachable": "Nur Leute aus der Ortsgruppe der Gruppe können dazukommen.",
+      "open": "Gruppeninfo",
+      "owner": "Verwaltet die Gruppe",
+      "refill": "Alle wieder hinzufügen",
+      "refilled": "{count, plural, one {1 Person ist wieder dabei.} other {# Leute sind wieder dabei.}}",
+      "remove": "{name} entfernen",
+      "removeBody": "Sie bekommen keine Nachrichten mehr aus dieser Gruppe, und nur Verwalter:innen können sie wieder hinzufügen.",
+      "removeConfirm": "Entfernen",
+      "removed": "{name} wurde entfernt.",
+      "removeTitle": "{name} entfernen?",
+      "showAll": "{count, plural, one {1 weitere Person anzeigen} other {Alle # weiteren anzeigen}}",
+      "stillManaged": "Die Gruppe wird schon verwaltet.",
+      "successorBody": "Nur du verwaltest diese Gruppe. Wähle jemanden, der übernimmt, bevor du gehst.",
+      "successorPlaceholder": "Person wählen",
+      "successorTitle": "Wer verwaltet die Gruppe ab jetzt?",
+      "takeOver": "Verwaltung übernehmen",
+      "title": "Gruppeninfo",
+      "tookOver": "Du verwaltest die Gruppe jetzt.",
+      "tooMany": "Eine Gruppe hat höchstens 1.000 Leute.",
+      "tooManyManagers": "Eine Gruppe hat höchstens {max} Verwalter:innen.",
+      "unlinkHint": "Alle bleiben in der Gruppe. Ab jetzt kommt niemand mehr über seine Rolle dazu oder geht.",
+      "unmakeManager": "{name} verwaltet nicht mehr mit",
+      "unmanaged": "Diese Gruppe wird gerade nicht verwaltet.",
+      "unmanagedHint": "Admins der Ortsgruppe, die in der Gruppe sind, können die Verwaltung übernehmen.",
+      "unmute": "Wieder einschalten",
+      "viaRole": "Automatisch dabei",
+      "you": "Du"
     },
     "list": {
       "empty": {
@@ -1927,6 +2155,7 @@
     "newChat": {
       "addPeople": "Leute hinzufügen",
       "admin": "Admin",
+      "alsoAdd": "Weitere von Hand hinzufügen",
       "announcementBody": "Alle anderen lesen mit und bekommen jede Nachricht.",
       "announcementHint": "Ab 100 Leuten schreibst nur noch du. Alle anderen lesen mit.",
       "announcementLabel": "Nur ich schreibe",
@@ -1935,10 +2164,18 @@
       "createGroup": "Gruppe erstellen",
       "everyone": "Alle",
       "filterPlaceholder": "Nach Namen filtern",
+      "followsAdmin": "Alle Admins",
+      "followsAdminHint": "Alle Admins der Ortsgruppe sind drin. Neue kommen von selbst dazu, und wer kein Admin mehr ist, verlässt die Gruppe. Wen du von Hand hinzufügst, bleibt.",
+      "followsPassenger": "Alle Passagiere",
+      "followsPassengerHint": "Alle Passagiere der Ortsgruppe sind drin. Neue kommen von selbst dazu, und wer kein Passagier mehr ist, verlässt die Gruppe. Wen du von Hand hinzufügst, bleibt.",
+      "followsPilot": "Alle Pilot:innen",
+      "followsPilotHint": "Alle Pilot:innen der Ortsgruppe sind drin. Neue kommen von selbst dazu, und wer keine Pilot:in mehr ist, verlässt die Gruppe. Wen du von Hand hinzufügst, bleibt.",
       "generic": "Das hat nicht geklappt. Versuch es nochmal.",
       "group": "Gruppe",
       "groupTitle": "Gruppenname",
       "groupTitlePlaceholder": "Samstagsrunde",
+      "handPicked": "Von Hand",
+      "membersMode": "Wer ist drin",
       "noMatches": "Niemand hier mit diesem Namen.",
       "notAllowed": "Gruppen dürfen hier nur Pilot:innen und Admins erstellen.",
       "notFound": "Niemand mit dieser E-Mail oder Nummer.",
@@ -1951,6 +2188,7 @@
       "roleAdmin": "Admins",
       "rolePassenger": "Passagiere",
       "rolePilot": "Pilot:innen",
+      "rolesAdminOnly": "Nur Admins der Ortsgruppe können eine Gruppe an eine Rolle binden.",
       "rosterEmpty": "Noch niemand sonst in dieser Ortsgruppe.",
       "rosterFailed": "Die Liste der Ortsgruppe hat nicht geladen. Du kannst trotzdem nach Namen suchen.",
       "searching": "Suche…",
@@ -1969,10 +2207,14 @@
       "continued": "{name} hat das Gespräch wieder aufgenommen",
       "departed": "{name} ist nicht mehr dabei",
       "joined": "{name} ist dabei",
-      "left": "{name} hat die Gruppe verlassen"
+      "left": "{name} hat die Gruppe verlassen",
+      "madeManager": "{name} verwaltet die Gruppe jetzt mit",
+      "renamed": "{name} hat die Gruppe umbenannt",
+      "roleChanged": "{name} hat geändert, wer zu dieser Gruppe gehört",
+      "unmadeManager": "{name} verwaltet die Gruppe nicht mehr"
     },
     "thread": {
-      "announcementLocked": "Hier schreibt nur, wer die Gruppe gestartet hat. Jede Ankündigung erreicht dich trotzdem.",
+      "announcementLocked": "Hier schreiben nur die Verwalter:innen der Gruppe. Du bekommst trotzdem jede Ankündigung.",
       "announcementLockedAdmins": "Hier schreiben nur die Admins der Ortsgruppe.",
       "back": "Alle Chats",
       "deleted": "Nachricht gelöscht",
@@ -1989,6 +2231,7 @@
       "offline": "Offline",
       "online": "Online",
       "reconnecting": "Verbindung wird wiederhergestellt …",
+      "removed": "Du bist nicht mehr in diesem Chat.",
       "seen": "Gelesen",
       "seenBy": "Von {count} gelesen",
       "today": "Heute",
@@ -1996,6 +2239,25 @@
       "typingOne": "{name} schreibt …",
       "typingTwo": "{first} und {second} schreiben …",
       "yesterday": "Gestern"
+    },
+    "actions": {
+      "react": "Reaktion hinzufügen",
+      "moreReactions": "Weitere Emojis",
+      "search": "Emoji suchen",
+      "loading": "Emojis werden geladen…",
+      "empty": "Kein Emoji gefunden",
+      "copy": "Text kopieren",
+      "copied": "Kopiert",
+      "edit": "Bearbeiten",
+      "editLabel": "Nachricht bearbeiten",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "delete": "Löschen",
+      "deleteTitle": "Diese Nachricht löschen?",
+      "deleteBody": "Alle im Chat sehen stattdessen „Nachricht gelöscht“.",
+      "more": "Weitere Aktionen",
+      "menu": "Aktionen zur Nachricht",
+      "reaction": "{emoji}, {count, plural, one {# Reaktion} other {# Reaktionen}}"
     }
   },
   "common": {
@@ -2178,7 +2440,7 @@
     "finish": {
       "accessCode": "Zugangscode",
       "accessNotes": "So kommst du rein",
-      "beforeYouLeave": "Bevor du gehst",
+      "beforeYouLeave": "Nach der Fahrt",
       "done": "Fertig",
       "entrance": "Eingang",
       "entrancePhoto": "Eingang von {location}",
@@ -2848,6 +3110,19 @@
     "retry": "Erneut versuchen",
     "title": "Gerade keine Verbindung"
   },
+  "nativeOffline": {
+    "checking": "Wird geprüft…",
+    "notYet": "Noch nicht. Wir versuchen es weiter.",
+    "offline": {
+      "description": "Cycling Without Age braucht Internet zum Öffnen. Sobald die Verbindung wieder da ist, öffnet sich die App von selbst.",
+      "title": "Gerade keine Verbindung"
+    },
+    "retry": "Erneut versuchen",
+    "unreachable": {
+      "description": "Cycling Without Age antwortet gerade nicht. Wir versuchen es im Hintergrund weiter, und die App öffnet sich von selbst, sobald sie wieder erreichbar ist.",
+      "title": "Gleich wieder da"
+    }
+  },
   "passenger": {
     "browsing": "Du siehst {chapter}",
     "noChapter": "Du hast noch keine Ortsgruppe gewählt",
@@ -3223,6 +3498,7 @@
     "rides": {
       "detail": {
         "about": "Über diese Ausfahrt",
+        "bookedBy": "Gebucht von {name}",
         "call": "{name} anrufen",
         "cantMake": {
           "body": "Trag dich aus, solange noch Zeit ist, damit deine Ortsgruppe jemand anderen finden kann.",
@@ -3237,6 +3513,8 @@
         "completed": "Diese Ausfahrt hat stattgefunden. Danke, dass du sie gefahren bist.",
         "crew": "Mit dir unterwegs",
         "day": "Deine Fahrt",
+        "meetAt": "Die Fahrgäste treffen dich hier: {place}",
+        "message": "{name} schreiben",
         "noPlace": "Noch kein Ort festgelegt.",
         "noRiders": "Noch niemand gebucht.",
         "note": "Hinweis für Pilot:innen",
@@ -3248,7 +3526,6 @@
         "riders": "Fahrgäste",
         "solo": "Diesmal fährst du allein.",
         "trishaws": "Rikschas",
-        "via": "über {name}",
         "withdraw": {
           "body": "Deine Ortsgruppe erfährt es und kann jemand anderen suchen.",
           "bodyBoth": "Du trägst dich von beiden Strecken der Fahrt aus, soweit noch Zeit ist. Deine Ortsgruppe erfährt es und kann jemand anderen suchen.",
@@ -3258,7 +3535,8 @@
           "label": "Von dieser Fahrt austragen",
           "title": "Von dieser Fahrt austragen?"
         },
-        "withdrawClosed": "Weniger als {hours, plural, one {# Stunde} other {# Stunden}} vor der Fahrt geht das nur noch telefonisch: Ruf bitte {chapter} an."
+        "withdrawClosed": "Weniger als {hours, plural, one {# Stunde} other {# Stunden}} vor der Fahrt geht das nur noch telefonisch: Ruf bitte {chapter} an.",
+        "withdrawClosedNoPhone": "Weniger als {hours, plural, one {# Stunde} other {# Stunden}} vor der Fahrt kannst du hier nicht mehr absagen. Gib {chapter} bitte so schnell wie möglich Bescheid."
       },
       "errors": {
         "notAssigned": "Du bist nicht mehr für diese Fahrt eingetragen.",
@@ -3281,6 +3559,8 @@
         "goneTitle": "Hier wird kein Pilot mehr gesucht",
         "goneBody": "Vielleicht hat schon jemand übernommen, oder die Fahrt wurde verschoben oder abgesagt. Die anderen offenen Fahrten deiner Ortsgruppe findest du unter Meine Ausfahrten.",
         "goneCta": "Offene Fahrten ansehen",
+        "removedTitle": "Du bist bei dieser Ausfahrt nicht mehr dabei",
+        "removedBody": "Du bist in dieser Ortsgruppe nicht mehr Pilot:in, deshalb wird für die Ausfahrt jemand anderes gesucht. Melde dich bei der Ortsgruppe, falls dich das überrascht.",
         "staffed": "Für diese Veranstaltung sind schon alle Piloten eingeteilt. Was geplant ist, kannst du dir trotzdem ansehen."
       },
       "signUp": {
@@ -3682,6 +3962,7 @@
       "formerRider": "einen ehemaligen Fahrgast",
       "note": "{who, select, you {Du hast} other {{actor} hat}} kommentiert",
       "pilotAssigned": "{who, select, you {Du hast} other {{actor} hat}} {name} als Pilot:in eingeteilt",
+      "pilotLeftChapter": "{who, select, you {Du hast} other {{actor} hat}} {name} aus der Ortsgruppe entfernt, damit auch als Pilot:in dieser Ausfahrt",
       "pilotNoShow": "{who, select, you {Du hast} other {{actor} hat}} {name} als nicht erschienen markiert",
       "pilotShowed": "{who, select, you {Du hast} other {{actor} hat}} {name} als gefahren markiert",
       "pilotSignedUp": "{name} hat sich als Pilot:in eingetragen",
@@ -3955,6 +4236,7 @@
         "rateLimited": "Zu viele Versuche. Versuch es in einer Minute erneut."
       },
       "google": "Weiter mit Google",
+      "googleFailed": "Die Anmeldung mit Google hat nicht geklappt. Versuch es erneut oder nutze deine E-Mail-Adresse.",
       "label": "E-Mail-Adresse oder Telefonnummer",
       "passkey": "Passkey verwenden",
       "placeholder": "sie@beispiel.de",
@@ -4257,6 +4539,75 @@
       "passkeyRequired": "Leg zuerst einen Passkey an und nimm dann an.",
       "inviteClosed": "Diese Einladung wurde schon angenommen oder zurückgezogen.",
       "inviteExpired": "Diese Einladung ist abgelaufen. Bitte um eine neue."
+    }
+  },
+  "embed": {
+    "title": "Fahrten in {place}",
+    "tense": {
+      "label": "Welche Fahrten",
+      "upcoming": "Kommende",
+      "past": "Vergangene"
+    },
+    "views": {
+      "label": "Layout",
+      "list": "Liste",
+      "cards": "Karten",
+      "calendar": "Kalender"
+    },
+    "filters": {
+      "label": "Fahrten filtern",
+      "search": "Fahrten suchen",
+      "searchPlaceholder": "Nach Name oder Ort suchen",
+      "chapter": "Ortsgruppe",
+      "allChapters": "Alle Ortsgruppen",
+      "month": "Monat",
+      "allMonths": "Alle Monate",
+      "seats": "Freie Plätze",
+      "apply": "Anwenden",
+      "clear": "Filter zurücksetzen"
+    },
+    "card": {
+      "live": "Findet gerade statt",
+      "full": "Ausgebucht",
+      "seatsLeft": "{count, plural, one {Noch 1 Platz frei} other {Noch # Plätze frei}}",
+      "eventIn": "Ausfahrt in {chapter}"
+    },
+    "more": "Mehr Fahrten zeigen",
+    "loading": "Lädt …",
+    "moreFailed": "Das hat nicht geklappt. Versuch es noch einmal.",
+    "calendar": {
+      "previous": "Voriger Monat",
+      "next": "Nächster Monat",
+      "today": "Dieser Monat",
+      "moreOnDay": "{count, plural, one {1 weitere} other {# weitere}}",
+      "emptyMonth": "Keine Fahrten in diesem Monat."
+    },
+    "empty": {
+      "upcomingTitle": "Noch keine Fahrten geplant",
+      "upcoming": "Neue Fahrten erscheinen hier, sobald sie angekündigt sind.",
+      "pastTitle": "Keine vergangenen Fahrten",
+      "past": "Fahrten der letzten 12 Monate erscheinen hier.",
+      "filteredTitle": "Nichts gefunden",
+      "filtered": "Versuch es mit einem anderen Wort oder weniger Filtern.",
+      "busyTitle": "Einen Moment",
+      "busy": "Das waren viele Suchen. Versuch es in einer Minute noch einmal."
+    },
+    "detail": {
+      "back": "Alle Fahrten",
+      "book": "Platz buchen",
+      "newTab": "öffnet in einem neuen Tab",
+      "maps": "In Karten öffnen",
+      "when": "Wann",
+      "where": "Wo",
+      "organiser": "Organisiert von {chapter}",
+      "pastNotice": "Diese Fahrt hat schon stattgefunden.",
+      "unavailableTitle": "Diese Fahrt ist nicht mehr verfügbar",
+      "unavailable": "Vielleicht wurde sie abgesagt oder verschoben. Schau dir die anderen Fahrten an."
+    },
+    "unavailable": {
+      "title": "Dieser Kalender ist nicht mehr verfügbar",
+      "description": "Vielleicht hat die Ortsgruppe ihn ersetzt. In der App von Cycling Without Age findest du weiterhin Fahrten.",
+      "open": "App öffnen"
     }
   }
 }
