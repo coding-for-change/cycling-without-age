@@ -10,7 +10,7 @@ export const nameOfCountry = async (countryId: string) =>
   (await chapters.getCountry(countryId))?.name ?? null;
 
 export const nameOfPerson = async (userId: string) =>
-  (await profile.getProfile(userId))?.name ?? null;
+  (await profile.getProfile(userId))?.name.trim() || null;
 
 export const nameOfLocation = async (locationId: string) =>
   (await fleet.getLocation(locationId))?.name ?? null;

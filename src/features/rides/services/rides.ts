@@ -186,6 +186,7 @@ const pilotDetailSelect = {
         select: {
           id: true,
           userId: true,
+          managedByUserId: true,
           firstName: true,
           lastName: true,
           ...pickupColumns,
@@ -454,37 +455,23 @@ export const findRideParticipants = (rideId: string) =>
   });
 
 /**
- * What a subscribed calendar is told: when, where, which bike. A feed leaves
- * the app for whichever provider the reader's calendar lives with, so the only
- * names on it are the reader's own riders — `roster` is narrowed to them, and
- * `assignments` to the reader, which is all that "am I the pilot here" needs.
+ * What a subscribed calendar is told: when and where. A feed leaves the app for
+ * whichever provider the reader's calendar lives with, so no rider is read at
+ * all, and `assignments` only answers whether the reader is a pilot here.
  */
-const feedSelect = (userId: string, passengerIds: string[]) =>
+const feedSelect = (userId: string) =>
   ({
     id: true,
     chapterId: true,
     model: true,
+    announced: true,
     status: true,
     startsAt: true,
     endsAt: true,
     updatedAt: true,
     locationName: true,
     locationAddress: true,
-    destinationName: true,
-    destinationAddress: true,
-    chapter: { select: { name: true } },
-    trishaws: {
-      orderBy: { trishaw: { name: "asc" } },
-      select: { trishaw: { select: { name: true } } },
-    },
     assignments: { where: { userId }, select: { role: true } },
-    roster: {
-      where: { passengerId: { in: passengerIds }, ...ACTIVE_SEAT },
-      orderBy: [{ position: "asc" }, { createdAt: "asc" }],
-      select: {
-        passenger: { select: { id: true, firstName: true, ...riderPickup } },
-      },
-    },
   }) satisfies Prisma.RideSelect;
 
 export type RideFeedRow = Prisma.RideGetPayload<{
@@ -533,7 +520,7 @@ export const findRidesForCalendarFeed = (
       ? [{ startsAt: "desc" }, { id: "desc" }]
       : [{ startsAt: "asc" }, { id: "asc" }],
     take,
-    select: feedSelect(userId, passengerIds),
+    select: feedSelect(userId),
   });
 
 export const findRideById = (
@@ -816,6 +803,15 @@ export const deleteAssignment = (
   role: $Enums.RideRole,
   db: Prisma.TransactionClient = prisma,
 ) => db.rideAssignment.deleteMany({ where: { rideId, userId, role } });
+
+export const deletePilotSeats = (
+  rideIds: string[],
+  userId: string,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.rideAssignment.deleteMany({
+    where: { rideId: { in: rideIds }, userId, role: "pilot" },
+  });
 
 /** Appended to the end of the roster — coordinators order riders as they ride. */
 export const insertRosterEntry = (
@@ -1331,20 +1327,54 @@ export const findStaffingCandidates = (
     take,
   });
 
-export const clearStaffingChecksOfPilot = (
+const upcomingPilotSeat = (
   userId: string,
-  chapterId: string,
+  chapterId: string | null,
   now: Date,
 ) =>
-  prisma.ride.updateMany({
-    where: {
-      chapterId,
-      status: "scheduled",
-      startsAt: { gt: now },
-      staffingCheckedAt: { not: null },
-      assignments: { some: { userId, role: "pilot" } },
+  ({
+    ...(chapterId ? { chapterId } : {}),
+    status: "scheduled",
+    startsAt: { gt: now },
+    assignments: { some: { userId, role: "pilot" } },
+  }) satisfies Prisma.RideWhereInput;
+
+/** The rides ahead the person pilots, in one chapter or, with `null`, in all. */
+export const findUpcomingPilotSeats = (
+  userId: string,
+  chapterId: string | null,
+  now: Date,
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.ride.findMany({
+    where: upcomingPilotSeat(userId, chapterId, now),
+    orderBy: [{ startsAt: "asc" }, { id: "asc" }],
+    select: {
+      id: true,
+      startsAt: true,
+      title: true,
+      locationName: true,
+      returnLegOfId: true,
     },
+  });
+
+export const clearStaffingChecks = (
+  rideIds: string[],
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.ride.updateMany({
+    where: { id: { in: rideIds }, staffingCheckedAt: { not: null } },
     data: { staffingCheckedAt: null },
+  });
+
+export const findVacatedSeat = (rideId: string, userId: string) =>
+  prisma.ride.findFirst({
+    where: {
+      id: rideId,
+      assignments: { some: { userId, role: "pilot" } },
+      chapter: { members: { none: stillPiloting(userId) } },
+    },
+    select: { id: true },
   });
 
 /** The once-per-ride stamps of the sweep, each beside what it records. */
@@ -1615,4 +1645,146 @@ export const findAnnouncedEvent = (
   prisma.ride.findFirst({
     where: { id: rideId, ...announcedIn(chapterIds, now) },
     select: announcedSelect,
+  });
+
+const publicEventSelect = {
+  id: true,
+  title: true,
+  description: true,
+  startsAt: true,
+  endsAt: true,
+  locationName: true,
+  locationAddress: true,
+  capacity: true,
+  chapter: { select: { id: true, name: true, city: true, timeZone: true } },
+  photos: {
+    orderBy: [{ position: "asc" }, { createdAt: "asc" }],
+    select: { fileId: true },
+  },
+  _count: { select: { roster: activeRoster } },
+} satisfies Prisma.RideSelect;
+
+export type PublicEventRow = Prisma.RideGetPayload<{
+  select: typeof publicEventSelect;
+}>;
+
+export type PublicEventTense = "upcoming" | "past";
+export type PublicEventWindow = { now: Date; pastSince: Date };
+
+const PUBLIC_EVENT = {
+  model: "event",
+  announced: true,
+} satisfies Prisma.RideWhereInput;
+
+const publicTense = (
+  tense: PublicEventTense,
+  { now, pastSince }: PublicEventWindow,
+): Prisma.RideWhereInput =>
+  tense === "upcoming"
+    ? { status: "scheduled", endsAt: { gt: now } }
+    : {
+        status: { in: ["scheduled", "completed"] },
+        endsAt: { lte: now, gte: pastSince },
+      };
+
+const publicEitherTense = (window: PublicEventWindow) => ({
+  OR: [publicTense("upcoming", window), publicTense("past", window)],
+});
+
+const literalLike = (text: string) => text.replace(/[\\%_]/g, "\\$&");
+
+const matchingText = (q: string | undefined): Prisma.RideWhereInput => {
+  if (!q) return {};
+  const contains = literalLike(q);
+  return {
+    OR: [
+      { title: { contains } },
+      { description: { contains } },
+      { locationName: { contains } },
+      { locationAddress: { contains } },
+    ],
+  };
+};
+
+export const findPublicEvents = ({
+  chapterIds,
+  tense,
+  window,
+  q,
+  between,
+  after,
+  take,
+}: {
+  chapterIds: string[];
+  tense: PublicEventTense;
+  window: PublicEventWindow;
+  q?: string;
+  between?: { from: Date; to: Date };
+  after: RideCursor | null;
+  take: number;
+}) => {
+  const direction = tense === "upcoming" ? "asc" : "desc";
+  const beyond = tense === "upcoming" ? "gt" : "lt";
+  return prisma.ride.findMany({
+    where: {
+      ...PUBLIC_EVENT,
+      chapterId: { in: chapterIds },
+      AND: [
+        publicTense(tense, window),
+        matchingText(q),
+        between ? { startsAt: { gte: between.from, lt: between.to } } : {},
+        after
+          ? {
+              OR: [
+                { startsAt: { [beyond]: after.startsAt } },
+                { startsAt: after.startsAt, id: { [beyond]: after.id } },
+              ],
+            }
+          : {},
+      ],
+    },
+    orderBy: [{ startsAt: direction }, { id: direction }],
+    select: publicEventSelect,
+    take,
+  });
+};
+
+export const findPublicEventsBetween = ({
+  chapterIds,
+  window,
+  q,
+  between,
+  take,
+}: {
+  chapterIds: string[];
+  window: PublicEventWindow;
+  q?: string;
+  between: { from: Date; to: Date };
+  take: number;
+}) =>
+  prisma.ride.findMany({
+    where: {
+      ...PUBLIC_EVENT,
+      chapterId: { in: chapterIds },
+      startsAt: { gte: between.from, lt: between.to },
+      AND: [publicEitherTense(window), matchingText(q)],
+    },
+    orderBy: [{ startsAt: "asc" }, { id: "asc" }],
+    select: publicEventSelect,
+    take,
+  });
+
+export const findPublicEventInScope = (
+  rideId: string,
+  chapterIds: string[],
+  window: PublicEventWindow,
+) =>
+  prisma.ride.findFirst({
+    where: {
+      ...PUBLIC_EVENT,
+      id: rideId,
+      chapterId: { in: chapterIds },
+      ...publicEitherTense(window),
+    },
+    select: publicEventSelect,
   });

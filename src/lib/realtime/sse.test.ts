@@ -253,4 +253,31 @@ describe("leaving the focused conversation", () => {
 
     expect(unsubscribed).not.toContain(conversationChannel("c1"));
   });
+
+  it("clears the focus in presence at once and on every later heartbeat", async () => {
+    jest.useFakeTimers();
+    const { seen, emit, next } = harness();
+    await next();
+
+    emit(userChannel("u1"), left("c1"));
+    expect(seen.heartbeat).toEqual([["u1", null]]);
+
+    await jest.advanceTimersByTimeAsync(HEARTBEAT_MS);
+
+    expect(seen.heartbeat).toEqual([
+      ["u1", null],
+      ["u1", null],
+    ]);
+  });
+
+  it("keeps the focus in presence when the viewer leaves another conversation", async () => {
+    jest.useFakeTimers();
+    const { seen, emit, next } = harness();
+    await next();
+
+    emit(userChannel("u1"), left("c9"));
+    await jest.advanceTimersByTimeAsync(HEARTBEAT_MS);
+
+    expect(seen.heartbeat).toEqual([["u1", "c1"]]);
+  });
 });

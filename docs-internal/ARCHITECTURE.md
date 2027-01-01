@@ -260,6 +260,8 @@ Production never calls Tolgee.
 - **Languages**: `en`, `da`, `de`, `sv`, `nl`, `hr` (`locales` in `src/lib/i18n/locales.ts`).
 - **Locale**: `getLocale()` in `src/lib/i18n` — `NEXT_LOCALE` cookie, then Accept-Language.
   No locale in the URL. `User.locale` drives email, push and the calendar feed only.
+  The printed poster (`/join/[slug]/poster`) is the exception: it speaks the language of the
+  chapter's country (`localeOfCountry`), whoever prints it.
 - **Notation**: `getNotationLocale()` in `src/lib/i18n` is the locale for dates, times,
   numbers and distances. It follows `getLocale()`, so a Danish page reads "ons. 25.11" and
   kilometres whatever the browser asks for; Accept-Language only chooses between variants of
@@ -389,7 +391,7 @@ off, `user.onboarded` carries the welcome note into its payload,
 admin edits the row on the chapter's own page (`/admin/chapters/[chapterId]`, "My chapter" in
 the sidebar; `/admin/settings` only forwards there) through `app/admin/chapters/[chapterId]/actions`,
 behind `requireChapterAdmin(chapterId)` — the guard that makes these a chapter's own switches.
-The chapter's identity (name, logo, location, time zone) and its deletion stay behind
+The chapter's identity (name, picture, location, time zone) and its deletion stay behind
 `requireCountryAdminOfChapter` in `app/admin/chapters/actions`, so a chapter admin sees those
 read-only on the same page.
 
@@ -1011,6 +1013,44 @@ Apple requires a deleted account's tokens to be revoked. `deleteAccount` calls
 both client ids (the row does not record which one issued it). When Apple cannot be reached the
 deletion still goes ahead and a warning is logged.
 
+### Sign in with Google
+
+better-auth's `google` provider is configured from `lib/google.ts` only when `GOOGLE_CLIENT_ID`
+and `GOOGLE_CLIENT_SECRET` are set; otherwise the button is not rendered. The sign-in page hands
+the client only the public client IDs (`GoogleClientIds`), never the secret.
+
+The website signs in with better-auth's redirect, as before. Inside the apps that redirect cannot
+work: Google answers sign-ins from a WebView with `403 disallowed_useragent`, and a page that
+escapes to the system browser leaves its session there. So the apps sign in natively through
+`@/lib/native/google-sign-in` and the in-app `GoogleSignInPlugin`, and send the ID token to
+better-auth's ID-token sign-in, like Sign in with Apple. `googleSignInMode` decides per screen:
+the website redirects, an app with the plugin signs in natively, and an app build from before the
+plugin shows no Google button. The server tells "in the app" apart by the `CWA-Native` user agent
+(`isNativeUserAgent`), so the website renders the button right away.
+
+| Platform | Native sign-in | Token's `aud` |
+| --- | --- | --- |
+| Android | Credential Manager (`GoogleSignInPlugin.java`), asked with the website's client ID | `GOOGLE_CLIENT_ID` |
+| iOS | `ASWebAuthenticationSession` with PKCE against Google's authorization and token endpoints (`GoogleSignInPlugin.swift`), no Google SDK | `GOOGLE_IOS_CLIENT_ID` |
+
+`googleProviderOptions` therefore accepts both client IDs (the website's first, because
+better-auth starts the redirect with the first). Both apps hand Google the SHA-256 of a random
+nonce and better-auth the raw one; `requireRawNonce` (`lib/id-token-nonce.ts`, shared with Apple)
+refuses an ID token without that pair. The check only runs on the ID-token sign-in: better-auth's
+redirect callback reads the ID token it fetched from Google itself. `lib/social-providers.ts` puts
+`requireRawNonce` in front of better-auth's own signature, issuer, audience and age check for both
+providers; `social-providers.test.ts` runs exactly that wiring in a real better-auth instance
+against a simulated Google key set (forged, replayed, expired and foreign tokens, account linking).
+The iOS app turns `GOOGLE_IOS_CLIENT_ID` into its redirect scheme, so the server accepts only
+`<letters, digits, dashes>.apps.googleusercontent.com` and otherwise hides Google in the iOS app.
+
+Google Cloud needs three OAuth clients in the same project: the existing web client
+(`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`), an iOS client for the bundle ID
+`com.codingforchange.cwa` (`GOOGLE_IOS_CLIENT_ID`; without it only the iOS app hides Google) and
+an Android client for the package `com.codingforchange.cwa` with the SHA-1 of every signing key
+that installs the app (debug key, Play App Signing key). The Android client is only registered in
+Google Cloud; the app never sends its ID.
+
 ### Pilot status & celebration
 
 `/pilot` reads the facades rather than `session.access`, because a freshly approved pilot's
@@ -1084,10 +1124,13 @@ that legible afterwards on `/admin/members/[userId]`.
 
 ### The join page and the immutable slug
 
-`/join/<slug>` is the public face of a chapter: name, care-home name or city, description and
-logo, and nothing else — no address, no coordinates, no member counts. It is one route with
-three states (member, signed-in non-member, anonymous) plus a Book-a-ride CTA, and
-`/join/<slug>/poster` is the same data on A4 with a QR code.
+`/join/<slug>` is the public face of a chapter: name, care-home name or city, the public
+description and the picture, and nothing else — no address, no coordinates, no member counts.
+It is one route with three states (member, signed-in non-member, anonymous) plus a Book-a-ride
+CTA, and `/join/<slug>/poster` is name, place and a QR code on A4, without the description.
+The picture is an upload (`StoredFile` of kind `chapterBanner`, `Organization.bannerFileId`),
+cropped to 3:1 on the join page. `/api/files/[id]` serves it to anyone while a chapter shows it
+(`chapters.publicBanner`); only a country admin of the chapter can upload or change it.
 
 Anonymous visitors do not get a Server Action; they get a plain link to
 `/join/<slug>/start?role=passenger|pilot`, a Route Handler that writes the join-preset cookie
@@ -1409,8 +1452,10 @@ starts a new ride with) and `staffingCheckLeadHours` (one of 12, 24, 48, 72 or 1
   dispatches every outbox event, so one run checks at most 50 rides and the next carries on, and
   a ride whose check fails is logged and passed over. Moving a ride clears the stamp. A
   pilot stepping back clears the stamp of the legs they left, and a pilot demoted or removed
-  in the chapter clears it on every upcoming ride they were on (`use-cases/leave-ride-crews.ts`,
-  the `member.roleChanged` listener), so a seat that empties after the check is checked again. A
+  in the chapter clears it on every upcoming ride they were on and notes the removal in that
+  ride's history (`use-cases/leave-ride-crews.ts`, the `member.roleChanged` listener), so a seat that empties after the check is checked again.
+  Deleting an account does the same in every chapter and takes the pilot off those rides
+  (`rides.giveUpPilotSeats`, called by `use-cases/delete-account.ts` before the user row goes). A
   ride scheduled already inside its window is stamped as it is scheduled (the admin sees what it
   is short of), and `20261013110000_ride_staffing_checked_backfill` stamps the rides already
   inside their window when this ships, so the first sweep does not flag them all at once.
@@ -1768,7 +1813,7 @@ needs no migration later; nothing writes the contact columns yet.
   the link (through sign-in when needed) and is hidden from a signed-in non-member, who joins
   as a passenger on the form's join card; `/join/[slug]/ride` redirects there.
 - **The calendar file.** The scheduled mail carries `ride.ics`: one VEVENT per leg, the ride's
-  model and chapter as the summary, no one's name, and the same `ride-<id>@host` UID the
+  model and chapter as the summary, no one's name and no place (it may be a home), and the same `ride-<id>@host` UID the
   subscribed feed uses, so a calendar holding both shows one entry. `MailOptions.attachments`
   reaches Resend and Mailpit; a kind names `attachments` and `deliver-email` renders them with
   `lib/ics`.
@@ -1796,6 +1841,38 @@ needs no migration later; nothing writes the contact columns yet.
 
 Recurrence, waivers, guest booking without an account, trishaw-type choice, pilot matching and
 the negotiation loop (stories 11–23) are still absent — see COD-155 / COD-179 / COD-151.
+
+### Public embeds: announced events on other websites
+
+An `Embed` shows the announced event rides of one country or one chapter inside an iframe on a
+chapter's own website. `features/embeds` owns the row (scope, language, default layout, past-photo
+switch) and the usage counts; `use-cases/public-embed.ts` joins it with `chapters` and `rides`.
+
+- **What is public.** Only `model event` and `announced` rides that are not cancelled. Upcoming
+  means not yet ended; past reaches back `EMBED_PAST_MONTHS` (12). `publicEventSelect` in
+  `rides/services` is the only public projection: no pilot, roster entry, note, coordinate or
+  account. A test pins its keys. A ride outside the embed's scope reads the same as a missing one.
+- **Routes.** `/embed/[embedId]` and `/embed/[embedId]/rides/[rideId]` are anonymous by design:
+  cookies are `SameSite=Lax`, so an iframe never carries a session. Filters live in the URL.
+- **Framing.** `next.config.ts` sends `frame-ancestors *` under `/embed` and `frame-ancestors
+  'self'` everywhere else, which is what keeps `/admin` out of other people's iframes.
+- **Host page.** `public/embed.js` resizes iframes marked `data-cwa-embed` and mirrors the open
+  ride into `#cwa-ride=<id>`. It accepts a message only from the app's origin and from the iframe it
+  belongs to. Without the script the iframe scrolls at its fixed height.
+- **No view transitions.** The embed must not mount `<ViewTransition>`: inside an iframe a transition
+  crashes the tab in some Chromium builds.
+- **Past photos.** `/api/files/[id]` stays the only door. `file-access.publicFile` serves the photo
+  of an ended event only while an embed with `showPastPhotos` covers that ride's chapter.
+- **Caching.** Lists without free text are cached for a minute under `publicEventsTag(chapterId)` and
+  `embedTag(id)`. An action that changes what the public sees calls `expirePublicEvents(chapterId)`.
+- **Usage.** `EmbedDailyView` counts views per day and host domain. No address or visitor data is
+  stored; the domain comes from the browser, so the numbers are approximate. New hosts beyond
+  `EMBED_HOSTS_PER_DAY` are counted as `other`, and rows older than 30 days go when a new one arrives.
+- **Authorization.** Every write goes through `requireCatalogueOwner` with the owner stored on the
+  row, never one sent by the client. A chapter admin neither sees nor edits a country's embeds.
+- **History.** `ActivityEvent.embedId` addresses the lines of one embed
+  (`activity.listForEmbed`), because a country embed has no chapter to hang them on. They go with the
+  embed; the `embedDeleted` line carries no `embedId` and stays.
 
 ### Calendar feed (COD-182)
 
@@ -1835,10 +1912,9 @@ own gate, like `/api/chat/stream`. What makes the address safe to keep showing:
   `log_skip /api/calendar/*`.
 
 **What a feed may contain** is the union of `/pilot` and `/passenger`, under the same rules.
-Piloted rides follow `/pilot` exactly: the reader must hold the pilot role in some chapter
-(`requirePerspective("pilot")`), and the ride must be in a chapter where they still hold the pilot role
-(`findRidesForPilot`). The use case reads both from `membership.listMembershipsOfUser` and hands
-the rides query a list of chapter ids, so a demoted or departed pilot drops out on the next poll
+Piloted rides follow `/pilot` exactly: the ride must be in a chapter where the reader still holds
+the pilot role (`findRidesForPilot`), so a pilot's link opens the ride. The use case reads the roles
+from `membership.listMembershipsOfUser` and hands the rides query a list of chapter ids, so a demoted or departed pilot drops out on the next poll
 even though their `RideAssignment` rows remain. Ridden rides are those rostering a `Passenger`
 the reader manages. It is one query (`rides.findRidesForCalendarFeed`, an `OR` over the two, and
 no query at all when both are empty — an empty `OR` would match every ride), over a window of 90
@@ -1855,13 +1931,22 @@ The account surface shows the section to anyone who could have rides (a pilot or
 perspective, or a `Passenger` they manage) **and** to anyone who already has a feed, so an
 address can always be turned off by its owner.
 
-**It names nobody.** A feed leaves the app for whichever provider hosts the reader's calendar,
-so `feedSelect` carries when, where, which trishaw and the chapter — and no rider names, no
-pilot names, no roster count, no cancellation reason (free text an admin typed). The event
-links back into the app for the who. `facade.test.ts` pins that select alongside the other
-three. A pilot's event reads *Pilot · Event ride*; a rider's reads *Event ride*; a cancelled one
-stays on the calendar as *Cancelled: …* with `STATUS:CANCELLED`, because the glossary keeps
-cancelled rides on the calendar.
+**It names nobody and shows no pickup address.** A feed leaves the app for whichever provider
+hosts the reader's calendar, so each event carries only a neutral title, the time and a
+link to the ride in the app (`/pilot/rides/<id>` or `/passenger/rides/<id>`), which asks for a
+sign-in. `feedSelect` reads no riders, destination, trishaws or notes, and `facade.test.ts` pins
+that select.
+
+The place is the ride's own only for an announced event, whose meeting point every rider of the
+chapter can already see. Any other ride may start at a rider's home (a request copies the pickup
+into the ride as free text, an admin can book one rider on an event, and nothing marks the place
+as private), so those carry no place: a wrong one would send a pilot to the wrong door. The
+description says that the meeting point is in the app. A
+cancelled ride stays on the calendar as *Cancelled: …* with `STATUS:CANCELLED`, because the
+glossary keeps cancelled rides on the calendar.
+
+The account surface says before and after the link is created that the calendar provider gets a
+copy (`account.calendar.providerCopy`).
 
 **The copy is sessionless.** A poll carries no cookie, so the feed speaks the owner's stored
 `User.locale` through `src/emails/strings` (`calendarFeed`), the same dictionary push and email

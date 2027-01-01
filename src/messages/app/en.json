@@ -35,6 +35,7 @@
       "link": "Your calendar link",
       "otherApps": "Another app? Copy the link and look for “Subscribe to calendar” or “Add from URL”.",
       "private": "Anyone with this link can see when and where your rides are. Keep it to yourself, and make a new one if it ever gets out.",
+      "providerCopy": "Your calendar provider, such as Google or Apple, gets a copy of your ride times and event locations.",
       "reset": {
         "body": "The current link stops working straight away. Calendars using it stop updating until you add the new one.",
         "confirm": "Make new link",
@@ -192,7 +193,6 @@
         },
         "dragHint": "Drag the pin to fine-tune. The address follows.",
         "intro": "A name and an address are all it takes. Everything else can follow later.",
-        "logoPreview": "How it will look",
         "needCountryAdmin": "Ask a superadmin to add {country} first.",
         "optional": "Optional",
         "overlap": "Overlaps with {name}, {distance} away.",
@@ -210,7 +210,7 @@
       },
       "created": "{name} is on the map.",
       "detail": {
-        "about": "About",
+        "about": "Public description",
         "back": "Back to chapters",
         "country": "Country",
         "createdLabel": "Started",
@@ -235,8 +235,7 @@
         "people": "People",
         "placeholders": {
           "careHome": "Add the care home",
-          "description": "Tell people what the chapter is about",
-          "logo": "Paste a logo web address"
+          "description": "Tell people what the chapter is about. Anyone can read this."
         },
         "properties": "Properties",
         "radius": "How far it rides",
@@ -261,13 +260,15 @@
       },
       "fields": {
         "address": "Address",
+        "banner": "Picture",
+        "bannerHint": "Shown at the top of the public join page. A wide landscape picture works best, about 3:1 (for example 1800 × 600 px). Anything taller is cropped top and bottom.",
         "careHomeName": "Care home",
         "city": "City",
         "country": "Country",
-        "description": "Description",
+        "description": "Public description",
+        "descriptionHint": "Shown on the public join page that anyone with the link or QR code can open. Don't put door codes, key-box codes or other internal details here.",
         "latitude": "Latitude",
         "location": "Location",
-        "logo": "Logo web address",
         "longitude": "Longitude",
         "name": "Chapter name",
         "serviceRadiusKm": "How far it rides (km)",
@@ -316,7 +317,8 @@
       "viewAsPassenger": "View as passenger",
       "viewAsPilot": "View as pilot",
       "newCourse": "Create a training course",
-      "inviteSuperadmin": "Invite a superadmin"
+      "inviteSuperadmin": "Invite a superadmin",
+      "newEmbed": "Create a website embed"
     },
     "countries": {
       "admins": "Country admins",
@@ -386,7 +388,8 @@
       "lessons": "{count, plural, one {1 lesson} other {# lessons}}",
       "questions": "{count, plural, one {1 quiz question} other {# quiz questions}}",
       "enrollments": "{count, plural, one {the progress of 1 pilot} other {the progress of # pilots}}",
-      "completions": "{count, plural, one {1 passed course record} other {# passed course records}}"
+      "completions": "{count, plural, one {1 passed course record} other {# passed course records}}",
+      "embeds": "{count, plural, one {1 website embed} other {# website embeds}}"
     },
     "history": {
       "accountClaimed": "This person took the account over",
@@ -405,13 +408,16 @@
       "countryDeleted": "{actor} deleted the country {name}",
       "emailSent": "An email went out — {template}",
       "fields": {
+        "bannerFileId": "the picture",
         "careHomeName": "the care home",
         "city": "the town",
         "description": "the description",
         "location": "the location",
-        "logo": "the logo",
         "name": "the name",
-        "serviceRadiusKm": "how far it rides"
+        "serviceRadiusKm": "how far it rides",
+        "locale": "the language",
+        "layout": "the layout",
+        "showPastPhotos": "photos on past rides"
       },
       "invited": "{actor} sent an invitation",
       "memberRemoved": "{actor} removed this person from the chapter",
@@ -466,7 +472,18 @@
       "trainingPassed": "{actor} passed the course {name}",
       "trainingExemptionGranted": "{actor} exempted this person from {scope, select, all {all training courses} other {the course {name}}}",
       "trainingExemptionRevoked": "{actor} took back the exemption from {scope, select, all {all training courses} other {the course {name}}}",
-      "inPersonTrainingConfirmed": "{actor} confirmed the in-person training"
+      "inPersonTrainingConfirmed": "{actor} confirmed the in-person training",
+      "embedCreated": "{actor} created the website embed {name}",
+      "embedUpdated": "{actor} changed {field} of the website embed {name}",
+      "embedDeleted": "{actor} deleted the website embed {name}",
+      "embedValues": {
+        "list": "List",
+        "cards": "Cards",
+        "calendar": "Calendar",
+        "browser": "The visitor's language",
+        "on": "On",
+        "off": "Off"
+      }
     },
     "members": {
       "actions": "Actions for {name}",
@@ -523,6 +540,8 @@
       "remove": "Remove from chapter",
       "removeBody": "Access to the chapter goes. The rides already ridden stay on the record.",
       "removed": "{name} has left the chapter.",
+      "removeRides": "{count, plural, one {This upcoming ride will then need another pilot:} other {These # upcoming rides will then need another pilot:}}",
+      "removeRidesMore": "{count, plural, one {+# more ride} other {+# more rides}}",
       "removeTitle": "Remove {name} from the chapter?",
       "title": "Everyone in the chapter",
       "training": {
@@ -580,7 +599,8 @@
       "reports": "Reports",
       "rides": "Rides",
       "myChapter": "My chapter",
-      "training": "Training"
+      "training": "Training",
+      "embeds": "Website embeds"
     },
     "navGroups": {
       "footer": "Account",
@@ -691,6 +711,10 @@
       "training": {
         "title": "Training",
         "body": "Courses and videos that get new pilots ready to ride."
+      },
+      "embeds": {
+        "title": "Website embeds",
+        "body": "Show your announced events on your own website. Create an embed here, then paste its code into a page."
       }
     },
     "passengers": {
@@ -1849,6 +1873,126 @@
         "inviteClosed": "That invitation was already accepted or withdrawn.",
         "stepUpFailed": "Your passkey wasn't confirmed, so nothing changed."
       }
+    },
+    "embeds": {
+      "new": "New embed",
+      "cancel": "Cancel",
+      "emptyTitle": "Your events, on your own website",
+      "empty": "A website embed shows a chapter's or country's announced events to anyone who visits your site. Create one, copy its code and paste it into a page.",
+      "fields": {
+        "name": "Name",
+        "scope": "Shows",
+        "kind": "Scope",
+        "layout": "Default layout",
+        "language": "Language",
+        "views": "Views (30 days)",
+        "created": "Created"
+      },
+      "scopes": {
+        "country": "Country",
+        "chapter": "Chapter"
+      },
+      "layouts": {
+        "list": "List",
+        "cards": "Cards",
+        "calendar": "Calendar"
+      },
+      "browserLanguage": "Visitor's language",
+      "errors": {
+        "generic": "That didn't work. Try again.",
+        "unknownEmbed": "This embed no longer exists.",
+        "nameRequired": "Give the embed a name.",
+        "ownerRequired": "Pick whose events it shows."
+      },
+      "create": {
+        "title": "New website embed",
+        "body": "Only announced events appear. Personal rides never do.",
+        "namePlaceholder": "Homepage embed",
+        "nameHint": "Only admins see this name.",
+        "scopeHint": "This cannot be changed later.",
+        "country": "Country",
+        "chapter": "Chapter",
+        "pickCountry": "Search countries",
+        "pickChapter": "Search chapters",
+        "noMatch": "Nothing goes by that name.",
+        "submit": "Create embed",
+        "created": "{name} is ready to go on your website."
+      },
+      "detail": {
+        "back": "Back to website embeds",
+        "edit": "Edit",
+        "saved": "Saved {when}",
+        "saving": "Saving",
+        "undo": "Undo",
+        "undone": "Put back.",
+        "savedToast": "Saved.",
+        "properties": "Properties",
+        "createdBy": "Created by",
+        "pastPhotos": "Photos on past rides",
+        "pastPhotosHint": "Shows the photos of past events to anyone on the internet. Switch this on only if everyone in them agreed to that.",
+        "preview": {
+          "title": "Preview",
+          "body": "This is what visitors see. Views from here are not counted.",
+          "width": "Preview width",
+          "desktop": "Desktop",
+          "tablet": "Tablet",
+          "phone": "Phone",
+          "frame": "Preview of {name}"
+        },
+        "code": {
+          "title": "Code for your website",
+          "body": "Paste it into any website. New rides appear on their own.",
+          "kind": "Type of code",
+          "auto": "Adjusts its height",
+          "fixed": "Fixed height",
+          "autoHint": "Grows with its content.",
+          "fixedHint": "For websites that block scripts. Scrolls inside its frame.",
+          "copy": "Copy code",
+          "copied": "Copied",
+          "page": "Full page",
+          "pageBody": "The same embed as a page of its own, for emails or social media.",
+          "copyLink": "Copy link",
+          "open": "Open full page",
+          "help": {
+            "label": "How it works",
+            "how": "How it works",
+            "howBody": "The code shows this embed in a frame on your page. New rides and changes you make here appear on their own, so you only paste it once.",
+            "add": "Add it to your website",
+            "steps": {
+              "1": "Copy the code.",
+              "2": "Open your page in the website editor and add a block for HTML.",
+              "3": "Paste the code and publish the page."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "The block is called \"Custom HTML\".",
+            "other": "Other websites",
+            "otherBody": "Look for a block called \"HTML\", \"Code\" or \"Embed\". If the embed stays cut off, use the fixed height."
+          }
+        },
+        "usage": {
+          "title": "Usage",
+          "body": "The last 30 days. The numbers are approximate, and nothing about the visitors is stored.",
+          "views": "{count, plural, one {# view} other {# views}}",
+          "empty": "Nobody has seen it yet. Once the code is on a website, that site shows up here.",
+          "lastSeen": "Last seen {date}",
+          "other": "Other or unknown websites"
+        },
+        "history": "History",
+        "historyEmpty": "Nothing to tell yet. Every change to the embed lands here.",
+        "danger": "Delete",
+        "dangerHint": "Websites that still carry the code will show a short notice instead.",
+        "delete": {
+          "body": "Websites that carry its code will show a short notice instead. This cannot be undone.",
+          "done": "{name} is gone.",
+          "label": "Type {word} to confirm",
+          "open": "Delete embed",
+          "submit": "Delete embed",
+          "title": "Delete {name} for good?",
+          "word": "DELETE",
+          "consequences": "In the last 30 days it was seen on:",
+          "more": "{count, plural, one {1 more website} other {# more websites}}"
+        }
+      }
     }
   },
   "calendar": {
@@ -1913,7 +2057,9 @@
       "generic": "That didn't work. Try again.",
       "notMember": "This conversation isn't yours to open.",
       "rateLimited": "Give it a moment, then send again.",
-      "tooLong": "That is longer than 4,000 characters."
+      "tooLong": "That is longer than 4,000 characters.",
+      "notSender": "You can only change your own messages.",
+      "editWindowClosed": "Messages can only be edited for 15 minutes."
     },
     "info": {
       "aboveThreshold": "Above 100 people only you can write.",
@@ -1936,6 +2082,7 @@
       "leaveBody": "You stop getting its messages. Only a manager can add you again.",
       "leaveConfirm": "Leave",
       "leaveTitle": "Leave this group?",
+      "loadingMembers": "{count, plural, one {Loading 1 more …} other {Loading # more …}}",
       "makeManager": "Let {name} manage the group",
       "managerAdded": "{name} now helps manage the group.",
       "managerRemoved": "{name} no longer manages the group.",
@@ -1944,7 +2091,6 @@
       "membership": "Who's in it",
       "membershipSaved": "Group updated.",
       "missing": "{count, plural, one {This person with the role isn't in the group because they left or were removed:} other {These # people with the role aren't in the group because they left or were removed:}}",
-      "more": "{count, plural, one {and 1 more} other {and # more}}",
       "mutedForever": "Muted",
       "mutedUntil": "Muted until {date}",
       "muteFor1w": "Mute for a week",
@@ -1969,6 +2115,7 @@
       "removeConfirm": "Remove",
       "removed": "{name} was removed.",
       "removeTitle": "Remove {name}?",
+      "showAll": "{count, plural, one {Show 1 more} other {Show all # more}}",
       "stillManaged": "Someone already manages this group.",
       "successorBody": "You're the only one managing this group. Pick someone to take over before you leave.",
       "successorPlaceholder": "Choose a person",
@@ -2084,6 +2231,7 @@
       "offline": "Offline",
       "online": "Online",
       "reconnecting": "Reconnecting…",
+      "removed": "You're no longer in this chat.",
       "seen": "Seen",
       "seenBy": "Seen by {count}",
       "today": "Today",
@@ -2091,6 +2239,25 @@
       "typingOne": "{name} is typing…",
       "typingTwo": "{first} and {second} are typing…",
       "yesterday": "Yesterday"
+    },
+    "actions": {
+      "react": "Add reaction",
+      "moreReactions": "More emoji",
+      "search": "Search emoji",
+      "loading": "Loading emoji…",
+      "empty": "No emoji found",
+      "copy": "Copy text",
+      "copied": "Copied",
+      "edit": "Edit",
+      "editLabel": "Edit message",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleteTitle": "Delete this message?",
+      "deleteBody": "Everyone in the chat sees “Message deleted” instead.",
+      "more": "More actions",
+      "menu": "Message actions",
+      "reaction": "{emoji}, {count, plural, one {# reaction} other {# reactions}}"
     }
   },
   "common": {
@@ -3331,6 +3498,7 @@
     "rides": {
       "detail": {
         "about": "About this ride",
+        "bookedBy": "Booked by {name}",
         "call": "Call {name}",
         "cantMake": {
           "body": "Step back while there's still time, so your chapter can find someone else.",
@@ -3345,6 +3513,8 @@
         "completed": "This ride has taken place. Thanks for piloting it.",
         "crew": "Riding with you",
         "day": "Your ride",
+        "meetAt": "Riders meet you at {place}",
+        "message": "Message {name}",
         "noPlace": "No place set yet.",
         "noRiders": "Nobody is booked yet.",
         "note": "Note for pilots",
@@ -3356,7 +3526,6 @@
         "riders": "Riders",
         "solo": "Just you on this one.",
         "trishaws": "Trishaws",
-        "via": "via {name}",
         "withdraw": {
           "body": "Your chapter will be told and can look for someone else.",
           "bodyBoth": "You'll step back from both legs of the round trip, as far as there is still time. Your chapter will be told and can look for someone else.",
@@ -3390,6 +3559,8 @@
         "goneTitle": "No pilot needed here anymore",
         "goneBody": "Someone else may have taken it, or the ride was moved or cancelled. Your chapter's other open rides are on My rides.",
         "goneCta": "See open rides",
+        "removedTitle": "You're no longer on this ride",
+        "removedBody": "You're no longer a pilot at this chapter, so the ride is looking for someone else. Get in touch with the chapter if that comes as a surprise.",
         "staffed": "This event already has all the pilots it needs. You can still have a look at what's planned."
       },
       "signUp": {
@@ -3784,6 +3955,7 @@
       "formerRider": "a former rider",
       "note": "{who, select, you {You} other {{actor}}} commented",
       "pilotAssigned": "{who, select, you {You} other {{actor}}} put {name} on as pilot",
+      "pilotLeftChapter": "{who, select, you {You} other {{actor}}} removed {name} from the chapter, so they no longer pilot this ride",
       "pilotNoShow": "{who, select, you {You} other {{actor}}} marked {name} as a no-show",
       "pilotShowed": "{who, select, you {You} other {{actor}}} marked {name} as having piloted",
       "pilotSignedUp": "{name} signed up to pilot",
@@ -4058,6 +4230,7 @@
         "rateLimited": "Too many attempts. Try again in a minute."
       },
       "google": "Continue with Google",
+      "googleFailed": "Signing in with Google didn't work. Try again or use your email address.",
       "label": "Email or phone number",
       "passkey": "Use a passkey",
       "placeholder": "you@example.com",
@@ -4360,6 +4533,75 @@
       "passkeyRequired": "Create a passkey first, then accept.",
       "inviteClosed": "This invitation was already accepted or withdrawn.",
       "inviteExpired": "This invitation ran out. Ask for a new one."
+    }
+  },
+  "embed": {
+    "title": "Rides in {place}",
+    "tense": {
+      "label": "Which rides",
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "views": {
+      "label": "Layout",
+      "list": "List",
+      "cards": "Cards",
+      "calendar": "Calendar"
+    },
+    "filters": {
+      "label": "Filter the rides",
+      "search": "Search rides",
+      "searchPlaceholder": "Search by name or place",
+      "chapter": "Chapter",
+      "allChapters": "All chapters",
+      "month": "Month",
+      "allMonths": "Any month",
+      "seats": "Seats available",
+      "apply": "Apply",
+      "clear": "Clear filters"
+    },
+    "card": {
+      "live": "Happening now",
+      "full": "Fully booked",
+      "seatsLeft": "{count, plural, one {1 seat left} other {# seats left}}",
+      "eventIn": "Event in {chapter}"
+    },
+    "more": "Show more rides",
+    "loading": "Loading …",
+    "moreFailed": "That didn't work. Try again.",
+    "calendar": {
+      "previous": "Previous month",
+      "next": "Next month",
+      "today": "This month",
+      "moreOnDay": "{count, plural, one {1 more} other {# more}}",
+      "emptyMonth": "No rides this month."
+    },
+    "empty": {
+      "upcomingTitle": "No rides planned yet",
+      "upcoming": "New rides appear here as soon as they are announced.",
+      "pastTitle": "No past rides",
+      "past": "Rides from the last 12 months appear here.",
+      "filteredTitle": "Nothing matches",
+      "filtered": "Try another word or fewer filters.",
+      "busyTitle": "One moment",
+      "busy": "That was a lot of searches. Try again in a minute."
+    },
+    "detail": {
+      "back": "All rides",
+      "book": "Book a seat",
+      "newTab": "opens in a new tab",
+      "maps": "Open in maps",
+      "when": "When",
+      "where": "Where",
+      "organiser": "Organised by {chapter}",
+      "pastNotice": "This ride has already taken place.",
+      "unavailableTitle": "This ride is no longer available",
+      "unavailable": "It may have been cancelled or moved. Have a look at the other rides."
+    },
+    "unavailable": {
+      "title": "This calendar is no longer available",
+      "description": "The chapter may have replaced it. You can still find rides in the Cycling Without Age app.",
+      "open": "Open the app"
     }
   }
 }

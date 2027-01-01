@@ -20,7 +20,7 @@ import { TrainingSection } from "./_components/training-section";
 
 export default function PilotTrainingPage() {
   return (
-    <MemberPageShell wide>
+    <MemberPageShell width="wide">
       <Suspense fallback={<TrainingHomeSkeleton />}>
         <TrainingHome />
       </Suspense>

@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Cancelled: {title}",
     "description": "Your rides with Cycling Without Age. Keeps itself up to date.",
-    "descriptionCaretaker": "The rides of the people you look after, and your own, with Cycling Without Age. Keeps itself up to date.",
-    "destination": "To {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Details in the app: {url}",
+    "details": "Meeting point and details in the app: {url}",
     "models": {
       "event": "Event ride",
       "functional": "Functional ride",
       "pleasure": "Pleasure ride"
     },
     "name": "Cycling Without Age",
-    "pilot": "Pilot · {model}",
-    "riders": "{count, plural, one {Rider} other {Riders}}: {names}",
-    "trishaws": "Trishaw: {names}"
+    "title": "Cycling Without Age ride"
   },
   "chatDigest": {
     "cta": "Open the conversation",
@@ -106,10 +101,11 @@
   "memberRemoved": {
     "cta": "Find a chapter",
     "footer": "You received this email because your membership of a Cycling Without Age chapter changed.",
-    "heading": "You've left {chapter}",
+    "heading": "You've been removed from {chapter}",
     "intro": "{actor} has removed you from {chapter}. Your account stays yours, and any chapter is free to take you on again.",
+    "introRides": "{actor} has removed you from {chapter}, so you're no longer on the {rides, plural, one {ride} other {# rides}} you'd signed up to pilot there. Your account stays yours, and any chapter is free to take you on again.",
     "preview": "A change to your membership",
-    "subject": "You've left {chapter}"
+    "subject": "You've been removed from {chapter}"
   },
   "otp": {
     "expiry": "The code expires in 10 minutes.",

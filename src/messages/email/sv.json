@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Inställd: {title}",
     "description": "Dina turer med Cycling Without Age. Håller sig uppdaterad av sig själv.",
-    "descriptionCaretaker": "Turerna för de personer du tar hand om, och dina egna, med Cycling Without Age. Håller sig uppdaterad av sig själv.",
-    "destination": "Till {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Detaljer i appen: {url}",
+    "details": "Mötesplats och detaljer i appen: {url}",
     "models": {
       "event": "Evenemangstur",
       "functional": "Nyttotur",
       "pleasure": "Nöjestur"
     },
     "name": "Cycling Without Age",
-    "pilot": "Pilot · {model}",
-    "riders": "{count, plural, one {Passagerare} other {Passagerare}}: {names}",
-    "trishaws": "Rickshaw: {names}"
+    "title": "Tur med Cycling Without Age"
   },
   "chatDigest": {
     "cta": "Öppna konversationen",
@@ -106,10 +101,11 @@
   "memberRemoved": {
     "cta": "Hitta en avdelning",
     "footer": "Du får det här mejlet eftersom ditt medlemskap i en avdelning inom Cycling Without Age har ändrats.",
-    "heading": "Du har lämnat {chapter}",
+    "heading": "Du har tagits bort från {chapter}",
     "intro": "{actor} har tagit bort dig från {chapter}. Ditt konto är fortfarande ditt, och vilken avdelning som helst får ta emot dig igen.",
+    "introRides": "{actor} har tagit bort dig från {chapter}. Du är därför inte längre pilot på {rides, plural, one {den tur} other {de # turer}} du hade anmält dig till där. Ditt konto är fortfarande ditt, och vilken avdelning som helst får ta emot dig igen.",
     "preview": "En ändring av ditt medlemskap",
-    "subject": "Du har lämnat {chapter}"
+    "subject": "Du har tagits bort från {chapter}"
   },
   "otp": {
     "expiry": "Koden går ut om 10 minuter.",

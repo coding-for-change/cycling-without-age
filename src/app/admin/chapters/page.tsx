@@ -92,7 +92,6 @@ async function Chapters({ searchParams }: PageProps) {
         address: chapter.address,
         careHomeName: chapter.careHomeName,
         description: chapter.description,
-        logo: chapter.logo,
         latitude: chapter.latitude,
         longitude: chapter.longitude,
         serviceRadiusKm: chapter.serviceRadiusKm,
@@ -104,7 +103,7 @@ async function Chapters({ searchParams }: PageProps) {
     id: chapter.id,
     name: chapter.name,
     city: chapter.city,
-    logo: chapter.logo,
+    bannerFileId: chapter.bannerFileId,
     coords: { lat: chapter.latitude, lng: chapter.longitude },
     radiusKm: chapter.serviceRadiusKm ?? CHAPTER_RADIUS_KM.default,
   }));

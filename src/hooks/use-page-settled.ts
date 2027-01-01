@@ -23,8 +23,9 @@ const afterIdle = () => {
 };
 
 const watch = () => {
-  if (document.readyState === "complete") afterIdle();
-  else window.addEventListener("load", afterIdle, { once: true });
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", afterIdle, { once: true });
+  else afterIdle();
 };
 
 const subscribe = (listener: () => void) => {

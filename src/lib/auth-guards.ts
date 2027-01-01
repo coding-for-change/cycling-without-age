@@ -1,5 +1,5 @@
 import { cache } from "react";
-import { cacheLife, cacheTag } from "next/cache";
+import { cacheLife, cacheTag, io } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { forbidden, redirect } from "next/navigation";
 import { setTag, setUser } from "@sentry/nextjs";
@@ -35,7 +35,9 @@ import type {
 export type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>;
 
 export const getSession = cache(async () => {
-  const session = await auth.api.getSession({ headers: await headers() });
+  const requestHeaders = await headers();
+  await io();
+  const session = await auth.api.getSession({ headers: requestHeaders });
   if (session) {
     setUser({ id: session.user.id });
     setTag("role", highestRole(session.access) ?? "none");

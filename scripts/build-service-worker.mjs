@@ -20,7 +20,7 @@ rmSync(OUT_DIR, { recursive: true, force: true });
 const serwist = createSerwistRoute({
   additionalPrecacheEntries: [{ url: "/~offline", revision }],
   swSrc: "src/app/sw.ts",
-  globIgnores: [`${OUT_DIR}/**`],
+  globIgnores: [`${OUT_DIR}/**`, "public/emoji/**"],
   useNativeEsbuild: true,
 });
 

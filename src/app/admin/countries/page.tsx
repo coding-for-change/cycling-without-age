@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import { Skeleton } from "@/components/ui/skeleton";
 import { admins as adminRoles } from "@/features/admins";
 import { chapters } from "@/features/chapters";
+import { embeds } from "@/features/embeds";
 import { fleet } from "@/features/fleet";
 import { requireAdminScope } from "@/lib/auth-guards";
 import { getDictionary, getLocale } from "@/lib/i18n";
@@ -65,12 +66,18 @@ async function Countries({ searchParams }: PageProps) {
     chapters.listCountries(),
   ]);
   const countryIds = countries.map((country) => country.id);
-  const [admins, invites, footprints, fleetFootprints] = await Promise.all([
-    chapters.listAdminsByCountry(countryIds),
-    adminRoles.listPendingCountryAdminInvites(countryIds),
-    chapters.listCountryFootprints(countryIds),
-    fleet.listCountryFleetFootprints(countryIds),
-  ]);
+  const [admins, invites, footprints, fleetFootprints, embedCounts] =
+    await Promise.all([
+      chapters.listAdminsByCountry(countryIds),
+      adminRoles.listPendingCountryAdminInvites(countryIds),
+      chapters.listCountryFootprints(countryIds),
+      fleet.listCountryFleetFootprints(countryIds),
+      Promise.all(
+        countryIds.map(
+          async (id) => [id, await embeds.countForCountry(id)] as const,
+        ),
+      ).then((entries) => new Map(entries)),
+    ]);
 
   const rows: CountryRow[] = countries.map((country) => {
     const footprint = footprints.get(country.id);
@@ -93,6 +100,7 @@ async function Countries({ searchParams }: PageProps) {
           passengers: footprint?.passengers,
           rides: footprint?.rides,
           ...fleetFootprints.get(country.id),
+          embeds: embedCounts.get(country.id),
         },
         dict.admin.deletion,
         language,

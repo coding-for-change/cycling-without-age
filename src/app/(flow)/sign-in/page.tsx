@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSession, readNextPath } from "@/lib/auth-guards";
 import { readJoinPreset } from "@/lib/join-preset";
@@ -6,6 +7,8 @@ import { resolveDestination } from "@/use-cases/onboarding-progress";
 import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { defaultCountryFor } from "@/lib/identity";
 import { isAppleSignInConfigured } from "@/lib/apple";
+import { googleCredentials } from "@/lib/google";
+import { isNativeUserAgent } from "@/lib/native/user-agent";
 import { legalLinks } from "@/lib/legal";
 import { guidesLink } from "@/lib/docs-auth";
 import { LegalLinks } from "@/components/legal-links";
@@ -40,10 +43,11 @@ async function Identifier() {
     redirect(await resolveDestination(session, preset, next));
   }
 
-  const [dict, language, locale] = await Promise.all([
+  const [dict, language, locale, head] = await Promise.all([
     getDictionary(),
     getLocale(),
     getNotationLocale(),
+    headers(),
   ]);
 
   return (
@@ -52,9 +56,8 @@ async function Identifier() {
       common={dict.common}
       language={language}
       defaultCountry={defaultCountryFor(locale)}
-      googleEnabled={Boolean(
-        process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET,
-      )}
+      google={googleCredentials?.clientIds ?? null}
+      inApp={isNativeUserAgent(head.get("user-agent"))}
       appleEnabled={isAppleSignInConfigured()}
       legal={
         <LegalLinks

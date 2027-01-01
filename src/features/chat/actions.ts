@@ -18,6 +18,13 @@ import {
 import { chapterRole } from "@/lib/access";
 import type { ChapterRole } from "@/lib/access";
 import { continueChat } from "@/use-cases/ride-chat";
+import { listMoreMembers } from "@/use-cases/chat/conversation-view";
+import {
+  CHAT_PEOPLE_LIMIT,
+  resolveChatPeople,
+} from "@/use-cases/chat/chat-people";
+import type { ChatPerson } from "@/use-cases/chat/chat-people";
+import type { ConversationMemberView } from "@/use-cases/chat/conversation-view";
 import {
   addGroupMembers,
   leaveGroupChat,
@@ -345,6 +352,68 @@ export async function loadMessagesAction(
       { beforeSeq: parsed.data.beforeSeq, afterSeq: parsed.data.afterSeq },
     );
     return { ok: true, messages };
+  } catch (error) {
+    return failed(error);
+  }
+}
+
+const loadMembersInput = z.object({
+  conversationId: id,
+  offset: z.number().int().min(0).max(GROUP_MAX_MEMBERS),
+});
+
+export async function loadGroupMembersAction(
+  input: z.input<typeof loadMembersInput>,
+): Promise<
+  | { ok: true; members: ConversationMemberView[]; total: number }
+  | { ok: false; error: ChatActionError }
+> {
+  const session = await requireAuth();
+  const parsed = loadMembersInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+
+  try {
+    const page = await listMoreMembers(
+      parsed.data.conversationId,
+      { user: session.user, access: session.access },
+      parsed.data.offset,
+    );
+    if (!page) return { ok: false, error: "notMember" };
+    return { ok: true, ...page };
+  } catch (error) {
+    return failed(error);
+  }
+}
+
+const resolvePeopleInput = z.object({
+  conversationId: id,
+  userIds: z.array(id).min(1).max(CHAT_PEOPLE_LIMIT),
+});
+
+export async function resolveChatPeopleAction(
+  input: z.input<typeof resolvePeopleInput>,
+): Promise<
+  { ok: true; people: ChatPerson[] } | { ok: false; error: ChatActionError }
+> {
+  const session = await requireAuth();
+  const parsed = resolvePeopleInput.safeParse(input);
+  if (!parsed.success) return GENERIC;
+  if (
+    !withinRateLimit(`chat-people:${session.user.id}`, {
+      max: 60,
+      windowMs: 60_000,
+    })
+  )
+    return RATE_LIMITED;
+
+  try {
+    const people = await resolveChatPeople(
+      parsed.data.conversationId,
+      session,
+      parsed.data.userIds,
+    );
+    if (!people) return { ok: false, error: "notMember" };
+    return { ok: true, people };
   } catch (error) {
     return failed(error);
   }

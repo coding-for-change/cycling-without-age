@@ -28,6 +28,7 @@ jest.mock("@/lib/prisma", () => {
     chatMessage: {
       findUnique: jest.fn(),
       findMany: jest.fn(),
+      groupBy: jest.fn(),
       create: jest.fn(),
       update: jest.fn(),
       deleteMany: jest.fn(),
@@ -318,6 +319,54 @@ describe("editing a message", () => {
 
     expect(message.text).toBe("Sunday instead");
     expect(message.editedAt).not.toBeNull();
+  });
+});
+
+describe("acting on a message in a wrapped-up chat", () => {
+  const frozenMessage = (over: Record<string, unknown> = {}) => ({
+    ...storedMessage(over),
+    conversation: conversation({ frozenAt: new Date() }),
+  });
+
+  it("refuses to edit", async () => {
+    db.chatMessage.findUnique.mockResolvedValue(frozenMessage());
+
+    await expect(
+      chat.editMessage({ messageId: MESSAGE, userId: ME, text: "Sunday" }),
+    ).rejects.toMatchObject({ code: "frozen" });
+    expect(db.chatMessage.update).not.toHaveBeenCalled();
+  });
+
+  it("refuses to delete", async () => {
+    db.chatMessage.findUnique.mockResolvedValue(frozenMessage());
+
+    await expect(
+      chat.deleteMessage({ messageId: MESSAGE, userId: ME }),
+    ).rejects.toMatchObject({ code: "frozen" });
+    expect(db.chatMessage.update).not.toHaveBeenCalled();
+  });
+
+  it("refuses to react", async () => {
+    db.chatMessage.findUnique.mockResolvedValue(frozenMessage());
+
+    await expect(
+      chat.toggleReaction({ messageId: MESSAGE, userId: ME, emoji: "👍" }),
+    ).rejects.toMatchObject({ code: "frozen" });
+    expect(db.chatReaction.create).not.toHaveBeenCalled();
+  });
+});
+
+describe("reacting", () => {
+  it("refuses a deleted message", async () => {
+    db.chatMessage.findUnique.mockResolvedValue({
+      ...storedMessage({ deletedAt: new Date() }),
+      conversation: conversation(),
+    });
+
+    await expect(
+      chat.toggleReaction({ messageId: MESSAGE, userId: ME, emoji: "👍" }),
+    ).rejects.toMatchObject({ code: "unknownConversation" });
+    expect(db.chatReaction.create).not.toHaveBeenCalled();
   });
 });
 
@@ -2216,5 +2265,44 @@ describe("groups without a manager", () => {
         chat.takeOver(CONVERSATION, { userId: ME, name: "Anke" }),
       ).rejects.toMatchObject({ code: "notOwner" });
     });
+  });
+});
+
+describe("knownPeopleAmong", () => {
+  it("names members and earlier senders, never strangers", async () => {
+    (prisma.conversationMember.findMany as jest.Mock).mockResolvedValueOnce([
+      { userId: "user-member" },
+    ]);
+    (prisma.chatMessage.groupBy as jest.Mock).mockResolvedValueOnce([
+      { senderId: "user-former" },
+    ]);
+
+    await expect(
+      chat.knownPeopleAmong("conv-1", [
+        "user-member",
+        "user-former",
+        "user-stranger",
+      ]),
+    ).resolves.toEqual(["user-member", "user-former"]);
+    expect(prisma.chatMessage.groupBy).toHaveBeenCalledWith(
+      expect.objectContaining({
+        by: ["senderId"],
+        where: {
+          conversationId: "conv-1",
+          senderId: { in: ["user-former", "user-stranger"] },
+        },
+      }),
+    );
+  });
+
+  it("asks nothing when everyone is a member", async () => {
+    (prisma.conversationMember.findMany as jest.Mock).mockResolvedValueOnce([
+      { userId: "user-member" },
+    ]);
+
+    await expect(
+      chat.knownPeopleAmong("conv-1", ["user-member"]),
+    ).resolves.toEqual(["user-member"]);
+    expect(prisma.chatMessage.groupBy).not.toHaveBeenCalled();
   });
 });

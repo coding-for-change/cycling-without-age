@@ -2,7 +2,21 @@ import nextJest from "next/jest.js";
 
 const createJestConfig = nextJest({ dir: "./" });
 
-const ESM_PACKAGES = ["intl-messageformat", "@formatjs"];
+const ESM_PACKAGES = [
+  "intl-messageformat",
+  "@formatjs",
+  "better-auth",
+  "@better-auth",
+  "@better-fetch",
+  "better-call",
+  "jose",
+  "nanostores",
+  "defu",
+  "rou3",
+  "uncrypto",
+  "@noble",
+  "kysely",
+];
 
 const nextJestConfig = createJestConfig({
   testEnvironment: "node",
@@ -18,7 +32,7 @@ const nextJestConfig = createJestConfig({
   moduleNameMapper: { "^@/(.*)$": "<rootDir>/src/$1" },
 });
 
-export default async () => {
+const jestConfig = async () => {
   const config = await nextJestConfig();
   return {
     ...config,
@@ -28,3 +42,5 @@ export default async () => {
     ],
   };
 };
+
+export default jestConfig;
