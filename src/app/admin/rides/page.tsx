@@ -1,6 +1,5 @@
 import { Suspense, cache, type ReactNode } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { chapters as chapterFeature } from "@/features/chapters";
 import { rides as rideFeature } from "@/features/rides";
 import {
@@ -17,8 +16,13 @@ import {
   startOfWeek,
   weekDays,
 } from "@/lib/calendar";
-import { resolveLocale, wordsLocale, type Locale } from "@/lib/format";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import { wordsLocale, type Locale } from "@/lib/format";
+import {
+  getDictionary,
+  getLocale,
+  type Dictionary,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { AdminPageHeader, AdminPageShell } from "../_components/admin-page";
 import { first, hrefWith } from "@/lib/search-params";
 import { StickyToolbarSkeleton } from "../_components/sticky-toolbar";
@@ -137,16 +141,15 @@ const loadRides = cache(async (searchParams: Promise<AdminSearchParams>) => {
   );
   const params = await searchParams;
 
-  const [dict, language, head, zones] = await Promise.all([
+  const [dict, language, locale, zones] = await Promise.all([
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
     chapterFeature.getChapterTimeZones(chapterIds),
   ]);
 
-  const locale = resolveLocale(head.get("accept-language"));
   const weekStartsOn = firstDayOfWeek(locale);
-  const { timeZone, label } = calendarTimeZone(zones);
+  const { timeZone, label } = calendarTimeZone(zones, locale);
   const now = new Date();
   const anchor = readWeekAnchor(params.week, timeZone, weekStartsOn, now);
 

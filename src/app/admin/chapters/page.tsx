@@ -1,12 +1,10 @@
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { chapters as chapterFeature } from "@/features/chapters";
 import { CHAPTER_RADIUS_KM } from "@/features/chapters/schemas";
 import { joinUrl } from "@/lib/app-url";
 import { requireAdminScope } from "@/lib/auth-guards";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { AdminPageHeader, AdminPageShell } from "../_components/admin-page";
 import { readActiveScope, type AdminSearchParams } from "../active-scope";
 import { ADMIN_LIFE, adminViewer } from "../admin-viewer";
@@ -66,16 +64,15 @@ async function Chapters({ searchParams }: PageProps) {
     chapters: inScope,
   } = await readActiveScope(searchParams, "chapters");
 
-  const [dict, language, params, head, all, countries] = await Promise.all([
+  const [dict, language, params, notation, all, countries] = await Promise.all([
     getDictionary(),
     getLocale(),
     searchParams,
-    headers(),
+    getNotationLocale(),
     chapterFeature.listChapters(),
     chapterFeature.listCountries(),
   ]);
 
-  const notation = resolveLocale(head.get("accept-language"));
   const view = params.view === "map" ? "map" : "list";
 
   const detail = new Map(all.map((chapter) => [chapter.id, chapter]));

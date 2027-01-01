@@ -34,6 +34,7 @@ export async function MemberChrome({
       activePerspective={perspective}
       strings={dict.member.topBar[perspective]}
       backLabel={dict.common.back}
+      sidebarLabel={dict.common.toggleSidebar}
       signIn={{ href: signInHref(next), label: dict.member.guest.signIn }}
       locale={locale}
       languageLabel={dict.common.language}

@@ -1,6 +1,4 @@
-import { headers } from "next/headers";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { recentActivity } from "@/use-cases/admin-overview";
 import { readActiveScope, type AdminSearchParams } from "../active-scope";
 import { chapterZones } from "../chapter-zones";
@@ -14,12 +12,14 @@ export async function OverviewActivity({
 }: {
   searchParams: Promise<AdminSearchParams>;
 }) {
-  const [{ session, chapterIds }, dict, language, head] = await Promise.all([
-    readActiveScope(searchParams, "overview"),
-    getDictionary(),
-    getLocale(),
-    headers(),
-  ]);
+  const [{ session, chapterIds }, dict, language, notation] = await Promise.all(
+    [
+      readActiveScope(searchParams, "overview"),
+      getDictionary(),
+      getLocale(),
+      getNotationLocale(),
+    ],
+  );
   const [events, zoneOf] = await Promise.all([
     recentActivity(chapterIds, SHOWN).then(withHandOverNames),
     chapterZones(chapterIds),
@@ -34,7 +34,7 @@ export async function OverviewActivity({
         riderHandedOver: dict.admin.passengers.detail.handedOver,
       }}
       empty={dict.admin.overview.activity.empty}
-      notation={resolveLocale(head.get("accept-language"))}
+      notation={notation}
       words={language}
       timeZone={zoneOf()}
     />

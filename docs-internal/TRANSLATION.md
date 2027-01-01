@@ -9,6 +9,7 @@ Git holds the source of truth, and people edit in Tolgee Cloud. Architecture is 
 | `app` | Every page and component |
 | `email` | Emails, push, the in-app inbox, the calendar feed |
 | `errors` | The root error screen and the "tell us what happened" drawer |
+| `widgets` | The map's buttons and hints, and what a screen reader hears while dragging a list item |
 
 Legal texts (privacy notice, terms of use, imprint) are not in Tolgee. They are Markdown files
 in `src/messages/legal/{document}.{locale}.md`, versioned in `LEGAL_EDITIONS`
@@ -31,6 +32,9 @@ different placeholders than English, lacks a plural category, or doesn't parse.
 - Informal in every language, for passengers, pilots and admins alike: German du, Danish du,
   Swedish du, Dutch je, Croatian ti. See `BRAND.md`.
 - Croatian plurals need `one`, `few` and `other`.
+- Danish: one trishaw is "en rickshaw", several are "cykler" ("rickshawer" sounds foreign to
+  Danish chapters), and a count reads "1 cykel", "3 cykler". The ride types are "Fællestur",
+  "Fornøjelsestur" and "Ærindetur" everywhere, reports included.
 - These notes also go into the Tolgee project description, so translators see them.
 
 ## Adding or changing text as a developer
@@ -133,8 +137,8 @@ separate project API key with only `translations.view`.
    itself, e.g. "Polski").
 2. Add the language in Tolgee, let machine translation pre-fill it, and have a person review it.
 3. `npm run i18n:pull`, then import the new files next to the others in
-   `src/lib/i18n/messages.ts`, `src/emails/strings/index.ts`, `src/lib/i18n/error-strings.ts` and
-   `src/instrumentation-client.ts`.
+   `src/lib/i18n/messages.ts`, `src/emails/strings/index.ts`, `src/lib/i18n/error-strings.ts`,
+   `src/lib/i18n/widget-strings.ts` and `src/instrumentation-client.ts`.
 4. Add `src/messages/legal/{privacy,terms,imprint}.<tag>.md`. The legal pages read them at
    request time, and `src/features/legal/facade.test.ts` fails while one is missing.
 5. `npm test`: the message test checks the new plural categories.

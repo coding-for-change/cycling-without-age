@@ -20,6 +20,7 @@ import {
   NotebookPen,
   Plus,
   X,
+  TriangleAlert,
 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
@@ -99,7 +100,11 @@ import {
 } from "@/features/rides/schemas";
 import { useDrawerParam } from "@/hooks/use-drawer-param";
 import { clockLabel, clockToMinutes, DEFAULT_SLOT_MINUTES } from "@/lib/clock";
-import { wordsLocale, type Locale as NotationLocale } from "@/lib/format";
+import {
+  formatList,
+  wordsLocale,
+  type Locale as NotationLocale,
+} from "@/lib/format";
 import type { RideErrors } from "@/features/rides/components/strings";
 import type { Dictionary } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
@@ -138,7 +143,7 @@ export type ScheduleChapter = {
   requiredPilots?: number;
 };
 
-type CrewMember = PersonOption & { chapterId: string };
+type CrewMember = PersonOption & { chapterId: string; wheelchair?: boolean };
 
 type BusyCrew = { pilots: Set<string>; passengers: Set<string> };
 
@@ -154,6 +159,7 @@ export type RequestPrefill = {
   destination: Place | null;
   roundTrip: boolean;
   passengerIds: string[];
+  wheelchair: boolean;
   note: string | null;
 };
 
@@ -168,6 +174,7 @@ type Strings = Dictionary["rides"]["schedule"];
 type PeopleStrings = Dictionary["rides"]["people"];
 
 type FleetLabels = TrishawOptionLabels & {
+  wheelchairWarning: string;
   selected: string;
   nothingSelected: string;
 };
@@ -312,6 +319,7 @@ function ScheduleRideSheet({
   );
   const stayEdited = useRef(false);
   const trishawPrefill = useRef<number | null>(request ? 1 : null);
+  const prefersWheelchair = useRef(Boolean(request?.wheelchair));
   const [pending, startTransition] = useTransition();
 
   const [chapterId, setChapterId] = useState(
@@ -399,10 +407,15 @@ function ScheduleRideSheet({
       const free = options
         .filter((option) => option.blocked === null)
         .map((option) => option.id);
+      const suited = prefersWheelchair.current
+        ? options
+            .filter((option) => option.blocked === null && option.wheelchair)
+            .map((option) => option.id)
+        : [];
       const prefill =
         trishawPrefill.current === null
           ? null
-          : free.slice(0, trishawPrefill.current);
+          : [...new Set([...suited, ...free])].slice(0, trishawPrefill.current);
       trishawPrefill.current = null;
       setSelected((current) => {
         const kept = [...current].filter((id) => free.includes(id));
@@ -1008,6 +1021,10 @@ function ScheduleRideSheet({
                 pilotMax={limits.pilots}
                 passengerStrings={peopleStrings("passengers")}
                 pilotStrings={peopleStrings("pilots")}
+                takesWheelchair={(options ?? known).some(
+                  (option) => picked.includes(option.id) && option.wheelchair,
+                )}
+                wheelchairWarning={fleet.wheelchairWarning}
                 language={language}
               />
             ) : (
@@ -1391,6 +1408,8 @@ function CrewRows({
   pilotMax,
   passengerStrings,
   pilotStrings,
+  takesWheelchair,
+  wheelchairWarning,
   language,
 }: {
   crew: Promise<ScheduleCrew>;
@@ -1406,11 +1425,21 @@ function CrewRows({
   pilotMax: number | null;
   passengerStrings: Parameters<typeof PeoplePicker>[0]["strings"];
   pilotStrings: Parameters<typeof PeoplePicker>[0]["strings"];
+  takesWheelchair: boolean;
+  wheelchairWarning: string;
   language: Locale;
 }) {
   const { passengers, pilots } = use(crew);
   const ofChapter = (people: CrewMember[]) =>
     people.filter((person) => person.chapterId === chapterId);
+  const words = wordsLocale(language);
+  const wheelchairRiders = takesWheelchair
+    ? []
+    : passengers
+        .filter(
+          (person) => person.wheelchair && passengerIds.includes(person.id),
+        )
+        .map((person) => person.name);
 
   return (
     <>
@@ -1435,6 +1464,25 @@ function CrewRows({
           max={passengerMax}
         />
       </FieldRow>
+      {wheelchairRiders.length > 0 ? (
+        <p
+          role="status"
+          className="mx-2 flex items-start gap-2 rounded-md bg-canvas-deep px-2.5 py-1.5 text-2sm text-ink"
+        >
+          <TriangleAlert
+            aria-hidden
+            className="mt-0.5 size-3.5 shrink-0 text-ink-soft"
+          />
+          {formatMessage(
+            wheelchairWarning,
+            {
+              count: wheelchairRiders.length,
+              names: formatList(wheelchairRiders, words),
+            },
+            words,
+          )}
+        </p>
+      ) : null}
       <FieldRow label={pilotStrings.label}>
         <PeoplePicker
           options={withBusy(ofChapter(pilots), busy.pilots, busyHint, pilotIds)}

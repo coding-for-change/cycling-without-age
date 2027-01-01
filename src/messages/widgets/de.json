@@ -1,0 +1,22 @@
+{
+  "map": {
+    "attribution": "Kartenquellen ein- oder ausblenden",
+    "logo": "Mapbox-Website",
+    "resetBearing": "Karte nach Norden ausrichten",
+    "scrollCmd": "Mit ⌘ + Scrollen zoomst du die Karte",
+    "scrollCtrl": "Mit Strg + Scrollen zoomst du die Karte",
+    "title": "Karte",
+    "twoFingers": "Verschiebe die Karte mit zwei Fingern",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern"
+  },
+  "sortable": {
+    "cancelled": "Abgebrochen. Zurück auf Position {position} von {total}.",
+    "dropped": "Abgelegt auf Position {position} von {total}.",
+    "droppedOutside": "Abgelegt. Nichts wurde geändert.",
+    "grabbed": "Aufgenommen. Position {position} von {total}. Mit den Pfeiltasten verschieben, mit der Leertaste ablegen.",
+    "instructions": "Drücke die Leertaste oder Enter, um ein Element aufzunehmen. Verschiebe es beim Ziehen mit den Pfeiltasten. Drücke erneut die Leertaste oder Enter, um es an der neuen Stelle abzulegen, oder Escape, um abzubrechen.",
+    "moved": "Verschoben auf Position {position} von {total}.",
+    "outside": "Nicht mehr über einer Stelle zum Ablegen. Drücke Escape, um abzubrechen."
+  }
+}

@@ -1,14 +1,12 @@
 import type { ReactNode } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ChatEmptyPane } from "@/features/chat/components/chat-empty-pane";
 import { ChatLayout } from "@/features/chat/components/chat-layout";
 import { markdownToolLabels } from "@/components/markdown-editor";
 import { ConversationThread } from "@/features/chat/components/conversation-thread";
 import { requireAdminScope } from "@/lib/auth-guards";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { getInbox } from "@/use-cases/chat/chat-inbox";
 import { getConversationView } from "@/use-cases/chat/conversation-view";
 import { ADMIN_LIFE } from "../../admin-viewer";
@@ -19,11 +17,11 @@ export async function AdminChatShell({ children }: { children: ReactNode }) {
   const { session, scope } = await requireAdminScope();
   const userId = session.user.id;
 
-  const [inbox, dict, language, head] = await Promise.all([
+  const [inbox, dict, language, notation] = await Promise.all([
     getInbox(session),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
 
   return (
@@ -34,7 +32,7 @@ export async function AdminChatShell({ children }: { children: ReactNode }) {
       chapters={scope.chapters.map(({ id, name }) => ({ id, name }))}
       strings={dict.chat}
       language={language}
-      notation={resolveLocale(head.get("accept-language"))}
+      notation={notation}
       renderedAt={new Date().toISOString()}
     >
       {children}
@@ -61,11 +59,11 @@ export async function AdminChatThread({
     requireAdminScope(),
   ]);
 
-  const [view, dict, language, head] = await Promise.all([
+  const [view, dict, language, notation] = await Promise.all([
     getConversationView(conversationId, session),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
 
   if (!view) notFound();
@@ -77,7 +75,7 @@ export async function AdminChatThread({
       strings={dict.chat}
       markdown={markdownToolLabels(dict)}
       language={language}
-      notation={resolveLocale(head.get("accept-language"))}
+      notation={notation}
     />
   );
 }

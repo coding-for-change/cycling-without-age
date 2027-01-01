@@ -1,0 +1,22 @@
+{
+  "map": {
+    "attribution": "Visa eller dölj kartans källor",
+    "logo": "Mapbox webbplats",
+    "resetBearing": "Vrid kartan mot norr",
+    "scrollCmd": "Använd ⌘ + scrolla för att zooma kartan",
+    "scrollCtrl": "Använd ctrl + scrolla för att zooma kartan",
+    "title": "Karta",
+    "twoFingers": "Använd två fingrar för att flytta kartan",
+    "zoomIn": "Zooma in",
+    "zoomOut": "Zooma ut"
+  },
+  "sortable": {
+    "cancelled": "Avbrutet. Tillbaka på plats {position} av {total}.",
+    "dropped": "Släppt på plats {position} av {total}.",
+    "droppedOutside": "Släppt. Inget ändrades.",
+    "grabbed": "Upplockad. Plats {position} av {total}. Flytta med piltangenterna, släpp med mellanslag.",
+    "instructions": "Tryck på mellanslag eller enter för att plocka upp ett objekt. Flytta det med piltangenterna medan du drar. Tryck på mellanslag eller enter igen för att släppa det på den nya platsen, eller tryck på escape för att avbryta.",
+    "moved": "Flyttad till plats {position} av {total}.",
+    "outside": "Inte längre över en plats att släppa på. Tryck på escape för att avbryta."
+  }
+}

@@ -2319,6 +2319,7 @@
       "toAndBack": "{from} naar {to} en terug"
     },
     "dateTime": "{date}, {time}",
+    "toggleSidebar": "Zijbalk tonen of verbergen",
     "trip": {
       "total": "{total} · ongeveer {duration} fietsen",
       "eachWay": "{total} in totaal · {each} per richting · ongeveer {duration} fietsen"
@@ -3344,7 +3345,8 @@
         }
       },
       "who": {
-        "stranded": "Je kunt nu geen ritten aanvragen voor {names}: je bent geen lid meer van hun afdeling."
+        "stranded": "Je kunt nu geen ritten aanvragen voor {names}: je bent geen lid meer van hun afdeling.",
+        "wheelchairAlone": "{name} heeft een rolstoelfiets nodig, en daar past maar één persoon op. Stuur een aparte ritaanvraag als er meer passagiers mee willen."
       },
       "models": {
         "pleasure": "Een ritje naar buiten",
@@ -3808,7 +3810,14 @@
     "edit": "Bewerken",
     "done": "Klaar",
     "addFirst": "Voeg iemand toe die meerijdt",
-    "bornOn": "Geboren op {date}"
+    "bornOn": "Geboren op {date}",
+    "needs": {
+      "title": "Behoeften tijdens de rit",
+      "wheelchair": "Rolstoelfiets",
+      "note": "Notitie voor piloten",
+      "none": "Geen behoeften opgegeven.",
+      "trishawWarning": "{count, plural, one {{names} heeft een rolstoelfiets nodig.} other {{names} hebben een rolstoelfiets nodig.}} Op geen van de riksja's van deze rit kan een rolstoel."
+    }
   },
   "rides": {
     "cancel": {
@@ -4006,7 +4015,8 @@
       "trishawsChanged": "{who, select, you {Je hebt} other {{actor} heeft}} de riksja's gewijzigd",
       "trishawsRemoved": "Verwijderd: {names}",
       "walkUpAdded": "{who, select, you {Je hebt} other {{actor} heeft}} {name} ter plekke toegevoegd",
-      "walkUpRemoved": "{who, select, you {Je hebt} other {{actor} heeft}} iemand die ter plekke was toegevoegd weer verwijderd"
+      "walkUpRemoved": "{who, select, you {Je hebt} other {{actor} heeft}} iemand die ter plekke was toegevoegd weer verwijderd",
+      "unnamedMember": "een lid zonder naam"
     },
     "reasons": {
       "equipment": "Probleem met de riksja",

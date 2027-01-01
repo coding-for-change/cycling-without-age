@@ -107,7 +107,7 @@ export async function AdminSidebar() {
           />
         ) : null}
       </SidebarFooter>
-      <SidebarRail />
+      <SidebarRail label={dict.common.toggleSidebar} />
     </Sidebar>
   );
 }

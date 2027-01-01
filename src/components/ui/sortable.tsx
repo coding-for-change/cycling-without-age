@@ -38,6 +38,9 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { currentClientLocale } from "@/lib/i18n/client-locale";
+import { formatMessage } from "@/lib/i18n/format";
+import { widgetStrings, type WidgetStrings } from "@/lib/i18n/widget-strings";
 import * as React from "react";
 import * as ReactDOM from "react-dom";
 
@@ -212,52 +215,37 @@ function Sortable<T>(props: SortableProps<T>) {
     [onDragCancelProp],
   );
 
-  const announcements: Announcements = React.useMemo(
-    () => ({
-      onDragStart({ active }) {
-        return `Grabbed sortable item "${active.id}". Current position is ${(active.data.current?.sortable.index ?? 0) + 1} of ${value.length}. Use arrow keys to move, space to drop.`;
-      },
-      onDragOver({ active, over }) {
-        if (!over)
-          return "Sortable item is no longer over a droppable area. Press escape to cancel.";
-        const overIndex = over.data.current?.sortable.index ?? 0;
-        const activeIndex = active.data.current?.sortable.index ?? 0;
-        const direction = overIndex > activeIndex ? "down" : "up";
-        return `Sortable item "${active.id}" moved ${direction} to position ${overIndex + 1} of ${value.length}.`;
-      },
-      onDragEnd({ active, over }) {
-        if (!over)
-          return `Sortable item "${active.id}" dropped. No changes were made.`;
-        const overIndex = over.data.current?.sortable.index ?? 0;
-        return `Sortable item "${active.id}" dropped at position ${overIndex + 1} of ${value.length}.`;
-      },
-      onDragCancel({ active }) {
-        const activeIndex = active.data.current?.sortable.index ?? 0;
-        return `Sorting cancelled. Sortable item "${active.id}" returned to position ${activeIndex + 1} of ${value.length}.`;
-      },
-      onDragMove({ active, over }) {
-        if (!over)
-          return "Sortable item is no longer over a droppable area. Press escape to cancel.";
-        const overIndex = over.data.current?.sortable.index ?? 0;
-        const activeIndex = active.data.current?.sortable.index ?? 0;
-        const direction = overIndex > activeIndex ? "down" : "up";
-        return `Sortable item "${active.id}" is moving ${direction} to position ${overIndex + 1} of ${value.length}.`;
-      },
-    }),
-    [value],
-  );
+  const announcements: Announcements = React.useMemo(() => {
+    const total = value.length;
+    const say = (
+      message: keyof WidgetStrings["sortable"],
+      index: number | undefined,
+    ) =>
+      formatMessage(
+        widgetStrings().sortable[message],
+        { position: (index ?? 0) + 1, total },
+        currentClientLocale(),
+      );
+    const outside = () => widgetStrings().sortable.outside;
+    return {
+      onDragStart: ({ active }) =>
+        say("grabbed", active.data.current?.sortable.index),
+      onDragOver: ({ over }) =>
+        over ? say("moved", over.data.current?.sortable.index) : outside(),
+      onDragMove: ({ over }) =>
+        over ? say("moved", over.data.current?.sortable.index) : outside(),
+      onDragEnd: ({ over }) =>
+        over
+          ? say("dropped", over.data.current?.sortable.index)
+          : widgetStrings().sortable.droppedOutside,
+      onDragCancel: ({ active }) =>
+        say("cancelled", active.data.current?.sortable.index),
+    };
+  }, [value]);
 
   const screenReaderInstructions: ScreenReaderInstructions = React.useMemo(
-    () => ({
-      draggable: `To pick up a sortable item, press space or enter. While dragging, use the ${
-        orientation === "vertical"
-          ? "up and down"
-          : orientation === "horizontal"
-            ? "left and right"
-            : "arrow"
-      } keys to move the item. Press space or enter again to drop the item in its new position, or press escape to cancel.`,
-    }),
-    [orientation],
+    () => ({ draggable: widgetStrings().sortable.instructions }),
+    [],
   );
 
   const resolvedModifiers = modifiers ?? config.modifiers;

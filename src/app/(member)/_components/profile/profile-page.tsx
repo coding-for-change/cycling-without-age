@@ -1,5 +1,4 @@
 import { Suspense, type ReactNode } from "react";
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, HeartHandshake } from "lucide-react";
@@ -23,8 +22,13 @@ import {
 } from "@/features/person-profiles/components/profile-view";
 import { requirePerspective, type Session } from "@/lib/auth-guards";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
-import { resolveLocale, toIsoDateUtc } from "@/lib/format";
-import { getDictionary, getLocale, type Locale } from "@/lib/i18n";
+import { toIsoDateUtc } from "@/lib/format";
+import {
+  getDictionary,
+  getLocale,
+  type Locale,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { PERSPECTIVE_HOME } from "@/lib/redirects";
 import {
@@ -209,10 +213,17 @@ async function ProfileBody({
           <ManagedRiderDetails
             passengerId={target.subject.id}
             backHref={base}
+            needs={
+              <Suspense fallback={null}>
+                <NeedsForManager
+                  subject={target.subject}
+                  viewerId={session.user.id}
+                />
+              </Suspense>
+            }
           />
         </Suspense>
-      ) : null}
-      {isOwn ? null : (
+      ) : isOwn ? null : (
         <Suspense fallback={null}>
           <NeedsForManager
             subject={target.subject}
@@ -281,17 +292,19 @@ async function NeedsForManager({
 async function ManagedRiderDetails({
   passengerId,
   backHref,
+  needs,
 }: {
   passengerId: string;
   backHref: string;
+  needs: ReactNode;
 }) {
-  const [rider, dict, language, head] = await Promise.all([
+  const [rider, dict, language, notation] = await Promise.all([
     passengers.getPassenger(passengerId),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
-  if (!rider || rider.userId) return null;
+  if (!rider || rider.userId) return needs;
   const strings = dict.personProfile.managed;
 
   return (
@@ -329,9 +342,11 @@ async function ManagedRiderDetails({
         labels={dict.account.field}
         lookup={{ search: suggestAddresses, resolve: resolveAddress }}
         language={language}
-        notation={resolveLocale(head.get("accept-language"))}
+        notation={notation}
         backHref={backHref}
-      />
+      >
+        {needs}
+      </RiderDetails>
     </ProfileSection>
   );
 }

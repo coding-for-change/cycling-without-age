@@ -251,8 +251,9 @@ which both the web process (`src/instrumentation.ts`) and the worker serve throu
 ## Internationalization (COD-255)
 
 Messages are data, not code: `src/messages/{namespace}/{locale}.json` in ICU message format,
-one Tolgee namespace per folder — `app` (UI), `email` (mail, push, inbox, calendar feed) and
-`errors` (the root error boundary, which renders without a layout). Git is the source of
+one Tolgee namespace per folder — `app` (UI), `email` (mail, push, inbox, calendar feed),
+`errors` (the root error boundary, which renders without a layout) and `widgets` (the map's
+controls and the drag-and-drop announcements, which a library builds in the browser). Git is the source of
 truth; Tolgee Cloud is where people edit, synced with `npm run i18n:push` / `i18n:pull`.
 Production never calls Tolgee.
 
@@ -261,6 +262,15 @@ Production never calls Tolgee.
   No locale in the URL. `User.locale` drives email, push and the calendar feed only.
   The printed poster (`/join/[slug]/poster`) is the exception: it speaks the language of the
   chapter's country (`localeOfCountry`), whoever prints it.
+- **Notation**: `getNotationLocale()` in `src/lib/i18n` is the locale for dates, times,
+  numbers and distances. It follows `getLocale()`, so a Danish page reads "ons. 25.11" and
+  kilometres whatever the browser asks for; Accept-Language only chooses between variants of
+  that language (`en-US` or `en-GB`). Pages never read Accept-Language themselves.
+- **Browser-only widgets**: `widgetStrings()` in `src/lib/i18n/widget-strings.ts` bundles the
+  small `widgets` namespace for every language and picks by the page's language
+  (`currentClientLocale`). `mapLanguage()` in `src/lib/mapbox-canvas.ts` hands it to every
+  Mapbox map together with the label language; `Sortable` reads it for screen readers. Never
+  call it during a server render.
 - **Loading**: `loadMessages(locale)` in `src/lib/i18n/messages.ts` is the one loader.
   `getDictionary()` returns the typed raw messages for server components, which pass
   finished strings or raw slices to Client Components as props. It is wrapped in React

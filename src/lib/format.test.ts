@@ -5,6 +5,10 @@ import {
   formatHour,
   formatPeriod,
   formatRelativeTime,
+  formatShortDateWithWeekday,
+  formatTime,
+  formatTimeZone,
+  notationLocale,
   formatWeekdayNarrow,
   wordsLocale,
 } from "@/lib/format";
@@ -131,5 +135,42 @@ describe("formatHour", () => {
   it("reads the hour in the given zone, not in UTC", () => {
     expect(formatHour(instant, "en-GB", "UTC")).toBe("08");
     expect(formatHour(instant, "en-GB", "America/Denver")).toBe("02");
+  });
+});
+
+describe("notationLocale", () => {
+  it("follows the language of the page, not the browser", () => {
+    expect(notationLocale("da", "en-US,en;q=0.9")).toBe("da-DK");
+    expect(notationLocale("de", "en-US")).toBe("de-DE");
+  });
+
+  it("lets the browser choose between variants of that language", () => {
+    expect(notationLocale("en", "da-DK,en-US;q=0.8")).toBe("en-US");
+    expect(notationLocale("en", "en-GB,en;q=0.9")).toBe("en-GB");
+  });
+
+  it("writes English the European way unless the reader is American", () => {
+    expect(notationLocale("en", "de-DE,de;q=0.9")).toBe("en-GB");
+    expect(notationLocale("en", null)).toBe("en-GB");
+  });
+
+  it("gives a Danish page Danish dates, times and metres", () => {
+    const locale = notationLocale("da", "en-US");
+    expect(formatShortDateWithWeekday("2026-11-25", locale)).toBe("ons. 25.11");
+    expect(
+      formatTime("2026-11-25T10:45:00Z", locale, "Europe/Copenhagen"),
+    ).toBe("11.45");
+    expect(formatDistance(640, locale)).toBe("640 m");
+  });
+});
+
+describe("formatTimeZone", () => {
+  it("names the zone in the reader's language", () => {
+    expect(formatTimeZone("Europe/Copenhagen", "da-DK")).toBe(
+      "Centraleuropæisk tid",
+    );
+    expect(formatTimeZone("Europe/Copenhagen", "en-GB")).toBe(
+      "Central European Time",
+    );
   });
 });

@@ -30,6 +30,7 @@ export async function AdminChrome() {
       languageLabel={dict.common.language}
       themeStrings={dict.common.theme}
       menuLabel={dict.admin.openMenu}
+      sidebarLabel={dict.common.toggleSidebar}
       account={account}
       accountStrings={dict.member.topBar.pilot}
       bell={

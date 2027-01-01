@@ -1,5 +1,4 @@
 import { Suspense, cache } from "react";
-import { headers } from "next/headers";
 import { chapters as chapterFeature } from "@/features/chapters";
 import { fleet } from "@/features/fleet";
 import {
@@ -53,10 +52,9 @@ const loadTimeline = cache(async (searchParams: Promise<AdminSearchParams>) => {
   const poolCountryIds = scopeCountries(scope, active).map(
     (country) => country.id,
   );
-  const [params, dict, head, zones, trishaws] = await Promise.all([
+  const [params, dict, zones, trishaws] = await Promise.all([
     searchParams,
     getDictionary(),
-    headers(),
     chapterFeature.getChapterTimeZones(chapterIds),
     fleet.listTrishaws(chapterIds, poolCountryIds),
   ]);
@@ -64,7 +62,6 @@ const loadTimeline = cache(async (searchParams: Promise<AdminSearchParams>) => {
   const week = await readCalendarWeek({
     week: params.week,
     zones,
-    head,
     chapterIds: [
       ...new Set([
         ...chapterIds,

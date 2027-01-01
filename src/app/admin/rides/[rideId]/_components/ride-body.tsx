@@ -1,6 +1,5 @@
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { Ban } from "lucide-react";
+import { Ban, TriangleAlert } from "lucide-react";
 import { membership } from "@/features/membership";
 import { passengers, pickupLabel, pickupOf } from "@/features/passengers";
 import { modelLimits, rides, slotOf } from "@/features/rides";
@@ -31,18 +30,19 @@ import { readinessOfPilots } from "@/use-cases/pilot-readiness";
 import {
   formatDate,
   formatDateTime,
+  formatList,
   formatShortDateWithWeekday,
   formatTimeRange,
-  resolveLocale,
   wordsLocale,
   type Locale as Notation,
+  formatTimeZone,
 } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { legOfRide } from "@/lib/trip-distance";
 import { cachedLegRoute } from "@/lib/trip-route-cached";
 import { avatarSvg } from "@/lib/avatar";
-import { pick } from "@/lib/utils";
+import { fullName, pick } from "@/lib/utils";
 import { markdownToolLabels } from "@/components/markdown-editor";
 import {
   BackLink,
@@ -79,14 +79,14 @@ export async function RideBody({
   params: Promise<{ rideId: string }>;
   searchParams: Promise<AdminSearchParams>;
 }) {
-  const [{ session, scopeQuery }, ride, query, dict, language, head] =
+  const [{ session, scopeQuery }, ride, query, dict, language, notation] =
     await Promise.all([
       readActiveScope(searchParams, "rides"),
       params.then(({ rideId }) => rides.getRideDetail(rideId)),
       searchParams,
       getDictionary(),
       getLocale(),
-      headers(),
+      getNotationLocale(),
     ]);
   if (!ride) notFound();
   await requireChapterAdmin(ride.chapterId);
@@ -118,7 +118,6 @@ export async function RideBody({
     editable ? rides.busyCrewIds(ride.chapterId, [ride], [ride.id]) : null,
   ]);
 
-  const notation = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const zone = ride.chapter.timeZone;
   const slot = slotOf(ride, zone);
@@ -158,6 +157,14 @@ export async function RideBody({
   const seatedRiders = ride.roster.filter(
     (entry) => entry.attendance !== "cancelled",
   );
+  const wheelchairRiders = editable
+    ? seatedRiders.flatMap((entry) =>
+        entry.passenger?.needsWheelchairBike ? [fullName(entry.passenger)] : [],
+      )
+    : [];
+  const takesWheelchair = ride.trishaws.some(
+    ({ trishaw }) => trishaw.type?.wheelchairAccessible,
+  );
   const day = dict.rides.execution;
   const rosterRow = (entry: (typeof ride.roster)[number]) =>
     entry.passenger
@@ -171,6 +178,8 @@ export async function RideBody({
               pickupOf(entry.passenger),
               dict.calendar.pickupCareHome,
             ),
+            wheelchair: entry.passenger.needsWheelchairBike,
+            note: entry.passenger.note,
             attendance: {
               value: entry.attendance,
               label: day.attendance[entry.attendance],
@@ -382,7 +391,7 @@ export async function RideBody({
           zone,
           zoneHint: formatMessage(
             detail.zoneHint,
-            { zone: zone.replace(/_/g, " ") },
+            { zone: formatTimeZone(zone, notation) },
             words,
           ),
           cover: ride.photos[0]?.fileId ?? null,
@@ -491,6 +500,21 @@ export async function RideBody({
           />
         ) : null}
 
+        {wheelchairRiders.length > 0 && !takesWheelchair ? (
+          <DetailNotice icon={TriangleAlert}>
+            <p>
+              {formatMessage(
+                dict.riders.needs.trishawWarning,
+                {
+                  count: wheelchairRiders.length,
+                  names: formatList(wheelchairRiders, words),
+                },
+                words,
+              )}
+            </p>
+          </DetailNotice>
+        ) : null}
+
         <RideRoster
           rideId={ride.id}
           editable={editable}
@@ -522,6 +546,8 @@ export async function RideBody({
           labels={{
             ...pick(detail, ROSTER_LABELS),
             pickupLabel: dict.calendar.pickupLabel,
+            wheelchair: dict.riders.needs.wheelchair,
+            note: dict.riders.needs.note,
             givenUp: day.givenUp,
             walkUps: day.walkUp.badge,
             errors,

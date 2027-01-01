@@ -1,8 +1,7 @@
-import { headers } from "next/headers";
 import { chapters as chapterFeature } from "@/features/chapters";
 import type { FamilyStatusName } from "@/features/training";
-import { formatNumber, resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { formatNumber } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
 import { FALLBACK_TIME_ZONE } from "@/lib/time-zone";
@@ -42,16 +41,15 @@ export async function CourseProgressSection({
   scopeQuery: string;
 }) {
   const language = await getLocale();
-  const [progress, zones, dict, head] = await Promise.all([
+  const [progress, zones, dict, notation] = await Promise.all([
     courseProgress({ courseId, chapterIds, includeNames, locale: language }),
     includeNames
       ? chapterFeature.getChapterTimeZones(chapterIds)
       : Promise.resolve([]),
     getDictionary(),
-    headers(),
+    getNotationLocale(),
   ]);
   const labels = dict.admin.training.course.progress;
-  const notation = resolveLocale(head.get("accept-language"));
   const total = progress.pilots;
   const zoneOf = new Map(zones.map((zone) => [zone.id, zone.timeZone]));
   const now = new Date();

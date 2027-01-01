@@ -1,10 +1,10 @@
-import { headers } from "next/headers";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { HeartHandshake } from "lucide-react";
 import { chapters as chapterFeature } from "@/features/chapters";
 import { membership } from "@/features/membership";
 import { PersonAvatar } from "@/components/person-avatar";
+import { RidingNeeds, hasRidingNeeds } from "@/components/riders/riding-needs";
 import { passengers } from "@/features/passengers";
 import { personProfiles, photoUrl } from "@/features/person-profiles";
 import { ProfileView } from "@/features/person-profiles/components/profile-view";
@@ -17,8 +17,8 @@ import {
   isPhoneTempEmail,
   type CountryCode,
 } from "@/lib/identity";
-import { resolveLocale, toIsoDateUtc } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { toIsoDateUtc } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { cn } from "@/lib/utils";
 import {
@@ -74,7 +74,7 @@ export async function PassengerBody({
     manager,
     dict,
     language,
-    head,
+    notation,
     bookings,
     members,
     handOvers,
@@ -85,7 +85,7 @@ export async function PassengerBody({
     rider.managedByUserId ? profile.getProfile(rider.managedByUserId) : null,
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
     removable ? passengers.countRiderBookings(rider.id) : 0,
     admin ? membership.listMembersOfChapters([rider.chapterId]) : [],
     admin ? activity.listForPassenger(rider.id, 50) : [],
@@ -93,7 +93,6 @@ export async function PassengerBody({
     chapterZones([rider.chapterId]),
   ]);
   const strings = dict.admin.passengers.detail;
-  const notation = resolveLocale(head.get("accept-language"));
   const code = country?.code.toUpperCase();
   const dialling =
     code && COUNTRIES.includes(code as CountryCode)
@@ -209,6 +208,16 @@ export async function PassengerBody({
           </SidePanel>
         }
       >
+        <DetailSection title={dict.riders.needs.title}>
+          {hasRidingNeeds(rider) ? (
+            <RidingNeeds
+              needs={rider}
+              labels={dict.riders.needs}
+            />
+          ) : (
+            <p className="text-sm text-ink-soft">{dict.riders.needs.none}</p>
+          )}
+        </DetailSection>
         <DetailSection title={strings.profile}>
           <ProfileView
             name={target.name}

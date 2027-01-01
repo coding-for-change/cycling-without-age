@@ -21,6 +21,11 @@ function compile(template: string, locale: string): IntlMessageFormat {
   return format;
 }
 
+export function sentenceCase(text: string, locale: string): string {
+  const [first = ""] = text;
+  return first.toLocaleUpperCase(locale) + text.slice(first.length);
+}
+
 export const compiledCacheSize = () => compiled.size;
 
 export function formatMessage(

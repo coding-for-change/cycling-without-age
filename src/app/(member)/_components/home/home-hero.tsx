@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { Button } from "@/components/ui/button";
 import { passengers } from "@/features/passengers";
 import { rides, type PassengerRideRow } from "@/features/rides";
@@ -12,13 +11,13 @@ import {
 } from "@/features/rides/components/ride-presentation";
 import { UpcomingRideCard } from "@/features/rides/components/upcoming-ride-card";
 import { perspectiveViewerSession } from "@/lib/auth-guards";
+import { formatList, wordsLocale, type Locale } from "@/lib/format";
 import {
-  formatList,
-  resolveLocale,
-  wordsLocale,
-  type Locale,
-} from "@/lib/format";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+  getDictionary,
+  getLocale,
+  type Dictionary,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { PERSPECTIVE_HOME, signInHref } from "@/lib/redirects";
 import { firstName } from "@/lib/utils";
@@ -47,11 +46,11 @@ export async function HomeHero() {
   "use cache: private";
   cacheLife(MEMBER_LIFE);
 
-  const [session, dict, language, head] = await Promise.all([
+  const [session, dict, language, notationLocale] = await Promise.all([
     perspectiveViewerSession("passenger"),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   const { hero } = dict.member.home;
   const book = primaryAction("passenger").href;
@@ -88,7 +87,7 @@ export async function HomeHero() {
   const formatting: Formatting = {
     dict,
     language,
-    notation: resolveLocale(head.get("accept-language")),
+    notation: notationLocale,
     words: wordsLocale(language),
     now,
   };

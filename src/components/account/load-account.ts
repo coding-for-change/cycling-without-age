@@ -1,5 +1,4 @@
 import { cache } from "react";
-import { headers } from "next/headers";
 import { calendarFeeds } from "@/features/calendar-feeds";
 import { availablePerspectives, canDeleteOwnAccount } from "@/lib/access";
 import { calendarFeedUrl } from "@/lib/app-url";
@@ -9,8 +8,8 @@ import { avatarSeed, avatarSvg } from "@/lib/avatar";
 import { passengers } from "@/features/passengers";
 import { personProfiles, photoUrl } from "@/features/person-profiles";
 import { profile as profileFacade } from "@/features/profile";
-import { resolveLocale, toIsoDateUtc } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { toIsoDateUtc } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { perspectiveChoices } from "@/lib/perspectives";
 import type { AccountData } from "./types";
 
@@ -18,15 +17,16 @@ export const loadAccount = cache(async (): Promise<AccountData | null> => {
   const session = await getSession();
   if (!session) return null;
 
-  const [person, own, dict, language, head, feed, riders] = await Promise.all([
-    profileFacade.getProfile(session.user.id),
-    personProfiles.getProfile({ kind: "user", id: session.user.id }),
-    getDictionary(),
-    getLocale(),
-    headers(),
-    calendarFeeds.getFeed(session.user.id),
-    passengers.listPassengersManagedBy(session.user.id),
-  ]);
+  const [person, own, dict, language, notation, feed, riders] =
+    await Promise.all([
+      profileFacade.getProfile(session.user.id),
+      personProfiles.getProfile({ kind: "user", id: session.user.id }),
+      getDictionary(),
+      getLocale(),
+      getNotationLocale(),
+      calendarFeeds.getFeed(session.user.id),
+      passengers.listPassengersManagedBy(session.user.id),
+    ]);
   const goneWith = passengers.othersOf(riders).map((rider) => ({
     id: rider.id,
     name: `${rider.firstName} ${rider.lastName}`.trim(),
@@ -41,7 +41,7 @@ export const loadAccount = cache(async (): Promise<AccountData | null> => {
 
   return {
     strings: dict.account,
-    notation: resolveLocale(head.get("accept-language")),
+    notation,
     language,
     theme: dict.common.theme,
     profile: {

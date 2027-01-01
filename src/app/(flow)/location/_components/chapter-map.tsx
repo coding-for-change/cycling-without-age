@@ -10,6 +10,7 @@ import {
   mapTheme,
   prefersReducedMotion,
   whenReady,
+  mapLanguage,
 } from "@/lib/mapbox-canvas";
 import type { ChapterPin } from "./location-screen";
 
@@ -52,6 +53,7 @@ export default function ChapterMap({
       ...FALLBACK_VIEW,
       maxPitch: 60,
       logoPosition: "bottom-left",
+      ...mapLanguage(),
     });
 
     const instance = map.current;

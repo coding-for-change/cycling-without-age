@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import { ArrowRight, Bike, MessageCircle, StickyNote } from "lucide-react";
 import { RichText } from "@/components/markdown";
 import { PersonAvatar } from "@/components/person-avatar";
@@ -37,11 +36,15 @@ import {
   formatRelativeTime,
   formatShortDateWithWeekday,
   formatTime,
-  resolveLocale,
   wordsLocale,
   type Locale,
 } from "@/lib/format";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import {
+  getDictionary,
+  getLocale,
+  type Dictionary,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { legsOfRides } from "@/lib/trip-distance";
 import { cn, fullName } from "@/lib/utils";
@@ -79,13 +82,12 @@ export async function PilotRide({
     requirePerspective("pilot"),
   ]);
   const userId = session.user.id;
-  const [ride, dict, language, head] = await Promise.all([
+  const [ride, dict, language, locale] = await Promise.all([
     rides.getRideForPilot(rideId, userId),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   if (!ride)
     return (
@@ -219,6 +221,8 @@ export async function PilotRide({
           phone: row.contact?.phone ?? null,
           bookedBy: row.contact?.bookedBy ?? null,
           message: row.message,
+          wheelchair: row.entry.passenger?.needsWheelchairBike ?? false,
+          note: row.entry.passenger?.note ?? null,
           avatar: row.avatar,
         }))}
         walkUpsOpen={onTheDay}
@@ -226,6 +230,8 @@ export async function PilotRide({
         labels={riderListStrings(dict, {
           call: strings.call,
           bookedBy: strings.bookedBy,
+          wheelchair: dict.riders.needs.wheelchair,
+          note: dict.riders.needs.note,
         })}
         empty={
           onTheDay

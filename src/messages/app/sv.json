@@ -2319,6 +2319,7 @@
       "toAndBack": "{from} till {to} och tillbaka"
     },
     "dateTime": "{date} kl. {time}",
+    "toggleSidebar": "Visa eller dölj sidofältet",
     "trip": {
       "total": "{total} · cirka {duration} cykling",
       "eachWay": "{total} totalt · {each} åt varje håll · cirka {duration} cykling"
@@ -3344,7 +3345,8 @@
         }
       },
       "who": {
-        "stranded": "Du kan inte be om turer för {names} just nu: du är inte längre medlem i deras avdelning."
+        "stranded": "Du kan inte be om turer för {names} just nu: du är inte längre medlem i deras avdelning.",
+        "wheelchairAlone": "{name} behöver en rullstolscykel, och där får bara en person plats. Skicka en separat förfrågan om en tur om fler passagerare ska med."
       },
       "models": {
         "pleasure": "En tur ut",
@@ -3808,7 +3810,14 @@
     "edit": "Redigera",
     "done": "Klar",
     "addFirst": "Lägg till en person som ska åka",
-    "bornOn": "Född {date}"
+    "bornOn": "Född {date}",
+    "needs": {
+      "title": "Behov under turen",
+      "wheelchair": "Rullstolscykel",
+      "note": "Anteckning till piloterna",
+      "none": "Inga behov angivna.",
+      "trishawWarning": "{count, plural, one {{names} behöver en rullstolscykel.} other {{names} behöver en rullstolscykel.}} Ingen av turens rickshaws tar en rullstol."
+    }
   },
   "rides": {
     "cancel": {
@@ -4006,7 +4015,8 @@
       "trishawsChanged": "{who, select, you {Du} other {{actor}}} bytte rickshaws",
       "trishawsRemoved": "Borttagna: {names}",
       "walkUpAdded": "{who, select, you {Du} other {{actor}}} lade till {name} på plats",
-      "walkUpRemoved": "{who, select, you {Du} other {{actor}}} tog bort någon som lagts till på plats"
+      "walkUpRemoved": "{who, select, you {Du} other {{actor}}} tog bort någon som lagts till på plats",
+      "unnamedMember": "en medlem utan namn"
     },
     "reasons": {
       "equipment": "Problem med rickshawn",

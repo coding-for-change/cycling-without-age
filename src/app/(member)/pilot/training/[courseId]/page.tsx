@@ -1,13 +1,11 @@
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
 import { requireAuth } from "@/lib/auth-guards";
 import { isTrainingRequired } from "@/lib/feature-flags";
 import { ViewerDate } from "@/components/viewer-date";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { courseOverview } from "@/use-cases/training-access";
 import { MemberPageShell } from "../../../_components/member-page";
 import { MemberTitle } from "../../../_components/member-title";
@@ -41,15 +39,14 @@ async function OverviewBody({ courseId }: { courseId: string }) {
 
   const session = await requireAuth();
   if (!isTrainingRequired()) notFound();
-  const [card, dict, language, head] = await Promise.all([
+  const [card, dict, language, notation] = await Promise.all([
     courseOverview(session.user.id, courseId),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   if (!card) notFound();
 
-  const notation = resolveLocale(head.get("accept-language"));
   const strings = dict.pilot.training;
   const outline = outlineOf(card, dict, language, notation);
   const { progress } = card;

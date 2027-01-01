@@ -67,6 +67,33 @@ export function resolveLocale(
   return FALLBACK_LOCALE;
 }
 
+/**
+ * The notation that goes with the language the UI is shown in. Dates and times
+ * carry words — "Wed", "November", "AM" — so a Danish page formatted for an
+ * American browser reads "Wed, 11/25 · 11:45 AM" and measures in miles.
+ *
+ * The browser only chooses between variants of that language: English read in
+ * the US keeps `en-US`, English read anywhere else gets the European default.
+ */
+export function notationLocale(
+  language: string,
+  preferred: string | readonly string[] | null | undefined,
+): Locale {
+  const ofLanguage = SUPPORTED_LOCALES.filter(
+    (locale) => locale.split("-")[0] === language,
+  );
+  if (ofLanguage.length === 0) return resolveLocale(preferred);
+
+  const candidates = (
+    typeof preferred === "string" ? preferred.split(",") : (preferred ?? [])
+  ).map((tag) => tag.split(";")[0]?.trim());
+  return (
+    ofLanguage.find((locale) => candidates.includes(locale)) ??
+    ofLanguage.find((locale) => locale === FALLBACK_LOCALE) ??
+    ofLanguage[0]
+  );
+}
+
 /* -------------------------------------------------------------------------- */
 /* Formatter cache — constructing Intl.* is slow, and components re-render.    */
 /* -------------------------------------------------------------------------- */
@@ -363,6 +390,20 @@ export function formatDateTime(
   }).format(new Date(value));
 }
 
+/**
+ * `Central European Time` (en) · `Centraleuropæisk tid` (da-DK) — what a person
+ * calls the zone, in place of the `Europe/Copenhagen` identifier.
+ */
+export function formatTimeZone(timeZone: string, locale: Locale): string {
+  const name = dateTimeFormatter(locale, {
+    timeZone,
+    timeZoneName: "longGeneric",
+  })
+    .formatToParts(new Date())
+    .find((part) => part.type === "timeZoneName")?.value;
+  return name ?? timeZone.replace(/_/g, " ");
+}
+
 const relativeTimeFormatters = new Map<string, Intl.RelativeTimeFormat>();
 
 // ponytail: 30-day months and 365-day years — this labels a feed line, it is not a
@@ -403,8 +444,9 @@ export function formatRelativeTime(
 /**
  * Relative times and durations come out as words — "2 min ago", "vor 2 Min." —
  * so they follow the language the UI is in, not the notation the browser asked
- * for. "Saved jetzt" is the bug this prevents. Dates, numbers and distances keep
- * using the notation locale from `resolveLocale`.
+ * for. "Saved jetzt" is the bug this prevents. Dates, numbers and distances use
+ * `notationLocale`, which follows the same language and lets the browser pick
+ * only between its variants (`en-US` or `en-GB`).
  */
 export function wordsLocale(language: string): Locale {
   return resolveLocale(language);

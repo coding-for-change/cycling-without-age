@@ -32,9 +32,7 @@ describe("replay text masking", () => {
     expect(maskFn("12 seats")).toBe("12 seats");
     expect(maskFn("3 Sitzplätze")).toBe("3 Sitzplätze");
     expect(maskFn("No trishaws use it")).toBe("No trishaws use it");
-    expect(maskFn("1.250 rickshawer bruger den")).toBe(
-      "1.250 rickshawer bruger den",
-    );
+    expect(maskFn("1.250 cykler bruger den")).toBe("1.250 cykler bruger den");
   });
 
   it("masks a plural branch whose number is replaced by words", () => {

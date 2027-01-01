@@ -25,6 +25,10 @@ import {
   type SeatAnswer,
 } from "@/features/rides/components/answer-badge";
 import { AttendanceBadge } from "@/features/rides/components/attendance-badge";
+import {
+  RiderNote,
+  WheelchairBikeBadge,
+} from "@/components/riders/riding-needs";
 import type { RosterAttendanceName } from "@/features/rides/schemas";
 import type { Locale } from "@/lib/i18n/locales";
 import { cn } from "@/lib/utils";
@@ -47,6 +51,8 @@ type Person = {
   avatar: string;
   href: string | null;
   pickup: string | null;
+  wheelchair?: boolean;
+  note?: string | null;
   attendance?: { value: RosterAttendanceName; label: string };
   answer?: SeatAnswer | null;
 };
@@ -239,6 +245,7 @@ export function RideRoster({
                 <RiderRow
                   rider={rider}
                   pickupLabel={labels.pickupLabel}
+                  wheelchairLabel={labels.wheelchair}
                   language={language}
                   index={index}
                   handleLabel={say(labels.dragRider, rider.name)}
@@ -281,6 +288,12 @@ export function RideRoster({
                 {index + 1}
               </span>
               <PersonChip {...rider} />
+              {rider.wheelchair ? (
+                <WheelchairBikeBadge
+                  label={labels.wheelchair}
+                  iconOnly
+                />
+              ) : null}
               <Attendance rider={rider} />
               <Pickup
                 place={rider.pickup}
@@ -290,6 +303,15 @@ export function RideRoster({
             </DetailListRow>
           ))}
         </DetailList>
+      )}
+      {shown.map((rider) =>
+        rider.note?.trim() ? (
+          <RiderNote
+            key={rider.id}
+            label={`${labels.note} · ${rider.name}`}
+            note={rider.note.trim()}
+          />
+        ) : null,
       )}
       {walkUps.length ? (
         <div className="flex flex-col gap-1.25">
@@ -370,6 +392,7 @@ function Pickup({
 function RiderRow({
   rider,
   pickupLabel,
+  wheelchairLabel,
   language,
   index,
   handleLabel,
@@ -379,6 +402,7 @@ function RiderRow({
 }: {
   rider: Person;
   pickupLabel: string;
+  wheelchairLabel: string;
   language: Locale;
   index: number;
   handleLabel: string;
@@ -403,6 +427,12 @@ function RiderRow({
         </SortableItemHandle>
       </span>
       <PersonChip {...rider} />
+      {rider.wheelchair ? (
+        <WheelchairBikeBadge
+          label={wheelchairLabel}
+          iconOnly
+        />
+      ) : null}
       <Attendance rider={rider} />
       <Pickup
         place={rider.pickup}

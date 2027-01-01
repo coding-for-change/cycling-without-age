@@ -2319,6 +2319,7 @@
       "toAndBack": "{from} – {to} i natrag"
     },
     "dateTime": "{date}, {time}",
+    "toggleSidebar": "Prikaži ili sakrij bočnu traku",
     "trip": {
       "total": "{total} · oko {duration} vožnje",
       "eachWay": "{total} ukupno · {each} u jednom smjeru · oko {duration} vožnje"
@@ -3344,7 +3345,8 @@
         }
       },
       "who": {
-        "stranded": "Trenutačno ne možeš tražiti vožnje za sljedeće putnike: {names}. Više nisi član njihova ogranka."
+        "stranded": "Trenutačno ne možeš tražiti vožnje za sljedeće putnike: {names}. Više nisi član njihova ogranka.",
+        "wheelchairAlone": "{name} treba bicikl za invalidska kolica, a na njega stane samo jedna osoba. Pošalji zaseban zahtjev za vožnju ako želiš povesti još putnika."
       },
       "models": {
         "pleasure": "Vožnja iz užitka",
@@ -3808,7 +3810,14 @@
     "edit": "Uredi",
     "done": "Gotovo",
     "addFirst": "Dodaj osobu koja će se voziti",
-    "bornOn": "Datum rođenja: {date}"
+    "bornOn": "Datum rođenja: {date}",
+    "needs": {
+      "title": "Potrebe tijekom vožnje",
+      "wheelchair": "Bicikl za invalidska kolica",
+      "note": "Napomena za pilote",
+      "none": "Nema navedenih potreba.",
+      "trishawWarning": "{count, plural, one {{names} treba bicikl za invalidska kolica.} few {{names} trebaju bicikl za invalidska kolica.} other {{names} trebaju bicikl za invalidska kolica.}} Nijedna rikša ove vožnje ne može primiti invalidska kolica."
+    }
   },
   "rides": {
     "cancel": {
@@ -4006,7 +4015,8 @@
       "trishawsChanged": "{who, select, you {Ti} other {{actor}}}: promijenjene rikše",
       "trishawsRemoved": "Uklonjeno: {names}",
       "walkUpAdded": "{who, select, you {Ti} other {{actor}}}: dodano na licu mjesta – {name}",
-      "walkUpRemoved": "{who, select, you {Ti} other {{actor}}}: uklonjena osoba dodana na licu mjesta"
+      "walkUpRemoved": "{who, select, you {Ti} other {{actor}}}: uklonjena osoba dodana na licu mjesta",
+      "unnamedMember": "član bez imena"
     },
     "reasons": {
       "equipment": "Problem s rikšom",

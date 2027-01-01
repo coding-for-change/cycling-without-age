@@ -31,6 +31,7 @@ import {
   toIsoDateLocal,
   wordsLocale,
   type Locale,
+  formatTimeZone,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { RIDE_MAX_MINUTES, RIDE_MIN_MINUTES, type WallSlot } from "../schemas";
@@ -75,7 +76,7 @@ export function WhenField({
   const endMinutes = startMinutes + value.durationMinutes;
   const range = clockRangeLabel(startMinutes, endMinutes, locale);
   const duration = formatDuration(value.durationMinutes * 60, words);
-  const zone = timeZone.replaceAll("_", " ");
+  const zone = formatTimeZone(timeZone, locale);
 
   if (!expanded)
     return (

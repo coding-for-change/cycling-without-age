@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import { chapters as chapterFeature } from "@/features/chapters";
 import { DEFAULT_CHAPTER_SETTINGS } from "@/features/chapters/schemas";
 import { membership } from "@/features/membership";
@@ -28,8 +27,8 @@ import {
   minutesToClock,
 } from "@/lib/clock";
 import { rideErrors } from "@/features/rides/components/strings";
-import { formatDuration, resolveLocale, wordsLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { formatDuration, wordsLocale } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { NO_HOURS } from "@/lib/operating-hours";
 import { first } from "@/lib/search-params";
 import { readinessForChapters } from "@/use-cases/pilot-readiness";
@@ -167,6 +166,7 @@ async function loadCrew(
     passengers: riders.map((passenger) => ({
       ...toPassengerChoice(passenger, careHome),
       chapterId: passenger.chapterId,
+      wheelchair: passenger.needsWheelchairBike,
     })),
     pilots: withReadiness(
       pilots.map((member) => ({
@@ -231,6 +231,9 @@ function prefillOf(
     ),
     roundTrip: request.roundTrip,
     passengerIds: request.passengers.map(({ passenger }) => passenger.id),
+    wheelchair: request.passengers.some(
+      ({ passenger }) => passenger.needsWheelchairBike,
+    ),
     note: request.note,
   };
 }
@@ -255,17 +258,16 @@ export async function ScheduleRide({
   if (!chapterIds.length) return null;
 
   const opening = params.new === "1";
-  const [found, dict, language, head, planning, request] = await Promise.all([
+  const [found, dict, language, locale, planning, request] = await Promise.all([
     chapterFeature.getChapters(chapterIds),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
     opening ? loadPlanning(chapterIds) : new Map<string, Planning>(),
     opening ? pendingRequest(first(params.request), chapterIds) : null,
   ]);
   if (!found.length) return null;
 
-  const locale = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const weekStartsOn = firstDayOfWeek(locale);
   const now = new Date();
@@ -349,6 +351,7 @@ export async function ScheduleRide({
       fleet={{
         pool: common.pool,
         wheelchair: common.wheelchair,
+        wheelchairWarning: dict.riders.needs.trishawWarning,
         damaged: common.damaged,
         selected: allocation.selected,
         nothingSelected: allocation.nothingSelected,

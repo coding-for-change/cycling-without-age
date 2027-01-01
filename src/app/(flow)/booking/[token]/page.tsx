@@ -1,16 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { connection } from "next/server";
 import { BOOKING_ANSWERS, type BookingAnswerName } from "@/features/rides";
 import { calendarDate } from "@/lib/calendar";
 import { verifyBookingAnswerToken } from "@/lib/crypto/booking-answer-signature";
-import {
-  formatLongDateWithWeekday,
-  formatTimeRange,
-  resolveLocale,
-} from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { formatLongDateWithWeekday, formatTimeRange } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { withinRateLimit } from "@/lib/rate-limit";
 import {
@@ -51,12 +46,12 @@ export default function BookingAnswerPage(props: Props) {
  */
 async function BookingAnswer({ params, searchParams }: Props) {
   await connection();
-  const [{ token }, { answer }, dict, language, head] = await Promise.all([
+  const [{ token }, { answer }, dict, language, locale] = await Promise.all([
     params,
     searchParams,
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   const strings = dict.passenger.rides.answer;
   const link = verifyBookingAnswerToken(token);
@@ -89,7 +84,6 @@ async function BookingAnswer({ params, searchParams }: Props) {
       language,
     );
   const { title, body, offers } = screenOf(view, strings, wanted(answer));
-  const locale = resolveLocale(head.get("accept-language"));
   const facts = [
     {
       label: strings.when,

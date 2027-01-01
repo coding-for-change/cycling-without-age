@@ -1,15 +1,10 @@
-import { headers } from "next/headers";
 import { chapters } from "@/features/chapters";
 import { firstDayOfWeek } from "@/lib/calendar";
-import {
-  formatDate,
-  formatWeekday,
-  resolveLocale,
-  wordsLocale,
-} from "@/lib/format";
+import { formatDate, formatWeekday, wordsLocale } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/locales";
 import { OperatingHours } from "./operating-hours";
+import { getNotationLocale } from "@/lib/i18n";
 
 const MONDAY = new Date(Date.UTC(2024, 0, 1));
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -23,12 +18,11 @@ export async function RidingHoursSettings({
   dict: Dictionary;
   language: Locale;
 }) {
-  const [windows, closures, head] = await Promise.all([
+  const [windows, closures, notation] = await Promise.all([
     chapters.listOperatingWindows(chapterId),
     chapters.listClosures(chapterId),
-    headers(),
+    getNotationLocale(),
   ]);
-  const notation = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const startsOn = firstDayOfWeek(notation) || 7;
   const weekdays = Array.from({ length: 7 }, (_, index) => {

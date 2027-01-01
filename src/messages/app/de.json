@@ -2319,6 +2319,7 @@
       "toAndBack": "Von {from} zu {to} und zurück"
     },
     "dateTime": "{date}, {time}",
+    "toggleSidebar": "Seitenleiste ein- oder ausblenden",
     "trip": {
       "total": "{total} · etwa {duration} Fahrzeit",
       "eachWay": "{total} insgesamt · {each} pro Strecke · etwa {duration} Fahrzeit"
@@ -3344,7 +3345,8 @@
         }
       },
       "who": {
-        "stranded": "Für {names} kannst du gerade keine Fahrten anfragen, weil du nicht mehr Mitglied der zugehörigen Ortsgruppe bist."
+        "stranded": "Für {names} kannst du gerade keine Fahrten anfragen, weil du nicht mehr Mitglied der zugehörigen Ortsgruppe bist.",
+        "wheelchairAlone": "{name} braucht ein Rollstuhlrad, und darauf passt nur eine Person. Stell eine eigene Fahrtanfrage, wenn weitere Fahrgäste mitkommen sollen."
       },
       "models": {
         "pleasure": "Eine Ausfahrt",
@@ -3808,7 +3810,14 @@
     "edit": "Bearbeiten",
     "done": "Fertig",
     "addFirst": "Person hinzufügen, die mitfährt",
-    "bornOn": "Geboren am {date}"
+    "bornOn": "Geboren am {date}",
+    "needs": {
+      "title": "Beim Fahren wichtig",
+      "wheelchair": "Rollstuhlrad",
+      "note": "Hinweis für Pilot:innen",
+      "none": "Keine Angaben zum Fahren.",
+      "trishawWarning": "{count, plural, one {{names} braucht ein Rollstuhlrad.} other {{names} brauchen ein Rollstuhlrad.}} Keine Rikscha dieser Fahrt nimmt einen Rollstuhl mit."
+    }
   },
   "rides": {
     "cancel": {
@@ -4006,7 +4015,8 @@
       "trishawsChanged": "{who, select, you {Du hast} other {{actor} hat}} die Rikschas geändert",
       "trishawsRemoved": "Entfernt: {names}",
       "walkUpAdded": "{who, select, you {Du hast} other {{actor} hat}} {name} vor Ort hinzugefügt",
-      "walkUpRemoved": "{who, select, you {Du hast} other {{actor} hat}} jemanden, der vor Ort hinzugefügt wurde, wieder entfernt"
+      "walkUpRemoved": "{who, select, you {Du hast} other {{actor} hat}} jemanden, der vor Ort hinzugefügt wurde, wieder entfernt",
+      "unnamedMember": "ein Mitglied ohne Namen"
     },
     "reasons": {
       "equipment": "Problem mit der Rikscha",
