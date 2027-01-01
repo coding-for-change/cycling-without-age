@@ -35,6 +35,8 @@ export type MemberActionLabels = {
   demoteBody: string;
   removeTitle: string;
   removeBody: string;
+  removeRides: string;
+  removeRidesMore: string;
   promoted: string;
   demoted: string;
   removed: string;
@@ -47,7 +49,10 @@ export type MemberActionTarget = {
   name: string;
   isAdmin: boolean;
   isSelf: boolean;
+  upcomingRides: string[];
 };
+
+const RIDES_SHOWN = 5;
 
 type TextKey = Exclude<keyof MemberActionLabels, "errors">;
 
@@ -77,6 +82,9 @@ export function MemberActions({
   const copy = change ? COPY[change] : null;
   const named = (key: TextKey) =>
     formatMessage(labels[key], { name: target.name }, locale);
+
+  const lostRides = change === "remove" ? target.upcomingRides : [];
+  const hiddenRides = lostRides.length - RIDES_SHOWN;
 
   const canToggleAdmin = !(target.isSelf && target.isAdmin);
   const canRemove = !target.isSelf;
@@ -143,6 +151,31 @@ export function MemberActions({
                 {named(copy.body)}
               </AlertDialogDescription>
             </AlertDialogHeader>
+            {lostRides.length > 0 ? (
+              <div className="grid gap-2 text-2sm">
+                <p className="font-medium">
+                  {formatMessage(
+                    labels.removeRides,
+                    { count: lostRides.length },
+                    locale,
+                  )}
+                </p>
+                <ul className="grid gap-1 text-ink-soft">
+                  {lostRides.slice(0, RIDES_SHOWN).map((ride, index) => (
+                    <li key={index}>{ride}</li>
+                  ))}
+                  {hiddenRides > 0 ? (
+                    <li>
+                      {formatMessage(
+                        labels.removeRidesMore,
+                        { count: hiddenRides },
+                        locale,
+                      )}
+                    </li>
+                  ) : null}
+                </ul>
+              </div>
+            ) : null}
             <AlertDialogFooter>
               <AlertDialogCancel
                 disabled={pending}

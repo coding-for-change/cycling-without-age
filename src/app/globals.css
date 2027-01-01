@@ -3,6 +3,13 @@
 @import "../components/videojs/styles/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant desktop {
+  @media (width >= 64rem) {
+    :root:not([data-shell]) & {
+      @slot;
+    }
+  }
+}
 
 :root {
   color-scheme: light;
@@ -242,6 +249,10 @@
 
   --text-2sm: 0.8125rem;
   --text-2sm--line-height: 1.25rem;
+}
+
+.dark .brand-logo {
+  filter: invert(1) hue-rotate(180deg);
 }
 
 @utility pt-safe {

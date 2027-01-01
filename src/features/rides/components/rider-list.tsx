@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Phone, X } from "lucide-react";
 import type { NotifyLabels } from "@/components/action-feedback";
 import { ConfirmButton } from "@/components/confirm-button";
@@ -20,7 +21,8 @@ export type RiderEntry = {
   answer?: SeatAnswer | null;
   pickup?: string | null;
   phone?: string | null;
-  via?: string | null;
+  bookedBy?: string | null;
+  message?: ReactNode;
   avatar?: { svg: string; photoUrl: string | null };
 };
 
@@ -34,7 +36,7 @@ export type RiderListLabels = {
   removeConfirm: string;
   cancel: string;
   call?: string;
-  via?: string;
+  bookedBy?: string;
   errors: NotifyLabels["errors"];
 };
 
@@ -106,9 +108,9 @@ export function RiderList({
                 {labels.walkUpBadge}
               </span>
             ) : null}
-            {entry.phone && entry.via && labels.via ? (
+            {entry.bookedBy && labels.bookedBy ? (
               <span className="truncate text-2sm text-ink-soft">
-                {say(labels.via, { name: entry.via })}
+                {say(labels.bookedBy, { name: entry.bookedBy })}
               </span>
             ) : null}
           </span>
@@ -132,7 +134,9 @@ export function RiderList({
               />
               <span className="max-sm:hidden">{entry.phone}</span>
             </a>
-          ) : null}
+          ) : (
+            (entry.message ?? null)
+          )}
           {walkUpsOpen && entry.walkUp ? (
             <ConfirmButton
               iconOnly

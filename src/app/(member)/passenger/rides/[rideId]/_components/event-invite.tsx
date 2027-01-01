@@ -65,19 +65,20 @@ export function EventInvite({
       locale={locale}
       words={words}
       state={answers}
-    >
-      <EventBookingBar
-        rideId={event.id}
-        seatsLeft={rides.seatsLeft(event)}
-        bookable={bookable.map((rider) => ({
-          id: rider.id,
-          name: fullName(rider),
-        }))}
-        cancelLabels={null}
-        language={language}
-        labels={dict.passenger.rides.events.bar}
-        seatLabels={seatLabels(dict)}
-      />
-    </EventDetail>
+      action={
+        <EventBookingBar
+          rideId={event.id}
+          seatsLeft={rides.seatsLeft(event)}
+          bookable={bookable.map((rider) => ({
+            id: rider.id,
+            name: fullName(rider),
+          }))}
+          cancelLabels={null}
+          language={language}
+          labels={dict.passenger.rides.events.bar}
+          seatLabels={seatLabels(dict)}
+        />
+      }
+    />
   );
 }

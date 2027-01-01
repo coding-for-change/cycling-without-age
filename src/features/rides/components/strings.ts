@@ -56,7 +56,7 @@ export const seatAnswer = (
 
 export const riderListStrings = (
   dict: Dictionary,
-  contact: { call?: string; via?: string } = {},
+  contact: { call?: string; bookedBy?: string } = {},
 ) => {
   const day = dict.rides.execution;
   return {

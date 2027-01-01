@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Geannuleerd: {title}",
     "description": "Je ritten met Cycling Without Age. Blijft vanzelf up-to-date.",
-    "descriptionCaretaker": "De ritten van de mensen voor wie je zorgt, en die van jezelf, met Cycling Without Age. Blijft vanzelf up-to-date.",
-    "destination": "Naar {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Details in de app: {url}",
+    "details": "Ontmoetingsplek en details in de app: {url}",
     "models": {
       "event": "Evenementrit",
       "functional": "Functionele rit",
       "pleasure": "Plezierrit"
     },
     "name": "Cycling Without Age",
-    "pilot": "Piloot · {model}",
-    "riders": "{count, plural, one {Passagier} other {Passagiers}}: {names}",
-    "trishaws": "Riksja: {names}"
+    "title": "Rit met Cycling Without Age"
   },
   "chatDigest": {
     "cta": "Open het gesprek",
@@ -106,10 +101,11 @@
   "memberRemoved": {
     "cta": "Zoek een afdeling",
     "footer": "Je ontvangt deze e-mail omdat je lidmaatschap van een afdeling van Cycling Without Age is gewijzigd.",
-    "heading": "Je hebt {chapter} verlaten",
+    "heading": "Je bent verwijderd uit {chapter}",
     "intro": "{actor} heeft je verwijderd uit {chapter}. Je account blijft van jou, en elke afdeling mag je weer opnemen.",
+    "introRides": "{actor} heeft je verwijderd uit {chapter}. Daardoor ben je ook geen piloot meer op {rides, plural, one {de rit} other {de # ritten}} waarvoor je je daar had aangemeld. Je account blijft van jou, en elke afdeling mag je weer opnemen.",
     "preview": "Een wijziging in je lidmaatschap",
-    "subject": "Je hebt {chapter} verlaten"
+    "subject": "Je bent verwijderd uit {chapter}"
   },
   "otp": {
     "expiry": "De code verloopt over 10 minuten.",

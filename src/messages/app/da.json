@@ -35,6 +35,7 @@
       "link": "Dit kalenderlink",
       "otherApps": "En anden app? Kopiér linket, og kig efter “Abonnér på kalender” eller “Tilføj fra URL”.",
       "private": "Alle med dette link kan se, hvornår og hvor dine ture er. Hold det for dig selv, og lav et nyt, hvis det slipper ud.",
+      "providerCopy": "Din kalenderudbyder, f.eks. Google eller Apple, får en kopi af dine turtider og stederne for fællesture.",
       "reset": {
         "body": "Det nuværende link holder op med at virke med det samme. Kalendere, der bruger det, opdateres ikke, før du tilføjer det nye.",
         "confirm": "Lav nyt link",
@@ -192,7 +193,6 @@
         },
         "dragHint": "Træk i nålen for at finjustere. Adressen følger med.",
         "intro": "Et navn og en adresse er alt, der skal til. Resten kan komme senere.",
-        "logoPreview": "Sådan kommer det til at se ud",
         "needCountryAdmin": "Bed en superadmin om at tilføje {country} først.",
         "optional": "Valgfrit",
         "overlap": "Overlapper med {name}, {distance} væk.",
@@ -210,7 +210,7 @@
       },
       "created": "{name} er på kortet.",
       "detail": {
-        "about": "Om afdelingen",
+        "about": "Offentlig beskrivelse",
         "back": "Tilbage til afdelinger",
         "country": "Land",
         "createdLabel": "Startet",
@@ -235,8 +235,7 @@
         "people": "Mennesker",
         "placeholders": {
           "careHome": "Tilføj plejehjemmet",
-          "description": "Fortæl, hvad afdelingen handler om",
-          "logo": "Indsæt webadressen til et logo"
+          "description": "Fortæl, hvad afdelingen handler om. Alle kan læse det."
         },
         "properties": "Egenskaber",
         "radius": "Hvor langt den kører",
@@ -261,13 +260,15 @@
       },
       "fields": {
         "address": "Adresse",
+        "banner": "Billede",
+        "bannerHint": "Vises øverst på den offentlige tilmeldingsside. Et bredt billede i liggende format fungerer bedst, cirka 3:1 (for eksempel 1800 × 600 px). Alt, der er højere, bliver beskåret foroven og forneden.",
         "careHomeName": "Plejehjem",
         "city": "By",
         "country": "Land",
-        "description": "Beskrivelse",
+        "description": "Offentlig beskrivelse",
+        "descriptionHint": "Vises på den offentlige tilmeldingsside, som alle med linket eller QR-koden kan åbne. Skriv ikke dørkoder, nøglebokskoder eller andre interne oplysninger her.",
         "latitude": "Breddegrad",
         "location": "Placering",
-        "logo": "Logoets webadresse",
         "longitude": "Længdegrad",
         "name": "Afdelingens navn",
         "serviceRadiusKm": "Hvor langt den kører (km)",
@@ -316,7 +317,8 @@
       "viewAsPassenger": "Se som passager",
       "viewAsPilot": "Se som pilot",
       "newCourse": "Opret et træningskursus",
-      "inviteSuperadmin": "Inviter en superadmin"
+      "inviteSuperadmin": "Inviter en superadmin",
+      "newEmbed": "Opret et hjemmeside-embed"
     },
     "countries": {
       "admins": "Landeadmins",
@@ -386,7 +388,8 @@
       "lessons": "{count, plural, one {1 lektion} other {# lektioner}}",
       "questions": "{count, plural, one {1 quizspørgsmål} other {# quizspørgsmål}}",
       "enrollments": "{count, plural, one {fremskridtet for 1 pilot} other {fremskridtet for # piloter}}",
-      "completions": "{count, plural, one {1 bestået kursus} other {# beståede kurser}}"
+      "completions": "{count, plural, one {1 bestået kursus} other {# beståede kurser}}",
+      "embeds": "{count, plural, one {1 hjemmeside-embed} other {# hjemmeside-embeds}}"
     },
     "history": {
       "accountClaimed": "Personen overtog selv kontoen",
@@ -405,13 +408,16 @@
       "countryDeleted": "{actor} slettede landet {name}",
       "emailSent": "Der gik en e-mail ud — {template}",
       "fields": {
+        "bannerFileId": "billedet",
         "careHomeName": "plejehjemmet",
         "city": "byen",
         "description": "beskrivelsen",
         "location": "placeringen",
-        "logo": "logoet",
         "name": "navnet",
-        "serviceRadiusKm": "rækkevidden"
+        "serviceRadiusKm": "rækkevidden",
+        "locale": "sproget",
+        "layout": "layoutet",
+        "showPastPhotos": "billeder på tidligere ture"
       },
       "invited": "{actor} sendte en invitation",
       "memberRemoved": "{actor} fjernede personen fra afdelingen",
@@ -466,7 +472,18 @@
       "trainingPassed": "{actor} bestod kurset {name}",
       "trainingExemptionGranted": "{actor} fritog personen for {scope, select, all {al træning} other {kurset {name}}}",
       "trainingExemptionRevoked": "{actor} trak fritagelsen for {scope, select, all {al træning} other {kurset {name}}} tilbage",
-      "inPersonTrainingConfirmed": "{actor} bekræftede den fysiske træning"
+      "inPersonTrainingConfirmed": "{actor} bekræftede den fysiske træning",
+      "embedCreated": "{actor} oprettede hjemmeside-embeddet {name}",
+      "embedUpdated": "{actor} ændrede {field} for hjemmeside-embeddet {name}",
+      "embedDeleted": "{actor} slettede hjemmeside-embeddet {name}",
+      "embedValues": {
+        "list": "Liste",
+        "cards": "Kort",
+        "calendar": "Kalender",
+        "browser": "Den besøgendes sprog",
+        "on": "Til",
+        "off": "Fra"
+      }
     },
     "members": {
       "actions": "Handlinger for {name}",
@@ -523,6 +540,8 @@
       "remove": "Fjern fra afdelingen",
       "removeBody": "Adgangen til afdelingen forsvinder. De ture, der er kørt, bliver stående.",
       "removed": "{name} er ude af afdelingen.",
+      "removeRides": "{count, plural, one {Denne kommende tur skal så have en anden pilot:} other {Disse # kommende ture skal så have en anden pilot:}}",
+      "removeRidesMore": "{count, plural, one {+# tur mere} other {+# ture mere}}",
       "removeTitle": "Fjern {name} fra afdelingen?",
       "title": "Alle i afdelingen",
       "training": {
@@ -580,7 +599,8 @@
       "reports": "Rapporter",
       "rides": "Ture",
       "myChapter": "Min afdeling",
-      "training": "Træning"
+      "training": "Træning",
+      "embeds": "Hjemmeside-embeds"
     },
     "navGroups": {
       "footer": "Konto",
@@ -687,6 +707,10 @@
       "training": {
         "title": "Træning",
         "body": "Kurser og videoer, der gør nye piloter klar til at køre."
+      },
+      "embeds": {
+        "title": "Hjemmeside-embeds",
+        "body": "Vis jeres annoncerede arrangementer på jeres egen hjemmeside. Opret et embed her, og indsæt koden på en side."
       }
     },
     "passengers": {
@@ -1845,6 +1869,126 @@
         "inviteClosed": "Invitationen er allerede accepteret eller trukket tilbage.",
         "stepUpFailed": "Din adgangsnøgle blev ikke bekræftet, så intet er ændret."
       }
+    },
+    "embeds": {
+      "new": "Nyt embed",
+      "cancel": "Annuller",
+      "emptyTitle": "Jeres arrangementer på jeres egen hjemmeside",
+      "empty": "Et hjemmeside-embed viser en afdelings eller et lands annoncerede arrangementer til alle, der besøger jeres side. Opret et, kopiér koden, og indsæt den på en side.",
+      "fields": {
+        "name": "Navn",
+        "scope": "Viser",
+        "kind": "Omfang",
+        "layout": "Standardlayout",
+        "language": "Sprog",
+        "views": "Visninger (30 dage)",
+        "created": "Oprettet"
+      },
+      "scopes": {
+        "country": "Land",
+        "chapter": "Afdeling"
+      },
+      "layouts": {
+        "list": "Liste",
+        "cards": "Kort",
+        "calendar": "Kalender"
+      },
+      "browserLanguage": "Den besøgendes sprog",
+      "errors": {
+        "generic": "Det virkede ikke. Prøv igen.",
+        "unknownEmbed": "Dette embed findes ikke længere.",
+        "nameRequired": "Giv embeddet et navn.",
+        "ownerRequired": "Vælg, hvis arrangementer det skal vise."
+      },
+      "create": {
+        "title": "Nyt hjemmeside-embed",
+        "body": "Kun annoncerede arrangementer vises. Personlige ture vises aldrig.",
+        "namePlaceholder": "Embed til forsiden",
+        "nameHint": "Kun administratorer ser navnet.",
+        "scopeHint": "Det kan ikke ændres senere.",
+        "country": "Land",
+        "chapter": "Afdeling",
+        "pickCountry": "Søg efter lande",
+        "pickChapter": "Søg efter afdelinger",
+        "noMatch": "Intet har det navn.",
+        "submit": "Opret embed",
+        "created": "{name} er klar til jeres hjemmeside."
+      },
+      "detail": {
+        "back": "Tilbage til hjemmeside-embeds",
+        "edit": "Rediger",
+        "saved": "Gemt {when}",
+        "saving": "Gemmer",
+        "undo": "Fortryd",
+        "undone": "Sat tilbage.",
+        "savedToast": "Gemt.",
+        "properties": "Egenskaber",
+        "createdBy": "Oprettet af",
+        "pastPhotos": "Billeder på tidligere ture",
+        "pastPhotosHint": "Viser billederne fra tidligere arrangementer til alle på internettet. Slå det kun til, hvis alle på billederne har sagt ja til det.",
+        "preview": {
+          "title": "Forhåndsvisning",
+          "body": "Sådan ser det ud for besøgende. Visninger herfra tælles ikke.",
+          "width": "Bredde på forhåndsvisning",
+          "desktop": "Computer",
+          "tablet": "Tablet",
+          "phone": "Telefon",
+          "frame": "Forhåndsvisning af {name}"
+        },
+        "code": {
+          "title": "Kode til jeres hjemmeside",
+          "body": "Indsæt den på en hvilken som helst hjemmeside. Nye ture dukker op af sig selv.",
+          "kind": "Kodetype",
+          "auto": "Tilpasser højden",
+          "fixed": "Fast højde",
+          "autoHint": "Vokser med indholdet.",
+          "fixedHint": "Til hjemmesider, der blokerer scripts. Ruller inde i sin ramme.",
+          "copy": "Kopiér kode",
+          "copied": "Kopieret",
+          "page": "Hel side",
+          "pageBody": "Det samme embed som en side for sig selv, til e-mails eller sociale medier.",
+          "copyLink": "Kopiér link",
+          "open": "Åbn hel side",
+          "help": {
+            "label": "Sådan virker det",
+            "how": "Sådan virker det",
+            "howBody": "Koden viser dette embed i en ramme på jeres side. Nye ture og ændringer, du laver her, dukker op af sig selv, så du skal kun indsætte den én gang.",
+            "add": "Sæt det på jeres hjemmeside",
+            "steps": {
+              "1": "Kopiér koden.",
+              "2": "Åbn siden i hjemmesidens editor, og tilføj en blok til HTML.",
+              "3": "Indsæt koden, og udgiv siden."
+            },
+            "wordpress": "WordPress",
+            "wordpressBody": "Blokken hedder \"Brugerdefineret HTML\".",
+            "other": "Andre hjemmesider",
+            "otherBody": "Led efter en blok, der hedder \"HTML\", \"Kode\" eller \"Embed\". Bliver embeddet ved med at være skåret af, så brug den faste højde."
+          }
+        },
+        "usage": {
+          "title": "Brug",
+          "body": "De seneste 30 dage. Tallene er omtrentlige, og der gemmes intet om de besøgende.",
+          "views": "{count, plural, one {# visning} other {# visninger}}",
+          "empty": "Ingen har set det endnu. Når koden ligger på en hjemmeside, dukker siden op her.",
+          "lastSeen": "Sidst set {date}",
+          "other": "Andre eller ukendte hjemmesider"
+        },
+        "history": "Historik",
+        "historyEmpty": "Intet at fortælle endnu. Alle ændringer af embeddet lander her.",
+        "danger": "Slet",
+        "dangerHint": "Hjemmesider, der stadig har koden, viser en kort besked i stedet.",
+        "delete": {
+          "body": "Hjemmesider med koden viser en kort besked i stedet. Det kan ikke fortrydes.",
+          "done": "{name} er væk.",
+          "label": "Skriv {word} for at bekræfte",
+          "open": "Slet embed",
+          "submit": "Slet embed",
+          "title": "Vil du slette {name} for altid?",
+          "word": "DELETE",
+          "consequences": "De seneste 30 dage er det set på:",
+          "more": "{count, plural, one {1 hjemmeside mere} other {# hjemmesider mere}}"
+        }
+      }
     }
   },
   "calendar": {
@@ -1909,7 +2053,9 @@
       "generic": "Det virkede ikke. Prøv igen.",
       "notMember": "Denne samtale er ikke din at åbne.",
       "rateLimited": "Vent et øjeblik, og send så igen.",
-      "tooLong": "Det er længere end 4.000 tegn."
+      "tooLong": "Det er længere end 4.000 tegn.",
+      "notSender": "Du kan kun ændre dine egne beskeder.",
+      "editWindowClosed": "Beskeder kan kun redigeres i 15 minutter."
     },
     "info": {
       "aboveThreshold": "Over 100 personer kan kun du skrive.",
@@ -1932,6 +2078,7 @@
       "leaveBody": "Du får ikke længere dens beskeder. Kun en administrator kan tilføje dig igen.",
       "leaveConfirm": "Forlad",
       "leaveTitle": "Forlad denne gruppe?",
+      "loadingMembers": "{count, plural, one {Henter 1 mere …} other {Henter # flere …}}",
       "makeManager": "Lad {name} administrere med",
       "managerAdded": "{name} administrerer nu gruppen med.",
       "managerRemoved": "{name} administrerer ikke længere gruppen.",
@@ -1940,7 +2087,6 @@
       "membership": "Hvem er med",
       "membershipSaved": "Gruppen er opdateret.",
       "missing": "{count, plural, one {Denne person med rollen er ikke i gruppen, fordi vedkommende er gået eller blevet fjernet:} other {Disse # personer med rollen er ikke i gruppen, fordi de er gået eller blevet fjernet:}}",
-      "more": "{count, plural, one {og 1 mere} other {og # mere}}",
       "mutedForever": "Lydløs",
       "mutedUntil": "Lydløs til {date}",
       "muteFor1w": "Lydløs i en uge",
@@ -1965,6 +2111,7 @@
       "removeConfirm": "Fjern",
       "removed": "{name} er fjernet.",
       "removeTitle": "Fjern {name}?",
+      "showAll": "{count, plural, one {Vis 1 mere} other {Vis alle # flere}}",
       "stillManaged": "Gruppen bliver allerede administreret.",
       "successorBody": "Kun du administrerer denne gruppe. Vælg nogen, der overtager, før du går.",
       "successorPlaceholder": "Vælg en person",
@@ -2080,6 +2227,7 @@
       "offline": "Offline",
       "online": "Online",
       "reconnecting": "Forbinder igen …",
+      "removed": "Du er ikke længere med i denne chat.",
       "seen": "Set",
       "seenBy": "Set af {count}",
       "today": "I dag",
@@ -2087,6 +2235,25 @@
       "typingOne": "{name} skriver …",
       "typingTwo": "{first} og {second} skriver …",
       "yesterday": "I går"
+    },
+    "actions": {
+      "react": "Tilføj reaktion",
+      "moreReactions": "Flere emojis",
+      "search": "Søg emoji",
+      "loading": "Indlæser emojis…",
+      "empty": "Ingen emoji fundet",
+      "copy": "Kopiér tekst",
+      "copied": "Kopieret",
+      "edit": "Redigér",
+      "editLabel": "Redigér besked",
+      "save": "Gem",
+      "cancel": "Annullér",
+      "delete": "Slet",
+      "deleteTitle": "Slet denne besked?",
+      "deleteBody": "Alle i chatten ser i stedet “Besked slettet”.",
+      "more": "Flere handlinger",
+      "menu": "Handlinger for besked",
+      "reaction": "{emoji}, {count, plural, one {# reaktion} other {# reaktioner}}"
     }
   },
   "common": {
@@ -3360,6 +3527,7 @@
     "rides": {
       "detail": {
         "about": "Om turen",
+        "bookedBy": "Booket af {name}",
         "call": "Ring til {name}",
         "cantMake": {
           "body": "Meld fra, mens der stadig er tid, så din afdeling kan finde en anden.",
@@ -3374,6 +3542,8 @@
         "completed": "Turen er kørt. Tak fordi du kørte den.",
         "crew": "Kører med dig",
         "day": "Din tur",
+        "meetAt": "Passagererne møder dig ved {place}",
+        "message": "Skriv til {name}",
         "noPlace": "Intet sted endnu.",
         "noRiders": "Ingen er booket endnu.",
         "note": "Besked til piloterne",
@@ -3385,7 +3555,6 @@
         "riders": "Passagerer",
         "solo": "Det er bare dig denne gang.",
         "trishaws": "Rickshawer",
-        "via": "via {name}",
         "withdraw": {
           "body": "Din afdeling får besked og kan finde en anden.",
           "bodyBoth": "Du melder fra til begge veje af turen, så vidt der stadig er tid. Din afdeling får besked og kan finde en anden.",
@@ -3419,6 +3588,8 @@
         "goneTitle": "Turen mangler ikke længere en pilot",
         "goneBody": "Måske har en anden taget den, eller turen er flyttet eller aflyst. Afdelingens andre åbne ture finder du under Mine ture.",
         "goneCta": "Se åbne ture",
+        "removedTitle": "Du er ikke længere med på denne tur",
+        "removedBody": "Du er ikke længere pilot i afdelingen, så turen skal have en anden pilot. Kontakt afdelingen, hvis det kommer bag på dig.",
         "staffed": "Arrangementet har allerede alle de piloter, det skal bruge. Du kan stadig se, hvad der er planlagt."
       },
       "signUp": {
@@ -3815,6 +3986,7 @@
       "formerRider": "en tidligere passager",
       "note": "{who, select, you {Du} other {{actor}}} kommenterede",
       "pilotAssigned": "{who, select, you {Du} other {{actor}}} satte {name} på som pilot",
+      "pilotLeftChapter": "{who, select, you {Du} other {{actor}}} fjernede {name} fra afdelingen, som derfor ikke længere er pilot på turen",
       "pilotNoShow": "{who, select, you {Du} other {{actor}}} markerede {name} som udeblevet",
       "pilotShowed": "{who, select, you {Du} other {{actor}}} markerede, at {name} kørte",
       "pilotSignedUp": "{name} meldte sig som pilot",
@@ -4061,6 +4233,7 @@
         "rateLimited": "For mange forsøg. Prøv igen om et minut."
       },
       "google": "Fortsæt med Google",
+      "googleFailed": "Login med Google virkede ikke. Prøv igen, eller brug din e-mailadresse.",
       "label": "E-mail eller telefonnummer",
       "passkey": "Brug en adgangsnøgle",
       "placeholder": "dig@eksempel.dk",
@@ -4363,6 +4536,75 @@
       "passkeyRequired": "Opret først en adgangsnøgle, og accepter så.",
       "inviteClosed": "Invitationen er allerede accepteret eller trukket tilbage.",
       "inviteExpired": "Invitationen er udløbet. Bed om en ny."
+    }
+  },
+  "embed": {
+    "title": "Ture i {place}",
+    "tense": {
+      "label": "Hvilke ture",
+      "upcoming": "Kommende",
+      "past": "Tidligere"
+    },
+    "views": {
+      "label": "Layout",
+      "list": "Liste",
+      "cards": "Kort",
+      "calendar": "Kalender"
+    },
+    "filters": {
+      "label": "Filtrér turene",
+      "search": "Søg efter ture",
+      "searchPlaceholder": "Søg på navn eller sted",
+      "chapter": "Afdeling",
+      "allChapters": "Alle afdelinger",
+      "month": "Måned",
+      "allMonths": "Alle måneder",
+      "seats": "Ledige pladser",
+      "apply": "Anvend",
+      "clear": "Ryd filtre"
+    },
+    "card": {
+      "live": "I gang nu",
+      "full": "Fuldt booket",
+      "seatsLeft": "{count, plural, one {1 plads tilbage} other {# pladser tilbage}}",
+      "eventIn": "Arrangement i {chapter}"
+    },
+    "more": "Vis flere ture",
+    "loading": "Indlæser …",
+    "moreFailed": "Det virkede ikke. Prøv igen.",
+    "calendar": {
+      "previous": "Forrige måned",
+      "next": "Næste måned",
+      "today": "Denne måned",
+      "moreOnDay": "{count, plural, one {1 mere} other {# mere}}",
+      "emptyMonth": "Ingen ture denne måned."
+    },
+    "empty": {
+      "upcomingTitle": "Ingen ture planlagt endnu",
+      "upcoming": "Nye ture dukker op her, så snart de er annonceret.",
+      "pastTitle": "Ingen tidligere ture",
+      "past": "Ture fra de seneste 12 måneder vises her.",
+      "filteredTitle": "Intet passer",
+      "filtered": "Prøv et andet ord eller færre filtre.",
+      "busyTitle": "Et øjeblik",
+      "busy": "Det var mange søgninger. Prøv igen om et minut."
+    },
+    "detail": {
+      "back": "Alle ture",
+      "book": "Book en plads",
+      "newTab": "åbner i en ny fane",
+      "maps": "Åbn i kort",
+      "when": "Hvornår",
+      "where": "Hvor",
+      "organiser": "Arrangeret af {chapter}",
+      "pastNotice": "Turen har allerede fundet sted.",
+      "unavailableTitle": "Turen er ikke længere tilgængelig",
+      "unavailable": "Den kan være aflyst eller flyttet. Kig på de andre ture."
+    },
+    "unavailable": {
+      "title": "Kalenderen er ikke længere tilgængelig",
+      "description": "Afdelingen har måske erstattet den. Du kan stadig finde ture i Cycling Without Age-appen.",
+      "open": "Åbn appen"
     }
   }
 }

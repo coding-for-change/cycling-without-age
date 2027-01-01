@@ -559,3 +559,33 @@ export function slotOf(
     ),
   };
 }
+
+export const PUBLIC_EVENT_SEARCH_MAX = 80;
+export const PUBLIC_EVENTS_PAGE = 12;
+export const PUBLIC_EVENTS_PAGE_MAX = 48;
+
+export const publicEventMonth = z.string().regex(/^20\d{2}-(0[1-9]|1[0-2])$/);
+
+export const publicEventsQuery = z.object({
+  chapterIds: z.array(z.string().min(1)),
+  q: z.string().trim().max(PUBLIC_EVENT_SEARCH_MAX).optional(),
+  tense: z.enum(["upcoming", "past"]),
+  month: publicEventMonth.optional(),
+  seatsOnly: z.boolean().default(false),
+  cursor: z
+    .string()
+    .regex(/^\d{1,13}\.[A-Za-z0-9_-]{1,64}$/)
+    .nullish(),
+  limit: z
+    .number()
+    .int()
+    .min(1)
+    .max(PUBLIC_EVENTS_PAGE_MAX)
+    .default(PUBLIC_EVENTS_PAGE),
+});
+export type PublicEventsQuery = z.input<typeof publicEventsQuery>;
+
+export const publicEventsMonthQuery = publicEventsQuery
+  .pick({ chapterIds: true, q: true, seatsOnly: true })
+  .extend({ month: publicEventMonth });
+export type PublicEventsMonthQuery = z.input<typeof publicEventsMonthQuery>;

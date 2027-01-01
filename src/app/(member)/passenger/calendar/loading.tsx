@@ -3,7 +3,7 @@ import { MemberPageShell } from "../../_components/member-page";
 
 export default function Loading() {
   return (
-    <MemberPageShell>
+    <MemberPageShell width="full">
       <CalendarFallback />
     </MemberPageShell>
   );

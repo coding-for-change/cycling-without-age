@@ -30,19 +30,14 @@
   "calendarFeed": {
     "cancelled": "Otkazano: {title}",
     "description": "Tvoje vožnje s Cycling Without Age. Ažurira se samo.",
-    "descriptionCaretaker": "Vožnje osoba o kojima se brineš i tvoje vlastite, s Cycling Without Age. Ažurira se samo.",
-    "destination": "Odredište: {place}",
-    "forRiders": "{title} · {names}",
-    "details": "Pojedinosti u aplikaciji: {url}",
+    "details": "Mjesto susreta i pojedinosti u aplikaciji: {url}",
     "models": {
       "event": "Vožnja na događanju",
       "functional": "Funkcionalna vožnja",
       "pleasure": "Vožnja iz užitka"
     },
     "name": "Cycling Without Age",
-    "pilot": "Pilot · {model}",
-    "riders": "{count, plural, =1 {Putnik} one {Putnici} few {Putnici} other {Putnici}}: {names}",
-    "trishaws": "Rikša: {names}"
+    "title": "Vožnja s Cycling Without Age"
   },
   "chatDigest": {
     "cta": "Otvori razgovor",
@@ -108,6 +103,7 @@
     "footer": "Ovu e-poruku primaš jer se tvoje članstvo u ogranku Cycling Without Age promijenilo.",
     "heading": "Više nisi u ogranku {chapter}",
     "intro": "Više nisi član ogranka {chapter} – odluku donosi {actor}. Tvoj račun ostaje tvoj i svaki te ogranak može ponovno primiti.",
+    "introRides": "Više nisi član ogranka {chapter} – odluku donosi {actor}. Time prestaju i tvoje prijave za pilota na vožnjama tog ogranka ({rides, plural, one {# vožnja} few {# vožnje} other {# vožnji}}). Tvoj račun ostaje tvoj i svaki te ogranak može ponovno primiti.",
     "preview": "Promjena tvog članstva",
     "subject": "Više nisi u ogranku {chapter}"
   },

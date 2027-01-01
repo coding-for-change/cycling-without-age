@@ -19,11 +19,9 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { perspectiveViewerSession } from "@/lib/auth-guards";
-import { getDictionary, getLocale, type Locale } from "@/lib/i18n";
-import { formatMessage } from "@/lib/i18n/format";
+import { getDictionary } from "@/lib/i18n";
 import { perspectiveChoices } from "@/lib/perspectives";
 import { PERSPECTIVE_HOME, safeNextPath } from "@/lib/redirects";
-import { getMemberHome } from "@/use-cases/member-home";
 import {
   primaryAction,
   resolveMemberNav,
@@ -38,25 +36,16 @@ export async function MemberSidebar({
 }: {
   perspective: MemberPerspective;
 }) {
-  const [session, dict, locale, head, account] = await Promise.all([
+  const [session, dict, head, account] = await Promise.all([
     perspectiveViewerSession(perspective),
     getDictionary(),
-    getLocale(),
     headers(),
     loadAccount(),
   ]);
 
-  const [home, unread] = session
-    ? await Promise.all([
-        getMemberHome(session.user.id),
-        chat.countUnreadConversations(session.user.id),
-      ])
-    : ([null, 0] as const);
-  const chapterNames = home?.chapters.map((chapter) => chapter.name) ?? [];
-
-  const subtitle = session
-    ? chapterSubtitle(chapterNames, dict.member.perspective, locale)
-    : dict.member.guest.subtitle;
+  const unread = session
+    ? await chat.countUnreadConversations(session.user.id)
+    : 0;
 
   const action = primaryAction(perspective);
   const ActionIcon = ICONS[action.icon];
@@ -74,8 +63,6 @@ export async function MemberSidebar({
         <PerspectiveSwitcher
           perspectives={session ? perspectiveChoices(session.access, dict) : []}
           activePerspective={perspective}
-          label={dict.admin.perspectives[perspective]}
-          subtitle={subtitle}
           strings={{
             switchLabel: dict.member.perspective.switchLabel,
             label: dict.member.perspective.label,
@@ -139,14 +126,4 @@ export async function MemberSidebar({
       <SidebarRail />
     </Sidebar>
   );
-}
-
-function chapterSubtitle(
-  names: string[],
-  strings: { chapters: string; noChapter: string },
-  locale: Locale,
-) {
-  if (names.length === 0) return strings.noChapter;
-  if (names.length === 1) return names[0];
-  return formatMessage(strings.chapters, { count: names.length }, locale);
 }

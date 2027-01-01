@@ -192,6 +192,11 @@ describe("create group", () => {
     );
   });
 
+  it("lets every admin create a website embed", () => {
+    for (const scope of [superadmin, dkAdmin, berlinAdmin])
+      expect(ids(scope)).toContain("new-embed");
+  });
+
   it("stays out of the navigate group, so NAV parity is untouched", () => {
     expect(hrefs(run(superadmin))).not.toContain("/admin/chapters?new=1");
   });

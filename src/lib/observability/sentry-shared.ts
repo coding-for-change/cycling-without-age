@@ -35,6 +35,7 @@ const REPLAY_FORBIDDEN = [
   /\/chat(?:\/|$)/,
   /^\/admin\/passengers(?:\/|$)/,
   /^\/booking\//,
+  /^\/embed(?:\/|$)/,
 ];
 
 const SENSITIVE_HEADERS = new Set([

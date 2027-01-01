@@ -9,6 +9,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { ArrowDown, ChevronLeft, Info, Megaphone } from "lucide-react";
 import type { MarkdownToolLabels } from "@/components/markdown-editor";
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker";
@@ -34,6 +35,7 @@ import { ConversationInfo, useInfoParam } from "./conversation-info";
 import { RelativeTime } from "./local-time";
 import { formatMessageDay, messageDayKey } from "./message-day";
 import {
+  acknowledgeRemoval,
   markRead,
   prependMessages,
   setMessages,
@@ -44,14 +46,24 @@ import {
   useIsOnline,
   useMessages,
   useReads,
+  useRemovedFrom,
   useRosterVersion,
   useTypingUsers,
 } from "./chat-store";
 import { KeepChattingButton } from "./keep-chatting-button";
+import {
+  DeleteMessageDialog,
+  MessageActionSheet,
+  permissionsFor,
+  useMessageCommands,
+  type MessageActionHandlers,
+  type MessagePermissions,
+} from "./message-actions";
 import { MessageRow } from "./message-row";
 import { resendChatMessage } from "./send-message";
 import type { ChatStrings } from "./strings";
 import { TypingIndicator } from "./typing-indicator";
+import { useChatPeople } from "./use-chat-people";
 import type { ConversationView } from "./types";
 
 const GROUP_WINDOW_MS = 5 * 60_000;
@@ -115,14 +127,20 @@ export function ConversationThread({
   }, [rosterVersion, router]);
 
   const initialReads = useMemo(
-    () =>
-      new Map(
-        view.members.map((member) => [member.userId, member.lastReadSeq]),
-      ),
-    [view.members],
+    () => new Map(Object.entries(view.reads)),
+    [view.reads],
   );
 
   const live = useConversation(conversationId);
+  const removed = useRemovedFrom(conversationId);
+  const removedNotice = strings.thread.removed;
+
+  useEffect(() => {
+    if (!removed) return;
+    acknowledgeRemoval(conversationId);
+    toast(removedNotice);
+    router.replace(`${home}/chat`, { transitionTypes: ["pop"] });
+  }, [removed, conversationId, removedNotice, home, router]);
   const conversation = live ?? view.conversation;
   const messages = useMessages(conversationId, view.messages);
   const reads = useReads(conversationId, initialReads);
@@ -136,13 +154,29 @@ export function ConversationThread({
   );
 
   const [replyTo, setReplyTo] = useState<ChatMessageView | null>(null);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<{
+    message: ChatMessageView;
+    allowed: MessagePermissions;
+  } | null>(null);
+  const [deleting, setDeleting] = useState<ChatMessageView | null>(null);
+  const commands = useMessageCommands(viewerId, strings);
   const [loadingOlder, setLoadingOlder] = useState(false);
   const sentinel = useRef<HTMLDivElement>(null);
 
-  const people = useMemo(
-    () => new Map(view.members.map((member) => [member.userId, member])),
-    [view.members],
+  const faces = useMemo(
+    () => [...view.members, ...view.people],
+    [view.members, view.people],
   );
+  const people = useChatPeople(conversationId, faces, [
+    ...messages.flatMap((message) => [
+      message.senderId,
+      message.replyTo?.senderId,
+      message.text ? null : message.meta?.actorUserId,
+    ]),
+    ...typingUserIds,
+    replyTo?.senderId,
+  ]);
 
   const nameOf = (userId: string | null) =>
     userId === null
@@ -153,12 +187,12 @@ export function ConversationThread({
     setMessages(conversationId, view.messages);
     setReads(
       conversationId,
-      view.members.map((member) => ({
-        userId: member.userId,
-        lastReadSeq: member.lastReadSeq,
+      Object.entries(view.reads).map(([userId, lastReadSeq]) => ({
+        userId,
+        lastReadSeq,
       })),
     );
-  }, [conversationId, view.messages, view.members]);
+  }, [conversationId, view.messages, view.reads]);
 
   const lastSeq = messages.reduce(
     (highest, message) => Math.max(highest, message.seq),
@@ -192,17 +226,18 @@ export function ConversationThread({
     return () => observer.disconnect();
   }, [conversationId, oldestSeq, hasOlder]);
 
-  const others = view.members.filter((member) => member.userId !== viewerId);
+  const others = Math.max(0, conversation.memberCount - 1);
   const lastOwn = [...messages]
     .reverse()
     .find((message) => message.senderId === viewerId && message.seq > 0);
 
   const receiptFor = (message: ChatMessageView) => {
-    if (message.senderId !== viewerId || others.length === 0)
+    if (message.senderId !== viewerId || others === 0)
       return { receipt: null, seenByEveryone: false };
-    const seen = others.filter(
-      (member) => (reads.get(member.userId) ?? 0) >= message.seq,
-    ).length;
+    let seen = 0;
+    for (const [userId, seq] of reads)
+      if (userId !== viewerId && seq >= message.seq) seen += 1;
+    seen = Math.min(seen, others);
     return {
       receipt:
         lastOwn?.id === message.id && seen > 0
@@ -210,7 +245,7 @@ export function ConversationThread({
             ? strings.thread.seen
             : formatMessage(strings.thread.seenBy, { count: seen }, language)
           : null,
-      seenByEveryone: seen === others.length,
+      seenByEveryone: seen === others,
     };
   };
 
@@ -221,6 +256,32 @@ export function ConversationThread({
   const frozenAt = conversation.frozenAt;
   const locked =
     conversation.announcementOnly && conversation.me.role !== "owner";
+  const canWrite = !locked && !frozenAt;
+  const allowedFor = (message: ChatMessageView, now: number) =>
+    permissionsFor(message, {
+      viewerId,
+      frozen: frozenAt !== null,
+      canWrite,
+      now,
+    });
+  const [renderedAt] = useState(() => Date.now());
+
+  const handlers: MessageActionHandlers = {
+    onReact: (message, emoji) => void commands.react(message, emoji),
+    onReply: setReplyTo,
+    onCopy: (message) => void commands.copy(message),
+    onEdit: (message) => {
+      if (allowedFor(message, Date.now()).edit) setEditingId(message.id);
+      else toast.error(strings.errors.editWindowClosed);
+    },
+    onDelete: setDeleting,
+  };
+
+  const openActions = (message: ChatMessageView) => {
+    if (message.deletedAt !== null || message.seq < 0) return;
+    setSheet({ message, allowed: allowedFor(message, Date.now()) });
+  };
+
   const shutForGood =
     view.event?.cancelled === true && conversation.me.role !== "owner";
 
@@ -286,6 +347,8 @@ export function ConversationThread({
         <ConversationInfo
           conversation={conversation}
           members={view.members}
+          memberIds={view.memberIds}
+          successors={view.successors}
           management={view.management}
           viewerId={viewerId}
           home={home}
@@ -423,7 +486,15 @@ export function ConversationThread({
                           ? nameOf(message.replyTo.senderId)
                           : null
                       }
-                      onReply={setReplyTo}
+                      viewerId={viewerId}
+                      allowed={allowedFor(message, renderedAt)}
+                      editing={editingId === message.id}
+                      handlers={handlers}
+                      onOpenActions={openActions}
+                      onSave={commands.save}
+                      onCancelEdit={() => setEditingId(null)}
+                      nameOf={(userId) => nameOf(userId)}
+                      language={language}
                       onRetry={(failedMessage) =>
                         void resendChatMessage(failedMessage, viewerId)
                       }
@@ -451,6 +522,21 @@ export function ConversationThread({
           </MessageScrollerButton>
         </MessageScroller>
       </MessageScrollerProvider>
+
+      <MessageActionSheet
+        target={sheet}
+        onClose={() => setSheet(null)}
+        viewerId={viewerId}
+        language={language}
+        strings={strings}
+        handlers={handlers}
+      />
+      <DeleteMessageDialog
+        target={deleting}
+        onClose={() => setDeleting(null)}
+        onConfirm={commands.remove}
+        strings={strings}
+      />
 
       {frozenAt ? (
         <div className="flex shrink-0 flex-wrap items-center gap-3 border-t border-line bg-canvas-deep px-4 py-3">

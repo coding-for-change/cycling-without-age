@@ -236,14 +236,11 @@ export const rideRequestDeclined = defineKind({
 
 const PROD_ID = "-//Coding for Change//CWA GO//EN";
 
-const placeLine = (name: string | null, destination: string | null) =>
-  name ?? destination ?? null;
-
 /**
  * Lifecycle 1E and COD-182: the requester learns the ride exists, with the
  * ride in their calendar — unless the ride is already over, as when an admin
- * records a lapsed request after the fact — one event per leg, no one's name in it, and the
- * same UID the subscribed feed uses, so importing both never doubles it.
+ * records a lapsed request after the fact — one event per leg, no one's name or address in it,
+ * and the same UID the subscribed feed uses, so importing both never doubles it.
  */
 export const rideRequestScheduled = defineKind({
   event: "rideRequest.scheduled",
@@ -255,7 +252,6 @@ export const rideRequestScheduled = defineKind({
     returnLegId: z.string().nullable(),
     returnStartsAt: z.string().nullable(),
     returnEndsAt: z.string().nullable(),
-    returnPlace: z.string().nullable(),
     riderIds: z.string(),
     riderNames: z.string().nullable().optional(),
   }),
@@ -278,7 +274,6 @@ export const rideRequestScheduled = defineKind({
       returnLegId: event.returnLegId,
       returnStartsAt: back?.startsAt.toISOString() ?? null,
       returnEndsAt: back?.endsAt.toISOString() ?? null,
-      returnPlace: back?.locationName ?? null,
       riderIds: (request?.passengers ?? [])
         .map(({ passenger }) => passenger.id)
         .join(","),
@@ -337,42 +332,22 @@ export const rideRequestScheduled = defineKind({
       { url },
       locale,
     );
-    const leg = (
-      id: string,
-      startsAt: string,
-      endsAt: string,
-      location: string | null,
-    ): IcsEvent => ({
+    const leg = (id: string, startsAt: string, endsAt: string): IcsEvent => ({
       uid: rideUid(id),
       start: new Date(startsAt),
       end: new Date(endsAt),
       stamp: new Date(),
       summary,
-      location,
       description,
       url,
       status: "CONFIRMED",
     });
     const events = [
       ...(params.startsAt && params.endsAt
-        ? [
-            leg(
-              params.rideId,
-              params.startsAt,
-              params.endsAt,
-              placeLine(params.place, null),
-            ),
-          ]
+        ? [leg(params.rideId, params.startsAt, params.endsAt)]
         : []),
       ...(params.returnLegId && params.returnStartsAt && params.returnEndsAt
-        ? [
-            leg(
-              params.returnLegId,
-              params.returnStartsAt,
-              params.returnEndsAt,
-              placeLine(params.returnPlace, params.destination),
-            ),
-          ]
+        ? [leg(params.returnLegId, params.returnStartsAt, params.returnEndsAt)]
         : []),
     ];
     if (!events.length) return [];

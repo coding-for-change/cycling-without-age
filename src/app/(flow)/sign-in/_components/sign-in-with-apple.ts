@@ -4,31 +4,23 @@ import {
   authorizeWithApple,
   type AppleAuthorization,
 } from "@/lib/native/apple-sign-in";
-
-export type AppleSignInOutcome = "signedIn" | "canceled" | "failed";
-
-const sha256Hex = async (value: string) => {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(value),
-  );
-  return Array.from(new Uint8Array(digest), (byte) =>
-    byte.toString(16).padStart(2, "0"),
-  ).join("");
-};
+import {
+  createNonce,
+  failedOrCanceled,
+  type SignInOutcome,
+} from "./provider-sign-in";
 
 /**
  * The iOS system sheet signs in and better-auth checks its identity token.
  * Apple signs the SHA-256 of the nonce, better-auth gets the raw one.
  */
-export async function signInWithApple(): Promise<AppleSignInOutcome> {
-  const nonce = crypto.randomUUID();
+export async function signInWithApple(): Promise<SignInOutcome> {
+  const nonce = await createNonce();
   let authorization: AppleAuthorization;
   try {
-    authorization = await authorizeWithApple(await sha256Hex(nonce));
+    authorization = await authorizeWithApple(nonce.hashed);
   } catch (error) {
-    const code = (error as { code?: string } | null)?.code;
-    return code === "CANCELED" ? "canceled" : "failed";
+    return failedOrCanceled(error);
   }
 
   // Apple shares the name only the first time someone signs in to the app.
@@ -37,7 +29,7 @@ export async function signInWithApple(): Promise<AppleSignInOutcome> {
     provider: "apple",
     idToken: {
       token: authorization.identityToken,
-      nonce,
+      nonce: nonce.raw,
       ...(givenName || familyName
         ? { user: { name: { firstName: givenName, lastName: familyName } } }
         : {}),

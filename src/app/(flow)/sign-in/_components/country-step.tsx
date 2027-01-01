@@ -40,6 +40,7 @@ export function CountryStep({
     (flow.country as CountryCode | null) ?? defaultCountry,
   );
   const list = useRef<HTMLUListElement>(null);
+  const opening = useRef(active);
   const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const countries = useMemo(() => {
@@ -87,7 +88,7 @@ export function CountryStep({
 
   useEffect(() => {
     const row = list.current?.querySelector<HTMLElement>(
-      `[data-code="${active}"]`,
+      `[data-code="${opening.current}"]`,
     );
     row?.scrollIntoView({ block: "center" });
   }, []);

@@ -345,7 +345,8 @@ trip), a personal ride's once a pilot is on it; `rider.handedOver` has it too an
 syncs the chat of every ride still ahead that the rider is booked on (`syncRiderChats`), so the
 old manager leaves those chats and the new one joins. `member.roleChanged` has a
 `leaveRideCrews` listener: a demotion or removal checks the person's upcoming rides for pilots
-again and syncs every ride chat of the chapter they are in (`use-cases/leave-ride-crews.ts`).
+again, notes it in each of those rides' history and syncs every ride chat of the chapter they
+are in (`use-cases/leave-ride-crews.ts`).
 `chapter.memberJoined`, `member.invited`, `member.roleChanged` and an approved
 `pilotApplication.decided` have a `followRoleGroups` listener: every group of the chapter tied to
 a role (`conversation.followsRole`) takes the person in when they hold the role and lets go of

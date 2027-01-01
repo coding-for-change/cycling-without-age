@@ -1866,7 +1866,7 @@ describe("who may read a rider's name", () => {
   });
 
   // A feed leaves the app for someone else's calendar servers.
-  it("gives a calendar feed only the reader's own riders, and no count", async () => {
+  it("gives a calendar feed no rider, destination, trishaw or note", async () => {
     await rides.listRidesForCalendarFeed(
       "user-1",
       { pilotChapterIds: [], passengerIds: ["passenger-1"] },
@@ -1874,19 +1874,18 @@ describe("who may read a rider's name", () => {
       TO,
       FROM,
     );
-    const select = selectOf();
-    expect(select.roster.where).toEqual({
-      passengerId: { in: ["passenger-1"] },
-      attendance: { not: "cancelled" },
-    });
-    expect(Object.keys(select.roster.select.passenger.select)).not.toContain(
-      "lastName",
-    );
-    expect(select._count).toBeUndefined();
-    expect(select.chapter).toEqual({ select: { name: true } });
-    expect(select.assignments).toEqual({
-      where: { userId: "user-1" },
-      select: { role: true },
+    expect(selectOf()).toEqual({
+      id: true,
+      chapterId: true,
+      model: true,
+      announced: true,
+      status: true,
+      startsAt: true,
+      endsAt: true,
+      updatedAt: true,
+      locationName: true,
+      locationAddress: true,
+      assignments: { where: { userId: "user-1" }, select: { role: true } },
     });
   });
 });
@@ -2585,10 +2584,18 @@ describe("publicEventPhoto", () => {
           announced: true,
           status: "scheduled",
           startsAt: new Date("2026-10-23T09:00:00Z"),
+          endsAt: new Date("2026-10-23T10:00:00Z"),
           ...ride,
         },
       },
     ],
+  });
+
+  it("serves the photo of an announced event that is under way", async () => {
+    db.storedFile.findUnique.mockResolvedValue(
+      file({ startsAt: new Date("2026-10-22T11:30:00Z") }),
+    );
+    expect((await rides.publicEventPhoto("f-1", NOW))?.id).toBe("f-1");
   });
 
   it("serves the photo of an announced event that is still ahead", async () => {
@@ -2600,7 +2607,7 @@ describe("publicEventPhoto", () => {
     ["not announced", { announced: false }],
     ["not an event", { model: "functional" }],
     ["cancelled", { status: "cancelled" }],
-    ["already over", { startsAt: new Date("2026-10-21T09:00:00Z") }],
+    ["already over", { endsAt: new Date("2026-10-21T10:00:00Z") }],
   ])("keeps the photo private when the ride is %s", async (_, ride) => {
     db.storedFile.findUnique.mockResolvedValue(file(ride));
     expect(await rides.publicEventPhoto("f-1", NOW)).toBeNull();
@@ -3114,19 +3121,107 @@ describe("the staffing check", () => {
     expect(db.ride.update).toHaveBeenCalledWith(
       expect.objectContaining({ data: { staffingCheckedAt: null } }),
     );
+  });
 
-    db.ride.updateMany.mockResolvedValue({ count: 2 });
-    expect(await rides.reopenStaffingChecksOf("p", CHAPTER, NOW)).toBe(2);
+  it("notes in each ride ahead that its pilot left the chapter and checks it again", async () => {
+    db.ride.findMany.mockResolvedValue([
+      { id: "ride-1", returnLegOfId: null },
+      { id: "ride-2", returnLegOfId: "ride-1" },
+    ]);
+    expect(await rides.vacatePilotSeats("p", CHAPTER, ADMIN, NOW)).toBe(2);
+    expect(db.ride.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          chapterId: CHAPTER,
+          status: "scheduled",
+          startsAt: { gt: NOW },
+          assignments: { some: { userId: "p", role: "pilot" } },
+        },
+      }),
+    );
     expect(db.ride.updateMany).toHaveBeenCalledWith({
       where: {
-        chapterId: CHAPTER,
-        status: "scheduled",
-        startsAt: { gt: NOW },
+        id: { in: ["ride-1", "ride-2"] },
         staffingCheckedAt: { not: null },
-        assignments: { some: { userId: "p", role: "pilot" } },
       },
       data: { staffingCheckedAt: null },
     });
+    expect(db.rideLogEntry.createMany).toHaveBeenCalledWith({
+      data: ["ride-1", "ride-2"].map((rideId) => ({
+        rideId,
+        actorUserId: ADMIN,
+        type: "pilotUnassigned",
+        payload: { userId: "p", role: "pilot", leftChapter: true },
+      })),
+    });
+  });
+
+  it("writes nothing when the pilot had no ride ahead", async () => {
+    db.ride.findMany.mockResolvedValue([]);
+    expect(await rides.vacatePilotSeats("p", CHAPTER, ADMIN, NOW)).toBe(0);
+    expect(db.rideLogEntry.createMany).not.toHaveBeenCalled();
+    expect(db.ride.updateMany).not.toHaveBeenCalled();
+  });
+
+  it("takes a pilot off every ride ahead before their account goes, and checks those again", async () => {
+    db.ride.findMany.mockResolvedValue([
+      { id: "ride-1", returnLegOfId: null },
+      { id: "ride-2", returnLegOfId: null },
+    ]);
+    expect(await rides.giveUpPilotSeats("p", "p", NOW)).toBe(2);
+    expect(db.ride.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: {
+          status: "scheduled",
+          startsAt: { gt: NOW },
+          assignments: { some: { userId: "p", role: "pilot" } },
+        },
+      }),
+    );
+    expect(db.rideAssignment.deleteMany).toHaveBeenCalledWith({
+      where: {
+        rideId: { in: ["ride-1", "ride-2"] },
+        userId: "p",
+        role: "pilot",
+      },
+    });
+    expect(db.ride.updateMany).toHaveBeenCalledWith({
+      where: {
+        id: { in: ["ride-1", "ride-2"] },
+        staffingCheckedAt: { not: null },
+      },
+      data: { staffingCheckedAt: null },
+    });
+    expect(db.rideLogEntry.createMany).toHaveBeenCalledWith({
+      data: ["ride-1", "ride-2"].map((rideId) => ({
+        rideId,
+        actorUserId: "p",
+        type: "pilotUnassigned",
+        payload: { userId: "p", role: "pilot" },
+      })),
+    });
+    expect((transaction as jest.Mock).mock.calls).toHaveLength(1);
+  });
+
+  it("leaves everything alone when the leaving account pilots no ride ahead", async () => {
+    db.ride.findMany.mockResolvedValue([]);
+    expect(await rides.giveUpPilotSeats("p", "p", NOW)).toBe(0);
+    expect(db.rideAssignment.deleteMany).not.toHaveBeenCalled();
+    expect(db.ride.updateMany).not.toHaveBeenCalled();
+    expect(db.rideLogEntry.createMany).not.toHaveBeenCalled();
+  });
+
+  it("counts a round trip as one outing", () => {
+    expect(
+      rides.outingsOf([
+        { id: "there", returnLegOfId: null },
+        { id: "back", returnLegOfId: "there" },
+        { id: "lone-back", returnLegOfId: "elsewhere" },
+      ]),
+    ).toEqual([
+      { id: "there", returnLegOfId: null },
+      { id: "lone-back", returnLegOfId: "elsewhere" },
+    ]);
   });
 
   it("checks a moved ride again", async () => {
@@ -4713,6 +4808,7 @@ describe("locking the chats of past rides", () => {
   });
 
   it("stamps a ride so it is locked only once", async () => {
+    db.ride.updateMany.mockResolvedValue({ count: 1 });
     await rides.markChatFrozen("ride-1", NOW);
     expect(db.ride.updateMany).toHaveBeenCalledWith({
       where: { id: "ride-1", chatFrozenAt: null },
