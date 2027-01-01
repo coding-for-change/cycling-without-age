@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import type { NotifyLabels } from "@/components/action-feedback";
 import { ConfirmButton } from "@/components/confirm-button";
 import { PersonAvatar } from "@/components/person-avatar";
+import { WheelchairBikeBadge } from "@/components/riders/riding-needs";
 import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
 import { haptics } from "@/lib/native/haptics";
@@ -23,6 +24,8 @@ export type CheckInEntry = {
   phone?: string | null;
   bookedBy?: string | null;
   message?: ReactNode;
+  wheelchair?: boolean;
+  note?: string | null;
   avatar?: { svg: string; photoUrl: string | null };
 };
 
@@ -44,6 +47,8 @@ export type CheckInLabels = {
   nobodyRode: string;
   call?: string;
   bookedBy?: string;
+  wheelchair?: string;
+  note?: string;
   errors: NotifyLabels["errors"];
 };
 
@@ -178,12 +183,26 @@ export function CheckInList({
                 />
               ) : null}
               <span className="flex min-w-0 flex-1 flex-col">
-                <span className={cn("truncate", !compact && "font-medium")}>
-                  {entry.name}
+                <span className="flex min-w-0 items-center gap-1.25">
+                  <span className={cn("truncate", !compact && "font-medium")}>
+                    {entry.name}
+                  </span>
+                  {entry.wheelchair && labels.wheelchair ? (
+                    <WheelchairBikeBadge
+                      label={labels.wheelchair}
+                      iconOnly
+                    />
+                  ) : null}
                 </span>
                 {entry.pickup ? (
                   <span className="truncate text-2sm text-ink-soft">
                     {entry.pickup}
+                  </span>
+                ) : null}
+                {entry.note?.trim() && labels.note ? (
+                  <span className="text-2sm break-words whitespace-pre-wrap">
+                    <span className="text-ink-soft">{labels.note}: </span>
+                    {entry.note.trim()}
                   </span>
                 ) : null}
                 {entry.walkUp ? (

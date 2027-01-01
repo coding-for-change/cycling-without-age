@@ -69,6 +69,7 @@ export type RequestFormData = {
     firstName: string;
     name: string;
     atCareHome: boolean;
+    wheelchair: boolean;
     home: Place | null;
   }[];
   stranded: string[];
@@ -256,13 +257,18 @@ export function RideRequestForm({
     setStart(next);
   };
 
+  const ridesAlone = (id: string) =>
+    data.riders.some((rider) => rider.id === id && rider.wheelchair);
+
   const toggleRider = (id: string) =>
     setRiderIds((current) =>
       current.includes(id)
         ? current.filter((rider) => rider !== id)
-        : current.length >= data.maxRiders
-          ? current
-          : [...current, id],
+        : ridesAlone(id)
+          ? [id]
+          : current.some(ridesAlone) || current.length >= data.maxRiders
+            ? current
+            : [...current, id],
     );
 
   const pickup = (): Place | null =>
@@ -584,6 +590,9 @@ function WhoStep({
   chapter: string;
   language: Locale;
 }) {
+  const alone = riders.find(
+    (rider) => rider.wheelchair && chosen.includes(rider.id),
+  );
   return (
     <div className="flex flex-col gap-3">
       {max === 1 ? (
@@ -620,7 +629,10 @@ function WhoStep({
                 type="button"
                 role="checkbox"
                 aria-checked={on}
-                disabled={!on && chosen.length >= max}
+                disabled={
+                  !on &&
+                  (alone ? true : !rider.wheelchair && chosen.length >= max)
+                }
                 onClick={() => onToggle(rider.id)}
                 className={cn(CARD, "items-center")}
               >
@@ -633,6 +645,18 @@ function WhoStep({
           })}
         </div>
       )}
+      {alone && max > 1 && riders.length > 1 ? (
+        <p
+          role="status"
+          className="text-2sm text-ink-soft"
+        >
+          {formatMessage(
+            strings.who.wheelchairAlone,
+            { name: alone.firstName },
+            language,
+          )}
+        </p>
+      ) : null}
       {stranded.length ? (
         <p className="text-2sm text-ink-soft">
           {formatMessage(

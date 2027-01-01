@@ -66,6 +66,7 @@ import { PersonalHeader } from "../../../../_components/ride-detail/personal-hea
 import { PlaceCard } from "../../../../_components/ride-detail/place-card";
 import { TimelineStop } from "../../../../_components/ride-detail/timeline-stop";
 import { pilotChapterIds } from "../../_components/open-rides";
+import { RidingNeeds } from "@/components/riders/riding-needs";
 import { OpenRide } from "./open-ride";
 import { PickupCard } from "./pickup-card";
 import { WithdrawButton } from "./withdraw-button";
@@ -218,6 +219,8 @@ export async function PilotRide({
             phone: row.contact?.phone ?? null,
             bookedBy: row.contact?.bookedBy ?? null,
             message: row.message,
+            wheelchair: row.entry.passenger?.needsWheelchairBike ?? false,
+            note: row.entry.passenger?.note ?? null,
             avatar: row.avatar,
           }))}
           open={doorOpen}
@@ -225,6 +228,8 @@ export async function PilotRide({
           labels={checkInStrings(dict, {
             call: strings.call,
             bookedBy: strings.bookedBy,
+            wheelchair: dict.riders.needs.wheelchair,
+            note: dict.riders.needs.note,
           })}
         />
         {doorOpen ? (
@@ -250,28 +255,36 @@ export async function PilotRide({
             {rows.map(({ entry, name, contact, pickup, avatar, message }) => (
               <li
                 key={entry.id}
-                className="flex min-h-14 items-center gap-3 px-4 py-3"
+                className="flex flex-col gap-3 px-4 py-3"
               >
-                <PersonAvatar
-                  svg={avatar.svg}
-                  photoUrl={avatar.photoUrl}
-                  size="lg"
-                />
-                {contact ? (
-                  <RiderContact
-                    name={name}
-                    pickup={pickup}
-                    phone={contact.phone}
-                    bookedBy={contact.bookedBy}
-                    message={message}
-                    strings={strings}
-                    words={words}
+                <div className="flex min-h-8 items-center gap-3">
+                  <PersonAvatar
+                    svg={avatar.svg}
+                    photoUrl={avatar.photoUrl}
+                    size="lg"
                   />
-                ) : (
-                  <span className="min-w-0 flex-1 truncate font-medium">
-                    {name}
-                  </span>
-                )}
+                  {contact ? (
+                    <RiderContact
+                      name={name}
+                      pickup={pickup}
+                      phone={contact.phone}
+                      bookedBy={contact.bookedBy}
+                      message={message}
+                      strings={strings}
+                      words={words}
+                    />
+                  ) : (
+                    <span className="min-w-0 flex-1 truncate font-medium">
+                      {name}
+                    </span>
+                  )}
+                </div>
+                {entry.passenger ? (
+                  <RidingNeeds
+                    needs={entry.passenger}
+                    labels={dict.riders.needs}
+                  />
+                ) : null}
               </li>
             ))}
           </ul>

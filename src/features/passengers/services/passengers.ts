@@ -41,6 +41,8 @@ export const findPassengerById = (id: string) =>
       address: true,
       latitude: true,
       longitude: true,
+      needsWheelchairBike: true,
+      note: true,
     },
   });
 
@@ -129,6 +131,7 @@ export const findPassengersOfChapters = (chapterIds: string[]) =>
       address: true,
       latitude: true,
       longitude: true,
+      needsWheelchairBike: true,
       chapter: { select: { name: true } },
       user: {
         select: {

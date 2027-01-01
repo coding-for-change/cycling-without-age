@@ -10,6 +10,7 @@ import {
 import { mutedColumn } from "../../_components/table-columns";
 import type { Locale } from "@/lib/i18n/locales";
 import { PersonAvatar } from "@/components/person-avatar";
+import { WheelchairBikeBadge } from "@/components/riders/riding-needs";
 import { adminPersonHref } from "@/lib/profile-routes";
 import { formatMessage } from "@/lib/i18n/format";
 
@@ -22,6 +23,7 @@ export type PassengerRow = {
   phone: string | null;
   caretaker: { id: string; name: string; contact: string | null } | null;
   pickup: string | null;
+  needsWheelchairBike: boolean;
   avatar: string;
   photoUrl: string | null;
   born: string;
@@ -51,6 +53,7 @@ export function PassengersTable({
     caretaker: string;
     pickup: string;
     via: string;
+    wheelchair: string;
   };
   phoneColumn: string;
   table: DataTableStrings;
@@ -92,6 +95,10 @@ export function PassengersTable({
           ),
           title: (row) => `${row.firstName} ${row.lastName}`,
           subtitle: (row) => detail(row) || null,
+          badge: (row) =>
+            row.needsWheelchairBike ? (
+              <WheelchairBikeBadge label={labels.wheelchair} />
+            ) : null,
         },
       },
       cell: ({ row }) => {
@@ -105,13 +112,21 @@ export function PassengersTable({
               photoUrl={row.original.photoUrl}
             />
             <div className="grid">
-              <Link
-                href={link}
-                onClick={stopRowClick}
-                className="font-medium hover:underline"
-              >
-                {name}
-              </Link>
+              <span className="flex items-center gap-1.25">
+                <Link
+                  href={link}
+                  onClick={stopRowClick}
+                  className="font-medium hover:underline"
+                >
+                  {name}
+                </Link>
+                {row.original.needsWheelchairBike ? (
+                  <WheelchairBikeBadge
+                    label={labels.wheelchair}
+                    iconOnly
+                  />
+                ) : null}
+              </span>
               {text ? (
                 <span className="text-xs text-ink-soft">{text}</span>
               ) : null}
