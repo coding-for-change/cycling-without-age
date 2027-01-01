@@ -84,6 +84,7 @@ const settings = (overrides: object = {}) => ({
   ...DEFAULT_CHAPTER_SETTINGS,
   bookingLeadTimeHours: 48,
   bookingHorizonDays: 30,
+  schedulingMethod: "scheduler",
   ...overrides,
 });
 

@@ -27,6 +27,13 @@ describe("slugify", () => {
   });
 });
 
+describe("the defaults of a new chapter", () => {
+  it("starts a new chapter on automatic scheduling with pilots signing up themselves", () => {
+    expect(DEFAULT_CHAPTER_SETTINGS.schedulingMethod).toBe("auto");
+    expect(DEFAULT_CHAPTER_SETTINGS.pilotsMaySelfAssign).toBe(true);
+  });
+});
+
 describe("the reminder leads", () => {
   it("takes every lead the Reminders card offers", () => {
     for (const minutes of REMINDER_LEAD_MINUTES)

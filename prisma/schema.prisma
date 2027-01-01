@@ -355,7 +355,7 @@ model ChapterSettings {
   staffingCheckLeadHours Int     @default(48)
 
   /// Whether a Ride Request waits for an admin or becomes a ride when a trishaw is free.
-  schedulingMethod             SchedulingMethod @default(scheduler)
+  schedulingMethod             SchedulingMethod @default(auto)
   /// Admins get a push for each new Ride Request.
   requestAlertPush             Boolean          @default(true)
   /// How long before a ride its riders' accounts are reminded and asked to confirm their seat.
