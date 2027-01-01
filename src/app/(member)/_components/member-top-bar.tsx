@@ -39,6 +39,7 @@ export function MemberTopBar({
   activePerspective,
   strings,
   backLabel,
+  sidebarLabel,
   signIn,
   locale,
   languageLabel,
@@ -50,6 +51,7 @@ export function MemberTopBar({
   activePerspective: MemberPerspective;
   strings: { account: string; switchHint: string };
   backLabel: string;
+  sidebarLabel: string;
   signIn: { href: string; label: string };
   locale: Locale;
   languageLabel: string;
@@ -99,7 +101,10 @@ export function MemberTopBar({
         />
       )}
 
-      <SidebarTrigger className="-ml-1 hidden md:flex" />
+      <SidebarTrigger
+        label={sidebarLabel}
+        className="-ml-1 hidden md:flex"
+      />
       <Separator
         orientation="vertical"
         className="mr-2 hidden bg-line data-[orientation=vertical]:h-4 md:block"

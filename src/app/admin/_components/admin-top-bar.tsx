@@ -35,6 +35,7 @@ export function AdminTopBar({
   languageLabel,
   themeStrings,
   menuLabel,
+  sidebarLabel,
   account,
   accountStrings,
   bell,
@@ -46,6 +47,7 @@ export function AdminTopBar({
   languageLabel: string;
   themeStrings: ThemeStrings;
   menuLabel: string;
+  sidebarLabel: string;
   account: AccountData | null;
   accountStrings: { account: string; switchHint: string };
   bell: ReactNode;
@@ -102,7 +104,10 @@ export function AdminTopBar({
       >
         {section?.label}
       </span>
-      <SidebarTrigger className="-ml-1 hidden md:flex" />
+      <SidebarTrigger
+        label={sidebarLabel}
+        className="-ml-1 hidden md:flex"
+      />
       <Separator
         orientation="vertical"
         className="mr-2 hidden bg-line data-[orientation=vertical]:h-4 md:block"

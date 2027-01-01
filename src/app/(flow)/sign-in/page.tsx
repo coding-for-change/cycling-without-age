@@ -4,8 +4,7 @@ import { redirect } from "next/navigation";
 import { getSession, readNextPath } from "@/lib/auth-guards";
 import { readJoinPreset } from "@/lib/join-preset";
 import { resolveDestination } from "@/use-cases/onboarding-progress";
-import { getDictionary, getLocale } from "@/lib/i18n";
-import { resolveLocale } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { defaultCountryFor } from "@/lib/identity";
 import { isAppleSignInConfigured } from "@/lib/apple";
 import { googleCredentials } from "@/lib/google";
@@ -44,12 +43,12 @@ async function Identifier() {
     redirect(await resolveDestination(session, preset, next));
   }
 
-  const [dict, language, head] = await Promise.all([
+  const [dict, language, locale, head] = await Promise.all([
     getDictionary(),
     getLocale(),
+    getNotationLocale(),
     headers(),
   ]);
-  const locale = resolveLocale(head.get("accept-language"));
 
   return (
     <IdentifierStep

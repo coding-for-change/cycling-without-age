@@ -1,14 +1,12 @@
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { GraduationCap } from "lucide-react";
 import { EmptyState } from "@/components/empty-state";
 import { chapters } from "@/features/chapters";
 import { requireAuth } from "@/lib/auth-guards";
 import { isTrainingRequired } from "@/lib/feature-flags";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { ownReadiness } from "@/use-cases/pilot-readiness";
 import { visibleCourses } from "@/use-cases/training-access";
 import { MemberPageShell } from "../../_components/member-page";
@@ -36,10 +34,10 @@ async function TrainingHome() {
 
   const session = await requireAuth();
   if (!isTrainingRequired()) notFound();
-  const [dict, language, head] = await Promise.all([
+  const [dict, language, notation] = await Promise.all([
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   const [{ context, courses }, own] = await Promise.all([
     visibleCourses(session.user.id, language),
@@ -47,7 +45,6 @@ async function TrainingHome() {
   ]);
   if (context.length === 0) redirect("/pilot");
 
-  const notation = resolveLocale(head.get("accept-language"));
   const strings = dict.pilot.training;
   const summary = summarizeReadiness(own);
   const chapterRows = summary.chapters

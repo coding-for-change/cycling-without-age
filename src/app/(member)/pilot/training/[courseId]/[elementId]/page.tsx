@@ -1,12 +1,10 @@
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { trainingPlayerStrings } from "@/components/training-player-strings";
 import { requireAuth } from "@/lib/auth-guards";
 import { isTrainingRequired } from "@/lib/feature-flags";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { fileUrl } from "@/lib/storage/file-url";
 import { elementPage } from "@/use-cases/training-access";
 import {
@@ -52,15 +50,14 @@ async function ElementBody({
 
   const session = await requireAuth();
   if (!isTrainingRequired()) notFound();
-  const [page, dict, language, head] = await Promise.all([
+  const [page, dict, language, notation] = await Promise.all([
     elementPage(session.user.id, courseId, elementId),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
   if (!page) notFound();
 
-  const notation = resolveLocale(head.get("accept-language"));
   const { card, element, index, previous, next, blocker } = page;
   const strings = dict.pilot.training;
   const nextStep: NextStep = next

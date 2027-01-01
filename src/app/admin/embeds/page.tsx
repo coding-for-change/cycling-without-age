@@ -1,11 +1,10 @@
 import { Suspense } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { Skeleton } from "@/components/ui/skeleton";
 import { embeds } from "@/features/embeds";
 import { requireAdminScope } from "@/lib/auth-guards";
-import { formatNumber, resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { formatNumber } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { hasLocale, LOCALE_LABELS } from "@/lib/i18n/locales";
 import { formatInstantDate } from "@/lib/instant-date";
 import { AdminPageHeader, AdminPageShell } from "../_components/admin-page";
@@ -66,14 +65,13 @@ async function Embeds({ searchParams }: PageProps) {
   );
   const countryIds = countries.map((country) => country.id);
 
-  const [found, zoneOf, dict, language, head] = await Promise.all([
+  const [found, zoneOf, dict, language, notation] = await Promise.all([
     embeds.listEmbeds({ countryIds, chapterIds }),
     chapterZones(chapterIds),
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
   ]);
-  const notation = resolveLocale(head.get("accept-language"));
   const strings = dict.admin.embeds;
 
   const rows: EmbedTableRow[] = found.map((embed) => ({

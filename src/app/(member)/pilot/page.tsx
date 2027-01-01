@@ -1,13 +1,11 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { requirePerspective } from "@/lib/auth-guards";
 import { isTrainingRequired } from "@/lib/feature-flags";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { getMemberHome } from "@/use-cases/member-home";
 import { Greeting } from "../_components/home/greeting";
@@ -58,10 +56,10 @@ async function PilotStatus() {
   cacheLife(MEMBER_LIFE);
 
   const session = await requirePerspective("pilot");
-  const [dict, language, head, home] = await Promise.all([
+  const [dict, language, locale, home] = await Promise.all([
     getDictionary(),
     getLocale(),
-    headers(),
+    getNotationLocale(),
     getMemberHome(session.user.id),
   ]);
 
@@ -72,7 +70,6 @@ async function PilotStatus() {
   if (pilotChapterIds.length === 0 && home.applications.length === 0)
     redirect("/onboarding");
 
-  const locale = resolveLocale(head.get("accept-language"));
   const { celebration } = dict.pilot.home;
   const status = dict.pilot.status;
 

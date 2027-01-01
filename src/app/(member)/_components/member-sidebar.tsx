@@ -123,7 +123,7 @@ export async function MemberSidebar({
           </SidebarMenu>
         )}
       </SidebarFooter>
-      <SidebarRail />
+      <SidebarRail label={dict.common.toggleSidebar} />
     </Sidebar>
   );
 }

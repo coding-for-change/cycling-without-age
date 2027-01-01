@@ -1,6 +1,5 @@
 import { Suspense, cache } from "react";
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { EmptyState } from "@/components/empty-state";
 import { chapters as chapterFeature } from "@/features/chapters";
 import { passengers } from "@/features/passengers";
@@ -11,11 +10,11 @@ import {
   type SubjectRef,
 } from "@/features/person-profiles";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
-import { formatDate, formatNumber, resolveLocale } from "@/lib/format";
+import { formatDate, formatNumber } from "@/lib/format";
 import { formatInstantDate } from "@/lib/instant-date";
 import { formatMessage } from "@/lib/i18n/format";
 import { Badge } from "@/components/ui/badge";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import {
   COUNTRIES,
   defaultCountryFor,
@@ -86,12 +85,12 @@ const loadPassengers = cache(
       "passengers",
     );
 
-    const [list, waiting, dict, head, country, locale, zoneOf] =
+    const [list, waiting, dict, notation, country, locale, zoneOf] =
       await Promise.all([
         passengers.listPassengersOfChapters(chapterIds),
         passengers.listWaitingRiders(chapterIds),
         getDictionary(),
-        headers(),
+        getNotationLocale(),
         active.kind === "chapter"
           ? chapterFeature.getCountry(active.chapter.countryId)
           : null,
@@ -105,7 +104,6 @@ const loadPassengers = cache(
         : { kind: "passenger", id: passenger.id };
     const photos = await personProfiles.photoFileIdsOf(list.map(subjectOf));
 
-    const notation = resolveLocale(head.get("accept-language"));
     const code = country?.code.toUpperCase();
     const dialling =
       code && COUNTRIES.includes(code as CountryCode)

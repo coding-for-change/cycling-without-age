@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -38,9 +37,9 @@ import { memberTrainingPanel } from "@/use-cases/training-progress";
 import type { ChapterRole } from "@/lib/access";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
 import { isPhoneTempEmail } from "@/lib/identity";
-import { formatDateTime, resolveLocale } from "@/lib/format";
+import { formatDateTime } from "@/lib/format";
 import { formatInstantDate } from "@/lib/instant-date";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { FALLBACK_TIME_ZONE } from "@/lib/time-zone";
 import { cn } from "@/lib/utils";
@@ -81,7 +80,7 @@ export async function PersonBody({
     applications,
     events,
     dict,
-    head,
+    notation,
     managedRows,
     helper,
     rideStats,
@@ -96,7 +95,7 @@ export async function PersonBody({
       take: historyTake(shown),
     }),
     getDictionary(),
-    headers(),
+    getNotationLocale(),
     passengers.listPassengersManagedBy(userId),
     accounts.getHelperDetails(userId),
     rides.volunteerRideStats(userId, chapterIds),
@@ -141,7 +140,6 @@ export async function PersonBody({
     piloting ? memberTrainingPanel(userId, session.access, words) : null,
   ]);
 
-  const notation = resolveLocale(head.get("accept-language"));
   const training = trainingPanel
     ? await pilotTrainingProps({
         panel: trainingPanel,

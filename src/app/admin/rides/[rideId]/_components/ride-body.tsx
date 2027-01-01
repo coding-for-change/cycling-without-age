@@ -1,5 +1,4 @@
 import { cacheLife } from "next/cache";
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { Ban, TriangleAlert } from "lucide-react";
 import { membership } from "@/features/membership";
@@ -34,12 +33,12 @@ import {
   formatList,
   formatShortDateWithWeekday,
   formatTimeRange,
-  resolveLocale,
   wordsLocale,
   type Locale as Notation,
+  formatTimeZone,
 } from "@/lib/format";
 import type { Coords } from "@/lib/geo";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { cyclingRoute } from "@/lib/mapbox";
 import { trishawRoute } from "@/lib/trishaw-pace";
@@ -94,14 +93,14 @@ export async function RideBody({
   params: Promise<{ rideId: string }>;
   searchParams: Promise<AdminSearchParams>;
 }) {
-  const [{ session, scopeQuery }, ride, query, dict, language, head] =
+  const [{ session, scopeQuery }, ride, query, dict, language, notation] =
     await Promise.all([
       readActiveScope(searchParams, "rides"),
       params.then(({ rideId }) => rides.getRideDetail(rideId)),
       searchParams,
       getDictionary(),
       getLocale(),
-      headers(),
+      getNotationLocale(),
     ]);
   if (!ride) notFound();
   await requireChapterAdmin(ride.chapterId);
@@ -132,7 +131,6 @@ export async function RideBody({
     editable ? rides.busyCrewIds(ride.chapterId, [ride], [ride.id]) : null,
   ]);
 
-  const notation = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
   const zone = ride.chapter.timeZone;
   const slot = slotOf(ride, zone);
@@ -424,7 +422,7 @@ export async function RideBody({
           zone,
           zoneHint: formatMessage(
             detail.zoneHint,
-            { zone: zone.replace(/_/g, " ") },
+            { zone: formatTimeZone(zone, notation) },
             words,
           ),
           cover: ride.photos[0]?.fileId ?? null,

@@ -1,5 +1,4 @@
 import { cache } from "react";
-import { headers } from "next/headers";
 import { EmptyState } from "@/components/empty-state";
 import { membership } from "@/features/membership";
 import { passengers } from "@/features/passengers";
@@ -11,9 +10,9 @@ import {
 import { parseRoles, type ChapterRole } from "@/lib/access";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
 import { isTrainingRequired } from "@/lib/feature-flags";
-import { formatNumber, resolveLocale } from "@/lib/format";
+import { formatNumber } from "@/lib/format";
 import { formatInstantDate } from "@/lib/instant-date";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { ICONS } from "@/components/icons";
 import { readActiveScope } from "../../active-scope";
@@ -31,13 +30,13 @@ const loadMembers = cache(async (searchParams: Promise<AdminSearchParams>) => {
     "members",
   );
 
-  const [pending, members, riders, dict, head, locale, zoneOf] =
+  const [pending, members, riders, dict, notation, locale, zoneOf] =
     await Promise.all([
       membership.listApplications(chapterIds, "pending"),
       membership.listMembersOfChapters(chapterIds),
       passengers.listPassengersOfChapters(chapterIds),
       getDictionary(),
-      headers(),
+      getNotationLocale(),
       getLocale(),
       chapterZones(chapterIds),
     ]);
@@ -58,7 +57,6 @@ const loadMembers = cache(async (searchParams: Promise<AdminSearchParams>) => {
     );
   }
 
-  const notation = resolveLocale(head.get("accept-language"));
   const showChapter = chapters.length > 1;
   const chapterNames = new Map(chapters.map((c) => [c.id, c.name]));
   const roleLabel = (role: ChapterRole) =>

@@ -1,4 +1,3 @@
-import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { ConfirmDeleteDialog } from "@/components/confirm-delete-dialog";
 import {
@@ -9,8 +8,7 @@ import {
 import { deleteEmbedAction } from "@/features/embeds/actions";
 import { activity } from "@/lib/activity";
 import { APP_URL } from "@/lib/app-url";
-import { resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { hasLocale } from "@/lib/i18n/locales";
 import { formatInstantDate } from "@/lib/instant-date";
@@ -57,7 +55,7 @@ export async function EmbedBody({
   if (!administers) notFound();
 
   const shown = historyShown(query);
-  const [embed, usage, events, zoneOf, dict, language, head] =
+  const [embed, usage, events, zoneOf, dict, language, notation] =
     await Promise.all([
       embeds.getEmbed(id),
       embeds.getUsage(id),
@@ -73,11 +71,10 @@ export async function EmbedBody({
       ),
       getDictionary(),
       getLocale(),
-      headers(),
+      getNotationLocale(),
     ]);
   if (!embed) notFound();
 
-  const notation = resolveLocale(head.get("accept-language"));
   const strings = dict.admin.embeds;
   const { detail } = strings;
   const timeZone = zoneOf(embed.chapterId);

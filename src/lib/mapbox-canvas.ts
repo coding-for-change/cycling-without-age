@@ -1,4 +1,6 @@
 import mapboxgl from "mapbox-gl";
+import { currentClientLocale } from "@/lib/i18n/client-locale";
+import { widgetStrings } from "@/lib/i18n/widget-strings";
 
 // --mint and --mint-deep. The one place brand colours are written as literals:
 // mapbox-gl paints into a canvas, where a CSS variable cannot reach.
@@ -31,6 +33,29 @@ export const FALLBACK_VIEW = {
 export const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** The map's own controls and place names, in the language the page is in. */
+export function mapLanguage(): Pick<
+  mapboxgl.MapOptions,
+  "language" | "locale"
+> {
+  const language = currentClientLocale();
+  const { map } = widgetStrings(language);
+  return {
+    language,
+    locale: {
+      "AttributionControl.ToggleAttribution": map.attribution,
+      "LogoControl.Title": map.logo,
+      "Map.Title": map.title,
+      "NavigationControl.ResetBearing": map.resetBearing,
+      "NavigationControl.ZoomIn": map.zoomIn,
+      "NavigationControl.ZoomOut": map.zoomOut,
+      "ScrollZoomBlocker.CmdMessage": map.scrollCmd,
+      "ScrollZoomBlocker.CtrlMessage": map.scrollCtrl,
+      "TouchPanBlocker.Message": map.twoFingers,
+    },
+  };
+}
+
 export function createMap(
   container: HTMLElement,
   {
@@ -47,6 +72,7 @@ export function createMap(
     ...FALLBACK_VIEW,
     logoPosition: "bottom-left",
     attributionControl: false,
+    ...mapLanguage(),
     ...options,
   });
   instance.addControl(new mapboxgl.AttributionControl({ compact: true }));

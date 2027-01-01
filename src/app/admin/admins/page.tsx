@@ -1,14 +1,13 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
-import { headers } from "next/headers";
 import { UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { admins } from "@/features/admins";
 import { chapters } from "@/features/chapters";
 import { avatarSeed, avatarSvg } from "@/lib/avatar";
 import { requireSuperAdmin } from "@/lib/auth-guards";
-import { formatDate, resolveLocale } from "@/lib/format";
-import { getDictionary, getLocale } from "@/lib/i18n";
+import { formatDate } from "@/lib/format";
+import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { AdminPageHeader, AdminPageShell } from "../_components/admin-page";
 import { PageHeaderSkeleton } from "../_components/admin-skeletons";
@@ -85,16 +84,12 @@ function Section({
   );
 }
 
-async function notationLocale() {
-  return resolveLocale((await headers()).get("accept-language"));
-}
-
 async function Superadmins() {
   const session = await requireSuperAdmin();
   const [dict, language, notation, active, pending] = await Promise.all([
     getDictionary(),
     getLocale(),
-    notationLocale(),
+    getNotationLocale(),
     admins.listSuperadmins(),
     admins.listPendingSuperadminInvites(),
   ]);

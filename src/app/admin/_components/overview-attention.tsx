@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { headers } from "next/headers";
 import {
   CalendarClock,
   CircleCheckBig,
@@ -17,11 +16,15 @@ import { calendarDate } from "@/lib/calendar";
 import {
   formatRelativeTime,
   formatShortDateWithWeekday,
-  resolveLocale,
   wordsLocale,
   type Locale,
 } from "@/lib/format";
-import { getDictionary, getLocale, type Dictionary } from "@/lib/i18n";
+import {
+  getDictionary,
+  getLocale,
+  type Dictionary,
+  getNotationLocale,
+} from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
 import { hrefWith } from "@/lib/search-params";
 import { cn } from "@/lib/utils";
@@ -190,16 +193,16 @@ export async function OverviewAttention({
 }: {
   searchParams: Promise<AdminSearchParams>;
 }) {
-  const [{ chapterIds, scopeQuery }, dict, language, head] = await Promise.all([
-    readActiveScope(searchParams, "overview"),
-    getDictionary(),
-    getLocale(),
-    headers(),
-  ]);
+  const [{ chapterIds, scopeQuery }, dict, language, notation] =
+    await Promise.all([
+      readActiveScope(searchParams, "overview"),
+      getDictionary(),
+      getLocale(),
+      getNotationLocale(),
+    ]);
   const now = new Date();
   const attention = await needsAttention(chapterIds, now, language);
   const strings = dict.admin.overview.attention;
-  const notation = resolveLocale(head.get("accept-language"));
   const words = wordsLocale(language);
 
   if (attentionCount(attention) === 0)
