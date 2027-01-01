@@ -1779,7 +1779,8 @@ needs no migration later; nothing writes the contact columns yet.
   the PR 1 drawer opened with `?new=1&request=<id>` and prefilled; its Action re-reads the
   request and forces the request's chapter; the request's riders are always on the ride, and
   riders the admin added in the drawer ride along.
-- **Automatic scheduling.** With `schedulingMethod = auto`, a submitted request becomes a ride
+- **Automatic scheduling.** With `schedulingMethod = auto`, the default for a new chapter
+  (chapters that existed when it became the default kept what they had), a submitted request becomes a ride
   straight away when a trishaw that seats its riders (and takes a wheelchair when one needs it)
   is free: `rides.scheduleRide` takes `pickTrishaws` and picks the free ones **under their
   locks inside the ride's own write**, never checked first and booked after. The ride starts at

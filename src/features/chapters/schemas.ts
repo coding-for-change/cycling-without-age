@@ -151,7 +151,7 @@ export const DEFAULT_CHAPTER_SETTINGS: ChapterSettings = {
   pilotsMaySelfAssign: true,
   requiredPilotsDefault: 1,
   staffingCheckLeadHours: 48,
-  schedulingMethod: "scheduler",
+  schedulingMethod: "auto",
   requestAlertPush: true,
   riderReminderLeadMinutes: 1440,
   volunteerReminderLeadMinutes: 1440,
