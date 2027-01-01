@@ -141,8 +141,8 @@
   "rideAnnounced": {
     "cta": "Pogledaj događanje",
     "footer": "Ovu e-poruku primaš jer se brineš za putnika u ogranku Cycling Without Age. Ove poruke možeš isključiti u postavkama obavijesti.",
-    "heading": "Novo događanje za vožnju",
-    "intro": "{chapter} te poziva: {ride}, {date}, {time}, mjesto: {place}. Broj mjesta je ograničen, a svoje možeš rezervirati u aplikaciji.",
+    "heading": "Novo događanje za tvoje putnike",
+    "intro": "{chapter} poziva tvoje putnike: {ride}, {date}, {time}, mjesto: {place}. Broj mjesta je ograničen, a rezervirati za njih možeš u aplikaciji.",
     "preview": "{ride} · {time}",
     "subject": "{ride}, {date}"
   },
@@ -177,7 +177,12 @@
     "introBoth": "{rider} ima rezervirano mjesto u oba smjera {date}: vožnja kreće u {time}, polazište: {place}. Aplikacija će pokazati tko vozi čim pilot bude dodijeljen.",
     "preview": "{ride} · {time}",
     "someone": "Tvoj putnik",
-    "subject": "{rider} ima rezervaciju za {date}"
+    "subject": "{rider} ima rezervaciju za {date}",
+    "answer": {
+      "prompt": "Može li {rider} doći? Javi nam jednim dodirom. Mjesto ostaje rezervirano dok ne odbiješ.",
+      "accept": "Prihvati",
+      "decline": "Odbij"
+    }
   },
   "rideCancelled": {
     "cta": "Otvori vožnju",
@@ -209,7 +214,11 @@
     "soon": "datum naknadno",
     "theChapter": "tvoj ogranak",
     "theDestination": "odredište",
-    "timeToFollow": "vrijeme naknadno"
+    "timeToFollow": "vrijeme naknadno",
+    "trip": {
+      "total": "Ruta je duga {total}, oko {duration} vožnje.",
+      "eachWay": "Ukupno je {total}, {each} u jednom smjeru, oko {duration} vožnje."
+    }
   },
   "rideOpened": {
     "cta": "Pogledaj vožnju",
@@ -232,12 +241,12 @@
   "ridePilotFound": {
     "cta": "Pogledaj vožnju",
     "footer": "Ovu e-poruku primaš jer se brineš za putnika u ogranku Cycling Without Age.",
-    "heading": "Tvoja vožnja ima pilota",
+    "heading": "Vožnja tvog putnika ima pilota",
     "intro": "{pilot} vozi kao pilot vožnju {date}, {time}, polazište: {place} ({ride}). Pilotov broj telefona nalazi se uz vožnju u aplikaciji, kao i chat sa svima koji sudjeluju.",
     "introBoth": "{pilot} vozi kao pilot vožnju u oba smjera {date}: odlazak u {time}, polazište: {place} ({ride}), a zatim povratak. Pilotov broj telefona nalazi se uz vožnju u aplikaciji, kao i chat sa svima koji sudjeluju.",
     "preview": "{ride} · {time}",
     "someone": "Pilot",
-    "subject": "{pilot} vozi tvoju vožnju {date}"
+    "subject": "{pilot} vozi tvog putnika {date}"
   },
   "ridePilotWithdrew": {
     "cta": "Otvori vožnju",
@@ -458,10 +467,10 @@
   },
   "rideReminder": {
     "cta": "Otvori vožnju",
-    "footer": "Ovu poruku primaš jer rezerviraš vožnje u jednom ogranku Cycling Without Age.",
+    "footer": "Ovu e-poruku primaš jer se voziš s ogrankom Cycling Without Age.",
     "heading": "Tvoja vožnja se bliži",
-    "intro": "Tvoja vožnja {date}, {time}, kreće s polazišta {place} ({ride}). Ako ne možeš doći, otkaži u aplikaciji kako bi ogranak mogao ponuditi mjesto nekom drugom.",
-    "introBoth": "Tvoja vožnja u oba smjera {date}: odlazak u {time}, polazište {place} ({ride}), a zatim povratak. Ako ne možeš doći, otkaži u aplikaciji kako bi ogranak mogao ponuditi mjesto nekom drugom.",
+    "intro": "Tvoja vožnja {date}, {time}, kreće s polazišta {place} ({ride}). Ako ne možeš doći, otkaži svoje mjesto u aplikaciji kako bi ga ogranak mogao ponuditi nekom drugom.",
+    "introBoth": "Tvoja vožnja u oba smjera {date}: odlazak u {time}, polazište {place} ({ride}), a zatim povratak. Ako ne možeš doći, otkaži svoje mjesto u aplikaciji kako bi ga ogranak mogao ponuditi nekom drugom.",
     "preview": "{ride} · {time}",
     "subject": "Tvoja vožnja {date}"
   },
@@ -518,5 +527,43 @@
     "intro": "Tvoju ulogu superadministratora uklanja {actor}. Tvoj račun ostaje kakav jest. Hvala ti na svemu učinjenom za pokret.",
     "cta": "Otvori Cycling Without Age",
     "footer": "Ovu poruku primaš jer se tvoja uloga u Cycling Without Age promijenila."
+  },
+  "rideBookingConfirmedOwn": {
+    "cta": "Pogledaj vožnju",
+    "footer": "Ovu e-poruku primaš jer se voziš s ogrankom Cycling Without Age.",
+    "heading": "Mjesto je rezervirano za tebe",
+    "intro": "Imaš rezervirano mjesto u vožnji {date}, {time}, polazište: {place}. Aplikacija će pokazati tko vozi čim pilot bude dodijeljen.",
+    "introBoth": "Imaš rezervirano mjesto u oba smjera {date}: vožnja kreće u {time}, polazište: {place}. Aplikacija će pokazati tko vozi čim pilot bude dodijeljen.",
+    "preview": "{ride} · {time}",
+    "subject": "Imaš rezervaciju za vožnju {date}",
+    "answer": {
+      "prompt": "Možeš li doći? Javi nam jednim dodirom. Tvoje mjesto ostaje rezervirano dok ne odbiješ."
+    }
+  },
+  "ridePilotFoundOwn": {
+    "cta": "Pogledaj vožnju",
+    "heading": "Tvoja vožnja ima pilota",
+    "intro": "{pilot} vozi kao pilot vožnju {date}, {time}, polazište: {place} ({ride}). Pilotov broj telefona nalazi se uz vožnju u aplikaciji, kao i chat sa svima koji sudjeluju.",
+    "introBoth": "{pilot} vozi kao pilot vožnju u oba smjera {date}: odlazak u {time}, polazište: {place} ({ride}), a zatim povratak. Pilotov broj telefona nalazi se uz vožnju u aplikaciji, kao i chat sa svima koji sudjeluju.",
+    "preview": "{ride} · {time}",
+    "subject": "{pilot} vozi tvoju vožnju {date}",
+    "footer": "Ovu e-poruku primaš jer se voziš s ogrankom Cycling Without Age."
+  },
+  "rideAnnouncedOwn": {
+    "cta": "Pogledaj događanje",
+    "heading": "Novo događanje za vožnju",
+    "intro": "{chapter} te poziva: {ride}, {date}, {time}, mjesto: {place}. Broj mjesta je ograničen, a svoje možeš rezervirati u aplikaciji.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride}, {date}",
+    "footer": "Ovu e-poruku primaš jer se voziš s ogrankom Cycling Without Age. Ove poruke možeš isključiti u postavkama obavijesti."
+  },
+  "rideReminderCaretaker": {
+    "cta": "Otvori vožnju",
+    "footer": "Ovu e-poruku primaš jer se brineš za putnika u ogranku Cycling Without Age.",
+    "heading": "Vožnja tvog putnika se bliži",
+    "intro": "Vožnja tvog putnika {date}, {time}, kreće s polazišta {place} ({ride}). Ako ipak ne može doći, otkaži mjesto u aplikaciji kako bi ga ogranak mogao ponuditi nekom drugom.",
+    "introBoth": "Vožnja tvog putnika u oba smjera {date}: odlazak u {time}, polazište {place} ({ride}), a zatim povratak. Ako ipak ne može doći, otkaži mjesto u aplikaciji kako bi ga ogranak mogao ponuditi nekom drugom.",
+    "preview": "{ride} · {time}",
+    "subject": "Vožnja tvog putnika {date}"
   }
 }

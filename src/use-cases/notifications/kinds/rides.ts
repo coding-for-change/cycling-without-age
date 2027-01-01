@@ -11,7 +11,17 @@ import {
   rideNotOver,
   rideFacts,
   rideWords,
+  tripFacts,
+  tripOfRide,
+  withTrip,
 } from "./ride-facts";
+import {
+  readersExcept,
+  SEAT_AUDIENCES,
+  seatAudience,
+  seatReaders,
+  seatReadersOfRide,
+} from "./seat-audience";
 import { defineKind } from "./types";
 
 /**
@@ -30,8 +40,9 @@ async function lookUpRider(passengerId: string) {
         accounts: [rider.managedByUserId, rider.userId].filter(
           (id): id is string => Boolean(id),
         ),
+        ownUserId: rider.userId,
       }
-    : { name: null, accounts: [] };
+    : { name: null, accounts: [], ownUserId: null };
 }
 
 /**
@@ -65,48 +76,42 @@ const pilot = {
   pilotUserId: z.string().nullable().optional(),
   pilotName: z.string().nullable().optional(),
   self: z.boolean().optional(),
-  audience: z.enum(["pilot", "rider"]).optional(),
+  audience: z.enum(["pilot", "rider", ...SEAT_AUDIENCES]).optional(),
 };
 
 /**
  * An admin putting a pilot on a ride tells the pilot. A pilot signing up
  * themself is told it worked (3C), and the accounts behind the ride's riders
- * learn who their pilot is (story 24b) — one event, two readers, so each row
- * remembers which one it was written for.
+ * learn who their pilot is (story 24b) — each row remembers whether it was
+ * written for the pilot, for someone riding themself or for a caretaker.
  */
 export const ridePilotAssigned = defineKind({
   event: "ride.pilotAssigned",
   category: "ride",
   policy: { push: true, email: "ifNoPush", optional: false },
-  payload: z.object({ ...rideFacts, ...person, ...pilot }),
+  payload: z.object({ ...rideFacts, ...tripFacts, ...person, ...pilot }),
   recipients: async (event) => {
     if (followsItsPair(event.pair) || !(await rideNotOver(event.rideId)))
       return [];
     if (!event.self) return excluding([event.userId], event.actorUserId);
-    const legs = await Promise.all([
-      rides.listRideParticipants(event.rideId),
-      event.pair?.role === "lead"
-        ? rides.listRideParticipants(event.pair.otherRideId)
-        : null,
-    ]);
-    const riderAccounts = legs.flatMap((leg) => leg?.riderAccountUserIds ?? []);
     return [
       event.userId,
-      ...excluding([...new Set(riderAccounts)], event.userId),
+      ...readersExcept(
+        await seatReadersOfRide(event.rideId, event.pair),
+        event.userId,
+      ),
     ];
   },
   params: async (event) => ({
     ...(await factsOfRide(event.rideId, event.pair)),
+    ...(await tripOfRide(event.rideId, event.pair)),
     actorUserId: event.actorUserId,
     pilotUserId: event.userId,
     self: event.self,
   }),
-  forRecipient: (params, recipientUserId) => ({
+  forRecipient: (params) => ({
     ...params,
-    audience:
-      params.self && recipientUserId !== params.pilotUserId
-        ? ("rider" as const)
-        : ("pilot" as const),
+    audience: params.audience ?? ("pilot" as const),
   }),
   hydrate: async (params) => ({
     ...(await withActorName(params)),
@@ -117,9 +122,15 @@ export const ridePilotAssigned = defineKind({
   href: (event) => rideLink(event.rideId),
   message: (params, strings, locale) => {
     const words = rideWords(params, strings, locale);
-    if (params.audience === "rider") {
-      const copy = strings.ridePilotFound;
-      const values = { ...words, pilot: params.pilotName ?? copy.someone };
+    if (params.audience && params.audience !== "pilot") {
+      const copy =
+        params.audience === "own"
+          ? strings.ridePilotFoundOwn
+          : strings.ridePilotFound;
+      const values = {
+        ...words,
+        pilot: params.pilotName ?? strings.ridePilotFound.someone,
+      };
       return {
         subject: formatMessage(copy.subject, values, locale),
         preview: formatMessage(copy.preview, values, locale),
@@ -140,9 +151,14 @@ export const ridePilotAssigned = defineKind({
         subject: formatMessage(copy.subject, words, locale),
         preview: formatMessage(copy.preview, words, locale),
         heading: formatMessage(copy.heading, words, locale),
-        body: formatMessage(
-          params.bothWays ? copy.introBoth : copy.intro,
-          words,
+        body: withTrip(
+          formatMessage(
+            params.bothWays ? copy.introBoth : copy.intro,
+            words,
+            locale,
+          ),
+          params,
+          strings,
           locale,
         ),
         cta: copy.cta,
@@ -159,9 +175,14 @@ export const ridePilotAssigned = defineKind({
       subject: formatMessage(copy.subject, values, locale),
       preview: formatMessage(copy.preview, values, locale),
       heading: formatMessage(copy.heading, values, locale),
-      body: formatMessage(
-        params.bothWays ? copy.introBoth : copy.intro,
-        values,
+      body: withTrip(
+        formatMessage(
+          params.bothWays ? copy.introBoth : copy.intro,
+          values,
+          locale,
+        ),
+        params,
+        strings,
         locale,
       ),
       cta: copy.cta,
@@ -186,7 +207,7 @@ export const rideCancelled = defineKind({
     reasonCode: z.enum(RIDE_CANCELLATION_REASONS),
   }),
   recipients: async (event) =>
-    followsItsPair(event.pair)
+    event.alreadyOver || followsItsPair(event.pair)
       ? []
       : rideAudience(event.rideId, event.pair, {
           admins: true,
@@ -270,7 +291,8 @@ export const rideRescheduled = defineKind({
 
 /**
  * A rider booked by scheduling a Ride Request: the request's own message tells
- * the account that asked, with the calendar file, so this one does not.
+ * the account that asked, with the calendar file, so this one does not. A rider
+ * the admin added to that ride is asked like any other they book.
  */
 const requesterOf = async (requestId: string | null) =>
   requestId
@@ -281,26 +303,39 @@ export const rideBookingConfirmed = defineKind({
   event: "ride.riderBooked",
   category: "ride",
   policy: { push: true, email: "always", optional: false },
-  payload: z.object({ ...rideFacts, ...rider }),
-  recipients: async (event) =>
-    followsItsPair(event.pair) || !(await rideNotOver(event.rideId))
-      ? []
-      : excluding(
-          (await lookUpRider(event.passengerId)).accounts,
-          event.actorUserId,
-          await requesterOf(event.requestId),
-        ),
+  payload: z.object({
+    ...rideFacts,
+    ...rider,
+    ...seatAudience,
+    answerEntryId: z.string().nullable().optional(),
+  }),
+  recipients: async (event) => {
+    if (followsItsPair(event.pair) || !(await rideNotOver(event.rideId)))
+      return [];
+    const { accounts, ownUserId } = await lookUpRider(event.passengerId);
+    return readersExcept(
+      seatReaders(accounts, [ownUserId]),
+      event.actorUserId,
+      (await rides.bookingToAnswer(event.rideId, event.passengerId))
+        ? null
+        : await requesterOf(event.requestId),
+    );
+  },
   params: async (event) => ({
     ...(await factsOfRide(event.rideId, event.pair)),
     riderId: event.passengerId,
+    answerEntryId: await rides.bookingToAnswer(event.rideId, event.passengerId),
   }),
   hydrate: withRiderName,
   href: (event) => `/passenger/rides/${event.rideId}`,
   message: (params, strings, locale) => {
-    const copy = strings.rideBookingConfirmed;
+    const copy =
+      params.audience === "own"
+        ? strings.rideBookingConfirmedOwn
+        : strings.rideBookingConfirmed;
     const values = {
       ...rideWords(params, strings, locale),
-      rider: params.riderName ?? copy.someone,
+      rider: params.riderName ?? strings.rideBookingConfirmed.someone,
     };
     return {
       subject: formatMessage(copy.subject, values, locale),
@@ -311,6 +346,13 @@ export const rideBookingConfirmed = defineKind({
         values,
         locale,
       ),
+      answer: params.answerEntryId
+        ? {
+            ...strings.rideBookingConfirmed.answer,
+            prompt: formatMessage(copy.answer.prompt, values, locale),
+            entryId: params.answerEntryId,
+          }
+        : null,
       cta: copy.cta,
       footer: copy.footer,
       template: "rideBooked",

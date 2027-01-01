@@ -4,6 +4,7 @@ import { notifications } from "@/features/notifications";
 import { profile } from "@/features/profile";
 import { activity } from "@/lib/activity";
 import { MailRateLimitedError, sendMail } from "@/lib/mailer";
+import { verifyBookingAnswerToken } from "@/lib/crypto/booking-answer-signature";
 import { deliverEmail } from "@/use-cases/notifications/deliver-email";
 
 jest.mock("@/features/notifications", () => ({
@@ -20,6 +21,10 @@ jest.mock("@/features/profile", () => ({ profile: { getProfile: jest.fn() } }));
 jest.mock("@/features/passengers", () => ({
   passengers: {
     getOwnPassenger: jest.fn(),
+    getPassenger: jest.fn(async () => ({
+      firstName: "Erna",
+      lastName: "Huber",
+    })),
     passengerNames: jest.fn().mockResolvedValue({ mother: "Erna Huber" }),
   },
 }));
@@ -380,5 +385,71 @@ describe("deliverEmail and the chapter's reply-to", () => {
 
     expect(getSettings).not.toHaveBeenCalled();
     expect(mail.mock.calls[0][0]).not.toHaveProperty("replyTo");
+  });
+});
+
+describe("deliverEmail and a booking that asks for an answer", () => {
+  const booking = (answerEntryId: string | null) => ({
+    id: "notif-9",
+    recipientUserId: "carer-1",
+    category: "ride",
+    href: "/passenger/rides/ride-1",
+    readAt: null,
+    payload: {
+      rideTitle: null,
+      model: "functional",
+      startsAt: "2026-10-27T08:00:00.000Z",
+      endsAt: "2026-10-27T10:00:00.000Z",
+      timeZone: "Europe/Berlin",
+      chapterName: "München",
+      place: "Sonnenhof",
+      destination: null,
+      bothWays: false,
+      riderId: "mother",
+      audience: "caretaker",
+      answerEntryId,
+    },
+    event: {
+      type: "ride.riderBooked",
+      actorUserId: ACTOR,
+      chapterId: CHAPTER,
+    },
+  });
+  const secret = process.env.BETTER_AUTH_SECRET;
+
+  beforeEach(() => {
+    process.env.BETTER_AUTH_SECRET = "test-secret";
+  });
+  afterAll(() => {
+    process.env.BETTER_AUTH_SECRET = secret;
+  });
+
+  it("signs both links for the account it writes to", async () => {
+    get.mockResolvedValue(booking("entry-1"));
+
+    await deliverEmail("notif-9");
+
+    const { text, react } = mail.mock.calls[0][0];
+    const links = [...text.matchAll(/\/booking\/([^?\s]+)\?answer=(\w+)/g)];
+    expect(links.map(([, , answer]) => answer)).toEqual([
+      "accepted",
+      "declined",
+    ]);
+    for (const [, token] of links)
+      expect(verifyBookingAnswerToken(token)).toEqual({
+        entryId: "entry-1",
+        userId: "carer-1",
+      });
+    expect(react.props.answerLinks.accept).toContain("answer=accepted");
+    expect(text).toContain("/passenger/rides/ride-1");
+  });
+
+  it("carries no such link when nothing is asked", async () => {
+    get.mockResolvedValue(booking(null));
+
+    await deliverEmail("notif-9");
+
+    expect(mail.mock.calls[0][0].text).not.toContain("/booking/");
+    expect(mail.mock.calls[0][0].react.props.answerLinks).toBeNull();
   });
 });

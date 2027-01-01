@@ -3,6 +3,7 @@ import { membership } from "@/features/membership";
 import { passengers } from "@/features/passengers";
 import { rides } from "@/features/rides";
 import type { EventOf } from "@/lib/events/catalog";
+import { cyclingRoute } from "@/lib/mapbox";
 import {
   rideBookingCancelled,
   rideBookingConfirmed,
@@ -17,11 +18,17 @@ jest.mock("@/features/membership", () => ({
 }));
 jest.mock("@/features/rides", () => ({
   ...jest.requireActual("@/features/rides/schemas"),
-  rides: { getRideFacts: jest.fn(), listRideParticipants: jest.fn() },
+  rides: {
+    getRideFacts: jest.fn(),
+    getOpenRideForPilot: jest.fn(),
+    listRideParticipants: jest.fn(),
+    bookingToAnswer: jest.fn(async () => null),
+  },
 }));
 jest.mock("@/features/passengers", () => ({
   passengers: { getPassenger: jest.fn() },
 }));
+jest.mock("@/lib/mapbox", () => ({ cyclingRoute: jest.fn() }));
 jest.mock("@/features/profile", () => ({
   profile: { getProfile: jest.fn().mockResolvedValue({ name: "Anke" }) },
 }));
@@ -43,6 +50,7 @@ beforeEach(() => {
     chapterId: CHAPTER,
     pilotUserIds: ["pilot-1", "pilot-2"],
     riderAccountUserIds: ["carer-1", "rider-1"],
+    ownSeatUserIds: ["rider-1"],
   });
   (membership.listChapterAdmins as jest.Mock).mockResolvedValue([
     { userId: "admin-1" },
@@ -71,6 +79,7 @@ describe("who hears about a ride", () => {
   it("tells pilots, riders' accounts and admins of a cancellation, minus the actor", async () => {
     const event: EventOf<"ride.cancelled"> = {
       type: "ride.cancelled",
+      alreadyOver: false,
       ...scope,
       actorUserId: "admin-1",
       reasonCode: "weather",
@@ -114,7 +123,11 @@ describe("who hears about a ride", () => {
         self: true,
         pair: null,
       }),
-    ).toEqual(["pilot-1", "carer-1", "rider-1"]);
+    ).toEqual([
+      "pilot-1",
+      { userId: "carer-1", audience: "caretaker" },
+      { userId: "rider-1", audience: "own" },
+    ]);
   });
 
   it("tells nobody that someone was put on or taken off a ride already over", async () => {
@@ -183,16 +196,20 @@ describe("who hears about a ride", () => {
     );
     const strings = getEmailStrings("en");
     const forPilot = ridePilotAssigned.forRecipient!(params, "pilot-1");
-    const forCarer = ridePilotAssigned.forRecipient!(params, "carer-1");
-    expect(forPilot.audience).toBe("pilot");
-    expect(forCarer.audience).toBe("rider");
-    expect(
+    const read = (audience: "own" | "caretaker") =>
       ridePilotAssigned.message(
-        { ...forCarer, pilotName: "Anke" },
+        ridePilotAssigned.forRecipient!(
+          { ...params, audience, pilotName: "Anke" },
+          "someone",
+        ),
         strings,
         "en",
-      ).subject,
-    ).toContain("Anke pilots your ride");
+      );
+    expect(forPilot.audience).toBe("pilot");
+    expect(read("own").subject).toContain("Anke pilots your ride");
+    expect(read("own").footer).toContain("because you ride with");
+    expect(read("caretaker").subject).toContain("your rider's ride");
+    expect(read("caretaker").footer).toContain("look after a rider");
     expect(ridePilotAssigned.message(forPilot, strings, "en").heading).toBe(
       strings.rideSignedUp.heading,
     );
@@ -205,6 +222,7 @@ describe("who hears about a ride", () => {
         pilotUserIds: [],
         riderAccountUserIds:
           rideId === "ride-1" ? ["carer-1"] : ["carer-1", "carer-2"],
+        ownSeatUserIds: [],
       }),
     );
     const event: EventOf<"ride.pilotAssigned"> = {
@@ -217,8 +235,8 @@ describe("who hears about a ride", () => {
     };
     expect(await ridePilotAssigned.recipients(event)).toEqual([
       "pilot-1",
-      "carer-1",
-      "carer-2",
+      { userId: "carer-1", audience: "caretaker" },
+      { userId: "carer-2", audience: "caretaker" },
     ]);
     expect(
       await ridePilotAssigned.recipients({
@@ -234,7 +252,8 @@ describe("who hears about a ride", () => {
     expect(
       ridePilotAssigned.message(
         {
-          ...ridePilotAssigned.forRecipient!(params, "carer-1"),
+          ...params,
+          audience: "caretaker",
           pilotName: "Anke",
         },
         strings,
@@ -269,7 +288,10 @@ describe("who hears about a ride", () => {
         pair: null,
         requestId: null,
       }),
-    ).toEqual(["carer-1", "rider-1"]);
+    ).toEqual([
+      { userId: "carer-1", audience: "caretaker" },
+      { userId: "rider-1", audience: "own" },
+    ]);
   });
 
   // Whether a country admin or a superadmin did it, an admin removal is no news.
@@ -315,6 +337,7 @@ describe("who hears about a ride", () => {
       pair: typeof lead | typeof follow,
     ): EventOf<"ride.cancelled"> => ({
       type: "ride.cancelled",
+      alreadyOver: false,
       ...scope,
       actorUserId: "admin-1",
       reasonCode: "weather",
@@ -362,6 +385,186 @@ describe("who hears about a ride", () => {
   });
 });
 
+describe("a booking read by the rider and by whoever looks after them", () => {
+  const booked: EventOf<"ride.riderBooked"> = {
+    type: "ride.riderBooked",
+    ...scope,
+    actorUserId: "admin-1",
+    passengerId: "passenger-1",
+    pair: null,
+    requestId: null,
+  };
+  const read = async (audience: "own" | "caretaker") =>
+    rideBookingConfirmed.message(
+      {
+        ...(await rideBookingConfirmed.hydrate!(
+          rideBookingConfirmed.payload.parse(
+            await rideBookingConfirmed.params(booked),
+          ),
+        )),
+        audience,
+      },
+      getEmailStrings("en"),
+      "en",
+    );
+
+  it("speaks to the rider as the one who rides", async () => {
+    const message = await read("own");
+    expect(message.subject).toMatch(/^You're booked/);
+    expect(message.body).toMatch(/^You're booked/);
+    expect(message.footer).toContain("because you ride with");
+  });
+
+  it("speaks to the caretaker about their rider", async () => {
+    const message = await read("caretaker");
+    expect(message.subject).toContain("Erna Huber");
+    expect(message.footer).toContain("because you look after a rider");
+  });
+
+  it("asks for an answer only when the booking waits for one", async () => {
+    expect((await read("own")).answer).toBeNull();
+    (rides.bookingToAnswer as jest.Mock).mockResolvedValue("entry-1");
+    expect((await read("own")).answer).toEqual({
+      entryId: "entry-1",
+      prompt: expect.stringMatching(/^Can you come\?/),
+      accept: "Accept",
+      decline: "Decline",
+    });
+    expect((await read("caretaker")).answer?.prompt).toMatch(
+      /^Can Erna Huber come\?/,
+    );
+    (rides.bookingToAnswer as jest.Mock).mockResolvedValue(null);
+  });
+
+  it("reads someone's own seat as theirs even when they also book for others", async () => {
+    (passengers.getPassenger as jest.Mock).mockResolvedValue({
+      id: "passenger-1",
+      firstName: "Erna",
+      lastName: "Huber",
+      managedByUserId: "both-1",
+      userId: "both-1",
+    });
+    expect(await rideBookingConfirmed.recipients(booked)).toEqual([
+      { userId: "both-1", audience: "own" },
+    ]);
+    (passengers.getPassenger as jest.Mock).mockResolvedValue({
+      id: "passenger-2",
+      firstName: "Walter",
+      lastName: "Huber",
+      managedByUserId: "both-1",
+      userId: null,
+    });
+    expect(await rideBookingConfirmed.recipients(booked)).toEqual([
+      { userId: "both-1", audience: "caretaker" },
+    ]);
+  });
+});
+
+describe("how far a pilot would ride", () => {
+  const home = { latitude: 48.1, longitude: 11.5 };
+  const doctor = { latitude: 48.2, longitude: 11.6 };
+  const there = {
+    ...home,
+    destinationLatitude: doctor.latitude,
+    destinationLongitude: doctor.longitude,
+  };
+  const back = {
+    ...doctor,
+    destinationLatitude: home.latitude,
+    destinationLongitude: home.longitude,
+  };
+  const facts = {
+    title: null,
+    model: "functional",
+    destinationName: "Dr. Weber",
+    startsAt: new Date("2026-10-27T09:00:00Z"),
+    endsAt: new Date("2026-10-27T10:30:00Z"),
+    locationName: "Sonnenhof",
+    chapter: { name: "München", timeZone: "Europe/Berlin" },
+    ...there,
+    returnLeg: { id: "ride-2", ...back },
+    returnLegOf: null,
+  };
+  const opened = (
+    pair: EventOf<"ride.opened">["pair"],
+  ): EventOf<"ride.opened"> => ({
+    type: "ride.opened",
+    ...scope,
+    actorUserId: "admin-1",
+    exceptUserId: null,
+    pair,
+  });
+  const bodyOf = async (pair: EventOf<"ride.opened">["pair"]) =>
+    rideOpened.message(
+      rideOpened.payload.parse(await rideOpened.params(opened(pair))),
+      getEmailStrings("en"),
+      "en",
+    ).body;
+
+  beforeEach(() => {
+    (rides.getRideFacts as jest.Mock).mockResolvedValue(facts);
+    (cyclingRoute as jest.Mock).mockResolvedValue({
+      path: [],
+      distanceM: 14_000,
+      durationSec: 2_400,
+    });
+  });
+
+  it("names the total, each way and the riding time of a round trip", async () => {
+    expect(await bodyOf({ role: "lead", otherRideId: "ride-2" })).toContain(
+      "It's 28 km in total, 14 km each way, about 2 hr of riding.",
+    );
+    expect(cyclingRoute).toHaveBeenCalledTimes(1);
+  });
+
+  it("counts the way back when only this leg was opened again but both need a pilot", async () => {
+    (rides.getOpenRideForPilot as jest.Mock).mockResolvedValue({
+      id: "ride-2",
+    });
+    expect(await bodyOf(null)).toContain("28 km in total, 14 km each way");
+    expect(rides.getOpenRideForPilot).toHaveBeenCalledWith("ride-2", [CHAPTER]);
+  });
+
+  it("names one figure when only this leg needs a pilot", async () => {
+    (rides.getOpenRideForPilot as jest.Mock).mockResolvedValue(null);
+    expect(await bodyOf(null)).toContain("The route is 14 km, about 1 hr");
+  });
+
+  it("tells a pilot who is put on the ride, or signs up, the same", async () => {
+    for (const self of [true, false]) {
+      const event: EventOf<"ride.pilotAssigned"> = {
+        type: "ride.pilotAssigned",
+        ...scope,
+        actorUserId: self ? "pilot-1" : "admin-1",
+        userId: "pilot-1",
+        self,
+        pair: { role: "lead", otherRideId: "ride-2" },
+      };
+      const params = ridePilotAssigned.payload.parse(
+        await ridePilotAssigned.params(event),
+      );
+      const read = (audience: "pilot" | "own") =>
+        ridePilotAssigned.message(
+          { ...params, audience },
+          getEmailStrings("en"),
+          "en",
+        ).body;
+      expect(read("pilot")).toContain("28 km in total");
+      expect(read("own")).not.toContain("28 km");
+    }
+  });
+
+  it.each([
+    ["finds no route", () => Promise.resolve(null)],
+    ["fails", () => Promise.reject(new Error("timeout"))],
+  ])("still sends the message when the lookup %s", async (_, lookUp) => {
+    (cyclingRoute as jest.Mock).mockImplementation(lookUp);
+    const body = await bodyOf(null);
+    expect(body).toContain("München is looking for a pilot");
+    expect(body).not.toContain("km");
+  });
+});
+
 describe("what a ride message says", () => {
   it("names the new destination, not the start, when only the destination moved", async () => {
     const event: EventOf<"ride.rescheduled"> = {
@@ -387,6 +590,7 @@ describe("what a ride message says", () => {
   it("writes the time on the chapter's clock", async () => {
     const event: EventOf<"ride.cancelled"> = {
       type: "ride.cancelled",
+      alreadyOver: false,
       ...scope,
       actorUserId: "admin-1",
       reasonCode: "weather",
@@ -405,6 +609,7 @@ describe("what a ride message says", () => {
     expect(
       rideCancelled.href({
         type: "ride.cancelled",
+        alreadyOver: false,
         ...scope,
         actorUserId: null,
         reasonCode: "other",
@@ -506,6 +711,7 @@ it("tells nobody about a ride that no longer exists", async () => {
 it("writes English times the way the chapter reads them, not as 2:00 PM", async () => {
   const event: EventOf<"ride.cancelled"> = {
     type: "ride.cancelled",
+    alreadyOver: false,
     ...scope,
     actorUserId: "admin-1",
     reasonCode: "weather",
@@ -515,6 +721,19 @@ it("writes English times the way the chapter reads them, not as 2:00 PM", async 
   const { body } = rideCancelled.message(params, getEmailStrings("en"), "en");
   expect(body).toContain("10:00");
   expect(body).not.toMatch(/AM|PM/);
+});
+
+it("tells nobody when a ride that already took place is taken back", async () => {
+  expect(
+    await rideCancelled.recipients({
+      type: "ride.cancelled",
+      alreadyOver: true,
+      ...scope,
+      actorUserId: "admin-1",
+      reasonCode: "other",
+      pair: null,
+    }),
+  ).toEqual([]);
 });
 
 // The way back's lookup failing must not stop the way there's people hearing.
@@ -533,6 +752,7 @@ it("still tells the way there's people when the way back cannot be looked up", a
     (
       await rideCancelled.recipients({
         type: "ride.cancelled",
+        alreadyOver: false,
         ...scope,
         actorUserId: "admin-1",
         reasonCode: "weather",

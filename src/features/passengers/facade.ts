@@ -66,6 +66,12 @@ export const getPassengers = async (ids: string[]) =>
 export const listRidersOfAccount = (userId: string) =>
   findPassengersOfAccount(userId);
 
+/** Whether this account speaks for the rider: their own, or whoever books for them. */
+export const isAccountOf = (
+  rider: { userId: string | null; managedByUserId: string },
+  userId: string,
+) => rider.userId === userId || rider.managedByUserId === userId;
+
 export const listPassengersManagedBy = (userId: string) =>
   findPassengersManagedBy(userId);
 export const listPassengersOfChapters = (chapterIds: string[]) =>
@@ -73,14 +79,19 @@ export const listPassengersOfChapters = (chapterIds: string[]) =>
 
 /**
  * The accounts that book for these chapters' riders: whoever manages a rider,
- * which is the rider's own account when it books for itself.
+ * which is the rider's own account when it books for itself (`rides`).
  */
-export const listBookingAccountsOfChapters = async (chapterIds: string[]) =>
-  chapterIds.length
-    ? (await findBookingAccountsOfChapters(chapterIds)).map(
-        (rider) => rider.managedByUserId,
-      )
-    : [];
+export async function listBookingAccountsOfChapters(chapterIds: string[]) {
+  if (!chapterIds.length) return [];
+  const accounts = new Map<string, boolean>();
+  for (const rider of await findBookingAccountsOfChapters(chapterIds))
+    accounts.set(
+      rider.managedByUserId,
+      rider.userId === rider.managedByUserId ||
+        accounts.get(rider.managedByUserId) === true,
+    );
+  return [...accounts].map(([userId, rides]) => ({ userId, rides }));
+}
 
 export type PassengerRow = Awaited<
   ReturnType<typeof findPassengersOfChapters>

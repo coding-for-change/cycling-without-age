@@ -46,6 +46,7 @@ jest.mock("@/features/rides", () => ({
     getRideFacts: jest.fn(),
     listRideParticipants: jest.fn(),
     getRideScope: jest.fn(),
+    bookingToAnswer: jest.fn(async () => null),
     countUpcomingPilotOutings: jest.fn().mockResolvedValue(0),
   },
 }));
@@ -314,6 +315,7 @@ const EVENTS: Record<EventType, DomainEvent> = {
   },
   "ride.cancelled": {
     type: "ride.cancelled",
+    alreadyOver: false,
     rideId: "ride-1",
     chapterId: CHAPTER,
     actorUserId: ACTOR,
@@ -512,7 +514,10 @@ const eventsOf = (kind: AnyKind) => [
 ];
 
 const AUDIENCES: Partial<Record<EventType, string[]>> = {
-  "ride.announced": ["pilot"],
+  "ride.announced": ["pilot", "own", "caretaker"],
+  "ride.pilotAssigned": ["own", "caretaker"],
+  "ride.riderBooked": ["own", "caretaker"],
+  "ride.riderReminderDue": ["own", "caretaker"],
 };
 
 const readings = async (kind: AnyKind, event: DomainEvent) => {
@@ -648,6 +653,7 @@ beforeEach(() => {
     chapterId: CHAPTER,
     pilotUserIds: [SUBJECT],
     riderAccountUserIds: ["user-carer"],
+    ownSeatUserIds: [],
   });
   getMemberRoles.mockResolvedValue(["passenger"]);
   known();

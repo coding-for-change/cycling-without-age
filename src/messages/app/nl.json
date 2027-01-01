@@ -629,10 +629,6 @@
           "body": "Er wacht nu niets op je. Nieuwe aanvragen en losse eindjes verschijnen hier.",
           "title": "Helemaal bij"
         },
-        "finish": {
-          "action": "Afsluiten",
-          "text": "{ride} is voorbij en moet nog worden afgesloten"
-        },
         "more": "{count, plural, one {nog #} other {nog #}}",
         "notReady": {
           "action": "Openen",
@@ -1157,7 +1153,7 @@
         }
       },
       "postRide": {
-        "body": "Wat piloten zien als ze een rit afronden: waar de riksja terug moet, wat ze controleren, wie ze bellen.",
+        "body": "Wat piloten na een rit zien: waar de riksja terug moet, wat ze controleren, wie ze bellen.",
         "hint": "Markdown werkt: **vet**, lijsten, links.",
         "label": "Instructies na de rit",
         "placeholder": "Bijvoorbeeld: sluit de lader aan, veeg de zitting af en leg de sleutel terug in de kluis.",
@@ -2220,7 +2216,7 @@
       "deleted": "Bericht verwijderd",
       "edited": "bewerkt",
       "frozen": {
-        "body": "De chat sloot toen de rit werd afgerond. Iedereen die erin zit, kan hem weer oppakken.",
+        "body": "De chat sloot een dag na de rit. Iedereen die erin zit, kan hem weer oppakken.",
         "cancelled": "De chat sloot toen het evenement werd geannuleerd. Alleen de beheerders van de afdeling kunnen hem weer openen.",
         "continued": "De chat is weer open.",
         "keepChatting": "Verder chatten",
@@ -2323,7 +2319,11 @@
       "toAndBack": "{from} naar {to} en terug"
     },
     "dateTime": "{date}, {time}",
-    "toggleSidebar": "Zijbalk tonen of verbergen"
+    "toggleSidebar": "Zijbalk tonen of verbergen",
+    "trip": {
+      "total": "{total} · ongeveer {duration} fietsen",
+      "eachWay": "{total} in totaal · {each} per richting · ongeveer {duration} fietsen"
+    }
   },
   "consent": {
     "notice": "Door verder te gaan bevestig je dat je onze {privacy} hebt gelezen. We mailen je belangrijke updates over je ritten (dit wijzig je in Instellingen). Zie ook {imprint}.",
@@ -2446,9 +2446,9 @@
       "entrance": "Ingang",
       "entrancePhoto": "Ingang van {location}",
       "homeCard": {
-        "body": "Breng de riksja terug en laat het ons weten als er iets kapot is gegaan."
+        "body": "Bekijk waar de riksja naartoe terug moet, meld schade of vertel hoe het ging, als je wilt."
       },
-      "intro": "Bedankt voor het rijden! Zo breng je alles terug.",
+      "intro": "Bedankt voor het rijden! Zo breng je alles terug. De rest is optioneel.",
       "noLocation": "Voor deze riksja is geen inleverlocatie ingesteld. Vraag je afdeling waar hij moet staan.",
       "noTrishaws": "Aan deze rit was geen riksja toegewezen, dus je hoeft niets terug te brengen.",
       "openInMaps": "Open in Kaarten",
@@ -2459,7 +2459,12 @@
       "returnTitle": "Hier moet de riksja terug",
       "ride": "Jouw rit",
       "thanks": "Bedankt voor het rijden!",
-      "title": "Rond je rit af"
+      "title": "Na de rit",
+      "notHappened": {
+        "title": "Ging de rit niet door?",
+        "body": "Laat het je afdeling weten. Zij kunnen de rit afgelasten, zodat die niet meetelt.",
+        "subject": "De rit op {date} ging niet door"
+      }
     },
     "locations": {
       "actions": {
@@ -3158,12 +3163,12 @@
         "trishawHint": "Een riksja van {chapter}",
         "changeTime": "Tijd wijzigen",
         "cancelRide": {
-          "label": "Rit annuleren",
-          "title": "Deze rit annuleren?",
-          "body": "Je afdeling hoort het meteen en kan de riksja aan iemand anders aanbieden.",
-          "confirm": "Rit annuleren",
-          "cancel": "Rit houden",
-          "done": "Rit geannuleerd. Je afdeling weet ervan."
+          "label": "{who, select, own {Mijn plek annuleren} single {Deze plek annuleren} other {Deze plekken annuleren}}",
+          "title": "{who, select, own {Je plek annuleren?} single {Deze plek annuleren?} other {Deze plekken annuleren?}}",
+          "body": "{who, select, own {Alleen jouw plek wordt geannuleerd. De rit kan voor anderen gewoon doorgaan.} single {Alleen deze plek wordt geannuleerd. De rit kan voor anderen gewoon doorgaan.} other {Alleen deze plekken worden geannuleerd. De rit kan voor anderen gewoon doorgaan.}}",
+          "confirm": "{who, select, own {Mijn plek annuleren} single {Deze plek annuleren} other {Deze plekken annuleren}}",
+          "cancel": "{who, select, own {Mijn plek houden} single {Plek houden} other {Plekken houden}}",
+          "done": "{who, select, own {Je plek is geannuleerd. Je afdeling weet ervan.} single {De plek is geannuleerd. Je afdeling weet ervan.} other {De plekken zijn geannuleerd. Je afdeling weet ervan.}}"
         },
         "help": "Hulp nodig?",
         "returnAt": "Terugrit om {time}",
@@ -3176,16 +3181,7 @@
           "book": "Boek een plaats",
           "going": "Je gaat mee",
           "add": "Iemand toevoegen",
-          "pickTitle": "Wie gaat er mee?",
-          "cancel": {
-            "label": "Annuleren",
-            "aria": "Je boeking annuleren",
-            "title": "Je boeking annuleren?",
-            "body": "Je plaatsen gaan terug naar de afdeling, zodat iemand anders mee kan.",
-            "confirm": "Boeking annuleren",
-            "cancel": "Mijn plaats houden",
-            "done": "Boeking geannuleerd. De afdeling weet ervan."
-          }
+          "pickTitle": "Wie gaat er mee?"
         },
         "book": {
           "done": "{count, plural, one {Plaats geboekt} other {# plaatsen geboekt}}. We kijken ernaar uit om met je te rijden!",
@@ -3223,13 +3219,13 @@
       },
       "seat": {
         "cancel": {
-          "aria": "Plaats van {name} annuleren",
-          "body": "De afdeling kan de plaats aan iemand anders aanbieden.",
-          "cancel": "Plaats houden",
-          "confirm": "Plaats vrijgeven",
-          "done": "Plaats vrijgegeven. De afdeling weet ervan.",
-          "label": "Plaats annuleren",
-          "title": "Plaats van {name} vrijgeven?"
+          "aria": "Plek van {name} annuleren",
+          "body": "Alleen deze plek wordt geannuleerd. De rit kan voor anderen gewoon doorgaan.",
+          "cancel": "Plek houden",
+          "confirm": "Plek annuleren",
+          "done": "De plek is geannuleerd. Je afdeling weet ervan.",
+          "label": "Plek annuleren",
+          "title": "De plek van {name} annuleren?"
         },
         "errors": {
           "pleasureLimit": "Deze rit is weer vol. Je afdeling helpt je graag.",
@@ -3242,7 +3238,7 @@
         },
         "states": {
           "booked": "Geboekt",
-          "cancelled": "Plaats vrijgegeven",
+          "cancelled": "Plek geannuleerd",
           "checkedIn": "Ingecheckt",
           "completed": "Meegereden",
           "noShow": "Niet meegereden"
@@ -3256,6 +3252,40 @@
         "hidePast": "Eerdere ritten verbergen",
         "emptyTitle": "Nog geen ritten",
         "emptyBody": "Waar gaan we naartoe? Vraag je afdeling om een rit, het kost maar een minuut."
+      },
+      "answer": {
+        "metaTitle": "Je antwoord",
+        "accept": "Accepteren",
+        "decline": "Afzeggen",
+        "askTitle": "{who, select, own {Kun je mee, {name}?} other {Kan {name} mee?}}",
+        "askBody": "{who, select, own {Je afdeling heeft een plek voor je geboekt. Die blijft geboekt tot je afzegt.} other {De afdeling heeft deze plek geboekt. Die blijft geboekt tot je afzegt.}}",
+        "bothWays": "Je antwoord geldt voor heen en terug.",
+        "onlySpot": "Als je afzegt, vervalt alleen deze plek. De rit kan voor anderen gewoon doorgaan.",
+        "acceptedTitle": "{who, select, own {Je gaat mee!} other {{name} gaat mee!}}",
+        "acceptedBody": "Bedankt voor je antwoord. We kijken uit naar de rit.",
+        "declineAfter": "Toch afzeggen",
+        "declinedTitle": "{who, select, own {Je plek is afgezegd} other {De plek van {name} is afgezegd}}",
+        "declinedBody": "Je afdeling weet ervan. Lukt het toch, dan kun je de plek terugnemen zolang er ruimte is.",
+        "acceptAfter": "Neem de plek terug",
+        "fullBody": "Je afdeling weet ervan. De rit is intussen vol, dus je kunt de plek niet terugnemen. Je afdeling helpt je graag.",
+        "cancelledTitle": "Deze rit is geannuleerd",
+        "cancelledBody": "Je hoeft niet meer te antwoorden. Je afdeling plant graag de volgende met je.",
+        "startedTitle": "Deze rit is al begonnen",
+        "startedBody": "Je kunt hier niet meer antwoorden. Bel je afdeling als er iets is veranderd.",
+        "invalidTitle": "Deze link werkt niet meer",
+        "invalidBody": "Misschien is de boeking gewijzigd. Je afdeling kan je vertellen hoe het zit.",
+        "busyTitle": "Dat was veel tegelijk",
+        "busyBody": "Wacht een paar minuten en open de link opnieuw.",
+        "when": "Wanneer",
+        "where": "Ophalen",
+        "chapter": "Afdeling",
+        "errors": {
+          "generic": "Dat lukte niet. Probeer het opnieuw.",
+          "rateLimited": "Dat was veel tegelijk. Wacht even en probeer het opnieuw.",
+          "rideFull": "De rit is weer vol. Je afdeling helpt je graag.",
+          "riderBooked": "Er is op dat moment al een andere rit geboekt.",
+          "unavailable": "Deze boeking is gewijzigd. Open de link opnieuw."
+        }
       }
     },
     "riderNeeds": {
@@ -3484,7 +3514,7 @@
         "ended": "Afgelopen {when}",
         "riders": "{count, plural, =0 {Nog geen passagiers geboekt} one {# passagier} other {# passagiers}}",
         "navigate": "Navigeren",
-        "finish": "Rit afronden",
+        "finish": "Na de rit",
         "details": "Rit openen"
       },
       "next": {
@@ -3799,10 +3829,12 @@
       "notePlaceholder": "Wat er gebeurde – bijv. zware regen voorspeld",
       "reason": "Waarom gaat de rit niet door?",
       "returnLeg": "Ook de terugweg afgelasten",
-      "returnLegHint": "De terugweg begint {when}.",
+      "returnLegHint": "Terugweg: {when}",
       "submit": "Rit afgelasten",
       "title": "Deze rit afgelasten?",
-      "unchanged": "Deze rit was al afgelast. Er is niets gewijzigd."
+      "unchanged": "Deze rit was al afgelast. Er is niets gewijzigd.",
+      "titleOver": "Ging deze rit niet door?",
+      "bodyOver": "Gelast hem af, dan telt hij niet meer mee in de statistieken. Passagiers en piloten krijgen geen bericht."
     },
     "delete": {
       "blockedWayBack": "De terugweg op {when} gaat nog door. Gelast die eerst af om deze rit te verwijderen.",
@@ -3917,7 +3949,7 @@
       "pilotsFull": "Deze rit heeft alle piloten die nodig zijn.",
       "pleasureLimit": "Een plezierrit heeft maximaal 2 passagiers, 1 riksja en 1 piloot.",
       "rateLimited": "Te veel verzoeken. Wacht even en probeer het opnieuw.",
-      "rideClosed": "Deze rit gaat niet meer door en kan dus niet worden gewijzigd.",
+      "rideClosed": "Deze rit kan niet meer worden gewijzigd.",
       "rideFull": "Deze rit is vol.",
       "rideNotCancelled": "Gelast de rit af voordat je hem verwijdert.",
       "riderBooked": "Deze passagier zit op dat tijdstip al op een rit.",
@@ -4032,7 +4064,6 @@
       "returnAt": "De terugweg begint om {time}.",
       "roundTrip": "Heen en terug",
       "roundTripHint": "De terugweg wordt een eigen rit, even lang als de heenweg.",
-      "routeEta": "Ongeveer {duration} per riksja · {distance}",
       "routeFailed": "Geen route gevonden tussen deze plaatsen.",
       "routeLoading": "Route berekenen…",
       "scheduled": "Rit ingepland.",
@@ -4109,20 +4140,6 @@
         "completed": "Meegereden",
         "noShow": "Niet verschenen"
       },
-      "checkIn": "Inchecken",
-      "checkInHint": "Tik op elke passagier zodra die er is. Wie niet is ingecheckt wanneer de rit wordt afgerond, telt als niet verschenen.",
-      "checkInLabel": "{name} inchecken",
-      "checkedIn": "{name} is ingecheckt",
-      "checkedInCount": "{count} van {total} ingecheckt",
-      "complete": {
-        "body": "Hiermee sluit je de passagierslijst en telt de rit mee: {tally}. Passagiers die niet zijn ingecheckt, tellen als niet verschenen, en de chat van de rit wordt afgesloten.",
-        "cancel": "Nog niet",
-        "confirm": "Rit afronden",
-        "done": "Rit afgerond. Dank je wel!",
-        "label": "Rit afronden",
-        "title": "De rit afronden?"
-      },
-      "completedBy": "Afgerond door {name}",
       "debrief": {
         "autosaves": "Wordt vanzelf opgeslagen terwijl je schrijft.",
         "by": "Nabespreking van {name}",
@@ -4143,20 +4160,19 @@
         "unset": "Niet opgegeven"
       },
       "errors": {
-        "checkInClosed": "Inchecken kan vanaf twee uur voor de rit tot een dag erna.",
         "notAssigned": "Die piloot rijdt niet mee op deze rit.",
         "pleasureLimit": "Deze rit is vol.",
         "rateLimited": "Dat was veel tegelijk. Wacht even en probeer het opnieuw.",
         "rideClosed": "Deze rit is gesloten.",
         "rideFull": "Deze rit is vol.",
-        "rideNotCompleted": "Deze rit is niet afgerond.",
         "rideNotStarted": "De rit is nog niet begonnen.",
         "unknownPassenger": "Die passagier rijdt niet meer mee op deze rit.",
-        "unknownRide": "Deze rit is niet meer beschikbaar."
+        "unknownRide": "Deze rit is niet meer beschikbaar.",
+        "walkUpsClosed": "Je kunt passagiers toevoegen vanaf twee uur voor de rit tot een dag erna."
       },
       "noRiders": "Nog niemand op de passagierslijst. Voeg toe wie er ter plekke bij komt.",
       "onTheDay": "Op de dag zelf",
-      "onTheDayHint": "Wie er was, wie er reed, en het sluiten van de passagierslijst.",
+      "onTheDayHint": "Voeg toe wie zonder boeking kwam en markeer piloten die niet kwamen.",
       "pilotAttendance": {
         "completed": "Gereden",
         "noShow": "Niet verschenen",
@@ -4168,26 +4184,15 @@
       "pilotNoShowCleared": "{name} heeft toch gereden",
       "pilots": "Piloten",
       "removeWalkUp": "{name} verwijderen",
-      "reopen": {
-        "body": "De passagierslijst gaat weer open, zodat je kunt corrigeren wie er meereed. De rit telt niet mee tot hij opnieuw is afgerond.",
-        "cancel": "Afgerond laten",
-        "confirm": "Heropenen",
-        "done": "Rit heropend",
-        "label": "Rit heropenen",
-        "title": "Deze rit heropenen?"
-      },
       "riders": "Passagiers",
-      "tally": "{riders, plural, one {# passagier ingecheckt} other {# passagiers ingecheckt}}, {trishaws, plural, =0 {geen riksja} one {# riksja} other {# riksja's}}, {duration}",
-      "undo": "Ongedaan maken",
-      "undone": "Inchecken ongedaan gemaakt",
       "walkUp": {
         "added": "{name} rijdt mee",
-        "body": "Schrijf iemand in die zonder boeking is gekomen. Diegene is meteen ingecheckt.",
+        "body": "Voeg iemand toe die zonder boeking kwam, zodat de rit ook voor diegene telt.",
         "badge": "Ter plekke",
         "firstName": "Voornaam",
         "lastName": "Achternaam",
         "removed": "{name} rijdt niet meer mee",
-        "submit": "Toevoegen en inchecken",
+        "submit": "Aan de rit toevoegen",
         "submitting": "Toevoegen…",
         "title": "Iemand ter plekke",
         "removeTitle": "{name} van de rit verwijderen?",
@@ -4195,12 +4200,12 @@
         "removeConfirm": "Verwijderen",
         "keep": "Behouden"
       },
-      "completedNotice": "Deze rit is afgerond en telt mee in de statistieken.",
-      "finishHint": "Check iedereen in die heeft meegereden en rond dan de rit af. Passagiers die niet zijn ingecheckt, tellen als niet verschenen.",
-      "danger": "Gevarenzone",
       "givenUp": "Plaats afgestaan",
-      "nobodyRode": "Er stond niemand op de passagierslijst.",
-      "completedByFormer": "Afgerond door een voormalig lid"
+      "nobodyRode": "Er stond niemand op de passagierslijst."
+    },
+    "answer": {
+      "accepted": "Geaccepteerd",
+      "awaiting": "Nog geen antwoord"
     }
   },
   "signIn": {

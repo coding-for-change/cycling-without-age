@@ -112,6 +112,7 @@ import type { Locale } from "@/lib/i18n/locales";
 import type { Route } from "@/lib/mapbox";
 import { haptics } from "@/lib/native/haptics";
 import { hrefWith } from "@/lib/search-params";
+import { tripOf, tripText, type TripCopy } from "@/lib/trip-distance";
 import { cn } from "@/lib/utils";
 import { PlaceSearch } from "../../_components/place-search";
 import { Segmented } from "../../_components/segmented";
@@ -187,6 +188,7 @@ type Props = {
   locale: NotationLocale;
   language: Locale;
   strings: Strings;
+  trip: TripCopy;
   when: WhenFieldStrings;
   people: PeopleStrings;
   gallery: Dictionary["common"]["gallery"];
@@ -267,6 +269,7 @@ function ScheduleRideSheet({
   locale,
   language,
   strings,
+  trip,
   when,
   people,
   gallery,
@@ -831,13 +834,17 @@ function ScheduleRideSheet({
                 />
                 {routeKey ? (
                   <RouteSummary
-                    route={route}
+                    text={
+                      route &&
+                      tripText(tripOf(route, twoWay), trip, {
+                        notation: locale,
+                        words: wordsLocale(language),
+                        language,
+                      })
+                    }
                     loading={routeLoading}
-                    template={strings.routeEta}
                     loadingLabel={strings.routeLoading}
                     failed={strings.routeFailed}
-                    language={language}
-                    notation={locale}
                     className="gap-3 px-2 text-2sm"
                   />
                 ) : null}

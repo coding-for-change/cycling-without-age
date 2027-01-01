@@ -18,6 +18,7 @@ import { useKeyboardOpen } from "@/lib/native/keyboard";
 import { cn } from "@/lib/utils";
 import { bookEventSeatsAction, cancelRideAction } from "../../actions";
 import { BookSeats, type BookSeatsLabels } from "./book-seats";
+import type { CancelSpotLabels } from "./cancel-spot-labels";
 
 export type EventBarLabels = {
   spotsLeft: string;
@@ -26,15 +27,6 @@ export type EventBarLabels = {
   going: string;
   add: string;
   pickTitle: string;
-  cancel: {
-    label: string;
-    aria: string;
-    title: string;
-    body: string;
-    confirm: string;
-    cancel: string;
-    done: string;
-  };
 };
 
 type Rider = { id: string; name: string };
@@ -43,22 +35,23 @@ export function EventBookingBar({
   rideId,
   seatsLeft,
   bookable,
-  going,
   language,
   labels,
+  cancelLabels,
   seatLabels,
 }: {
   rideId: string;
   seatsLeft: number | null;
   bookable: Rider[];
-  going: boolean;
   language: Locale;
   labels: EventBarLabels;
+  cancelLabels: CancelSpotLabels | null;
   seatLabels: BookSeatsLabels;
 }) {
   const keyboardOpen = useKeyboardOpen();
   const [picking, setPicking] = useState(false);
   const [pending, startTransition] = useTransition();
+  const going = cancelLabels !== null;
   const full = seatsLeft === 0;
   const canBook = bookable.length > 0 && !full;
 
@@ -125,7 +118,8 @@ export function EventBookingBar({
               variant="outline"
               disabled={pending}
               onClick={book}
-              className="min-h-11 shrink-0 rounded-full border-line px-4"
+              aria-label={labels.add}
+              className="min-h-11 shrink-0 rounded-full border-line px-4 max-sm:size-11 max-sm:px-0"
             >
               {pending ? (
                 <Loader2
@@ -135,14 +129,13 @@ export function EventBookingBar({
               ) : (
                 <Plus aria-hidden />
               )}
-              {labels.add}
+              <span className="max-sm:hidden">{labels.add}</span>
             </Button>
           ) : null}
 
-          {going ? (
+          {cancelLabels ? (
             <ConfirmButton
-              {...labels.cancel}
-              ariaLabel={labels.cancel.aria}
+              {...cancelLabels}
               destructive
               size="default"
               variant="ghost"

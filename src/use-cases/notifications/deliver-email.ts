@@ -1,11 +1,13 @@
 import { createElement } from "react";
-import { NotificationEmail } from "@/emails/notification";
+import { NotificationEmail, type AnswerLinks } from "@/emails/notification";
 import { resolveEmailLocale } from "@/emails/strings";
 import { chapters } from "@/features/chapters";
 import { notifications } from "@/features/notifications";
 import { profile } from "@/features/profile";
 import { activity } from "@/lib/activity";
-import { APP_URL } from "@/lib/app-url";
+import { APP_URL, bookingAnswerUrl } from "@/lib/app-url";
+import { bookingAnswerToken } from "@/lib/crypto/booking-answer-signature";
+import type { Locale } from "@/lib/i18n/locales";
 import { renderIcs } from "@/lib/ics";
 import { MailRateLimitedError, sendMail } from "@/lib/mailer";
 import { worker as workerMetrics } from "@/lib/observability/metrics";
@@ -67,13 +69,23 @@ export async function deliverEmail(notificationId: string) {
       locale,
     );
     const href = `${APP_URL}${notification.href}`;
+    const answerLinks = answerLinksOf(
+      message,
+      notification.recipientUserId,
+      locale,
+    );
     const replyTo = await replyToOf(notification.event.chapterId);
 
     await sendMail({
       to: account.email,
       subject: message.subject,
-      text: plainText(message, href),
-      react: createElement(NotificationEmail, { locale, message, href }),
+      text: plainText(message, href, answerLinks),
+      react: createElement(NotificationEmail, {
+        locale,
+        message,
+        href,
+        answerLinks,
+      }),
       ...(replyTo ? { replyTo } : {}),
       ...(attachments.length
         ? { attachments: attachments.map(calendarFile) }
@@ -123,9 +135,27 @@ const calendarFile = ({ filename, calendar }: CalendarAttachment) => ({
 const replyToOf = async (chapterId: string | null) =>
   chapterId ? (await chapters.getSettings(chapterId)).replyToEmail : null;
 
+/**
+ * Signed here and nowhere else, for the account this mail goes to: the stored
+ * notification holds only the seat's id, so reading the table answers nothing.
+ */
+function answerLinksOf(
+  { answer }: Message,
+  userId: string,
+  locale: Locale,
+): AnswerLinks | null {
+  if (!answer) return null;
+  const token = bookingAnswerToken({ entryId: answer.entryId, userId });
+  return {
+    accept: bookingAnswerUrl(token, "accepted", locale),
+    decline: bookingAnswerUrl(token, "declined", locale),
+  };
+}
+
 const plainText = (
-  { heading, body, note, steps, cta }: Message,
+  { heading, body, note, steps, answer, cta }: Message,
   href: string,
+  answerLinks: AnswerLinks | null,
 ) =>
   [
     heading,
@@ -138,6 +168,13 @@ const plainText = (
         ]
           .filter(Boolean)
           .join("\n")
+      : null,
+    answer && answerLinks
+      ? [
+          answer.prompt,
+          `${answer.accept}: ${answerLinks.accept}`,
+          `${answer.decline}: ${answerLinks.decline}`,
+        ].join("\n")
       : null,
     `${cta}: ${href}`,
   ]

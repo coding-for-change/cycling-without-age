@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight, Flag, MapPin, Navigation } from "lucide-react";
+import { Bike, ChevronRight, MapPin, Navigation } from "lucide-react";
 import { PersonAvatar } from "@/components/person-avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -104,16 +104,14 @@ export function TodayRideCard({
         {finishHref ? (
           <Button
             asChild
-            className={cn(
-              PILL,
-              "flex-1 bg-mint-deep text-white hover:bg-mint-deep/90",
-            )}
+            variant="outline"
+            className={cn(PILL, "flex-1 border-line")}
           >
             <Link
               href={finishHref}
               transitionTypes={["push"]}
             >
-              <Flag aria-hidden />
+              <Bike aria-hidden />
               {strings.finish}
             </Link>
           </Button>

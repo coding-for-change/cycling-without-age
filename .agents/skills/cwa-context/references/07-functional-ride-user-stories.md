@@ -104,6 +104,9 @@ Read "As admin I want the system to…" as a **system requirement**, not a scree
     c. donations received;
     d. the cooperation, in case of an institutional ride;
     e. miscellaneous.
+
+    *In the app: checking passengers in and out was dropped on purpose (COD-273), see
+    [05](05-ride-lifecycle.md). The debrief stays, and is optional.*
 32. As an **admin** I want to receive:
     a. **day reports**, including story 30 *(sic — the source says 30; contextually the debrief of
        story 31)* for each ride;

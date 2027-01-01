@@ -41,7 +41,10 @@ jest.mock("@/features/fleet", () => ({
   },
 }));
 jest.mock("@/features/passengers", () => ({
-  passengers: { getPassengers: jest.fn() },
+  passengers: {
+    getPassengers: jest.fn(),
+    isAccountOf: jest.requireActual("@/features/passengers/facade").isAccountOf,
+  },
 }));
 jest.mock("@/features/membership", () => ({
   membership: { getMembersRoles: jest.fn() },
@@ -159,7 +162,12 @@ describe("scheduleRideAt", () => {
         returnLeg: undefined,
       }),
       ADMIN,
-      { opensForSignUp: true, staffingLeadHours: 48, demandLeadHours: 24 },
+      {
+        opensForSignUp: true,
+        staffingLeadHours: 48,
+        demandLeadHours: 24,
+        askRiderIds: [],
+      },
     );
   });
 
@@ -174,6 +182,7 @@ describe("scheduleRideAt", () => {
       opensForSignUp: false,
       staffingLeadHours: 24,
       demandLeadHours: 2,
+      askRiderIds: [],
     });
   });
 
@@ -340,6 +349,34 @@ describe("people at scheduling", () => {
     expect(scheduleRide.mock.calls[0][0]).toEqual(
       expect.objectContaining({ passengerIds: ["p-1"], pilotIds: ["pilot-1"] }),
     );
+  });
+
+  it("asks the riders an admin booked, not those who asked for the ride", async () => {
+    getPassengers.mockResolvedValue(
+      ["p-1", "p-2", "p-3"].map((id) => ({
+        id,
+        chapterId: CHAPTER,
+        userId: null,
+        managedByUserId: id === "p-3" ? ADMIN : "carer-1",
+      })),
+    );
+    const parsed = scheduleRideForm.parse({
+      ...form,
+      model: "event",
+      title: "Sommerfest",
+      capacity: 6,
+      passengerIds: ["p-1", "p-2", "p-3"],
+    });
+    const asked = async (actor: string | null) => {
+      scheduleRide.mockClear();
+      await scheduleRideAt(parsed, actor, {
+        requestId: "request-1",
+        requestRiderIds: ["p-1"],
+      });
+      return scheduleRide.mock.calls[0][2].askRiderIds;
+    };
+    expect(await asked(ADMIN)).toEqual(["p-2"]);
+    expect(await asked(null)).toEqual([]);
   });
 
   it("refuses a rider of another chapter", async () => {

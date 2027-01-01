@@ -14,9 +14,11 @@ import { Button } from "@/components/ui/button";
 import { chapters } from "@/features/chapters";
 import { rides, type AnnouncedEventRow } from "@/features/rides";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
+import { TripDistance } from "@/features/rides/components/trip-distance";
 import { formatRelativeTime, formatTimeRange, type Locale } from "@/lib/format";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale as UiLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
+import { legsOfRides } from "@/lib/trip-distance";
 import { getOpenRide } from "@/use-cases/open-rides";
 import { pilotReadiness } from "@/use-cases/pilot-readiness";
 import { MemberTitle } from "../../../../_components/member-title";
@@ -40,6 +42,7 @@ export async function OpenRide({
   userId,
   pilotChapterIds,
   dict,
+  language,
   locale,
   words,
 }: {
@@ -47,6 +50,7 @@ export async function OpenRide({
   userId: string;
   pilotChapterIds: string[];
   dict: Dictionary;
+  language: UiLocale;
   locale: Locale;
   words: Locale;
 }) {
@@ -110,6 +114,9 @@ export async function OpenRide({
   const otherLeg = [ride.returnLeg, ride.returnLegOf].find(
     (leg) => leg?.status === "scheduled" && leg.startsAt > now,
   );
+  const otherLegOpen = otherLeg
+    ? (await rides.getOpenRideForPilot(otherLeg.id, [ride.chapterId])) !== null
+    : false;
 
   const event = ride.model === "event";
   const headline = event
@@ -168,6 +175,13 @@ export async function OpenRide({
                 " · ",
               )}
             </p>
+            <TripDistance
+              legs={legsOfRides([ride, otherLegOpen ? otherLeg : null])}
+              copy={dict.common.trip}
+              language={language}
+              notation={locale}
+              className="gap-2 pt-1 text-sm font-medium text-ink"
+            />
           </PersonalHeader>
         )}
 

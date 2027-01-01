@@ -629,10 +629,6 @@
           "body": "Inget väntar på dig just nu. Nya förfrågningar och lösa trådar dyker upp här.",
           "title": "Allt är klart"
         },
-        "finish": {
-          "action": "Avsluta",
-          "text": "{ride} är över och behöver avslutas"
-        },
         "more": "{count, plural, one {# till} other {# till}}",
         "notReady": {
           "action": "Öppna",
@@ -1157,7 +1153,7 @@
         }
       },
       "postRide": {
-        "body": "Det piloterna ser när de avslutar en tur: var rickshawn ska lämnas, vad som ska kollas, vem man ringer.",
+        "body": "Det piloterna ser efter en tur: var rickshawn ska lämnas, vad som ska kollas, vem man ringer.",
         "hint": "Markdown fungerar: **fetstil**, listor, länkar.",
         "label": "Instruktioner efter turen",
         "placeholder": "Till exempel: sätt i laddaren, torka av sätet och lägg tillbaka nyckeln i nyckelskåpet.",
@@ -2220,7 +2216,7 @@
       "deleted": "Meddelandet är raderat",
       "edited": "redigerat",
       "frozen": {
-        "body": "Den stängdes när turen genomfördes. Alla som är med kan ta upp den igen.",
+        "body": "Den stängdes dagen efter turen. Alla som är med kan ta upp den igen.",
         "cancelled": "Den stängdes när evenemanget ställdes in. Bara avdelningens admins kan öppna den igen.",
         "continued": "Chatten är öppen igen.",
         "keepChatting": "Fortsätt chatta",
@@ -2323,7 +2319,11 @@
       "toAndBack": "{from} till {to} och tillbaka"
     },
     "dateTime": "{date} kl. {time}",
-    "toggleSidebar": "Visa eller dölj sidofältet"
+    "toggleSidebar": "Visa eller dölj sidofältet",
+    "trip": {
+      "total": "{total} · cirka {duration} cykling",
+      "eachWay": "{total} totalt · {each} åt varje håll · cirka {duration} cykling"
+    }
   },
   "consent": {
     "notice": "Genom att fortsätta bekräftar du att du har läst vår {privacy}. Vi mejlar dig viktiga uppdateringar om dina turer (ändra det under Inställningar). Se även {imprint}.",
@@ -2446,9 +2446,9 @@
       "entrance": "Ingång",
       "entrancePhoto": "Ingången till {location}",
       "homeCard": {
-        "body": "Lämna tillbaka rickshawn och berätta för oss om något gick sönder."
+        "body": "Se vart rickshawn ska tillbaka, anmäl en skada eller berätta hur det gick, om du vill."
       },
-      "intro": "Tack för att du cyklade! Så här lämnar du tillbaka allt.",
+      "intro": "Tack för att du cyklade! Så här lämnar du tillbaka allt. Resten är frivilligt.",
       "noLocation": "Ingen återlämningsplats är angiven för den här rickshawn. Fråga din avdelning var den ska stå.",
       "noTrishaws": "Ingen rickshaw var tilldelad den här turen, så det finns inget att lämna tillbaka.",
       "openInMaps": "Öppna i Kartor",
@@ -2459,7 +2459,12 @@
       "returnTitle": "Hit ska den tillbaka",
       "ride": "Din tur",
       "thanks": "Tack för att du cyklade!",
-      "title": "Avsluta din tur"
+      "title": "Efter turen",
+      "notHappened": {
+        "title": "Blev turen inte av?",
+        "body": "Berätta för din avdelning. De kan ställa in turen, så att den inte räknas.",
+        "subject": "Turen den {date} blev inte av"
+      }
     },
     "locations": {
       "actions": {
@@ -3158,12 +3163,12 @@
         "trishawHint": "En rickshaw från {chapter}",
         "changeTime": "Ändra tid",
         "cancelRide": {
-          "label": "Ställ in turen",
-          "title": "Ställa in den här turen?",
-          "body": "Din avdelning får veta direkt och kan erbjuda rickshawn till någon annan.",
-          "confirm": "Ställ in turen",
-          "cancel": "Behåll turen",
-          "done": "Turen är inställd. Din avdelning vet om det."
+          "label": "{who, select, own {Avboka min plats} single {Avboka den här platsen} other {Avboka de här platserna}}",
+          "title": "{who, select, own {Avboka din plats?} single {Avboka den här platsen?} other {Avboka de här platserna?}}",
+          "body": "{who, select, own {Bara din plats avbokas. Turen kan fortfarande bli av för andra.} single {Bara den här platsen avbokas. Turen kan fortfarande bli av för andra.} other {Bara de här platserna avbokas. Turen kan fortfarande bli av för andra.}}",
+          "confirm": "{who, select, own {Avboka min plats} single {Avboka den här platsen} other {Avboka de här platserna}}",
+          "cancel": "{who, select, own {Behåll min plats} single {Behåll platsen} other {Behåll platserna}}",
+          "done": "{who, select, own {Din plats är avbokad. Din avdelning vet om det.} single {Platsen är avbokad. Din avdelning vet om det.} other {Platserna är avbokade. Din avdelning vet om det.}}"
         },
         "help": "Behöver du hjälp?",
         "returnAt": "Hemresa kl. {time}",
@@ -3176,16 +3181,7 @@
           "book": "Boka en plats",
           "going": "Du är med",
           "add": "Lägg till någon",
-          "pickTitle": "Vilka följer med?",
-          "cancel": {
-            "label": "Avboka",
-            "aria": "Avboka din bokning",
-            "title": "Avboka din bokning?",
-            "body": "Dina platser går tillbaka till avdelningen så att någon annan kan följa med.",
-            "confirm": "Avboka",
-            "cancel": "Behåll min plats",
-            "done": "Bokningen är avbokad. Avdelningen vet om det."
-          }
+          "pickTitle": "Vilka följer med?"
         },
         "book": {
           "done": "{count, plural, one {Platsen är bokad} other {# platser bokade}}. Vi ser fram emot att åka med dig!",
@@ -3224,12 +3220,12 @@
       "seat": {
         "cancel": {
           "aria": "Avboka platsen för {name}",
-          "body": "Avdelningen kan erbjuda platsen till någon annan.",
+          "body": "Bara den här platsen avbokas. Turen kan fortfarande bli av för andra.",
           "cancel": "Behåll platsen",
-          "confirm": "Lämna platsen",
-          "done": "Platsen är lämnad. Avdelningen vet om det.",
+          "confirm": "Avboka platsen",
+          "done": "Platsen är avbokad. Din avdelning vet om det.",
           "label": "Avboka platsen",
-          "title": "Lämna platsen för {name}?"
+          "title": "Avboka platsen för {name}?"
         },
         "errors": {
           "pleasureLimit": "Den här turen är full igen. Din avdelning hjälper gärna till.",
@@ -3242,7 +3238,7 @@
         },
         "states": {
           "booked": "Bokad",
-          "cancelled": "Platsen lämnad",
+          "cancelled": "Platsen avbokad",
           "checkedIn": "Incheckad",
           "completed": "Åkte med",
           "noShow": "Åkte inte med"
@@ -3256,6 +3252,40 @@
         "hidePast": "Dölj tidigare turer",
         "emptyTitle": "Inga turer ännu",
         "emptyBody": "Vart ska vi åka? Be din avdelning om en tur, det tar bara en minut."
+      },
+      "answer": {
+        "metaTitle": "Ditt svar",
+        "accept": "Tacka ja",
+        "decline": "Tacka nej",
+        "askTitle": "{who, select, own {Kan du följa med, {name}?} other {Kan {name} följa med?}}",
+        "askBody": "{who, select, own {Din avdelning har bokat en plats åt dig. Den är bokad tills du tackar nej.} other {Avdelningen har bokat platsen. Den är bokad tills du tackar nej.}}",
+        "bothWays": "Ditt svar gäller både dit och hem.",
+        "onlySpot": "Om du tackar nej avbokas bara den här platsen. Turen kan ändå bli av för andra.",
+        "acceptedTitle": "{who, select, own {Du följer med!} other {{name} följer med!}}",
+        "acceptedBody": "Tack för svaret. Vi ser fram emot turen.",
+        "declineAfter": "Det går inte ändå",
+        "declinedTitle": "{who, select, own {Din plats är avbokad} other {Platsen för {name} är avbokad}}",
+        "declinedBody": "Din avdelning vet om det. Om planerna ändras kan du ta tillbaka platsen så länge det finns plats.",
+        "acceptAfter": "Ta tillbaka platsen",
+        "fullBody": "Din avdelning vet om det. Turen har blivit full, så platsen går inte att ta tillbaka. Din avdelning hjälper gärna till.",
+        "cancelledTitle": "Turen är inställd",
+        "cancelledBody": "Du behöver inte svara. Din avdelning hjälper gärna till att planera nästa.",
+        "startedTitle": "Turen har redan börjat",
+        "startedBody": "Du kan inte längre svara här. Ring din avdelning om något har ändrats.",
+        "invalidTitle": "Länken fungerar inte längre",
+        "invalidBody": "Bokningen kan ha ändrats. Din avdelning kan berätta hur det ligger till.",
+        "busyTitle": "Det var mycket på en gång",
+        "busyBody": "Vänta några minuter och öppna länken igen.",
+        "when": "När",
+        "where": "Upphämtning",
+        "chapter": "Avdelning",
+        "errors": {
+          "generic": "Det gick inte. Försök igen.",
+          "rateLimited": "Det var mycket på en gång. Vänta en stund och försök igen.",
+          "rideFull": "Turen är full igen. Din avdelning hjälper gärna till.",
+          "riderBooked": "Det finns redan en annan tur bokad vid den tiden.",
+          "unavailable": "Bokningen har ändrats. Öppna länken igen."
+        }
       }
     },
     "riderNeeds": {
@@ -3484,7 +3514,7 @@
         "ended": "Avslutades {when}",
         "riders": "{count, plural, =0 {Inga passagerare bokade än} one {# passagerare} other {# passagerare}}",
         "navigate": "Navigera",
-        "finish": "Avsluta turen",
+        "finish": "Efter turen",
         "details": "Öppna turen"
       },
       "next": {
@@ -3799,10 +3829,12 @@
       "notePlaceholder": "Vad hände – t.ex. kraftigt regn i prognosen",
       "reason": "Varför ställs den in?",
       "returnLeg": "Ställ även in vägen tillbaka",
-      "returnLegHint": "Vägen tillbaka börjar {when}.",
+      "returnLegHint": "Vägen tillbaka: {when}",
       "submit": "Ställ in turen",
       "title": "Ställa in den här turen?",
-      "unchanged": "Turen var redan inställd. Inget ändrades."
+      "unchanged": "Turen var redan inställd. Inget ändrades.",
+      "titleOver": "Blev turen inte av?",
+      "bodyOver": "Ställ in den, så räknas den inte längre i statistiken. Passagerare och piloter får inget meddelande."
     },
     "delete": {
       "blockedWayBack": "Vägen tillbaka {when} blir fortfarande av. Ställ in den först för att radera den här turen.",
@@ -3917,7 +3949,7 @@
       "pilotsFull": "Turen har alla piloter den behöver.",
       "pleasureLimit": "En nöjestur tar högst 2 passagerare, 1 rickshaw och 1 pilot.",
       "rateLimited": "För många förfrågningar. Vänta en stund och försök igen.",
-      "rideClosed": "Turen blir inte längre av, så den kan inte ändras.",
+      "rideClosed": "Turen kan inte längre ändras.",
       "rideFull": "Turen är full.",
       "rideNotCancelled": "Ställ in turen innan du raderar den.",
       "riderBooked": "Passageraren är redan på en tur vid den tiden.",
@@ -4032,7 +4064,6 @@
       "returnAt": "Vägen tillbaka börjar kl. {time}.",
       "roundTrip": "Tur och retur",
       "roundTripHint": "Vägen tillbaka blir en egen tur, lika lång som vägen dit.",
-      "routeEta": "Ungefär {duration} med rickshaw · {distance}",
       "routeFailed": "Ingen rutt hittades mellan de här platserna.",
       "routeLoading": "Räknar ut rutten…",
       "scheduled": "Turen är planerad.",
@@ -4109,20 +4140,6 @@
         "completed": "Åkte med",
         "noShow": "Uteblev"
       },
-      "checkIn": "Incheckning",
-      "checkInHint": "Tryck på varje passagerare när de kommer. Den som inte är incheckad när turen avslutas räknas som utebliven.",
-      "checkInLabel": "Checka in {name}",
-      "checkedIn": "{name} är incheckad",
-      "checkedInCount": "{count} av {total} incheckade",
-      "complete": {
-        "body": "Det här stänger passagerarlistan och turen räknas: {tally}. Passagerare som inte är incheckade räknas som uteblivna, och turens chatt avslutas.",
-        "cancel": "Inte än",
-        "confirm": "Avsluta turen",
-        "done": "Turen är avslutad. Tack!",
-        "label": "Avsluta turen",
-        "title": "Avsluta turen?"
-      },
-      "completedBy": "Avslutad av {name}",
       "debrief": {
         "autosaves": "Sparas av sig självt medan du skriver.",
         "by": "Uppföljning från {name}",
@@ -4143,20 +4160,19 @@
         "unset": "Inte angivet"
       },
       "errors": {
-        "checkInClosed": "Incheckningen är öppen från två timmar före turen till ett dygn efter den.",
         "notAssigned": "Den piloten är inte med på den här turen.",
         "pleasureLimit": "Den här turen är full.",
         "rateLimited": "Det blev mycket på en gång. Vänta en stund och försök igen.",
         "rideClosed": "Den här turen är stängd.",
         "rideFull": "Den här turen är full.",
-        "rideNotCompleted": "Den här turen är inte avslutad.",
         "rideNotStarted": "Turen har inte börjat än.",
         "unknownPassenger": "Den passageraren är inte längre med på turen.",
-        "unknownRide": "Den här turen finns inte längre."
+        "unknownRide": "Den här turen finns inte längre.",
+        "walkUpsClosed": "Passagerare kan läggas till från två timmar före turen till ett dygn efter den."
       },
       "noRiders": "Ingen på passagerarlistan än. Lägg till dem som dyker upp på plats.",
       "onTheDay": "På dagen",
-      "onTheDayHint": "Vem som kom, vem som var pilot och att stänga passagerarlistan.",
+      "onTheDayHint": "Lägg till dem som kom utan bokning och markera piloter som inte kom.",
       "pilotAttendance": {
         "completed": "Var pilot",
         "noShow": "Uteblev",
@@ -4168,26 +4184,15 @@
       "pilotNoShowCleared": "{name} var pilot trots allt",
       "pilots": "Piloter",
       "removeWalkUp": "Ta bort {name}",
-      "reopen": {
-        "body": "Passagerarlistan öppnas igen så att du kan rätta vem som åkte med. Turen räknas inte förrän den avslutas igen.",
-        "cancel": "Låt den vara avslutad",
-        "confirm": "Öppna igen",
-        "done": "Turen är öppnad igen",
-        "label": "Öppna turen igen",
-        "title": "Öppna den här turen igen?"
-      },
       "riders": "Passagerare",
-      "tally": "{riders, plural, one {# passagerare incheckad} other {# passagerare incheckade}}, {trishaws, plural, =0 {ingen rickshaw} one {# rickshaw} other {# rickshaws}}, {duration}",
-      "undo": "Ångra",
-      "undone": "Incheckningen ångrad",
       "walkUp": {
         "added": "{name} är med på turen",
-        "body": "Skriv in någon som dök upp utan bokning. Personen checkas in direkt.",
+        "body": "Lägg till någon som kom utan bokning, så att turen räknas för den personen också.",
         "badge": "På plats",
         "firstName": "Förnamn",
         "lastName": "Efternamn",
         "removed": "{name} är inte längre med på turen",
-        "submit": "Lägg till och checka in",
+        "submit": "Lägg till på turen",
         "submitting": "Lägger till…",
         "title": "Någon på plats",
         "removeTitle": "Ta bort {name} från turen?",
@@ -4195,12 +4200,12 @@
         "removeConfirm": "Ta bort",
         "keep": "Behåll"
       },
-      "completedNotice": "Den här turen är avslutad och räknas i statistiken.",
-      "finishHint": "Checka in alla som åkte med och avsluta sedan turen. Passagerare som inte är incheckade räknas som uteblivna.",
-      "danger": "Riskzon",
       "givenUp": "Avstod sin plats",
-      "nobodyRode": "Ingen stod på passagerarlistan.",
-      "completedByFormer": "Avslutad av en tidigare medlem"
+      "nobodyRode": "Ingen stod på passagerarlistan."
+    },
+    "answer": {
+      "accepted": "Tackat ja",
+      "awaiting": "Inget svar än"
     }
   },
   "signIn": {

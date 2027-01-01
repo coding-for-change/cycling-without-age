@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   CalendarClock,
-  CircleCheckBig,
   GraduationCap,
   Inbox,
   UserPlus,
@@ -52,7 +51,6 @@ const TONE = new Map<LucideIcon, string>([
   [CalendarClock, "bg-red-tint text-red-ink"],
   [Inbox, "bg-mint-tint text-mint-ink"],
   [UserPlus, "bg-mint-deep text-white"],
-  [CircleCheckBig, "bg-grey-tint text-ink-soft"],
   [Wrench, "bg-canvas-deeper text-ink"],
   [GraduationCap, "bg-mint text-ink"],
 ]);
@@ -126,18 +124,6 @@ function rowsOf(attention: NeedsAttention, context: Context) {
         at: application.createdAt,
         href: link(`/admin/members/${application.userId}`, scopeQuery),
         action: strings.application.action,
-      })),
-    },
-    {
-      total: attention.awaitingFinish.total,
-      more: "/admin/rides",
-      rows: attention.awaitingFinish.items.map((ride) => ({
-        key: `finish-${ride.id}`,
-        icon: CircleCheckBig,
-        text: say(strings.finish.text, { ride: headline(ride) }),
-        at: ride.endsAt,
-        href: link(`/admin/rides/${ride.id}`, scopeQuery),
-        action: strings.finish.action,
       })),
     },
     {

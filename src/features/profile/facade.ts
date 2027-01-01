@@ -1,3 +1,4 @@
+import { isBanned } from "@/lib/ban";
 import { transaction } from "@/lib/events";
 import type { OnboardingRole } from "@/lib/onboarding";
 import {
@@ -22,6 +23,7 @@ import {
   countPasskeysOf,
   fillHelperRelationship,
   findAccessAccounts,
+  findBan,
   findProfile,
   findProfiles,
   findProfilesByName,
@@ -40,6 +42,12 @@ export type Profile = NonNullable<Awaited<ReturnType<typeof findProfile>>>;
 export type ProfileSummary = Awaited<ReturnType<typeof findProfiles>>[number];
 
 export const getProfile = (userId: string) => findProfile(userId);
+
+/** For links that work signed out: no such account counts as locked out. */
+export async function isLockedOut(userId: string, now = new Date()) {
+  const ban = await findBan(userId);
+  return !ban || isBanned(ban, now);
+}
 
 export const countPasskeys = (userId: string) => countPasskeysOf(userId);
 

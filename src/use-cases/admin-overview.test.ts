@@ -13,7 +13,7 @@ import {
 import { readinessForChapters } from "./pilot-readiness";
 
 jest.mock("@/features/rides", () => ({
-  rides: { listRidesInRange: jest.fn(), listRidesAwaitingFinish: jest.fn() },
+  rides: { listRidesInRange: jest.fn() },
 }));
 jest.mock("@/features/ride-requests", () => ({
   rideRequests: { listPending: jest.fn() },
@@ -73,13 +73,6 @@ beforeEach(() => {
       ride("short", IN, 1),
       ride("foreign", OUT, 0),
     ] as never);
-  jest.mocked(rides.listRidesAwaitingFinish).mockResolvedValue({
-    rides: [
-      { id: "done-in", chapterId: IN, endsAt: at(-5) },
-      { id: "done-out", chapterId: OUT, endsAt: at(-5) },
-    ],
-    total: 2,
-  } as never);
   jest.mocked(rideRequests.listPending).mockResolvedValue([
     {
       id: "req-in",
@@ -164,7 +157,6 @@ describe("needsAttention", () => {
     );
     expect(rideRequests.listPending).toHaveBeenCalledWith([IN], NOW);
     expect(membership.listApplications).toHaveBeenCalledWith([IN], "pending");
-    expect(rides.listRidesAwaitingFinish).toHaveBeenCalledWith([IN], NOW);
     expect(fleet.listOpenDamages).toHaveBeenCalledWith([IN]);
     expect(membership.listPilotMembers).toHaveBeenCalledWith([IN]);
     expect(readinessForChapters).toHaveBeenCalledWith(
@@ -179,14 +171,12 @@ describe("needsAttention", () => {
     expect(result.unstaffed.items.map((r) => r.id)).toEqual(["short"]);
     expect(result.requests.items.map((r) => r.id)).toEqual(["req-in"]);
     expect(result.applications.items).toEqual([]);
-    expect(result.awaitingFinish.items.map((r) => r.id)).toEqual(["done-in"]);
-    expect(result.awaitingFinish.total).toBe(1);
     expect(result.damages.items.map((d) => d.id)).toEqual(["dmg-in"]);
     expect(result.damages.total).toBe(1);
     expect(result.notReady.items).toEqual([
       { userId: "pilot-in", chapterId: IN, name: "Pia", coursesDone: false },
     ]);
-    expect(attentionCount(result)).toBe(5);
+    expect(attentionCount(result)).toBe(4);
   });
 
   it("reads nothing when the scope holds no chapter", async () => {

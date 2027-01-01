@@ -1,36 +1,47 @@
 import { chapters } from "@/features/chapters";
 import { fleet } from "@/features/fleet";
+import { membership } from "@/features/membership";
 import { rides } from "@/features/rides";
+import { chapterContact } from "@/lib/chapter-contact";
 
 const HOUR_MS = 60 * 60 * 1000;
 const PICKUP_LEAD_HOURS = 24;
 
 /**
  * What a pilot sees after a ride: the chapter's standing instructions, then per
- * trishaw where it goes back and how to get in, the roster to close and the
- * pilot's own debrief. Only the ride's own pilots who are still members get
+ * trishaw where it goes back and how to get in, who rode, the pilot's own
+ * debrief and how to reach the chapter if the ride never happened. Only the ride's own pilots who are still members get
  * it, and only locations the chapter can still reach — the access code is on
  * this page.
  */
 export async function finishRideView(rideId: string, userId: string) {
-  const ride = await rides.getFinishableRideForPilot(rideId, userId);
+  const ride = await rides.getWrapUpRideForPilot(rideId, userId);
   if (!ride) return null;
 
-  const [settings, places, reported, crewView, debrief] = await Promise.all([
-    chapters.getSettings(ride.chapterId),
-    fleet.listTrishawPlaces(
-      ride.chapterId,
-      ride.trishaws.map(({ trishaw }) => trishaw.id),
-    ),
-    fleet.listDamagesReportedOnRide(rideId, userId),
-    rides.getRideForPilot(rideId, userId),
-    rides.getDebrief(rideId, userId),
-  ]);
+  const [settings, places, reported, crewView, debrief, adminPhones] =
+    await Promise.all([
+      chapters.getSettings(ride.chapterId),
+      fleet.listTrishawPlaces(
+        ride.chapterId,
+        ride.trishaws.map(({ trishaw }) => trishaw.id),
+      ),
+      fleet.listDamagesReportedOnRide(rideId, userId),
+      rides.getRideForPilot(rideId, userId),
+      rides.getDebrief(rideId, userId),
+      membership.listChapterAdminPhones(ride.chapterId),
+    ]);
 
   return {
     ride,
     roster: crewView?.roster ?? [],
     debrief,
+    contact: chapterContact({
+      chapterName: ride.chapter.name,
+      phoneNumber: settings.phoneNumber,
+      adminPhones,
+      viewerId: userId,
+    }),
+    chapterEmail: settings.replyToEmail?.trim() || null,
     instructions: settings.postRideInstructions,
     trishaws: places.map((place) => ({
       ...place,

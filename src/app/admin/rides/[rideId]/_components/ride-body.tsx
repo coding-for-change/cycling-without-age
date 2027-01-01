@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import { notFound } from "next/navigation";
 import { Ban, TriangleAlert } from "lucide-react";
 import { membership } from "@/features/membership";
@@ -16,13 +15,14 @@ import {
   seatedPilots,
 } from "@/features/rides/components/ride-presentation";
 import {
-  rideDayErrors,
   rideDetailStrings,
   rideErrors,
   rideHistoryStrings,
+  seatAnswer,
 } from "@/features/rides/components/strings";
 import { trishawOptions } from "@/features/rides/components/trishaw-options";
 import { withBusy } from "@/features/rides/components/busy-choices";
+import { isEditable, isOver, shownStatus } from "@/features/rides/ride-status";
 import { RIDE_NOTE_MAX } from "@/features/rides/schemas";
 import { requireChapterAdmin } from "@/lib/auth-guards";
 import { trishawChoicesForRide } from "@/use-cases/schedule-ride";
@@ -37,11 +37,10 @@ import {
   type Locale as Notation,
   formatTimeZone,
 } from "@/lib/format";
-import type { Coords } from "@/lib/geo";
 import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
-import { cyclingRoute } from "@/lib/mapbox";
-import { trishawRoute } from "@/lib/trishaw-pace";
+import { legOfRide } from "@/lib/trip-distance";
+import { cachedLegRoute } from "@/lib/trip-route-cached";
 import { avatarSvg } from "@/lib/avatar";
 import { fullName, pick } from "@/lib/utils";
 import { markdownToolLabels } from "@/components/markdown-editor";
@@ -57,7 +56,6 @@ import { hrefWith } from "@/lib/search-params";
 import { historyShown } from "../../../_components/history-more";
 import { HistorySection } from "../../../_components/history-section";
 import { NoteComposer } from "../../../_components/note-composer";
-import { SidePanel } from "../../../_components/side-panel";
 import { RelativeTime } from "../../../_components/timeline";
 import { readActiveScope, type AdminSearchParams } from "../../../active-scope";
 import { PILOT_LABELS, ROSTER_LABELS, TRISHAW_LABELS } from "./panel-labels";
@@ -71,20 +69,8 @@ import { RideTrash } from "./ride-trash";
 import { RideTrishaws } from "./ride-trishaws";
 import { RideDay } from "./ride-day";
 import { RideDebriefs } from "./ride-debriefs";
-import { RideReopen } from "./ride-reopen";
 
 const DETAIL_ONLY = { history: null };
-
-async function cachedRoute(from: Coords, to: Coords) {
-  "use cache";
-  cacheLife("days");
-  const route = trishawRoute(await cyclingRoute(from, to));
-  if (!route) throw new Error("route unavailable");
-  return route;
-}
-
-const routeBetween = (from: Coords, to: Coords) =>
-  cachedRoute(from, to).catch(() => null);
 
 export async function RideBody({
   params,
@@ -105,8 +91,9 @@ export async function RideBody({
   if (!ride) notFound();
   await requireChapterAdmin(ride.chapterId);
 
-  const editable = ride.status === "scheduled";
+  const editable = isEditable(ride);
   const now = new Date();
+  const status = shownStatus(ride, now);
   const started = ride.status !== "cancelled" && ride.startsAt <= now;
   const shown = historyShown(query);
   const [
@@ -145,6 +132,7 @@ export async function RideBody({
     formatTimeRange(window.startsAt, window.endsAt, at, zone);
 
   const other = ride.returnLeg ?? ride.returnLegOf;
+  const otherStatus = other ? shownStatus(other, now) : "scheduled";
   const leg = other
     ? {
         kind: ride.returnLeg ? ("back" as const) : ("there" as const),
@@ -152,7 +140,7 @@ export async function RideBody({
         label: [
           formatShortDateWithWeekday(slotOf(other, zone).date, notation),
           span(other, notation),
-          other.status === "scheduled" ? null : statuses[other.status],
+          otherStatus === "scheduled" ? null : statuses[otherStatus],
         ]
           .filter(Boolean)
           .join(" · "),
@@ -196,11 +184,11 @@ export async function RideBody({
               value: entry.attendance,
               label: day.attendance[entry.attendance],
             },
+            answer: seatAnswer(dict, entry, isOver(ride, now)),
           },
         ]
       : [];
-  const showsDay =
-    rides.checkInOpen(ride, "admin", now) || ride.status === "completed";
+  const showsDay = rides.walkUpsOpen(ride, "admin", now);
   const pilots = ridePilots(ride);
   const seated = seatedPilots(ride).length;
   const onRide = new Set(pilots.map((assignment) => assignment.user.id));
@@ -246,17 +234,8 @@ export async function RideBody({
       )
     : [];
 
-  const route =
-    ride.model === "functional" &&
-    ride.latitude !== null &&
-    ride.longitude !== null &&
-    ride.destinationLatitude !== null &&
-    ride.destinationLongitude !== null
-      ? routeBetween(
-          { lat: ride.latitude, lng: ride.longitude },
-          { lat: ride.destinationLatitude, lng: ride.destinationLongitude },
-        )
-      : null;
+  const way = ride.model === "functional" ? legOfRide(ride) : null;
+  const route = way && cachedLegRoute(way);
 
   const cancelledLabel = ride.cancellationReasonCode
     ? dict.rides.reasons[ride.cancellationReasonCode]
@@ -284,7 +263,7 @@ export async function RideBody({
       ),
     );
   const deleteBlocked =
-    other?.status === "scheduled" && otherWhen
+    rides.blocksDeletion(other, now) && otherWhen
       ? formatMessage(
           ride.returnLeg
             ? dict.rides.delete.blockedWayBack
@@ -352,16 +331,6 @@ export async function RideBody({
           labels={{ ...dict.rides.detail.announce, field }}
         />
       ) : null}
-
-      {ride.status === "completed" ? (
-        <SidePanel title={day.danger}>
-          <RideReopen
-            rideId={ride.id}
-            labels={day.reopen}
-            errors={rideDayErrors(dict)}
-          />
-        </SidePanel>
-      ) : null}
     </>
   );
 
@@ -376,7 +345,7 @@ export async function RideBody({
         ride={{
           id: ride.id,
           model: ride.model,
-          status: ride.status,
+          status,
           slot,
           requiredPilots: ride.requiredPilots,
           title: ride.title,
@@ -446,32 +415,30 @@ export async function RideBody({
         }}
         route={route}
         trash={
-          ride.status === "scheduled" || ride.status === "cancelled" ? (
-            <RideTrash
-              key="trash"
-              rideId={ride.id}
-              status={ride.status}
-              deleteName={deleteName}
-              consequences={consequences}
-              deleteBlocked={deleteBlocked}
-              returnLeg={
-                ride.returnLeg?.status === "scheduled"
-                  ? formatDateTime(ride.returnLeg.startsAt, notation, zone)
-                  : null
-              }
-              backHref={backHref}
-              language={language}
-              labels={{
-                cancel: dict.rides.cancel,
-                delete: {
-                  ...dict.rides.delete,
-                  consequences: dict.admin.deletion.consequences,
-                },
-                reasons: dict.rides.reasons,
-                errors,
-              }}
-            />
-          ) : null
+          <RideTrash
+            key="trash"
+            rideId={ride.id}
+            status={status}
+            deleteName={deleteName}
+            consequences={consequences}
+            deleteBlocked={deleteBlocked}
+            returnLeg={
+              ride.returnLeg && ride.returnLeg.status !== "cancelled"
+                ? formatDateTime(ride.returnLeg.startsAt, notation, zone)
+                : null
+            }
+            backHref={backHref}
+            language={language}
+            labels={{
+              cancel: dict.rides.cancel,
+              delete: {
+                ...dict.rides.delete,
+                consequences: dict.admin.deletion.consequences,
+              },
+              reasons: dict.rides.reasons,
+              errors,
+            }}
+          />
         }
         panels={panels}
       >
@@ -597,7 +564,6 @@ export async function RideBody({
             scopeQuery={scopeQuery}
             dict={dict}
             language={language}
-            notation={notation}
             now={now}
           />
         ) : null}

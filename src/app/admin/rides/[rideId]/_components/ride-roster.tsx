@@ -20,6 +20,10 @@ import {
   reorderRosterAction,
 } from "@/features/rides/actions";
 import { formatMessage } from "@/lib/i18n/format";
+import {
+  AnswerBadge,
+  type SeatAnswer,
+} from "@/features/rides/components/answer-badge";
 import { AttendanceBadge } from "@/features/rides/components/attendance-badge";
 import {
   RiderNote,
@@ -50,6 +54,7 @@ type Person = {
   wheelchair?: boolean;
   note?: string | null;
   attendance?: { value: RosterAttendanceName; label: string };
+  answer?: SeatAnswer | null;
 };
 
 type PickStrings = { search: string; empty: string };
@@ -351,9 +356,10 @@ export function RideRoster({
   );
 }
 
-/** Booked is the default and says nothing; every other standing shows. */
+/** Booked is the default and says only what was answered; every other standing shows. */
 function Attendance({ rider }: { rider: Person }) {
-  if (!rider.attendance || rider.attendance.value === "booked") return null;
+  if (!rider.attendance || rider.attendance.value === "booked")
+    return <AnswerBadge answer={rider.answer} />;
   return (
     <AttendanceBadge
       attendance={rider.attendance.value}

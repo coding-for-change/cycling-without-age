@@ -228,12 +228,12 @@ the worker):
 | --- | --- | --- |
 | `ride.scheduled` | `returnLegId` (the way back of a round trip, or `null`), `requestId` (the Ride Request it was scheduled from, or `null`) | `scheduleRide`, once for both legs |
 | `ride.rescheduled` | `changes`: `time` · `location` · `destination` | `rescheduleRide` (once per leg it moves: moving the way there moves a scheduled way back too), `updateRideDetails` (a new place only; the note and pilots needed are history, not news) |
-| `ride.cancelled` | `reasonCode` | `cancelRide`, once per leg it cancels |
+| `ride.cancelled` | `reasonCode`, `alreadyOver` (the leg had ended: it did not happen and stops counting), `pair` | `cancelRide`, once per leg it cancels |
 | `ride.deleted` | — | `deleteRide`, once per leg it deletes (a cancelled other leg of a round trip goes too); the ride's history goes with it, so this row is what records who deleted it |
 | `ride.pilotAssigned` | `userId`, `self` | `assignVolunteer`, `selfAssign` (per leg it takes: signing up for a round trip takes the other leg too while it still needs a pilot) |
 | `ride.pilotUnassigned` | `userId`, `self` | `unassignVolunteer`, `withdraw` (per leg it leaves: stepping back from a round trip leaves the other leg too while it is outside the staffing window) |
-| `ride.riderBooked` | `passengerId`, `requestId` (null unless booked from a Ride Request) | `bookRider`, `bookSeats` (both take a given-up seat's row back) |
-| `ride.riderRemoved` | `passengerId`, `self` (the rider's own account gave the seat up), `rosterNowEmpty` (nobody is left to ride), `pair` | `cancelBooking` (an admin takes the rider off, the row goes), `cancelSeat` (the rider's side gives the seat up, the row stays as `cancelled`; per leg of a round trip it leaves) |
+| `ride.riderBooked` | `passengerId`, `requestId` (null unless booked from a Ride Request) | `bookRider`, `bookSeats` (both take a given-up seat's row back), `answerBooking` when a declined seat is taken back, per leg |
+| `ride.riderRemoved` | `passengerId`, `self` (the rider's own account gave the seat up), `rosterNowEmpty` (nobody is left to ride), `pair` | `cancelBooking` (an admin takes the rider off, the row goes), `cancelSeat` (the rider's side gives the seat up, the row stays as `cancelled`; per leg of a round trip it leaves), `answerBooking` with `declined` (the same write as `cancelSeat`) |
 | `ride.opened` | `exceptUserId` | `scheduleRide`, per leg, when the chapter lets pilots sign up and the ride is still ahead and short of pilots; `withdraw` per leg and `unassignVolunteer` for a pilot on a ride still ahead (`exceptUserId` is the pilot who left); `updateRideDetails` when `requiredPilots` goes up on a ride still ahead |
 | `ride.understaffed` | `assigned`, `required` | `checkStaffing` (the worker's staffing check), once per ride, with `actorUserId: null`; the way there checks its way back along |
 | `ride.announced` | — | `scheduleRide` with `announced`, `setAnnounced` when it is switched on the first time; only for an event still ahead |
@@ -241,14 +241,14 @@ the worker):
 | `ride.riderReminderDue` | `pair` | `sendReminder("riderReminderSentAt")` (the worker's rider reminder), once per ride, with `actorUserId: null`; stamped in the same transaction |
 | `ride.volunteerReminderDue` | `pair` | `sendReminder("volunteerReminderSentAt")` (the worker's pilot reminder), likewise |
 | `ride.noDemand` | `pair` | `checkDemand` (the worker's demand check, 4C), once per ride whose roster is empty inside the chapter's `demandCheckLeadHours` |
-| `ride.completed` | `riders`, `noShows` | `closeRoster` (6D): the roster is closed and the ride counts |
-| `ride.reopened` | — | `reopenRide`: an admin takes a closed roster back |
+| `ride.completed` | `riders`, `noShows` | nothing since COD-273: a ride is not closed any more. Kept in the catalog for one release so an outbox row still queued is understood; it has no listener |
+| `ride.reopened` | — | nothing since COD-273, likewise |
 
-Some ride-day writes are history, not news, and only add a `RideLogEntry`: a check-in and
-its undo (`setCheckedIn`), a walk-up added or removed (`addWalkUp`, `removeWalkUp`), a pilot
-marked as a no-show (`setPilotNoShow`) and a debrief (`submitDebrief`). Older histories may
-still hold `seatConfirmed` rows from before seat confirmation was removed; they read as before.
-`rosterReordered` was already one of them.
+Some ride-day writes are history, not news, and only add a `RideLogEntry`: a walk-up added or
+removed (`addWalkUp`, `removeWalkUp`), a pilot marked as a no-show (`setPilotNoShow`), a debrief
+(`submitDebrief`) and a booking the rider's side accepts (`answerBooking`, logged as
+`seatConfirmed`): nobody is told about a yes. Older histories may still hold check-ins, closed
+and reopened rosters; they read as before. `rosterReordered` was already one of them.
 
 `self` is true when the pilot acted for themself: `selfAssign` and `withdraw` emit
 `ride.pilotAssigned` / `ride.pilotUnassigned` with `self: true`, and `bookSeats` emits one
@@ -262,9 +262,9 @@ category `ride`:
 | Kind | Event | Who hears it | Policy | Link |
 | --- | --- | --- | --- | --- |
 | `ridePilotAssigned` | `ride.pilotAssigned`, not `self` | the pilot | push, mail if no push | `/pilot/rides/{id}` |
-| `rideCancelled` | `ride.cancelled` | pilots, riders' accounts and chapter admins, minus the actor (Report 14) | push, mail always | `/rides/{id}` |
+| `rideCancelled` | `ride.cancelled` | pilots, riders' accounts and chapter admins, minus the actor (Report 14); nobody when `alreadyOver` | push, mail always | `/rides/{id}` |
 | `rideRescheduled` | `ride.rescheduled` | pilots and riders' accounts, minus the actor | push, mail if no push | `/rides/{id}` |
-| `rideBookingConfirmed` | `ride.riderBooked` | the account managing the rider, and the rider's own account | push, mail always | `/passenger/rides/{id}` |
+| `rideBookingConfirmed` | `ride.riderBooked` | the account managing the rider, and the rider's own account, minus the actor; with Accept and Decline when the booking asks for an answer (below) | push, mail always | `/passenger/rides/{id}` |
 | `rideBookingCancelled` | `ride.riderRemoved` with `self` | chapter admins | push, mail if no push, opt-out-able | `/admin/rides/{id}` |
 
 PR 5 added four more, in `kinds/staffing.ts`, and widened `ridePilotAssigned`:
@@ -291,26 +291,47 @@ PR 6 added four more, in `kinds/reminders.ts`, and widened `rideBookingCancelled
 reminder cannot ride on an existing event; the marker (`riderReminderSentAt`,
 `volunteerReminderSentAt`, `demandCheckedAt`) is stamped in the same `transaction()` as the
 emit under the ride's lock, so neither a retried sweep nor a retried dispatch tells anyone
-twice. Moving a ride's start clears all three and turns checked-in seats back to booked,
-so the reminders go again for its new time; a new end clears only the staffing stamp.
-`ride.completed` (and `ride.cancelled`, for an event only) has a `freezeRideChat` listener that wraps the ride's chat up
-(`chat.freezeRideConversation`). The roster closes and emits in one transaction, so the freeze
-rides the outbox and its retries: a freeze that fails tries again and never takes the closed
-roster back. A second tap on a closed roster emits nothing, so a chat its people kept going
-stays open. `ride.reopened` has no listener.
+twice. Moving a ride's start clears all three, so the reminders go again for its new time; a
+new end clears only the staffing stamp.
+
+**A ride's chat locks without an event.** A day after a ride ends, the `chatsLocked` stage of
+the ride sweep (`freezePastRideChats` in `use-cases/ride-chat.ts`) freezes its chat and stamps
+`Ride.chatFrozenAt`, once per ride, so a chat its people keep going stays open. A freeze that
+fails leaves the ride unstamped and the next sweep tries again. `ride.cancelled` has a
+`freezeRideChat` listener that freezes the chat of a cancelled event at once
+(`freezeCancelledEventChat`).
 
 **A ride already over is history.** `ridePilotAssigned`, `rideBookingConfirmed`,
 `rideBookingCancelled` and `rideRequestScheduled` tell nobody when the ride has ended
 (`rideNotOver`), so an admin
-recording last Monday's crew and riders doesn't send "you're piloting on Monday".
+recording last Monday's crew and riders doesn't send "you're piloting on Monday". An admin
+cancelling a ride that did not happen tells nobody either: `ride.cancelled` carries
+`alreadyOver`, and `rideCancelled` has no recipients then.
+
+**A booking that asks for an answer.** When an admin books a rider who did not ask for the
+ride, `rideBookingConfirmed` carries two buttons, Accept and Decline. The seat is booked either
+way; no answer leaves it booked. The payload holds only `answerEntryId`, the roster entry;
+`deliver-email` signs one link per recipient (`lib/crypto/booking-answer-signature.ts`), so no
+token is stored or queued. The push and the inbox lead to `/passenger/rides/{id}`, which has the
+same two buttons. A decline is a seat given up: it emits `ride.riderRemoved` with `self`, and
+`rideBookingCancelled` tells the admins.
 
 **One event, two readers.** A self sign-up reaches the pilot and the riders' side with
 different words. A kind may define `forRecipient(params, recipientUserId)`; `notify` stores
 each recipient's row with what it returns, so `ridePilotAssigned` remembers `audience: "pilot"`
-or `"rider"` per row and the bell, the push and the mail read it back. When the role is known
+or the riders' side (below) per row and the bell, the push and the mail read it back. When the role is known
 only while choosing recipients, `recipients` may return `{ userId, audience }` instead of a
 bare id: `notify` writes that `audience` into the row's payload and passes it to
 `href(event, audience)`, so `rideAnnounced` gives pilots their own words and their own link.
+The riders' side is split the same way (`kinds/seat-audience.ts`): `rideBookingConfirmed`, the
+riders' half of `ridePilotAssigned` and `rideAnnounced` say "you" to an account whose own seat
+or rider profile it is (`own`) and speak about the rider to one who looks after somebody else
+(`caretaker`).
+
+**How far it is.** On a functional ride `rideOpened` and the pilot's `ridePilotAssigned` add the
+total distance and riding time (`tripOfRide` in `kinds/ride-facts.ts`), worked out in the worker,
+which therefore needs `MAPBOX_TOKEN`. Without the token, a route or both places, the message goes
+out without the line.
 
 `ride.deleted` still has no listener and is marked processed without a job.
 `ride.scheduled` has one, `linkRideRequest` (COD-261): a ride scheduled from a Ride Request
@@ -407,8 +428,10 @@ scheduling that request.
 | `careLinked` | `care.linked` | the rider with their own account who now has a carer | push, mail always | `/passenger/rides` |
 
 `rideBookingConfirmed` leaves out the requester of a `ride.riderBooked` that carries a
-`requestId`: `rideRequestScheduled` already told them, with the calendar file. A rider's own
-account, when it is not the requester, still hears it. `rider.handedOver` also has a
+`requestId`: `rideRequestScheduled` already told them, with the calendar file. The exception is a
+rider the admin added to that ride who was not on the request: that booking asks for an answer,
+so the requester hears it too. A rider's own account, when it is not the requester, always
+hears it. `rider.handedOver` also has a
 `recordActivity` listener that writes a `riderHandedOver` line into both managers' histories,
 and a `moveRequests` listener (`use-cases/move-handed-over-requests`) that
 moves the rider's open requests to the new manager should the hand-over have stopped before it

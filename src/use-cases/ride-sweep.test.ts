@@ -1,6 +1,7 @@
 import { chapters } from "@/features/chapters";
 import { rides } from "@/features/rides";
 import { logger } from "@/lib/observability/logger";
+import { freezePastRideChats } from "./ride-chat";
 import {
   demandCheck,
   riderReminders,
@@ -15,6 +16,7 @@ jest.mock("@/features/chapters", () => ({
 jest.mock("@/lib/observability/logger", () => ({
   logger: { error: jest.fn() },
 }));
+jest.mock("./ride-chat", () => ({ freezePastRideChats: jest.fn() }));
 jest.mock("@/features/rides", () => ({
   rides: {
     listChaptersDue: jest.fn(),
@@ -47,6 +49,7 @@ beforeEach(() => {
   checkDemand.mockResolvedValue(true);
   listChaptersDue.mockResolvedValue([]);
   (rides.listChaptersToCheck as jest.Mock).mockResolvedValue([]);
+  (freezePastRideChats as jest.Mock).mockResolvedValue(2);
 });
 
 describe("the rider reminders", () => {
@@ -187,6 +190,7 @@ describe("rideSweep", () => {
       ridersReminded: 0,
       pilotsReminded: 0,
       noDemand: 0,
+      chatsLocked: 2,
     });
     expect(listChaptersDue.mock.calls.map(([marker]) => marker)).toEqual([
       "riderReminderSentAt",

@@ -27,6 +27,8 @@ jest.mock("@/lib/prisma", () => {
     },
     rideRosterEntry: {
       findMany: jest.fn(),
+      findUnique: jest.fn(),
+      findFirst: jest.fn(),
       count: jest.fn(),
       create: jest.fn(),
       createMany: jest.fn(),
@@ -95,6 +97,8 @@ const db = prisma as unknown as {
   };
   rideRosterEntry: {
     findMany: jest.Mock;
+    findUnique: jest.Mock;
+    findFirst: jest.Mock;
     count: jest.Mock;
     create: jest.Mock;
     createMany: jest.Mock;
@@ -756,18 +760,15 @@ describe("moving a round trip", () => {
       startsAt: new Date("2026-09-08T09:45:00Z"),
       endsAt: new Date("2026-09-08T10:15:00Z"),
       ...UNSWEPT,
+      chatFrozenAt: null,
     });
     // Only the way back's start moved: only it is reminded and asked again.
     expect(db.ride.update.mock.calls[0][0].data).toEqual({
       startsAt: new Date("2026-09-08T08:00:00Z"),
       endsAt: new Date("2026-09-08T08:45:00Z"),
       staffingCheckedAt: null,
+      chatFrozenAt: null,
     });
-    expect(
-      db.rideRosterEntry.updateMany.mock.calls.map(
-        ([args]) => args.where.rideId,
-      ),
-    ).toEqual(["ride-back"]);
   });
 
   it("checks the trishaws for both new windows, ignoring both legs' old ones", async () => {
@@ -901,28 +902,8 @@ describe("rescheduling a wall-clock patch", () => {
     });
   });
 
-  // The rain pushed the start back half an hour: who already came stands.
-  it("asks nobody again once the door has opened", async () => {
-    db.ride.findUnique.mockResolvedValue(
-      scheduled({
-        startsAt: new Date(Date.now() + 30 * 60_000),
-        endsAt: new Date(Date.now() + 150 * 60_000),
-      }),
-    );
-    await rides.rescheduleRide(
-      "ride-1",
-      {
-        startsAt: new Date(Date.now() + 60 * 60_000),
-        endsAt: new Date(Date.now() + 180 * 60_000),
-      },
-      ADMIN,
-    );
-    expect(db.ride.update).toHaveBeenCalled();
-    expect(db.rideRosterEntry.updateMany).not.toHaveBeenCalled();
-  });
-
-  // A new end is no news: nobody is reminded again and no answer is undone.
-  it("reminds again and asks again only when the start moves", async () => {
+  // A new end is no news: nobody is reminded again.
+  it("reminds again only when the start moves", async () => {
     jest.useFakeTimers({
       now: new Date("2026-09-01T08:00:00Z"),
       doNotFake: ["nextTick", "setImmediate", "queueMicrotask"],
@@ -933,14 +914,6 @@ describe("rescheduling a wall-clock patch", () => {
 
     await rides.rescheduleRide("ride-1", { start: "11:00" }, ADMIN);
     expect(db.ride.update.mock.calls[1][0].data).toMatchObject(UNSWEPT);
-    expect(db.rideRosterEntry.updateMany).toHaveBeenCalledWith({
-      where: {
-        passengerId: { not: null },
-        rideId: "ride-1",
-        attendance: { in: ["checkedIn"] },
-      },
-      data: { attendance: "booked", checkedInAt: null },
-    });
   });
 
   it("says whether anything moved", async () => {
@@ -1162,6 +1135,10 @@ describe("cancelRide", () => {
   });
 
   it("takes the way back with it", async () => {
+    jest.useFakeTimers({
+      now: new Date("2026-09-01T08:00:00Z"),
+      doNotFake: ["nextTick", "setImmediate", "queueMicrotask"],
+    });
     db.ride.findUnique.mockResolvedValue(
       scheduled({ returnLeg: { id: "ride-back", status: "scheduled" } }),
     );
@@ -1179,6 +1156,40 @@ describe("cancelRide", () => {
       { role: "lead", otherRideId: "ride-back" },
       { role: "follow", otherRideId: "ride-1" },
     ]);
+  });
+
+  describe("once the ride is over", () => {
+    const cancelAt = async (now: string, ride: Record<string, unknown>) => {
+      jest.useFakeTimers({
+        now: new Date(now),
+        doNotFake: ["nextTick", "setImmediate", "queueMicrotask"],
+      });
+      db.ride.findUnique.mockResolvedValue(scheduled(ride));
+      await rides.cancelRide(
+        "ride-1",
+        { reasonCode: "other", note: "x" },
+        ADMIN,
+      );
+      return emitted as unknown as { alreadyOver: boolean; pair: unknown }[];
+    };
+
+    it("still cancels it, and says nobody has to be told", async () => {
+      const [event] = await cancelAt("2026-09-20T08:00:00Z", {});
+      expect(db.ride.update.mock.calls[0][0].data.status).toBe("cancelled");
+      expect(event.alreadyOver).toBe(true);
+    });
+
+    it("also cancels one closed by hand in the past", async () => {
+      const [event] = await cancelAt("2026-09-20T08:00:00Z", {
+        completedAt: new Date("2026-09-08T10:00:00Z"),
+      });
+      expect(event.alreadyOver).toBe(true);
+    });
+
+    it("tells everyone about a ride still ahead", async () => {
+      const [event] = await cancelAt("2026-09-01T08:00:00Z", {});
+      expect(event.alreadyOver).toBe(false);
+    });
   });
 
   it("leaves the way back when asked to", async () => {
@@ -1224,10 +1235,10 @@ describe("deleteRide", () => {
   });
 
   describe("one leg of a round trip", () => {
-    const leg = (status: string) =>
+    const leg = (status: string, endsAt = new Date("2099-01-01T10:00:00Z")) =>
       scheduled({
         status: "cancelled",
-        returnLeg: { id: "ride-back", status },
+        returnLeg: { id: "ride-back", status, endsAt },
       });
 
     it("takes a cancelled other leg with it", async () => {
@@ -1251,8 +1262,10 @@ describe("deleteRide", () => {
       expect(emitted).toEqual([]);
     });
 
-    it("leaves a completed other leg in the records", async () => {
-      db.ride.findUnique.mockResolvedValue(leg("completed"));
+    it("leaves an other leg that already took place in the records", async () => {
+      db.ride.findUnique.mockResolvedValue(
+        leg("scheduled", new Date("2020-01-01T10:00:00Z")),
+      );
       expect((await rides.deleteRide("ride-1", ADMIN)).deletedIds).toEqual([
         "ride-1",
       ]);
@@ -1408,6 +1421,7 @@ describe("roster and staffing", () => {
           passengerId: "passenger-1",
           position: 2,
           bookedByUserId: ADMIN,
+          answerRequested: false,
         },
       }),
     );
@@ -1749,6 +1763,7 @@ describe("what a member may read", () => {
       pilotUserIds: ["pilot-1"],
       riderCount: 2,
       riderAccountUserIds: ["carer-1", "rider-2"],
+      ownSeatUserIds: ["rider-2"],
       household: { riders: 2, accountUserIds: ["carer-1", "rider-2"] },
     });
   });
@@ -1799,7 +1814,7 @@ describe("what a member may read", () => {
   });
 });
 
-describe("isFinishable", () => {
+describe("the page after the ride", () => {
   const NOW = new Date("2026-10-07T12:00:00Z");
   const ride = (overrides: Record<string, unknown>) => ({
     status: "scheduled",
@@ -1809,20 +1824,20 @@ describe("isFinishable", () => {
   });
 
   it("opens once the ride started and closes a day after it ended", () => {
-    expect(rides.isFinishable(ride({}), NOW)).toBe(true);
+    expect(rides.isWrapUpOpen(ride({}), NOW)).toBe(true);
     expect(
-      rides.isFinishable(
+      rides.isWrapUpOpen(
         ride({ startsAt: new Date("2026-10-07T13:00:00Z") }),
         NOW,
       ),
     ).toBe(false);
     expect(
-      rides.isFinishable(
+      rides.isWrapUpOpen(
         ride({ endsAt: new Date("2026-10-06T11:59:00Z") }),
         NOW,
       ),
     ).toBe(false);
-    expect(rides.isFinishable(ride({ status: "cancelled" }), NOW)).toBe(false);
+    expect(rides.isWrapUpOpen(ride({ status: "cancelled" }), NOW)).toBe(false);
   });
 });
 
@@ -2243,7 +2258,7 @@ describe("roster positions", () => {
     db.ride.findUnique.mockResolvedValue(
       scheduled({ roster: riders("p-1", "p-2", "p-3") }),
     );
-    await rides.bookRider("ride-1", "p-new", ADMIN, 1);
+    await rides.bookRider("ride-1", "p-new", ADMIN, { position: 1 });
     expect(db.rideRosterEntry.updateMany).toHaveBeenCalledWith({
       where: { rideId: "ride-1", position: { gte: 2 } },
       data: { position: { increment: 1 } },
@@ -2257,7 +2272,7 @@ describe("roster positions", () => {
 
   it("appends when the place is past the end", async () => {
     db.ride.findUnique.mockResolvedValue(scheduled({ roster: riders("p-1") }));
-    await rides.bookRider("ride-1", "p-new", ADMIN, 5);
+    await rides.bookRider("ride-1", "p-new", ADMIN, { position: 5 });
     expect(db.rideRosterEntry.updateMany).not.toHaveBeenCalled();
     expect(db.rideRosterEntry.create).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -2268,7 +2283,7 @@ describe("roster positions", () => {
 
   it("refuses a negative place", async () => {
     await expect(
-      rides.bookRider("ride-1", "p-new", ADMIN, -1),
+      rides.bookRider("ride-1", "p-new", ADMIN, { position: -1 }),
     ).rejects.toThrow();
   });
 
@@ -2341,12 +2356,14 @@ describe("people and photos at scheduling", () => {
           passengerId: "p-1",
           position: 0,
           bookedByUserId: ADMIN,
+          answerRequested: false,
         },
         {
           rideId: "ride-new-1",
           passengerId: "p-2",
           position: 1,
           bookedByUserId: ADMIN,
+          answerRequested: false,
         },
       ],
     });
@@ -3458,7 +3475,13 @@ describe("seats, check-in and the closed roster", () => {
     expect(db.rideRosterEntry.update).toHaveBeenCalledWith(
       expect.objectContaining({
         where: { id: "entry-1" },
-        data: { attendance: "cancelled", cancelledAt: BEFORE },
+        data: {
+          attendance: "cancelled",
+          cancelledAt: BEFORE,
+          answer: "declined",
+          answeredAt: BEFORE,
+          answeredByUserId: "carer-1",
+        },
       }),
     );
     expect(emitted).toEqual([
@@ -3650,74 +3673,44 @@ describe("seats, check-in and the closed roster", () => {
     );
   });
 
-  it("opens the door two hours before the start", async () => {
-    db.ride.findUnique.mockResolvedValue(scheduled({ roster: [entry()] }));
-    expect(
-      await codeOf(
-        rides.setCheckedIn("ride-1", "entry-1", true, "p", "pilot", BEFORE),
-      ),
-    ).toBe("checkInClosed");
-    expect(
-      await rides.setCheckedIn(
-        "ride-1",
-        "entry-1",
-        true,
-        "p",
-        "pilot",
-        DOOR_OPEN,
-      ),
-    ).toBe(true);
-    expect(db.rideRosterEntry.update).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: { attendance: "checkedIn", checkedInAt: DOOR_OPEN },
-      }),
-    );
+  it("takes walk-ups from two hours before the start", async () => {
+    db.ride.findUnique.mockResolvedValue(scheduled());
+    const add = (as: "pilot" | "admin", now: Date) =>
+      rides.addWalkUp({ rideId: "ride-1", firstName: "Inge" }, "p", as, now);
+    expect(await codeOf(add("pilot", BEFORE))).toBe("walkUpsClosed");
+    expect(await add("pilot", DOOR_OPEN)).toBe("walk-up-1");
+    expect(await codeOf(add("pilot", NEXT_WEEK))).toBe("walkUpsClosed");
+    expect(await add("admin", NEXT_WEEK)).toBe("walk-up-1");
   });
 
-  it("lets an admin record a ride after the pilot's day has passed", async () => {
-    db.ride.findUnique.mockResolvedValue(scheduled({ roster: [entry()] }));
-    expect(
-      await codeOf(
-        rides.setCheckedIn("ride-1", "entry-1", true, "p", "pilot", NEXT_WEEK),
-      ),
-    ).toBe("checkInClosed");
-    expect(
-      await rides.setCheckedIn(
-        "ride-1",
-        "entry-1",
-        true,
+  it("takes walk-ups on a ride closed by hand in the past, never on a cancelled one", async () => {
+    const add = () =>
+      rides.addWalkUp(
+        { rideId: "ride-1", firstName: "Inge" },
         ADMIN,
         "admin",
         NEXT_WEEK,
-      ),
-    ).toBe(true);
+      );
+    db.ride.findUnique.mockResolvedValue(scheduled({ completedAt: RIDING }));
+    expect(await add()).toBe("walk-up-1");
+    db.ride.findUnique.mockResolvedValue(scheduled({ status: "cancelled" }));
+    expect(await codeOf(add())).toBe("rideClosed");
   });
 
-  it("undoes a check-in back to booked", async () => {
-    db.ride.findUnique.mockResolvedValue(
-      scheduled({ roster: [entry({ attendance: "checkedIn" })] }),
+  it("keeps a ride closed by hand in the past from being changed", async () => {
+    db.ride.findUnique.mockResolvedValue(scheduled({ completedAt: RIDING }));
+    expect(await codeOf(rides.bookRider("ride-1", "p-9", ADMIN))).toBe(
+      "rideClosed",
     );
-    await rides.setCheckedIn("ride-1", "entry-1", false, "p", "pilot", RIDING);
-    expect(db.rideRosterEntry.update).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: { attendance: "booked", checkedInAt: null },
-      }),
-    );
-    expect(logTypes()).toEqual(["checkInUndone"]);
-  });
-
-  it("never checks in a seat given up", async () => {
-    db.ride.findUnique.mockResolvedValue(
-      scheduled({ roster: [entry({ attendance: "cancelled" })] }),
+    expect(await codeOf(rides.cancelBooking("ride-1", "p-1", ADMIN))).toBe(
+      "rideClosed",
     );
     expect(
-      await codeOf(
-        rides.setCheckedIn("ride-1", "entry-1", true, "p", "pilot", RIDING),
-      ),
-    ).toBe("unknownPassenger");
+      await codeOf(rides.updateRideDetails("ride-1", { note: "x" }, ADMIN)),
+    ).toBe("rideClosed");
   });
 
-  it("enrols a walk-up checked in, by name only", async () => {
+  it("enrols a walk-up as booked, by name only", async () => {
     db.ride.findUnique.mockResolvedValue(scheduled({ roster: [entry()] }));
     expect(
       await rides.addWalkUp(
@@ -3733,8 +3726,7 @@ describe("seats, check-in and the closed roster", () => {
         guestName: "Inge Holm",
         position: 1,
         bookedByUserId: "pilot-1",
-        checkedInAt: RIDING,
-        attendance: "checkedIn",
+        attendance: "booked",
       },
       select: { id: true },
     });
@@ -3769,114 +3761,12 @@ describe("seats, check-in and the closed roster", () => {
     ).toBe("unknownPassenger");
   });
 
-  it("closes the roster: who came rode, who did not is a no-show", async () => {
-    db.ride.findUnique.mockResolvedValue(
-      scheduled({
-        roster: [
-          entry({ attendance: "checkedIn" }),
-          entry({ id: "e2", attendance: "booked" }),
-          entry({ id: "e3", attendance: "cancelled" }),
-        ],
-      }),
-    );
-    expect(
-      await rides.closeRoster("ride-1", "pilot-1", "pilot", RIDING),
-    ).toEqual({ riders: 1, noShows: 1 });
-    expect(
-      db.rideRosterEntry.updateMany.mock.calls.map(([args]) => [
-        args.where.attendance.in,
-        args.data.attendance,
-      ]),
-    ).toEqual([
-      [["checkedIn"], "completed"],
-      [["booked"], "noShow"],
-    ]);
-    expect(db.rideAssignment.updateMany).toHaveBeenCalledWith({
-      where: {
-        rideId: "ride-1",
-        role: "pilot",
-        attendance: { in: ["signedUp"] },
-      },
-      data: { attendance: "completed" },
-    });
-    expect(db.ride.update).toHaveBeenCalledWith(
-      expect.objectContaining({
-        data: {
-          status: "completed",
-          completedAt: RIDING,
-          completedByUserId: "pilot-1",
-        },
-      }),
-    );
-    expect(emitted).toEqual([
-      expect.objectContaining({
-        type: "ride.completed",
-        riders: 1,
-        noShows: 1,
-      }),
-    ]);
-  });
-
-  it("changes nothing on a second tap", async () => {
-    db.ride.findUnique.mockResolvedValue(scheduled({ status: "completed" }));
-    expect(await rides.closeRoster("ride-1", "p", "pilot", RIDING)).toBeNull();
-    expect(db.ride.update).not.toHaveBeenCalled();
-    expect(emitted).toEqual([]);
-  });
-
-  it("closes no roster before the ride starts, nor a cancelled one", async () => {
-    db.ride.findUnique.mockResolvedValue(scheduled());
-    expect(
-      await codeOf(rides.closeRoster("ride-1", "p", "pilot", DOOR_OPEN)),
-    ).toBe("rideNotStarted");
-    db.ride.findUnique.mockResolvedValue(scheduled({ status: "cancelled" }));
-    expect(
-      await codeOf(rides.closeRoster("ride-1", "p", "admin", RIDING)),
-    ).toBe("rideClosed");
-  });
-
-  it("leaves a pilot a day to close the roster, and an admin longer", async () => {
-    db.ride.findUnique.mockResolvedValue(scheduled());
-    expect(
-      await codeOf(rides.closeRoster("ride-1", "p", "pilot", NEXT_WEEK)),
-    ).toBe("rideClosed");
-    expect(
-      await rides.closeRoster("ride-1", ADMIN, "admin", NEXT_WEEK),
-    ).toEqual({ riders: 0, noShows: 0 });
-  });
-
-  it("reopens a closed roster where everyone stood on the day", async () => {
-    db.ride.findUnique.mockResolvedValue(scheduled({ status: "completed" }));
-    expect(await rides.reopenRide("ride-1", ADMIN)).toBe(true);
-    expect(
-      db.rideRosterEntry.updateMany.mock.calls.map(([args]) => args),
-    ).toEqual([
-      {
-        where: { rideId: "ride-1", attendance: { in: ["completed"] } },
-        data: { attendance: "checkedIn" },
-      },
-      {
-        where: { rideId: "ride-1", attendance: { in: ["noShow"] } },
-        data: { attendance: "booked" },
-      },
-    ]);
-    expect(eventTypes()).toEqual(["ride.reopened"]);
-    expect(logTypes()).toEqual(["reopened"]);
-  });
-
-  it("reopens only a closed roster", async () => {
-    db.ride.findUnique.mockResolvedValue(scheduled());
-    expect(await codeOf(rides.reopenRide("ride-1", ADMIN))).toBe(
-      "rideNotCompleted",
-    );
-  });
-
   it("marks a pilot who never came", async () => {
     db.ride.findUnique.mockResolvedValue(
       scheduled({
-        status: "completed",
+        completedAt: RIDING,
         assignments: [
-          { role: "pilot", attendance: "completed", user: { id: "pilot-1" } },
+          { role: "pilot", attendance: "signedUp", user: { id: "pilot-1" } },
         ],
       }),
     );
@@ -3888,7 +3778,7 @@ describe("seats, check-in and the closed roster", () => {
         rideId: "ride-1",
         userId: "pilot-1",
         role: "pilot",
-        attendance: { in: ["completed"] },
+        attendance: { in: ["signedUp"] },
       },
       data: { attendance: "noShow" },
     });
@@ -4157,7 +4047,7 @@ describe("who runs a ride on the day as its pilot", () => {
   it("opens the finish page only to a pilot not marked as a no-show", async () => {
     db.ride.findFirst.mockResolvedValue(null);
     const now = new Date("2026-09-08T11:00:00Z");
-    await rides.getFinishableRideForPilot("ride-1", "pilot-1", now);
+    await rides.getWrapUpRideForPilot("ride-1", "pilot-1", now);
     expect(db.ride.findFirst.mock.calls[0][0].where).toMatchObject({
       id: "ride-1",
       assignments: {
@@ -4205,7 +4095,6 @@ describe("the ride day, edge by edge", () => {
   });
   const walkUp = seat({
     id: "walk-up-1",
-    attendance: "checkedIn",
     guestName: "Inge Holm",
     passenger: null,
   });
@@ -4218,74 +4107,26 @@ describe("the ride day, edge by edge", () => {
     db.rideAssignment.updateMany.mockResolvedValue({ count: 1 });
   });
 
-  describe("check-in", () => {
+  describe("walk-ups", () => {
     it("opens exactly two hours before the start", () => {
       const ride = { status: "scheduled", ...base };
       const at = (ms: number) => new Date(base.startsAt.getTime() + ms);
-      expect(rides.checkInOpen(ride, "pilot", at(-120 * 60_000 - 1))).toBe(
+      expect(rides.walkUpsOpen(ride, "pilot", at(-120 * 60_000 - 1))).toBe(
         false,
       );
-      expect(rides.checkInOpen(ride, "pilot", at(-120 * 60_000))).toBe(true);
+      expect(rides.walkUpsOpen(ride, "pilot", at(-120 * 60_000))).toBe(true);
     });
 
     it("closes for a pilot a day after the ride ends, and never for an admin", () => {
       const ride = { status: "scheduled", ...base };
       const after = (ms: number) => new Date(base.endsAt.getTime() + ms);
       const day = 24 * 3_600_000;
-      expect(rides.checkInOpen(ride, "pilot", after(day))).toBe(true);
-      expect(rides.checkInOpen(ride, "pilot", after(day + 1))).toBe(false);
-      expect(rides.canComplete(ride, "pilot", after(day + 1))).toBe(false);
-      expect(rides.checkInOpen(ride, "admin", after(30 * day))).toBe(true);
-      expect(rides.canComplete(ride, "admin", after(30 * day))).toBe(true);
+      expect(rides.walkUpsOpen(ride, "pilot", after(day))).toBe(true);
+      expect(rides.walkUpsOpen(ride, "pilot", after(day + 1))).toBe(false);
+      expect(rides.walkUpsOpen(ride, "admin", after(30 * day))).toBe(true);
       expect(
-        rides.checkInOpen({ ...ride, status: "completed" }, "admin", RIDING),
+        rides.walkUpsOpen({ ...ride, status: "cancelled" }, "admin", RIDING),
       ).toBe(false);
-    });
-
-    it("keeps an admin out before the door opens too", async () => {
-      db.ride.findUnique.mockResolvedValue(scheduled({ roster: [seat()] }));
-      expect(
-        await codeOf(
-          rides.setCheckedIn("ride-1", "entry-1", true, ADMIN, "admin", BEFORE),
-        ),
-      ).toBe("checkInClosed");
-    });
-
-    it("changes nothing, and logs nothing, when the rider already stands there", async () => {
-      db.ride.findUnique.mockResolvedValue(
-        scheduled({ roster: [seat({ attendance: "checkedIn" })] }),
-      );
-      expect(
-        await rides.setCheckedIn(
-          "ride-1",
-          "entry-1",
-          true,
-          "p",
-          "pilot",
-          RIDING,
-        ),
-      ).toBe(false);
-      expect(db.rideRosterEntry.update).not.toHaveBeenCalled();
-      expect(logTypes()).toEqual([]);
-    });
-
-    it("undoes a check-in back to booked", async () => {
-      db.ride.findUnique.mockResolvedValue(
-        scheduled({ roster: [seat({ attendance: "checkedIn" })] }),
-      );
-      await rides.setCheckedIn(
-        "ride-1",
-        "entry-1",
-        false,
-        "p",
-        "pilot",
-        RIDING,
-      );
-      expect(db.rideRosterEntry.update).toHaveBeenCalledWith(
-        expect.objectContaining({
-          data: { attendance: "booked", checkedInAt: null },
-        }),
-      );
     });
 
     it("removes a walk-up by their row, and logs it", async () => {
@@ -4302,7 +4143,7 @@ describe("the ride day, edge by edge", () => {
         await codeOf(
           rides.removeWalkUp("ride-1", "walk-up-1", "p", "pilot", BEFORE),
         ),
-      ).toBe("checkInClosed");
+      ).toBe("walkUpsClosed");
     });
 
     it("names a walk-up in the history by the name typed at the door", async () => {
@@ -4454,29 +4295,7 @@ describe("the ride day, edge by edge", () => {
     });
   });
 
-  describe("a closed roster", () => {
-    it("is reopened with its pilots signed up again and its ride open", async () => {
-      db.ride.findUnique.mockResolvedValue(scheduled({ status: "completed" }));
-      await rides.reopenRide("ride-1", ADMIN);
-      expect(db.rideAssignment.updateMany).toHaveBeenCalledWith({
-        where: {
-          rideId: "ride-1",
-          role: "pilot",
-          attendance: { in: ["completed"] },
-        },
-        data: { attendance: "signedUp" },
-      });
-      expect(db.ride.update).toHaveBeenCalledWith(
-        expect.objectContaining({
-          data: {
-            status: "scheduled",
-            completedAt: null,
-            completedByUserId: null,
-          },
-        }),
-      );
-    });
-
+  describe("a pilot who never came", () => {
     const crew = (
       attendance: string,
       overrides: Record<string, unknown> = {},
@@ -4490,14 +4309,10 @@ describe("the ride day, edge by edge", () => {
         ([args]) => args.data.attendance,
       );
 
-    it("takes a no-show back to what the pilot did on the day", async () => {
-      db.ride.findUnique.mockResolvedValue(
-        crew("noShow", { status: "completed" }),
-      );
-      await rides.setPilotNoShow("ride-1", "pilot-1", false, ADMIN, RIDING);
+    it("takes a no-show back to signed up", async () => {
       db.ride.findUnique.mockResolvedValue(crew("noShow"));
       await rides.setPilotNoShow("ride-1", "pilot-1", false, ADMIN, RIDING);
-      expect(marked()).toEqual(["completed", "signedUp"]);
+      expect(marked()).toEqual(["signedUp"]);
     });
 
     it("refuses a no-show for someone not piloting, before the start, or on a cancelled ride", async () => {
@@ -4529,20 +4344,6 @@ describe("the ride day, edge by edge", () => {
       ).toBe(false);
       expect(db.rideAssignment.updateMany).not.toHaveBeenCalled();
       expect(logTypes()).toEqual([]);
-    });
-
-    // closeRoster only turns signedUp into completed, so a marked pilot stays marked.
-    it("keeps a pilot marked before closing marked after it", async () => {
-      db.ride.findUnique.mockResolvedValue(crew("noShow"));
-      await rides.closeRoster("ride-1", ADMIN, "admin", RIDING);
-      expect(db.rideAssignment.updateMany).toHaveBeenCalledWith({
-        where: {
-          rideId: "ride-1",
-          role: "pilot",
-          attendance: { in: ["signedUp"] },
-        },
-        data: { attendance: "completed" },
-      });
     });
   });
 
@@ -4709,7 +4510,10 @@ describe("a person on two rides at once", () => {
       expect(db.rideRosterEntry.update).toHaveBeenCalledWith(
         expect.objectContaining({
           where: { id: "entry-old" },
-          data: { attendance: "cancelled", cancelledAt: expect.any(Date) },
+          data: expect.objectContaining({
+            attendance: "cancelled",
+            cancelledAt: expect.any(Date),
+          }),
         }),
       );
       expect(
@@ -4987,6 +4791,381 @@ describe("a person on two rides at once", () => {
     });
     expect(commitmentsAsked(db.rideRosterEntry.findMany).passenger).toEqual({
       chapterId: CHAPTER,
+    });
+  });
+});
+
+describe("locking the chats of past rides", () => {
+  const NOW = new Date("2026-09-10T08:00:00Z");
+
+  it("reads only rides that ended a day ago and were never locked", async () => {
+    db.ride.findMany.mockResolvedValue([]);
+    await rides.listChatsToFreeze(NOW);
+    expect(db.ride.findMany.mock.calls[0][0].where).toMatchObject({
+      chatFrozenAt: null,
+      endsAt: { lte: new Date("2026-09-09T08:00:00Z") },
+    });
+  });
+
+  it("stamps a ride so it is locked only once", async () => {
+    db.ride.updateMany.mockResolvedValue({ count: 1 });
+    await rides.markChatFrozen("ride-1", NOW);
+    expect(db.ride.updateMany).toHaveBeenCalledWith({
+      where: { id: "ride-1", chatFrozenAt: null },
+      data: { chatFrozenAt: NOW },
+    });
+  });
+});
+
+describe("answering a booking an admin made", () => {
+  const BEFORE = new Date("2026-09-07T09:00:00Z");
+  const RIDING = new Date("2026-09-08T09:00:00Z");
+  const CARER = "carer-1";
+
+  const seat = (overrides: Record<string, unknown> = {}) => ({
+    id: "entry-1",
+    position: 0,
+    attendance: "booked",
+    answerRequested: true,
+    answer: null,
+    guestName: null,
+    passenger: { id: "passenger-1", managedByUserId: CARER, userId: null },
+    ...overrides,
+  });
+  const declined = { attendance: "cancelled", answer: "declined" };
+  const others = (count: number) =>
+    Array.from({ length: count }, (_, index) =>
+      seat({ id: `other-${index}`, passenger: { id: `p-${index}` } }),
+    );
+  const onRide = (
+    roster: unknown[],
+    overrides: Record<string, unknown> = {},
+  ) => {
+    db.rideRosterEntry.findUnique.mockResolvedValue({
+      id: "entry-1",
+      passengerId: "passenger-1",
+      answerRequested: true,
+      ride: { id: "ride-1" },
+    });
+    db.ride.findUnique.mockResolvedValue(scheduled({ roster, ...overrides }));
+  };
+  const onRoundTrip = (there: unknown[], back: unknown[]) => {
+    onRide([]);
+    db.rideRosterEntry.findUnique.mockResolvedValue({
+      id: "entry-1",
+      passengerId: "passenger-1",
+      answerRequested: true,
+      ride: { id: "ride-there" },
+    });
+    const rows: Record<string, unknown> = {
+      "ride-there": scheduled({
+        id: "ride-there",
+        model: "functional",
+        capacity: 2,
+        returnLeg: { id: "ride-back", status: "scheduled" },
+        roster: there,
+      }),
+      "ride-back": scheduled({
+        id: "ride-back",
+        model: "functional",
+        capacity: 2,
+        startsAt: new Date("2026-09-08T15:00:00Z"),
+        endsAt: new Date("2026-09-08T16:00:00Z"),
+        returnLegOf: { id: "ride-there", status: "scheduled" },
+        roster: back,
+      }),
+    };
+    db.ride.findUnique.mockImplementation(({ where }) =>
+      Promise.resolve(rows[where.id]),
+    );
+  };
+  const answer = (value: "accepted" | "declined", now = BEFORE) =>
+    rides.answerBooking("entry-1", value, CARER, now);
+  const written = () =>
+    db.rideRosterEntry.update.mock.calls.map(([{ where, data }]) => [
+      where.id,
+      data.attendance,
+      data.answer,
+    ]);
+
+  beforeEach(() => {
+    db.rideRosterEntry.update.mockResolvedValue({ id: "entry-1" });
+    db.rideRosterEntry.updateMany.mockResolvedValue({ count: 1 });
+  });
+  afterEach(() => db.ride.findUnique.mockReset());
+
+  it("records a yes and tells nobody", async () => {
+    onRide([seat()]);
+    expect(await answer("accepted")).toBe(true);
+    expect(db.rideRosterEntry.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { id: "entry-1" },
+        data: {
+          attendance: "booked",
+          cancelledAt: null,
+          answer: "accepted",
+          answeredAt: BEFORE,
+          answeredByUserId: CARER,
+        },
+      }),
+    );
+    expect(logTypes()).toEqual(["seatConfirmed"]);
+    expect(emitted).toEqual([]);
+  });
+
+  it("frees the seat on a no and tells the chapter", async () => {
+    onRide([seat()]);
+    expect(await answer("declined")).toBe(true);
+    expect(written()).toEqual([["entry-1", "cancelled", "declined"]]);
+    expect(emitted).toEqual([
+      expect.objectContaining({ type: "ride.riderRemoved", self: true }),
+    ]);
+  });
+
+  it.each([
+    ["accepted", { answer: "accepted" }],
+    ["declined", declined],
+  ] as const)("changes nothing on the same %s twice", async (value, state) => {
+    onRide([seat(state)]);
+    expect(await answer(value)).toBe(false);
+    expect(written()).toEqual([]);
+    expect(logTypes()).toEqual([]);
+    expect(emitted).toEqual([]);
+  });
+
+  it("takes a declined seat back while there is room", async () => {
+    onRide([seat(declined)]);
+    expect(await answer("accepted")).toBe(true);
+    expect(written()).toEqual([["entry-1", "booked", "accepted"]]);
+    expect(emitted).toEqual([
+      expect.objectContaining({
+        type: "ride.riderBooked",
+        passengerId: "passenger-1",
+      }),
+    ]);
+  });
+
+  it("refuses to take a seat back on a ride that filled up", async () => {
+    onRide([seat(declined), ...others(3)], { capacity: 3 });
+    expect(await codeOf(answer("accepted"))).toBe("rideFull");
+    expect(written()).toEqual([]);
+  });
+
+  it("refuses to take a seat back when the rider is elsewhere by now", async () => {
+    onRide([seat(declined)]);
+    db.rideRosterEntry.findMany.mockResolvedValue([
+      {
+        passengerId: "passenger-1",
+        ride: { startsAt: base.startsAt, endsAt: base.endsAt },
+      },
+    ]);
+    expect(await codeOf(answer("accepted"))).toBe("riderBooked");
+    expect(written()).toEqual([]);
+  });
+
+  it("covers both legs with one answer, either way", async () => {
+    onRoundTrip([seat()], [seat({ id: "entry-back" })]);
+    await answer("declined");
+    expect(written()).toEqual([
+      ["entry-1", "cancelled", "declined"],
+      ["entry-back", "cancelled", "declined"],
+    ]);
+
+    db.rideRosterEntry.update.mockClear();
+    emitted.length = 0;
+    onRoundTrip([seat(declined)], [seat({ id: "entry-back", ...declined })]);
+    await answer("accepted");
+    expect(written()).toEqual([
+      ["entry-1", "booked", "accepted"],
+      ["entry-back", "booked", "accepted"],
+    ]);
+    expect(emitted).toEqual([
+      expect.objectContaining({
+        pair: { role: "lead", otherRideId: "ride-back" },
+      }),
+      expect.objectContaining({
+        pair: { role: "follow", otherRideId: "ride-there" },
+      }),
+    ]);
+  });
+
+  it("takes neither leg back when one of them is full", async () => {
+    onRoundTrip(
+      [seat(declined)],
+      [seat({ id: "entry-back", ...declined }), ...others(2)],
+    );
+    expect(await codeOf(answer("accepted"))).toBe("rideFull");
+    expect(written()).toEqual([]);
+  });
+
+  it("closes once the ride has started or was cancelled", async () => {
+    onRide([seat()]);
+    expect(await codeOf(answer("declined", RIDING))).toBe("rideClosed");
+    onRide([seat()], { status: "cancelled" });
+    expect(await codeOf(answer("accepted"))).toBe("rideClosed");
+    expect(written()).toEqual([]);
+  });
+
+  it("lets nobody back on whom an admin took off", async () => {
+    db.rideRosterEntry.findUnique.mockResolvedValue(null);
+    expect(await codeOf(answer("accepted"))).toBe("unknownPassenger");
+    onRide([]);
+    expect(await codeOf(answer("accepted"))).toBe("unknownPassenger");
+    onRide([seat({ attendance: "cancelled" })]);
+    expect(await codeOf(answer("accepted"))).toBe("unknownPassenger");
+    expect(written()).toEqual([]);
+  });
+
+  it("answers for no seat the rider booked on their own", async () => {
+    onRide([seat({ ...declined, answerRequested: false })]);
+    expect(await codeOf(answer("accepted"))).toBe("unknownPassenger");
+    expect(written()).toEqual([]);
+  });
+
+  it("forgets the old answer when the chapter books the rider again", async () => {
+    jest.useFakeTimers({ now: BEFORE, doNotFake: ["nextTick"] });
+    onRide([seat(declined)]);
+    await rides.bookRider("ride-1", "passenger-1", ADMIN, { asks: true });
+    expect(db.rideRosterEntry.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          attendance: "booked",
+          answerRequested: true,
+          answer: null,
+          answeredAt: null,
+          answeredByUserId: null,
+        }),
+      }),
+    );
+  });
+
+  it("asks nobody about a ride that already started", async () => {
+    jest.useFakeTimers({ now: RIDING, doNotFake: ["nextTick"] });
+    db.rideRosterEntry.create.mockResolvedValue({ id: "entry-9" });
+    onRide([]);
+    await rides.bookRider("ride-1", "passenger-9", ADMIN, { asks: true });
+    expect(db.rideRosterEntry.create.mock.calls[0][0].data).toEqual(
+      expect.objectContaining({ answerRequested: false }),
+    );
+  });
+
+  it("asks only the riders it was told to when scheduling", async () => {
+    jest.useFakeTimers({ now: BEFORE, doNotFake: ["nextTick"] });
+    await rides.scheduleRide(
+      rideInput.parse({ ...base, passengerIds: ["p-1", "p-2"] }),
+      ADMIN,
+      { askRiderIds: ["p-2"] },
+    );
+    expect(
+      db.rideRosterEntry.createMany.mock.calls[0][0].data.map(
+        (row: { passengerId: string; answerRequested: boolean }) => [
+          row.passengerId,
+          row.answerRequested,
+        ],
+      ),
+    ).toEqual([
+      ["p-1", false],
+      ["p-2", true],
+    ]);
+  });
+
+  it("clears a yes when the chapter moves the time, never a no", async () => {
+    onRide([seat({ answer: "accepted" })]);
+    await rides.rescheduleRide(
+      "ride-1",
+      {
+        startsAt: new Date("2026-09-09T08:00:00Z"),
+        endsAt: new Date("2026-09-09T10:00:00Z"),
+      },
+      ADMIN,
+    );
+    expect(db.rideRosterEntry.updateMany).toHaveBeenCalledWith({
+      where: { rideId: { in: ["ride-1"] }, answer: "accepted" },
+      data: { answer: null, answeredAt: null, answeredByUserId: null },
+    });
+  });
+
+  it("keeps a yes when only the end moves", async () => {
+    onRide([seat({ answer: "accepted" })]);
+    await rides.rescheduleRide(
+      "ride-1",
+      { startsAt: base.startsAt, endsAt: new Date("2026-09-08T11:00:00Z") },
+      ADMIN,
+    );
+    expect(db.rideRosterEntry.updateMany).not.toHaveBeenCalled();
+  });
+
+  describe("what the link shows", () => {
+    const booking = (
+      overrides: Record<string, unknown> = {},
+      ride: Record<string, unknown> = {},
+    ) =>
+      db.rideRosterEntry.findUnique.mockResolvedValue({
+        id: "entry-1",
+        passengerId: "passenger-1",
+        attendance: "booked",
+        answerRequested: true,
+        answer: null,
+        ...overrides,
+        ride: {
+          id: "ride-1",
+          model: "event",
+          status: "scheduled",
+          startsAt: base.startsAt,
+          endsAt: base.endsAt,
+          completedAt: null,
+          capacity: 3,
+          requiredPilots: 1,
+          locationName: "Sonnenhof",
+          locationAddress: "Am Hang 1",
+          chapter: { name: "München", timeZone: "Europe/Berlin" },
+          returnLeg: null,
+          returnLegOf: null,
+          _count: { roster: 1 },
+          ...ride,
+        },
+      });
+
+    it.each([
+      ["awaiting", {}, {}],
+      ["accepted", { answer: "accepted" }, {}],
+      ["declined", declined, {}],
+      ["full", declined, { _count: { roster: 3 } }],
+      ["cancelled", {}, { status: "cancelled" }],
+      ["started", {}, { startsAt: BEFORE }],
+      ["started", {}, { completedAt: BEFORE }],
+      ["gone", { attendance: "cancelled" }, {}],
+      ["gone", { answerRequested: false }, {}],
+      ["gone", {}, { endsAt: BEFORE }],
+    ])("reads as %s", async (state, entry, ride) => {
+      booking(entry, ride);
+      expect((await rides.getBooking("entry-1", BEFORE))?.state).toBe(state);
+    });
+
+    it("names nobody and holds no contact detail", async () => {
+      booking();
+      expect(await rides.getBooking("entry-1", BEFORE)).toEqual({
+        passengerId: "passenger-1",
+        state: "awaiting",
+        startsAt: base.startsAt,
+        endsAt: base.endsAt,
+        chapterName: "München",
+        timeZone: "Europe/Berlin",
+        place: "Sonnenhof",
+        bothWays: false,
+      });
+    });
+
+    it("speaks of both ways only when the rider is on both", async () => {
+      const back = (passengerId: string) => ({
+        status: "scheduled",
+        startsAt: new Date("2026-09-08T15:00:00Z"),
+        roster: [{ passengerId, attendance: "booked", answer: null }],
+      });
+      booking({}, { returnLeg: back("passenger-1") });
+      expect((await rides.getBooking("entry-1", BEFORE))?.bothWays).toBe(true);
+      booking({}, { returnLeg: back("someone-else") });
+      expect((await rides.getBooking("entry-1", BEFORE))?.bothWays).toBe(false);
     });
   });
 });

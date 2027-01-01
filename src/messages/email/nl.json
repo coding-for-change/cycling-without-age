@@ -141,8 +141,8 @@
   "rideAnnounced": {
     "cta": "Bekijk het evenement",
     "footer": "Je ontvangt deze e-mail omdat je voor een passagier zorgt bij een afdeling van Cycling Without Age. Je kunt deze e-mails uitzetten in je meldingsinstellingen.",
-    "heading": "Een nieuw evenement om mee te rijden",
-    "intro": "{chapter} nodigt je uit voor {ride} op {date}, {time}, bij {place}. Het aantal plaatsen is beperkt; je boekt er een in de app.",
+    "heading": "Een nieuw evenement voor je passagiers",
+    "intro": "{chapter} nodigt je passagiers uit voor {ride} op {date}, {time}, bij {place}. Het aantal plaatsen is beperkt; je boekt voor hen in de app.",
     "preview": "{ride} · {time}",
     "subject": "{ride} op {date}"
   },
@@ -177,7 +177,12 @@
     "introBoth": "{rider} is op {date} geboekt voor heen en terug: de rit vertrekt om {time} vanaf {place}. In de app zie je wie de piloot is zodra er een piloot is toegewezen.",
     "preview": "{ride} · {time}",
     "someone": "Je passagier",
-    "subject": "{rider} is geboekt voor {date}"
+    "subject": "{rider} is geboekt voor {date}",
+    "answer": {
+      "prompt": "Kan {rider} mee? Laat het ons met één tik weten. De plek blijft geboekt tot je afzegt.",
+      "accept": "Accepteren",
+      "decline": "Afzeggen"
+    }
   },
   "rideCancelled": {
     "cta": "Open de rit",
@@ -209,7 +214,11 @@
     "soon": "datum volgt nog",
     "theChapter": "je afdeling",
     "theDestination": "de bestemming",
-    "timeToFollow": "tijd volgt nog"
+    "timeToFollow": "tijd volgt nog",
+    "trip": {
+      "total": "De route is {total}, ongeveer {duration} fietsen.",
+      "eachWay": "Het is {total} in totaal, {each} per richting, ongeveer {duration} fietsen."
+    }
   },
   "rideOpened": {
     "cta": "Bekijk de rit",
@@ -232,12 +241,12 @@
   "ridePilotFound": {
     "cta": "Bekijk de rit",
     "footer": "Je ontvangt deze e-mail omdat je voor een passagier zorgt bij een afdeling van Cycling Without Age.",
-    "heading": "Je rit heeft een piloot",
+    "heading": "De rit van je passagier heeft een piloot",
     "intro": "{pilot} is de piloot van de rit op {date}, {time}, met vertrek bij {place} ({ride}). Het telefoonnummer van de piloot staat bij de rit in de app, net als een chat met iedereen die meegaat.",
     "introBoth": "{pilot} is de piloot van de rit heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna de terugrit. Het telefoonnummer van de piloot staat bij de rit in de app, net als een chat met iedereen die meegaat.",
     "preview": "{ride} · {time}",
     "someone": "Een piloot",
-    "subject": "{pilot} is de piloot van je rit op {date}"
+    "subject": "{pilot} is de piloot van de rit van je passagier op {date}"
   },
   "ridePilotWithdrew": {
     "cta": "Open de rit",
@@ -458,10 +467,10 @@
   },
   "rideReminder": {
     "cta": "Open de rit",
-    "footer": "Je ontvangt deze e-mail omdat je ritten boekt bij een afdeling van Cycling Without Age.",
+    "footer": "Je ontvangt deze e-mail omdat je meerijdt bij een afdeling van Cycling Without Age.",
     "heading": "Je rit komt eraan",
-    "intro": "Je rit op {date}, {time}, begint bij {place} ({ride}). Kun je niet, annuleer dan in de app, zodat de afdeling de plek aan iemand anders kan geven.",
-    "introBoth": "Je rit heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna weer terug. Kun je niet, annuleer dan in de app, zodat de afdeling de plek aan iemand anders kan geven.",
+    "intro": "Je rit op {date}, {time}, begint bij {place} ({ride}). Kun je niet, annuleer dan je plek in de app, zodat de afdeling die aan iemand anders kan geven.",
+    "introBoth": "Je rit heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna weer terug. Kun je niet, annuleer dan je plek in de app, zodat de afdeling die aan iemand anders kan geven.",
     "preview": "{ride} · {time}",
     "subject": "Je rit op {date}"
   },
@@ -518,5 +527,43 @@
     "intro": "{actor} heeft je rol als superadmin verwijderd. Je account blijft zoals het is. Bedankt voor alles wat je voor de beweging hebt gedaan.",
     "cta": "Open Cycling Without Age",
     "footer": "Je ontvangt deze e-mail omdat je rol bij Cycling Without Age is gewijzigd."
+  },
+  "rideBookingConfirmedOwn": {
+    "cta": "Bekijk de rit",
+    "footer": "Je ontvangt deze e-mail omdat je meerijdt bij een afdeling van Cycling Without Age.",
+    "heading": "Er is een plek voor je geboekt",
+    "intro": "Je bent geboekt voor een rit op {date}, {time}, met vertrek bij {place}. In de app zie je wie de piloot is zodra er een piloot is toegewezen.",
+    "introBoth": "Je bent op {date} geboekt voor heen en terug: de rit vertrekt om {time} vanaf {place}. In de app zie je wie de piloot is zodra er een piloot is toegewezen.",
+    "preview": "{ride} · {time}",
+    "subject": "Je bent geboekt voor een rit op {date}",
+    "answer": {
+      "prompt": "Kun je mee? Laat het ons met één tik weten. Je plek blijft geboekt tot je afzegt."
+    }
+  },
+  "ridePilotFoundOwn": {
+    "cta": "Bekijk de rit",
+    "heading": "Je rit heeft een piloot",
+    "intro": "{pilot} is de piloot van de rit op {date}, {time}, met vertrek bij {place} ({ride}). Het telefoonnummer van de piloot staat bij de rit in de app, net als een chat met iedereen die meegaat.",
+    "introBoth": "{pilot} is de piloot van de rit heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna de terugrit. Het telefoonnummer van de piloot staat bij de rit in de app, net als een chat met iedereen die meegaat.",
+    "preview": "{ride} · {time}",
+    "subject": "{pilot} is de piloot van je rit op {date}",
+    "footer": "Je ontvangt deze e-mail omdat je meerijdt bij een afdeling van Cycling Without Age."
+  },
+  "rideAnnouncedOwn": {
+    "cta": "Bekijk het evenement",
+    "heading": "Een nieuw evenement om mee te rijden",
+    "intro": "{chapter} nodigt je uit voor {ride} op {date}, {time}, bij {place}. Het aantal plaatsen is beperkt; je boekt er een in de app.",
+    "preview": "{ride} · {time}",
+    "subject": "{ride} op {date}",
+    "footer": "Je ontvangt deze e-mail omdat je meerijdt bij een afdeling van Cycling Without Age. Je kunt deze e-mails uitzetten in je meldingsinstellingen."
+  },
+  "rideReminderCaretaker": {
+    "cta": "Open de rit",
+    "footer": "Je ontvangt deze e-mail omdat je voor een passagier zorgt bij een afdeling van Cycling Without Age.",
+    "heading": "De rit van je passagier komt eraan",
+    "intro": "De rit van je passagier op {date}, {time}, begint bij {place} ({ride}). Gaat het niet door, annuleer dan de plek in de app, zodat de afdeling die aan iemand anders kan geven.",
+    "introBoth": "De rit van je passagier heen en terug op {date}: heen om {time}, met vertrek bij {place} ({ride}), en daarna weer terug. Gaat het niet door, annuleer dan de plek in de app, zodat de afdeling die aan iemand anders kan geven.",
+    "preview": "{ride} · {time}",
+    "subject": "De rit van je passagier op {date}"
   }
 }

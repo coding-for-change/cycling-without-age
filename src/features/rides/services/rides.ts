@@ -29,6 +29,11 @@ const activeRoster = { where: ACTIVE_SEAT } as const;
  * What every calendar surface renders. Kept in one place so the week grid, the
  * trishaw timeline and the two agendas cannot drift into different shapes.
  */
+const answerColumns = {
+  answerRequested: true,
+  answer: true,
+} satisfies Prisma.RideRosterEntrySelect;
+
 const calendarSelect = {
   id: true,
   chapterId: true,
@@ -44,6 +49,7 @@ const calendarSelect = {
   destinationName: true,
   destinationAddress: true,
   cancelledAt: true,
+  completedAt: true,
   chapter: {
     select: {
       id: true,
@@ -154,6 +160,17 @@ const otherLeg = {
   select: { id: true, startsAt: true, endsAt: true, status: true },
 } satisfies Prisma.Ride$returnLegArgs;
 
+const legPlaces = {
+  latitude: true,
+  longitude: true,
+  destinationLatitude: true,
+  destinationLongitude: true,
+} satisfies Prisma.RideSelect;
+
+const otherLegWithPlaces = {
+  select: { ...otherLeg.select, ...legPlaces },
+} satisfies Prisma.Ride$returnLegArgs;
+
 /**
  * What a member's detail page adds to the list shape. The note is for pilots
  * and the cancellation note is the admins' own words, so neither is here; a
@@ -161,10 +178,7 @@ const otherLeg = {
  */
 const memberDetail = {
   description: true,
-  latitude: true,
-  longitude: true,
-  destinationLatitude: true,
-  destinationLongitude: true,
+  ...legPlaces,
   cancellationReasonCode: true,
   returnLeg: otherLeg,
   returnLegOf: otherLeg,
@@ -173,6 +187,8 @@ const memberDetail = {
 const pilotDetailSelect = {
   ...pilotSelect,
   ...memberDetail,
+  returnLeg: otherLegWithPlaces,
+  returnLegOf: otherLegWithPlaces,
   note: true,
   roster: {
     where: ACTIVE_SEAT,
@@ -181,7 +197,7 @@ const pilotDetailSelect = {
       id: true,
       guestName: true,
       attendance: true,
-      checkedInAt: true,
+      ...answerColumns,
       passenger: {
         select: {
           id: true,
@@ -225,6 +241,7 @@ const passengerDetailSelect = (passengerIds: string[]) =>
       select: {
         id: true,
         attendance: true,
+        ...answerColumns,
         passenger: { select: { id: true, firstName: true, lastName: true } },
       },
     },
@@ -419,6 +436,9 @@ export const findRideFacts = (rideId: string) =>
       endsAt: true,
       locationName: true,
       destinationName: true,
+      ...legPlaces,
+      returnLeg: { select: { id: true, ...legPlaces } },
+      returnLegOf: { select: { id: true, ...legPlaces } },
       chapter: { select: { name: true, timeZone: true } },
     },
   });
@@ -822,6 +842,7 @@ export const insertRosterEntry = (
     passengerId: string;
     position: number;
     bookedByUserId: string | null;
+    answerRequested: boolean;
   },
   db: Prisma.TransactionClient = prisma,
 ) => db.rideRosterEntry.create({ data, select: { id: true } });
@@ -832,6 +853,7 @@ export async function insertRosterEntryAt(
     passengerId: string;
     position: number;
     bookedByUserId: string | null;
+    answerRequested: boolean;
   },
   db: Prisma.TransactionClient = prisma,
 ) {
@@ -858,6 +880,7 @@ export const insertRosterEntries = (
   rideId: string,
   passengerIds: string[],
   bookedByUserId: string | null,
+  askedIds: ReadonlySet<string>,
   db: Prisma.TransactionClient = prisma,
 ) =>
   db.rideRosterEntry.createMany({
@@ -866,7 +889,91 @@ export const insertRosterEntries = (
       passengerId,
       position,
       bookedByUserId,
+      answerRequested: askedIds.has(passengerId),
     })),
+  });
+
+const otherLegOfBooking = {
+  status: true,
+  startsAt: true,
+  roster: {
+    where: { passengerId: { not: null } },
+    select: { passengerId: true, attendance: true, answer: true },
+  },
+} satisfies Prisma.RideSelect;
+
+/** What an Accept or Decline link needs to know: the seat, and nothing about anyone else. */
+export const findBooking = (entryId: string) =>
+  prisma.rideRosterEntry.findUnique({
+    where: { id: entryId },
+    select: {
+      id: true,
+      attendance: true,
+      ...answerColumns,
+      passengerId: true,
+      ride: {
+        select: {
+          id: true,
+          model: true,
+          status: true,
+          startsAt: true,
+          endsAt: true,
+          completedAt: true,
+          capacity: true,
+          requiredPilots: true,
+          locationName: true,
+          locationAddress: true,
+          chapter: { select: { name: true, timeZone: true } },
+          returnLeg: { select: otherLegOfBooking },
+          returnLegOf: { select: otherLegOfBooking },
+          _count: { select: { roster: activeRoster } },
+        },
+      },
+    },
+  });
+
+export const findUnansweredBooking = (rideId: string, passengerId: string) =>
+  prisma.rideRosterEntry.findFirst({
+    where: {
+      rideId,
+      passengerId,
+      attendance: "booked",
+      answerRequested: true,
+      answer: null,
+    },
+    select: { id: true },
+  });
+
+export const findDeclinedBookings = (
+  rideId: string,
+  passengerIds: string[],
+  now: Date,
+) =>
+  prisma.rideRosterEntry.findMany({
+    where: {
+      rideId,
+      passengerId: { in: passengerIds },
+      attendance: "cancelled",
+      answerRequested: true,
+      answer: "declined",
+      ride: { status: "scheduled", completedAt: null, startsAt: { gt: now } },
+    },
+    orderBy: { position: "asc" },
+    select: {
+      id: true,
+      answer: true,
+      passenger: { select: { id: true, firstName: true } },
+      ride: { select: calendarSelect },
+    },
+  });
+
+export const clearAcceptances = (
+  rideIds: string[],
+  db: Prisma.TransactionClient = prisma,
+) =>
+  db.rideRosterEntry.updateMany({
+    where: { rideId: { in: rideIds }, answer: "accepted" },
+    data: { answer: null, answeredAt: null, answeredByUserId: null },
   });
 
 export const insertAssignments = (
@@ -944,7 +1051,6 @@ const detailSelect = {
   },
   cancelledBy: { select: { id: true, name: true } },
   completedAt: true,
-  completedBy: { select: { id: true, name: true } },
   createdAt: true,
   returnLegOf: {
     select: { id: true, startsAt: true, endsAt: true, status: true },
@@ -971,7 +1077,7 @@ const detailSelect = {
       guestName: true,
       attendance: true,
       cancelledAt: true,
-      checkedInAt: true,
+      ...answerColumns,
       passenger: {
         select: {
           id: true,
@@ -1116,62 +1222,26 @@ export const countFutureRidesWithTrishaws = (
     },
   });
 
-export const FINISH_WINDOW_MS = 24 * 60 * 60 * 1000;
+export const WRAP_UP_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 /**
- * The finish page shows the storage access code, so it stays readable only
- * until a day after the ride ends.
+ * The page after the ride shows the storage access code, so it stays readable
+ * only until a day after the ride ends.
  */
-const finishableAt = (now: Date) =>
+const wrapUpOpenAt = (now: Date) =>
   ({
-    endsAt: { gte: new Date(now.getTime() - FINISH_WINDOW_MS) },
+    endsAt: { gte: new Date(now.getTime() - WRAP_UP_WINDOW_MS) },
   }) satisfies Prisma.RideWhereInput;
 
-export const findFinishableRideForPilot = (
+export const findWrapUpRideForPilot = (
   rideId: string,
   userId: string,
   now: Date,
 ) =>
   prisma.ride.findFirst({
-    where: { id: rideId, ...runningPilotWhere(userId), ...finishableAt(now) },
+    where: { id: rideId, ...runningPilotWhere(userId), ...wrapUpOpenAt(now) },
     select: calendarSelect,
   });
-
-const awaitingFinishWhere = (chapterIds: string[], since: Date, now: Date) =>
-  ({
-    chapterId: { in: chapterIds },
-    status: "scheduled",
-    completedAt: null,
-    endsAt: { lte: now, gte: since },
-  }) satisfies Prisma.RideWhereInput;
-
-export const findRidesAwaitingFinish = (
-  chapterIds: string[],
-  since: Date,
-  now: Date,
-  take: number,
-) =>
-  prisma.ride.findMany({
-    where: awaitingFinishWhere(chapterIds, since, now),
-    orderBy: [{ endsAt: "asc" }, { id: "asc" }],
-    select: {
-      id: true,
-      chapterId: true,
-      model: true,
-      title: true,
-      locationName: true,
-      destinationName: true,
-      startsAt: true,
-      endsAt: true,
-    },
-    take,
-  });
-
-export const countRidesAwaitingFinish = (
-  chapterIds: string[],
-  since: Date,
-  now: Date,
-) => prisma.ride.count({ where: awaitingFinishWhere(chapterIds, since, now) });
 
 export const countPastRidesOfPilot = (userId: string, now: Date) =>
   prisma.ride.count({
@@ -1217,8 +1287,8 @@ export const findLatestRideForPilot = (userId: string, now: Date) =>
   prisma.ride.findFirst({
     where: {
       ...runningPilotWhere(userId),
-      ...finishableAt(now),
-      status: "scheduled",
+      ...wrapUpOpenAt(now),
+      status: { not: "cancelled" },
       startsAt: { lte: now },
     },
     orderBy: [{ startsAt: "desc" }, { id: "desc" }],
@@ -1257,8 +1327,9 @@ export type OpenRideQueryRow = Prisma.RideGetPayload<{
 const openDetailSelect = {
   ...openSelect,
   description: true,
-  latitude: true,
-  longitude: true,
+  ...legPlaces,
+  returnLeg: otherLegWithPlaces,
+  returnLegOf: otherLegWithPlaces,
   photos: calendarSelect.photos,
 } satisfies Prisma.RideSelect;
 
@@ -1445,6 +1516,26 @@ export const findChaptersWithRidesDue = async (
     })
   ).map((ride) => ride.chapterId);
 
+export const findRidesWithOpenChat = (endedBy: Date, take: number) =>
+  prisma.ride.findMany({
+    where: {
+      status: { not: "cancelled" },
+      endsAt: { lte: endedBy },
+      chatFrozenAt: null,
+    },
+    orderBy: [{ endsAt: "asc" }, { id: "asc" }],
+    select: { id: true },
+    take,
+  });
+
+export const stampChatFrozen = async (rideId: string, now: Date) =>
+  (
+    await prisma.ride.updateMany({
+      where: { id: rideId, chatFrozenAt: null },
+      data: { chatFrozenAt: now },
+    })
+  ).count > 0;
+
 export const findRidesDue = (
   marker: RideMarker,
   chapterIds: string[],
@@ -1471,12 +1562,11 @@ export const insertWalkUp = (
     guestName: string;
     position: number;
     bookedByUserId: string | null;
-    checkedInAt: Date;
   },
   db: Prisma.TransactionClient = prisma,
 ) =>
   db.rideRosterEntry.create({
-    data: { ...data, attendance: "checkedIn" },
+    data: { ...data, attendance: "booked" },
     select: { id: true },
   });
 
@@ -1484,18 +1574,6 @@ export const deleteRosterEntryById = (
   id: string,
   db: Prisma.TransactionClient = prisma,
 ) => db.rideRosterEntry.delete({ where: { id }, select: { id: true } });
-
-export const updateRosterAttendance = (
-  rideId: string,
-  from: $Enums.RosterAttendance[],
-  data: Prisma.RideRosterEntryUncheckedUpdateManyInput,
-  db: Prisma.TransactionClient = prisma,
-  where: Prisma.RideRosterEntryWhereInput = {},
-) =>
-  db.rideRosterEntry.updateMany({
-    where: { ...where, rideId, attendance: { in: from } },
-    data,
-  });
 
 export const updateAssignmentAttendance = (
   where: { rideId: string; userId?: string },

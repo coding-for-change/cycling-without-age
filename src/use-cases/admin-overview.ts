@@ -44,15 +44,6 @@ export type NeedsAttention = {
     chapterName: string;
     createdAt: Date;
   }>;
-  awaitingFinish: AttentionGroup<{
-    id: string;
-    chapterId: string;
-    model: RideModelName;
-    title: string | null;
-    locationName: string | null;
-    destinationName: string | null;
-    endsAt: Date;
-  }>;
   damages: AttentionGroup<{
     id: string;
     trishawId: string;
@@ -154,24 +145,20 @@ export async function needsAttention(
       unstaffed: group([]),
       requests: group([]),
       applications: group([]),
-      awaitingFinish: group([]),
       damages: group([]),
       notReady: group([]),
     };
   const scoped = inScope(chapterIds);
   const wanted = new Set(chapterIds);
 
-  const [ahead, pending, applications, finishing, damages, notReady] =
-    await Promise.all([
-      ridesAhead(chapterIds, now),
-      rideRequests.listPending(chapterIds, now),
-      membership.listApplications(chapterIds, "pending"),
-      rides.listRidesAwaitingFinish(chapterIds, now),
-      fleet.listOpenDamages(chapterIds),
-      pilotsNotReady(chapterIds, locale),
-    ]);
+  const [ahead, pending, applications, damages, notReady] = await Promise.all([
+    ridesAhead(chapterIds, now),
+    rideRequests.listPending(chapterIds, now),
+    membership.listApplications(chapterIds, "pending"),
+    fleet.listOpenDamages(chapterIds),
+    pilotsNotReady(chapterIds, locale),
+  ]);
 
-  const finishRows = scoped(finishing.rides);
   const damageRows = damages.damages.filter((d) =>
     d.chapterIds.some((id) => wanted.has(id)),
   );
@@ -198,13 +185,6 @@ export async function needsAttention(
         createdAt: application.createdAt,
       })),
     ),
-    awaitingFinish: {
-      items: finishRows.slice(0, ATTENTION_SHOWN),
-      total:
-        finishRows.length === finishing.rides.length
-          ? finishing.total
-          : finishRows.length,
-    },
     damages: {
       items: damageRows.slice(0, ATTENTION_SHOWN).map((damage) => ({
         id: damage.id,

@@ -1353,7 +1353,8 @@ and deleting is what frees its square on the calendar (`rideNotCancelled` for an
   functional (`partOfRoundTrip`), and cancelling the way there takes the way back with it
   unless the admin unticks it. Deleting a cancelled leg deletes a cancelled other leg with it
   and is refused while the other leg is still going ahead (`otherLegScheduled`), so a way back
-  is never left behind with its places swapped; a completed other leg stays in the records.
+  is never left behind with its places swapped; an other leg that is already over stays in the
+  records and does not stand in the way.
 - **Cancellation has a reason code.** `Ride.cancellationReasonCode` is one of the Report 3
   buckets (`weather`, `rider`, `facility`, `volunteers`, `equipment`, `noRiders`, `other`);
   `cancellationNote` is the free text beside it and `cancelledByUserId` who did it. Rides
@@ -1480,13 +1481,13 @@ starts a new ride with) and `staffingCheckLeadHours` (one of 12, 24, 48, 72 or 1
   left; the whole history stays visible to late joiners. A cancelled event's chat is frozen
   (`ride.cancelled` → `freezeCancelledEventChat`) and only its owners, the admins, may pick it up
   again (`continueChat` passes `ownersOnly`; the thread hides "Keep chatting" from everyone
-  else); a cancelled personal ride's is left as is, and a completed ride's anyone in it may
-  reopen. Under announcements an event chat's hint names the chapter's admins as its writers. A demotion or removal in the chapter (`member.roleChanged`) syncs every ride chat
+  else); a cancelled personal ride's is left as is, and the chat of a ride that is over anyone in
+  it may reopen. Under announcements an event chat's hint names the chapter's admins as its writers. A demotion or removal in the chapter (`member.roleChanged`) syncs every ride chat
   the person is in, so a former pilot or admin leaves them at once. Two syncs may read the roster in one order and write it in the other, so a sync
   that changed the members reads the roster again and writes until a read finds nothing to
   change; the roster is read outside the conversation's lock, so a waiting sync never needs a
   second pool connection. A racing creator that loses the unique `rideId` joins that loop.
-  Completing the ride freezes it (below).
+  A day after the ride ends its chat is frozen (below).
 - **Announced events** (4B-b). `Ride.announced` is set in the drawer or the detail page's
   "Riders can book" panel, for event rides only (`eventsOnly`). Announced events show on the
   passenger start screen and `/passenger/rides` for the chapters of the riders the account
@@ -1504,42 +1505,73 @@ trishaws panel allocates trishaws in place.
 
 ### Ride day and after (COD-263)
 
-Lifecycle phases 4C to 7: reminders, giving a seat up, check-in, walk-ups, roster closure,
-debrief and the frozen ride chat. One migration, `20261016120000_ride_execution`; seat
-confirmation was taken out again by `20261022100000_remove_seat_confirmation`.
+Lifecycle phases 4C to 7: reminders, answering a booking, giving a seat up, walk-ups, debrief
+and the frozen ride chat. Built by `20261016120000_ride_execution`; seat confirmation was taken
+out again by `20261022100000_remove_seat_confirmation`, and check-in and closing the roster by
+`20261224100000_rides_count_without_closing` (COD-273).
 
-- **Attendance.** `RideRosterEntry.attendance` is `booked → checkedIn → completed`,
-  or `noShow`, or `cancelled`; `RideAssignment.attendance` is `signedUp → completed`, or
-  `noShow`. A seat the rider's side gives up keeps its row as `cancelled`, so Report 2 still
-  sees who signed up; `ACTIVE_SEAT` in `rides/services` keeps it out of everything that counts
-  places or people — `_count.roster`, the room check, the agendas and calendar feed, the
-  ride's participants (so its chat and its notifications), the announced events' bookings —
-  and out of everything the rider's side reads: to the passenger the seat is simply gone.
-  Booking that rider again (`bookSeats` on an event, `bookRider` from an admin or a request)
-  takes the same row back through `takeSeat`, so the `(rideId, passengerId)` unique never
-  refuses it. An admin taking a rider off still deletes
-  the row: that rider never signed up.
+- **Nobody closes a ride** (COD-273). The RFP's check-in (6B) and roster closure (6D) were dropped
+  on purpose. A ride counts once it has ended and was not cancelled.
+  `features/rides/ride-status.ts` derives that from the clock: `isOver`, `shownStatus` (what the
+  UI shows as completed) and `isEditable`. `Ride.status` is only ever written as `scheduled` or
+  `cancelled`. An admin takes a ride that did not happen out of the numbers by cancelling it, at
+  any time afterwards (`rides.cancelRide`); nobody is told, because `ride.cancelled` then carries
+  `alreadyOver`. The old enum values, `completedAt` and the two events stay for one release so a
+  rollback works; a ride closed before the change is recognised by its `completedAt` and stays
+  locked, apart from cancelling it, walk-ups and marking a pilot as a no-show.
+- **Attendance.** `RideRosterEntry.attendance` is `booked` or `cancelled`;
+  `RideAssignment.attendance` is `signedUp` or `noShow`. A rider's `noShow` exists only on rides
+  closed before COD-273; nothing writes it any more. A seat the rider's side gives up keeps its
+  row as `cancelled`, so Report 2 still sees who signed up; `ACTIVE_SEAT` in `rides/services`
+  keeps it out of everything that counts places or people — `_count.roster`, the room check, the
+  agendas and calendar feed, the ride's participants (so its chat and its notifications), the
+  announced events' bookings — and out of everything the rider's side reads: to the passenger the
+  seat is simply gone, except that a declined one can be taken back on the ride's page until the
+  ride starts. Booking that rider again (`bookSeats` on an event, `bookRider` from an admin or a
+  request) takes the same row back through `takeSeat`, so the `(rideId, passengerId)` unique never
+  refuses it. An admin taking a rider off still deletes the row: that rider never signed up.
 - **Reminders and the demand check** (4C, 5B). `use-cases/ride-reminders.ts` runs three passes
   from `ride-sweep`, built like the staffing check: chapters grouped by their own lead, only the
   rides already inside it read, at most 50 a run. `rides.sendReminder` stamps
   `riderReminderSentAt` / `volunteerReminderSentAt` and emits `ride.riderReminderDue` /
   `ride.volunteerReminderDue`, and `rides.checkDemand` stamps `demandCheckedAt` and emits
   `ride.noDemand` for an empty roster — each in one transaction under the ride's lock, so a
-  retried sweep or a retried dispatch sends nothing twice. The way back of a round trip goes
-  with its way there (one message, through `pair`), unless the way there has nobody to remind
-  itself. A ride with nobody to remind is stamped without an event, and the lead is read again
-  under the lock, so a ride moved away after the sweep listed it waits. Moving a ride's start
-  clears all three stamps with `staffingCheckedAt` and, while the ride is still ahead of its
-  door, turns every checked-in seat back to `booked` (walk-ups excepted); a new end
-  only clears the staffing stamp. A ride scheduled already inside
-  its demand window is stamped as checked, like the staffing check. The four checks of a sweep
-  are independent: one that fails is logged, the others run, and the run then fails for the
-  monitor. Rides already inside a window when this ships get their reminder on the first sweep:
-  a late "your ride is coming up" still helps, so there is no backfill this time.
-- **Giving a seat up** (5B-b). There is no confirmation step: a booked seat stands until the
-  rider's side cancels it. The rider reminder says the ride is coming up and links to
-  `/passenger/rides/{id}`, where the account cancels the whole ride for its riders or, with
-  several riders, one rider's seat (`app/(member)/passenger/rides/actions.ts` →
+  retried sweep or a retried dispatch sends nothing twice. The way back of a round trip goes with
+  its way there (one message, through `pair`), unless the way there has nobody to remind itself. A
+  ride with nobody to remind is stamped without an event, and the lead is read again under the
+  lock, so a ride moved away after the sweep listed it waits. Moving a ride's start clears all
+  three stamps with `staffingCheckedAt` and every `accepted` answer on that ride and its other
+  leg; a new end only clears the staffing stamp. A ride scheduled already inside its demand window
+  is stamped as checked, like the staffing check. The five stages of a sweep (these four checks
+  and locking old chats) are independent: one that fails is logged, the others run, and the run
+  then fails for the monitor. Rides already inside a window when this ships get their reminder on
+  the first sweep: a late "your ride is coming up" still helps, so there is no backfill this time.
+- **Answering a booking** (COD-273). A seat is booked at once, whoever books it. When an admin
+  books it (`use-cases/book-rider.ts`, `use-cases/schedule-ride.ts`), the rider's side is asked
+  whether they can come: `RideRosterEntry.answerRequested`, `answer` (`accepted` · `declined`),
+  `answeredAt`, `answeredByUserId`. Nobody is asked when the admin is the rider's own or managing
+  account (`passengers.isAccountOf`), when the rider was on the Ride Request the ride is scheduled
+  from, when the chapter schedules automatically, or when the ride has started. No answer leaves
+  the seat booked. Accepting is logged and tells nobody; declining is the same write as giving the
+  seat up, on both legs, and tells the admins. Until the ride starts a declined seat can be taken
+  back, on both legs or neither, while there is room and the rider is on no other ride then; a
+  rider an admin took off cannot answer. `answerStanding` (`features/rides/booking-answer.ts`)
+  gives the admin's roster and the pilot's rider list "Accepted" or "No answer yet", for bookings
+  that asked only.
+  - *Where.* The `rideBookingConfirmed` mail has Accept and Decline, and the ride page the same
+    two buttons. Both go through `use-cases/answer-booking.ts`, which checks at that moment that
+    the account is still the rider's own or managing one.
+  - *The link needs no sign-in.* `/booking/[token]` (`app/(flow)/booking`) carries an HMAC over
+    the roster entry and the recipient's user id, keyed by an HKDF subkey of
+    `BETTER_AUTH_SECRET` (`lib/crypto/booking-answer-signature.ts`), and is stored nowhere.
+    Opening it changes nothing, so a mail scanner answers for nobody; the person taps once more.
+    The page shows first name, chapter, date, time and start only, is `noindex` and
+    `no-referrer`, is rate-limited per link and stops working when the ride starts. The token is
+    kept out of logs and Sentry.
+- **Giving a seat up** (5B-b). A booked seat stands until the rider's side gives it up. The rider
+  reminder says the ride is coming up and links to `/passenger/rides/{id}`, where "Cancel my
+  spot" gives up the seats of all the account's riders or, with several riders, one rider's
+  seat (`app/(member)/passenger/rides/actions.ts` →
   `use-cases/cancel-own-seat.ts` or `use-cases/reschedule-ride.ts`, which accept only riders of
   `passengers.listRidersOfAccount`). Cancelling closes when the ride starts and reaches the other
   leg of a round trip still ahead. The last seat given up emits `ride.riderRemoved` with
@@ -1551,44 +1583,51 @@ confirmation was taken out again by `20261022100000_remove_seat_confirmation`.
   `/passenger/rides`. The admin's roster and history keep the given-up rows. For a personal
   ride chat's one-household rule a given-up seat still counts (`listRideParticipants().household`), so one
   family leaving never lets another into what was said in the chat about it.
-- **Check-in and walk-ups** (6B). The door opens two hours before the start
-  (`CHECK_IN_LEAD_MINUTES`). A pilot keeps it until the finish page closes a day after the ride
-  ends; an admin may still record a ride later, for as long as its roster is not closed
-  (`rides.checkInOpen`). `CheckInList` (`features/rides/components`) is one big optimistic target
-  per rider with Undo, on the pilot's ride page, the finish page and, compact, on the admin
-  detail. "Add someone at the door" (`WalkUpDrawer`, `?walkup=1`) enrols a walk-up: a roster row
-  with `passengerId: null`, the typed `guestName`, checked in at once. A walk-up takes a place and
+- **Walk-ups** (6B). "Add someone at the door" (`WalkUpDrawer`, `?walkup=1`) works from two hours
+  before the start (`WALK_UP_LEAD_MINUTES`): for a pilot until the page after the ride closes a
+  day after it ends, for an admin at any time later (`rides.walkUpsOpen`). It enrols a walk-up: a
+  roster row with `passengerId: null` and the typed `guestName`, `booked` at once. `RiderList`
+  (`features/rides/components`) shows who is booked on the pilot's ride page, the page after the
+  ride and the admin detail; there is nothing to tick off. A walk-up takes a place and
   counts as a ride, but is no rider record — `passengerDetailSelect` and the feed read the roster
   filtered to the account's own riders, so a guest's name never reaches a rider's account, and
   the rider tallies skip rows without a passenger. The admin's roster lists them under "At the
   door", so its count of places taken matches its rows.
-- **Roster closure** (6D). "Complete ride" (`CompleteRideButton`, a confirm dialog that shows the
-  tally: "3 riders checked in, 1 trishaw, 2 hr") calls `rides.closeRoster`, which sets `status: completed`, `completedAt`/`completedByUserId`, turns
-  `checkedIn` into `completed`, `booked` into `noShow` and every pilot's `signedUp`
-  into `completed`, and emits `ride.completed` — whose `freezeRideChat` worker listener freezes
-  the ride's chat, retried with the event until it holds. A second tap changes nothing and emits
-  nothing, so it leaves alone a chat its people kept going. An
-  admin can mark a pilot who never came
-  (`setPilotNoShow`, Report 1) and **Reopen** a completed ride from the detail page's danger
-  zone (`rides.reopenRide`, logged): every rider goes back to where they stood on the day, the
-  ride stops counting until it is completed again, and the chat stays frozen until someone
-  keeps chatting.
+- **After the ride** (7C, 7E). The page a pilot gets when the ride starts and keeps until a day
+  after it ends (`/pilot/rides/[rideId]/finish`, `use-cases/finish-ride.ts`): where each trishaw
+  goes back, then damage, debrief and walk-ups, all optional. "Didn't happen?" shows the
+  chapter's phone numbers and mail address, because only an admin can cancel the ride. An admin
+  can mark a pilot who never came once the ride has started (`setPilotNoShow`, Report 1).
 - **Debrief** (story 31, 7E). One `RideDebrief` per pilot and ride (`@@unique([rideId,
   userId])`), upserted from the finish page as often as the pilot likes while it is open (a day
   after the ride; an admin's any time): distance on a
   functional ride only (Report 11) and a note. Donations come with COD-152, and a broken
   trishaw is reported as damage on the same page. The admin detail lists them as the day
   report (story 32a).
-- **Frozen chat.** `conversation-thread.tsx` shows "Keep chatting" on the frozen banner
+- **Frozen chat.** The `chatsLocked` stage of the ride sweep freezes a ride's chat a day after the
+  ride ends (`freezePastRideChats`) and stamps `Ride.chatFrozenAt`, so each ride is locked once
+  and a chat its people pick up again stays open; a new end in the future clears the stamp.
+  `conversation-thread.tsx` shows "Keep chatting" on the frozen banner
   (`continueConversationAction`, CHAT-PLAN 2.3), and the chat list badges a ride chat.
-- **Who may.** Check-in, walk-ups, completion and the debrief go through `executorOfRide` in
+- **Who may.** Walk-ups and the debrief go through `executorOfRide` in
   `features/rides/actions.ts`: `requireAuth`, then the assigned pilot still piloting in the
   ride's chapter and not marked as a no-show (`rides.pilotCanRun`) **or**
   `requireChapterAdmin(ride.chapterId)`. An admin who also pilots the ride acts as the admin,
   so the pilot's one-day window never narrows what they may record. The facade takes the
-  executor (`"pilot" | "admin"`) as a plain argument and never sees a session. Reopening and
-  marking a pilot as a no-show are `requireChapterAdmin` only. Check-in toggles, walk-ups and
-  debriefs are rate-limited per person.
+  executor (`"pilot" | "admin"`) as a plain argument and never sees a session. Cancelling a ride
+  and marking a pilot as a no-show are `requireChapterAdmin` only. Walk-ups and debriefs are
+  rate-limited per person.
+
+### How far a functional ride is (COD-273)
+
+`lib/trip-distance.ts` turns one or two legs into a `Trip` (total, each way, riding time) and its
+sentence; `lib/trip-route.ts` asks Mapbox for the cycling route and slows it to a trishaw's pace.
+A round trip over the same two places is one route counted twice. The web reads it through
+`lib/trip-route-cached.ts` (`use cache`), the worker directly, so the worker needs
+`MAPBOX_TOKEN` too. Pilots see it on the ride page before and after signing up and in the
+`rideOpened` and `ridePilotAssigned` messages, admins on the Ride Request and in the scheduling
+drawer. The list of open rides does not show it. Without a token, a route or both coordinates the
+line is left out and nothing else changes.
 
 ### Storage locations: a bike lives at a place, not at a chapter
 
@@ -1828,7 +1867,7 @@ needs no migration later; nothing writes the contact columns yet.
   waits on the list, the held seats are given up afterwards (`rides.cancelSeat`); one that cannot
   be is reported as `oldSeatsKept` and the passenger is asked to cancel it on its page. No new
   ride exists then, and scheduling the request later is refused while the old seat stands.
-  "Cancel ride" is `cancelRideSeats` under the same ownership read.
+  "Cancel my spot" is `cancelRideSeats` under the same ownership read.
 - **Changing a pending request.** "Change request" opens the request form with
   `?fromRequest=<requestId>`, prefilled from `rideRequests.getChangeable` (requester, or the
   account booking for every rider; pending and not lapsed) and opened at "review" when the
@@ -1907,9 +1946,10 @@ own gate, like `/api/chat/stream`. What makes the address safe to keep showing:
   `captureRequestError`, messages, breadcrumbs, logs. Responses are `private, no-cache`,
   `no-referrer`, `noindex`. Session Replay masks everything but translated copy and records link `href`s as
   they are, and the subscribe buttons carry the address in theirs — so the whole feed block
-  in `calendar-section.tsx` is `data-sentry-block`. The one place the path could still land is the reverse proxy's access
-  log: Caddy is configured in infra-v2, and any access log added there needs a
-  `log_skip /api/calendar/*`.
+  in `calendar-section.tsx` is `data-sentry-block`. The reverse proxy's logs are infra-v2's
+  job: its `log_skip_paths` and redaction rules cover `/api/calendar/*` and the booking answer links
+  (`/booking/*`), which carry their credential in the path too. A new link of that kind needs both
+  there. Click tracking at the mail provider must stay off for the booking links.
 
 **What a feed may contain** is the union of `/pilot` and `/passenger`, under the same rules.
 Piloted rides follow `/pilot` exactly: the ride must be in a chapter where the reader still holds
@@ -1976,11 +2016,10 @@ Overview strip.
 
 - **Ride**: one roster entry on a trip that is not cancelled and has already ended
   (`status != cancelled AND endsAt < now`), whose attendance is neither `cancelled` (the seat
-  was given up) nor `noShow` (the closed roster says they never came). Two riders on one trip
-  are two rides, the RFP's counting rule, and a walk-up is one too. "Ridden" is still derived
-  from the clock, so a ride nobody completed counts its booked riders; closing the roster
-  (`status = completed`, COD-263) only sharpens who rode. A pilot marked `noShow` is no pilot of
-  the trip.
+  was given up) nor `noShow` (set only on rosters closed before COD-273). Two riders on one trip
+  are two rides, the RFP's counting rule, and a walk-up is one too. "Ridden" is derived
+  from the clock and nothing else: every booked rider counts unless an admin cancels the ride.
+  A pilot marked `noShow` is no pilot of the trip.
 - **Trip**: one such `Ride` row. **Riders**: unique passengers on them (a walk-up has no
   passenger and is not one). **Hours**: the sum of
   the scheduled `endsAt - startsAt` of those trips.

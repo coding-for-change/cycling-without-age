@@ -85,7 +85,14 @@ export const setPassengerManagers = (
 export const findPassengersByIds = (ids: string[]) =>
   prisma.passenger.findMany({
     where: { id: { in: ids } },
-    select: { id: true, chapterId: true, firstName: true, lastName: true },
+    select: {
+      id: true,
+      chapterId: true,
+      firstName: true,
+      lastName: true,
+      userId: true,
+      managedByUserId: true,
+    },
   });
 
 export const findPassengerOfUser = (userId: string) =>
@@ -151,8 +158,7 @@ export const findPassengersOfChapters = (chapterIds: string[]) =>
 export const findBookingAccountsOfChapters = (chapterIds: string[]) =>
   prisma.passenger.findMany({
     where: { chapterId: { in: chapterIds } },
-    select: { managedByUserId: true },
-    distinct: ["managedByUserId"],
+    select: { managedByUserId: true, userId: true },
   });
 
 export const updatePassengerOfUser = (

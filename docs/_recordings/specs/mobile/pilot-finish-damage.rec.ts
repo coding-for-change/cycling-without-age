@@ -15,13 +15,9 @@ test("pilot-finish-damage", async ({ record }) => {
   await expect(page.getByRole("heading", { name: "Hi Piet" })).toBeVisible();
   await page.waitForLoadState("networkidle");
   await pause(page, 1500);
-  await tap(
-    page,
-    page.getByRole("link", { name: /Finish your last ride/ }),
-    1000,
-  );
+  await tap(page, page.getByRole("link", { name: /After the ride/ }), 1000);
   await expect(
-    page.getByRole("heading", { name: "Finish your ride" }),
+    page.getByRole("heading", { name: "After the ride" }),
   ).toBeVisible();
   await page.waitForLoadState("networkidle");
   await pause(page, 1800);

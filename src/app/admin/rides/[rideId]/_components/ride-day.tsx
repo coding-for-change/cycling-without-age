@@ -1,54 +1,38 @@
-import { CircleCheck } from "lucide-react";
 import { rides } from "@/features/rides";
-import { CheckInList } from "@/features/rides/components/check-in-list";
-import { CompleteRideButton } from "@/features/rides/components/complete-ride-button";
 import { toPersonChoice } from "@/features/rides/components/crew-choices";
+import { RiderList } from "@/features/rides/components/rider-list";
 import {
-  checkInStrings,
-  completeStrings,
   rideDayErrors,
-  rideTally,
+  riderListStrings,
   walkUpStrings,
 } from "@/features/rides/components/strings";
 import { WalkUpDrawer } from "@/features/rides/components/walk-up-drawer";
-import type { Locale as Notation } from "@/lib/format";
 import type { Dictionary } from "@/lib/i18n";
-import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
-import { fullName } from "@/lib/utils";
-import { DetailNotice, DetailSection } from "../../../_components/detail-page";
-import { RelativeTime } from "../../../_components/timeline";
+import { DetailSection } from "../../../_components/detail-page";
 import { RidePilotAttendance } from "./ride-pilot-attendance";
 
 type Ride = NonNullable<Awaited<ReturnType<typeof rides.getRideDetail>>>;
 
 /**
- * Lifecycle 6: the same check-in and roster closing the pilots have on their
- * phones, for an admin recording or correcting a ride — plus marking a pilot
- * who never came.
+ * Lifecycle 6: what an admin records about the day itself — riders who came
+ * without a booking, and pilots who never came. The ride counts either way.
  */
 export function RideDay({
   ride,
   scopeQuery,
   dict,
   language,
-  notation,
   now,
 }: {
   ride: Ride;
   scopeQuery: string;
   dict: Dictionary;
   language: Locale;
-  notation: Notation;
   now: Date;
 }) {
   const day = dict.rides.execution;
-  const doorOpen = rides.checkInOpen(ride, "admin", now);
-  const completable = rides.canComplete(ride, "admin", now);
-  const completed = ride.status === "completed";
-  const seated = ride.roster.filter(
-    (entry) => entry.attendance !== "cancelled",
-  );
+  const walkUps = ride.roster.filter((entry) => !entry.passenger);
   const pilots = ride.assignments.filter(
     (assignment) => assignment.role === "pilot",
   );
@@ -57,70 +41,31 @@ export function RideDay({
     <DetailSection
       title={day.onTheDay}
       description={day.onTheDayHint}
-      action={
-        completable ? (
-          <CompleteRideButton
-            rideId={ride.id}
-            labels={completeStrings(
-              dict,
-              rideTally(dict, { ...ride, roster: seated }, language),
-              language,
-            )}
-            errors={rideDayErrors(dict)}
-          />
-        ) : null
-      }
     >
-      {completed ? (
-        <DetailNotice icon={CircleCheck}>
-          <p className="font-medium">{day.completedNotice}</p>
-          {ride.completedAt ? (
-            <p className="text-ink-soft">
-              {ride.completedBy
-                ? formatMessage(
-                    day.completedBy,
-                    { name: ride.completedBy.name },
-                    language,
-                  )
-                : day.completedByFormer}
-              {" · "}
-              <RelativeTime
-                at={ride.completedAt}
-                notation={notation}
-                words={language}
-                now={now}
-                timeZone={ride.chapter.timeZone}
-              />
-            </p>
-          ) : null}
-        </DetailNotice>
-      ) : null}
-
       <div className="grid gap-3">
-        <h3 className="text-2sm font-medium">{day.riders}</h3>
-        <CheckInList
-          compact
-          rideId={ride.id}
-          entries={seated.map((entry) => ({
-            id: entry.id,
-            name: entry.passenger
-              ? fullName(entry.passenger)
-              : (entry.guestName ?? ""),
-            walkUp: !entry.passenger,
-            attendance: entry.attendance,
-          }))}
-          open={doorOpen}
-          language={language}
-          labels={checkInStrings(dict)}
-        />
-        {doorOpen ? (
-          <WalkUpDrawer
+        <h3 className="text-2sm font-medium">{day.walkUp.badge}</h3>
+        {walkUps.length ? (
+          <RiderList
+            compact
             rideId={ride.id}
+            entries={walkUps.map((entry) => ({
+              id: entry.id,
+              name: entry.guestName ?? "",
+              walkUp: true,
+              attendance: entry.attendance,
+            }))}
+            walkUpsOpen
             language={language}
-            labels={walkUpStrings(dict)}
-            triggerClassName="h-8 min-h-8 w-fit rounded-md text-2sm"
+            labels={riderListStrings(dict)}
+            empty={day.noRiders}
           />
         ) : null}
+        <WalkUpDrawer
+          rideId={ride.id}
+          language={language}
+          labels={walkUpStrings(dict)}
+          triggerClassName="h-8 min-h-8 w-fit rounded-md text-2sm"
+        />
       </div>
 
       {pilots.length && ride.startsAt <= now ? (

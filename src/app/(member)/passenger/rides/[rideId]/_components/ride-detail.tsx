@@ -4,7 +4,11 @@ import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { membership } from "@/features/membership";
 import { passengers } from "@/features/passengers";
-import { rides, type PassengerRideDetailRow } from "@/features/rides";
+import {
+  answerStanding,
+  rides,
+  type PassengerRideDetailRow,
+} from "@/features/rides";
 import { perspectiveViewerSession } from "@/lib/auth-guards";
 import { chapterContact } from "@/lib/chapter-contact";
 import { signInHref } from "@/lib/redirects";
@@ -18,6 +22,10 @@ import {
 import type { Locale as UiLocale } from "@/lib/i18n/locales";
 import { fullName } from "@/lib/utils";
 import { MEMBER_LIFE } from "../../../../_components/instant";
+import { BookingAnswers } from "./booking-answers";
+import { bookingQuestions } from "./booking-questions";
+import { DeclinedRide } from "./declined-ride";
+import { cancelSpotLabels } from "./cancel-spot-labels";
 import { EventBookingBar } from "./event-booking-bar";
 import { EventDetail } from "./event-detail";
 import { EventInvite, seatLabels } from "./event-invite";
@@ -64,17 +72,50 @@ async function PassengerRide({ rideId }: { rideId: string }) {
   const riderIds = mine.map((passenger) => passenger.id);
   const ride = await rides.getRideForPassengers(rideId, riderIds);
   const words = wordsLocale(language);
+  const declined = await rides.listDeclinedBookings(rideId, riderIds);
+  const ownRider = new Set(
+    mine
+      .filter((rider) => rider.userId === session.user.id)
+      .map((rider) => rider.id),
+  );
+  const answers = (
+    <BookingAnswers
+      questions={bookingQuestions(
+        [
+          ...(ride && ride.status === "scheduled" && ride.startsAt > new Date()
+            ? ride.roster.filter((seat) => answerStanding(seat) === "awaiting")
+            : []),
+          ...declined,
+        ],
+        ownRider,
+        dict.passenger.rides.answer,
+        language,
+      )}
+      errors={{ ...dict.common.errors, ...dict.passenger.rides.seat.errors }}
+    />
+  );
   if (!ride) {
     const event = await rides.getAnnouncedEvent(rideId, [
       ...new Set(mine.map((rider) => rider.chapterId)),
     ]);
-    if (!event) redirect("/passenger/rides");
+    if (event)
+      return (
+        <EventInvite
+          event={event}
+          riders={mine}
+          dict={dict}
+          language={language}
+          locale={locale}
+          words={words}
+          answers={answers}
+        />
+      );
+    if (!declined.length) redirect("/passenger/rides");
     return (
-      <EventInvite
-        event={event}
-        riders={mine}
+      <DeclinedRide
+        ride={declined[0].ride}
+        answers={answers}
         dict={dict}
-        language={language}
         locale={locale}
         words={words}
       />
@@ -105,17 +146,20 @@ async function PassengerRide({ rideId }: { rideId: string }) {
         : [],
     ]);
 
-  const ownRider = new Set(
-    mine
-      .filter((rider) => rider.userId === session.user.id)
-      .map((rider) => rider.id),
-  );
   const caretaking = ride.roster.some(
     ({ passenger }) => passenger && !ownRider.has(passenger.id),
   );
-  const holdsSeat = ride.roster.some(
-    ({ attendance }) => attendance === "booked",
+  const seated = ride.roster.flatMap(({ attendance, passenger }) =>
+    attendance === "booked" && passenger ? [passenger.id] : [],
   );
+  const cancelLabels = seated.length
+    ? cancelSpotLabels(
+        dict.passenger.rides.detail.cancelRide,
+        seated,
+        ownRider,
+        language,
+      )
+    : null;
   const seats =
     ride.roster.length > 1 || caretaking ? (
       <Seats
@@ -170,7 +214,7 @@ async function PassengerRide({ rideId }: { rideId: string }) {
                     }))
                   : []
               }
-              going={holdsSeat}
+              cancelLabels={cancelLabels}
               language={language}
               labels={dict.passenger.rides.events.bar}
               seatLabels={seatLabels(dict)}
@@ -178,10 +222,14 @@ async function PassengerRide({ rideId }: { rideId: string }) {
           ) : null
         }
         state={
-          <RideState
-            ride={ride}
-            strings={dict.passenger.rides}
-          />
+          <>
+            <RideState
+              ride={ride}
+              now={now}
+              strings={dict.passenger.rides}
+            />
+            {answers}
+          </>
         }
       >
         {seats}
@@ -210,7 +258,8 @@ async function PassengerRide({ rideId }: { rideId: string }) {
       })}
       wayThereOpen={wayThereOpen}
       wayBackOpen={wayBackOpen}
-      holdsSeat={holdsSeat}
+      cancelLabels={cancelLabels}
+      answers={answers}
       now={now}
       seats={seats}
       dict={dict}

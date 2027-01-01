@@ -56,6 +56,12 @@ export const fillHelperRelationship = (
     data: { helperRelationship },
   });
 
+export const findBan = (userId: string) =>
+  prisma.user.findUnique({
+    where: { id: userId },
+    select: { banned: true, banExpires: true },
+  });
+
 export const findUserIdByEmail = (email: string) =>
   prisma.user.findUnique({ where: { email }, select: { id: true } });
 

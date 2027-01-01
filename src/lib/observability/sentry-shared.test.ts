@@ -1,6 +1,7 @@
 import {
   beforeSend,
   beforeSendLog,
+  isReplayForbidden,
   isUntraced,
   scrubUrl,
   SERVER_ACTION_TRACE_RATE,
@@ -51,6 +52,46 @@ describe("calendar feed addresses", () => {
     expect(scrubUrl("https://cwa.example/pilot?week=2026-09-21")).toBe(
       "https://cwa.example/pilot",
     );
+  });
+});
+
+describe("booking answer links", () => {
+  const LINK = "Abcdefghijklmnopqrstuv_Y20xZW50cnk6dXNlci1pbmdl";
+  const PAGE = `https://cwa.example/booking/${LINK}?answer=accepted`;
+
+  it("are never traced or replayed", () => {
+    expect(isUntraced(`/booking/${LINK}`)).toBe(true);
+    expect(isUntraced("GET /booking/[token]")).toBe(true);
+    expect(isReplayForbidden(`/booking/${LINK}`)).toBe(true);
+  });
+
+  it("lose their token wherever an error carries it", () => {
+    const event = beforeSend({
+      type: undefined,
+      message: `POST /booking/${LINK} failed`,
+      transaction: `/booking/${LINK}`,
+      request: {
+        url: PAGE,
+        method: "POST",
+        headers: {
+          referer: PAGE,
+          "x-pathname": `/booking/${LINK}?answer=accepted`,
+          "next-router-state-tree": encodeURIComponent(LINK),
+        },
+      },
+      contexts: { nextjs: { request_path: `/booking/${LINK}` } },
+    });
+    expect(JSON.stringify(event)).not.toContain(LINK);
+    expect(event?.request?.url).toBe("https://cwa.example/booking/[token]");
+  });
+
+  it("lose their token from log lines", () => {
+    const log = beforeSendLog({
+      level: "error",
+      message: `opening ${PAGE} failed`,
+      attributes: { path: `/booking/${LINK}` },
+    });
+    expect(JSON.stringify(log)).not.toContain(LINK);
   });
 });
 

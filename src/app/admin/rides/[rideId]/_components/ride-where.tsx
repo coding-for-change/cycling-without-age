@@ -17,7 +17,13 @@ import {
   RouteSummary,
 } from "@/features/rides/components/place";
 import { LazyRideMap } from "@/features/rides/components/ride-map-lazy";
-import type { Locale as Notation } from "@/lib/format";
+import {
+  formatDistance,
+  formatDuration,
+  wordsLocale,
+  type Locale as Notation,
+} from "@/lib/format";
+import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Route } from "@/lib/mapbox";
 import { cn } from "@/lib/utils";
@@ -175,10 +181,20 @@ function RouteView({
     <div className="grid gap-1.25">
       {render(found?.path ?? null)}
       <RouteSummary
-        route={found}
-        template={eta}
-        language={language}
-        notation={notation}
+        text={
+          found &&
+          formatMessage(
+            eta,
+            {
+              duration: formatDuration(
+                Math.max(60, found.durationSec),
+                wordsLocale(language),
+              ),
+              distance: formatDistance(found.distanceM, notation),
+            },
+            language,
+          )
+        }
         className="gap-1.25 text-xs [&_svg]:size-3.5"
       />
     </div>

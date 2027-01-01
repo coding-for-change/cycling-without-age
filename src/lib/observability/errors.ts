@@ -50,13 +50,17 @@ const PHONE = /\+\d[\d\s().-]{6,17}\d/g;
 /** A calendar feed address is its own credential; see `lib/crypto/feed-signature`. */
 export const CALENDAR_FEED_TOKEN = /(\/api\/calendar\/)[^/?#\s"'<>]+/g;
 
+/** The link in a booking mail answers without signing in; see `lib/crypto/booking-answer-signature`. */
+export const BOOKING_ANSWER_TOKEN = /(\/booking\/)[^/?#\s"'<>]+/g;
+
 export function scrubText(text: string): string {
   return text
     .replace(CREDENTIALS, `$1${REDACTED}@`)
     .replace(BEARER, `Bearer ${REDACTED}`)
     .replace(EMAIL, "[email]")
     .replace(PHONE, "[phone]")
-    .replace(CALENDAR_FEED_TOKEN, "$1[token]");
+    .replace(CALENDAR_FEED_TOKEN, "$1[token]")
+    .replace(BOOKING_ANSWER_TOKEN, "$1[token]");
 }
 
 export function reasonOf(error: unknown): string {

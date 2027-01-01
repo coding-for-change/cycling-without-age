@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { PassengerRideDetailRow } from "@/features/rides";
 import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet";
+import { isOver, shownStatus } from "@/features/rides/ride-status";
 import { hasMapTarget } from "@/lib/geo";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
 import { StaticMap } from "@/features/rides/components/static-map";
@@ -27,6 +28,7 @@ import { TimelineStop } from "../../../../_components/ride-detail/timeline-stop"
 import { ChapterMail } from "../../../../_components/chapter-mail";
 import { ChapterPhone } from "../../../../_components/chapter-phone";
 import { CancelRideButton } from "./cancel-ride-button";
+import type { CancelSpotLabels } from "./cancel-spot-labels";
 import type { PilotFace } from "./pilot-faces";
 
 type Strings = Dictionary["passenger"]["rides"];
@@ -40,7 +42,8 @@ export function PersonalRide({
   contact,
   wayThereOpen,
   wayBackOpen,
-  holdsSeat,
+  cancelLabels,
+  answers,
   now,
   seats,
   dict,
@@ -55,7 +58,8 @@ export function PersonalRide({
   contact: ChapterContact | null;
   wayThereOpen: boolean;
   wayBackOpen: boolean;
-  holdsSeat: boolean;
+  cancelLabels: CancelSpotLabels | null;
+  answers: ReactNode;
   now: Date;
   seats: ReactNode;
   dict: Dictionary;
@@ -65,7 +69,8 @@ export function PersonalRide({
   const strings = dict.passenger.rides;
   const detail = strings.detail;
   const zone = ride.chapter.timeZone;
-  const scheduled = ride.status === "scheduled";
+  const status = shownStatus(ride, now);
+  const scheduled = status === "scheduled";
   const ahead = scheduled && ride.startsAt > now;
   const headline = rideHeadline(ride, dict.calendar, {
     rideTo: dict.calendar.card.rideTo,
@@ -124,16 +129,16 @@ export function PersonalRide({
         <DetailLead>
           <PersonalHeader
             badge={
-              ride.status !== "scheduled" ? (
+              status !== "scheduled" ? (
                 <Badge
                   className={cn(
                     "w-fit",
-                    ride.status === "cancelled"
+                    status === "cancelled"
                       ? "bg-canvas-deeper text-ink"
                       : "bg-mint-tint text-ink",
                   )}
                 >
-                  {ride.status === "cancelled"
+                  {status === "cancelled"
                     ? detail.state.cancelled
                     : detail.state.completed}
                 </Badge>
@@ -148,8 +153,11 @@ export function PersonalRide({
 
           <RideState
             ride={ride}
+            now={now}
             strings={strings}
           />
+
+          {answers}
         </DetailLead>
         {pilots.length || ahead ? (
           <PilotCard
@@ -261,7 +269,7 @@ export function PersonalRide({
 
         {seats}
 
-        {ahead && holdsSeat ? (
+        {ahead && cancelLabels ? (
           <div className="flex flex-wrap gap-3">
             {changeFrom ? (
               <Button
@@ -281,7 +289,7 @@ export function PersonalRide({
             <CancelRideButton
               rideId={ride.id}
               leaveTo="/passenger/rides"
-              labels={detail.cancelRide}
+              labels={cancelLabels}
               errors={{ ...dict.common.errors, ...strings.seat.errors }}
             />
           </div>
@@ -325,9 +333,11 @@ export function PersonalRide({
 
 export function RideState({
   ride,
+  now,
   strings,
 }: {
   ride: PassengerRideDetailRow;
+  now: Date;
   strings: Strings;
 }) {
   if (ride.status === "cancelled")
@@ -344,7 +354,7 @@ export function RideState({
       </section>
     );
 
-  if (ride.status === "completed")
+  if (isOver(ride, now))
     return (
       <p className="rounded-2xl bg-mint-tint p-4 text-sm">
         {strings.detail.completed}

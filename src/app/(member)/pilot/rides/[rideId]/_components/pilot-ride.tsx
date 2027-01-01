@@ -1,13 +1,5 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Bike,
-  Flag,
-  MessageCircle,
-  Phone,
-  StickyNote,
-} from "lucide-react";
+import { ArrowRight, Bike, MessageCircle, StickyNote } from "lucide-react";
 import { RichText } from "@/components/markdown";
 import { PersonAvatar } from "@/components/person-avatar";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +9,7 @@ import { chat } from "@/features/chat";
 import { MessagePersonButton } from "@/features/chat/components/message-person-button";
 import { membership } from "@/features/membership";
 import { rides, type PilotRideDetailRow } from "@/features/rides";
-import { CheckInList } from "@/features/rides/components/check-in-list";
+import { RiderList } from "@/features/rides/components/rider-list";
 import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet";
 import { hasMapTarget } from "@/lib/geo";
 import {
@@ -28,9 +20,12 @@ import {
 import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
 import {
-  checkInStrings,
+  riderListStrings,
+  seatAnswer,
   walkUpStrings,
 } from "@/features/rides/components/strings";
+import { TripDistance } from "@/features/rides/components/trip-distance";
+import { isOver, shownStatus } from "@/features/rides/ride-status";
 import { WalkUpDrawer } from "@/features/rides/components/walk-up-drawer";
 import { requirePerspective } from "@/lib/auth-guards";
 import { avatarSvg } from "@/lib/avatar";
@@ -51,6 +46,7 @@ import {
   getNotationLocale,
 } from "@/lib/i18n";
 import { formatMessage } from "@/lib/i18n/format";
+import { legsOfRides } from "@/lib/trip-distance";
 import { cn, fullName } from "@/lib/utils";
 import { pickupView } from "@/use-cases/finish-ride";
 import { ChapterMail } from "../../../../_components/chapter-mail";
@@ -69,7 +65,6 @@ import { PersonalHeader } from "../../../../_components/ride-detail/personal-hea
 import { PlaceCard } from "../../../../_components/ride-detail/place-card";
 import { TimelineStop } from "../../../../_components/ride-detail/timeline-stop";
 import { pilotChapterIds } from "../../_components/open-rides";
-import { RidingNeeds } from "@/components/riders/riding-needs";
 import { OpenRide } from "./open-ride";
 import { PickupCard } from "./pickup-card";
 import { WithdrawButton } from "./withdraw-button";
@@ -101,6 +96,7 @@ export async function PilotRide({
         userId={userId}
         pilotChapterIds={pilotChapterIds(session.access)}
         dict={dict}
+        language={language}
         locale={locale}
         words={words}
       />
@@ -141,10 +137,10 @@ export async function PilotRide({
   const strings = dict.pilot.rides.detail;
   const zone = ride.chapter.timeZone;
   const cancelled = ride.status === "cancelled";
-  const completed = ride.status === "completed";
+  const over = isOver(ride, now);
   const event = ride.model === "event";
-  const canFinish = running && rides.isFinishable(ride, now);
-  const doorOpen = running && rides.checkInOpen(ride, "pilot", now);
+  const canWrapUp = running && rides.isWrapUpOpen(ride, now);
+  const onTheDay = running && rides.walkUpsOpen(ride, "pilot", now);
   const headline = event
     ? ride.title?.trim() || dict.calendar.models.event
     : rideHeadline(ride, dict.calendar, {
@@ -204,97 +200,57 @@ export async function PilotRide({
     };
   });
 
-  const ridersSection =
-    doorOpen || completed ? (
-      <DetailSection
-        title={doorOpen ? dict.rides.execution.checkIn : strings.riders}
-        hint={doorOpen ? dict.rides.execution.checkInHint : null}
-      >
-        <CheckInList
-          rideId={ride.id}
-          entries={rows.map((row) => ({
-            id: row.entry.id,
-            name: row.name,
-            walkUp: !row.entry.passenger,
-            attendance: row.entry.attendance,
-            pickup: row.pickup,
-            phone: row.contact?.phone ?? null,
-            bookedBy: row.contact?.bookedBy ?? null,
-            message: row.message,
-            wheelchair: row.entry.passenger?.needsWheelchairBike ?? false,
-            note: row.entry.passenger?.note ?? null,
-            avatar: row.avatar,
-          }))}
-          open={doorOpen}
-          language={language}
-          labels={checkInStrings(dict, {
-            call: strings.call,
-            bookedBy: strings.bookedBy,
-            wheelchair: dict.riders.needs.wheelchair,
-            note: dict.riders.needs.note,
-          })}
-        />
-        {doorOpen ? (
-          <WalkUpDrawer
-            rideId={ride.id}
-            language={language}
-            labels={walkUpStrings(dict)}
-            triggerClassName="w-full sm:w-fit"
-          />
-        ) : null}
-      </DetailSection>
-    ) : (
-      <DetailSection
-        title={strings.riders}
-        hint={
-          meetingPlace && ride.roster.length > 0 && ahead
-            ? formatMessage(strings.meetAt, { place: meetingPlace }, words)
-            : null
+  const ridersSection = (
+    <DetailSection
+      title={strings.riders}
+      hint={
+        meetingPlace && ride.roster.length > 0 && ahead
+          ? formatMessage(strings.meetAt, { place: meetingPlace }, words)
+          : null
+      }
+    >
+      <RiderList
+        rideId={ride.id}
+        entries={rows.map((row) => ({
+          id: row.entry.id,
+          name: row.name,
+          walkUp: !row.entry.passenger,
+          attendance: row.entry.attendance,
+          answer: seatAnswer(dict, row.entry, isOver(ride, now)),
+          pickup: row.pickup,
+          phone: row.contact?.phone ?? null,
+          bookedBy: row.contact?.bookedBy ?? null,
+          message: row.message,
+          wheelchair: row.entry.passenger?.needsWheelchairBike ?? false,
+          note: row.entry.passenger?.note ?? null,
+          avatar: row.avatar,
+        }))}
+        walkUpsOpen={onTheDay}
+        language={language}
+        labels={riderListStrings(dict, {
+          call: strings.call,
+          bookedBy: strings.bookedBy,
+          wheelchair: dict.riders.needs.wheelchair,
+          note: dict.riders.needs.note,
+        })}
+        empty={
+          onTheDay
+            ? dict.rides.execution.noRiders
+            : over
+              ? dict.rides.execution.nobodyRode
+              : strings.noRiders
         }
-      >
-        {rows.length > 0 ? (
-          <ul className="divide-y divide-line rounded-2xl border border-line">
-            {rows.map(({ entry, name, contact, pickup, avatar, message }) => (
-              <li
-                key={entry.id}
-                className="flex flex-col gap-3 px-4 py-3"
-              >
-                <div className="flex min-h-8 items-center gap-3">
-                  <PersonAvatar
-                    svg={avatar.svg}
-                    photoUrl={avatar.photoUrl}
-                    size="lg"
-                  />
-                  {contact ? (
-                    <RiderContact
-                      name={name}
-                      pickup={pickup}
-                      phone={contact.phone}
-                      bookedBy={contact.bookedBy}
-                      message={message}
-                      strings={strings}
-                      words={words}
-                    />
-                  ) : (
-                    <span className="min-w-0 flex-1 truncate font-medium">
-                      {name}
-                    </span>
-                  )}
-                </div>
-                {entry.passenger ? (
-                  <RidingNeeds
-                    needs={entry.passenger}
-                    labels={dict.riders.needs}
-                  />
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <Muted>{strings.noRiders}</Muted>
-        )}
-      </DetailSection>
-    );
+      />
+      {onTheDay ? (
+        <WalkUpDrawer
+          rideId={ride.id}
+          language={language}
+          labels={walkUpStrings(dict)}
+          triggerClassName="w-full sm:w-fit"
+        />
+      ) : null}
+    </DetailSection>
+  );
 
   return (
     <>
@@ -325,7 +281,7 @@ export async function PilotRide({
         ) : (
           <PersonalHeader
             badge={
-              cancelled || completed ? (
+              cancelled || over ? (
                 <Badge
                   className={cn(
                     "w-fit",
@@ -334,7 +290,7 @@ export async function PilotRide({
                       : "bg-mint-tint text-ink",
                   )}
                 >
-                  {dict.calendar.statuses[ride.status]}
+                  {dict.calendar.statuses[shownStatus(ride, now)]}
                 </Badge>
               ) : null
             }
@@ -350,24 +306,39 @@ export async function PilotRide({
                 " · ",
               )}
             </p>
+            {cancelled ? null : (
+              <TripDistance
+                legs={legsOfRides([
+                  ride,
+                  otherLegOpen && otherLeg?.status !== "cancelled"
+                    ? otherLeg
+                    : null,
+                ])}
+                copy={dict.common.trip}
+                language={language}
+                notation={locale}
+                className="gap-2 pt-1 text-sm font-medium text-ink"
+              />
+            )}
           </PersonalHeader>
         )}
 
-        {doorOpen ? ridersSection : null}
+        {onTheDay ? ridersSection : null}
 
         <PilotRideState
           ride={ride}
+          over={over}
           strings={strings}
           reasons={dict.rides.reasons}
         />
 
-        {canFinish ? (
+        {canWrapUp ? (
           <Link
             href={`/pilot/rides/${ride.id}/finish`}
             transitionTypes={["push"]}
-            className="flex items-center gap-4 rounded-2xl border border-mint bg-mint-tint p-4 transition-colors hover:bg-mint motion-reduce:transition-none"
+            className="flex items-center gap-4 rounded-2xl border border-line p-4 transition-colors hover:bg-canvas-deep motion-reduce:transition-none"
           >
-            <Flag
+            <Bike
               aria-hidden
               className="size-5 shrink-0 text-ink"
             />
@@ -438,7 +409,7 @@ export async function PilotRide({
           />
         ) : null}
 
-        {doorOpen ? null : ridersSection}
+        {onTheDay ? null : ridersSection}
 
         <DetailSection title={strings.crew}>
           {crewFaces.length > 0 ? (
@@ -611,10 +582,12 @@ const avatarOf = (face: PersonFace | undefined, entryId: string) =>
 
 function PilotRideState({
   ride,
+  over,
   strings,
   reasons,
 }: {
   ride: PilotRideDetailRow;
+  over: boolean;
   strings: Strings;
   reasons: Dictionary["rides"]["reasons"];
 }) {
@@ -633,7 +606,7 @@ function PilotRideState({
       </section>
     );
 
-  if (ride.status === "completed")
+  if (over)
     return (
       <p className="rounded-2xl bg-mint-tint p-4 text-sm">
         {strings.completed}
@@ -805,55 +778,6 @@ function CrewRow({ face }: { face: PersonFace }) {
         ) : null}
       </div>
     </li>
-  );
-}
-
-function RiderContact({
-  name,
-  pickup,
-  phone,
-  bookedBy,
-  message,
-  strings,
-  words,
-}: {
-  name: string;
-  pickup: string | null;
-  phone: string | null;
-  bookedBy: string | null;
-  message: ReactNode;
-  strings: Strings;
-  words: Locale;
-}) {
-  return (
-    <>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate font-medium">{name}</span>
-        {pickup ? (
-          <span className="truncate text-2sm text-ink-soft">{pickup}</span>
-        ) : null}
-        {bookedBy ? (
-          <span className="truncate text-2sm text-ink-soft">
-            {formatMessage(strings.bookedBy, { name: bookedBy }, words)}
-          </span>
-        ) : null}
-      </span>
-      {phone ? (
-        <a
-          href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-          aria-label={formatMessage(strings.call, { name }, words)}
-          className="inline-flex min-h-11 shrink-0 items-center gap-1.25 rounded-full border border-line px-3 text-2sm tabular-nums transition-colors hover:bg-canvas-deep motion-reduce:transition-none"
-        >
-          <Phone
-            aria-hidden
-            className="size-4"
-          />
-          {phone}
-        </a>
-      ) : (
-        message
-      )}
-    </>
   );
 }
 

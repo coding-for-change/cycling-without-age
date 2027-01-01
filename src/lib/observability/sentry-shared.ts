@@ -7,7 +7,12 @@ import type {
   TracesSamplerSamplingContext,
   TransactionEvent,
 } from "@sentry/core";
-import { CALENDAR_FEED_TOKEN, scrubObject, scrubText } from "./errors";
+import {
+  BOOKING_ANSWER_TOKEN,
+  CALENDAR_FEED_TOKEN,
+  scrubObject,
+  scrubText,
+} from "./errors";
 
 export type Service = "web" | "worker";
 
@@ -22,24 +27,30 @@ const UNTRACED = [
   /^\/api\/health(?:[/?]|$)/,
   /^\/metrics(?:[/?]|$)/,
   /^\/monitoring(?:[/?]|$)/,
+  /^\/booking\//,
   /^\/_next\//,
 ];
 
 const REPLAY_FORBIDDEN = [
   /\/chat(?:\/|$)/,
   /^\/admin\/passengers(?:\/|$)/,
+  /^\/booking\//,
   /^\/embed(?:\/|$)/,
 ];
 
 const SENSITIVE_HEADERS = new Set([
   "authorization",
   "cookie",
+  "next-router-state-tree",
   "set-cookie",
   "x-api-key",
 ]);
 
 export const scrubUrl = (url: string): string =>
-  url.replace(/\?.*$/, "").replace(CALENDAR_FEED_TOKEN, "$1[token]");
+  url
+    .replace(/\?.*$/, "")
+    .replace(CALENDAR_FEED_TOKEN, "$1[token]")
+    .replace(BOOKING_ANSWER_TOKEN, "$1[token]");
 
 const pathOf = (value: string): string => {
   const withoutMethod = value.replace(/^[A-Z]+\s+/, "");
@@ -95,9 +106,12 @@ const scrubRequest = (
   delete rest.query_string;
   const headers = rest.headers
     ? Object.fromEntries(
-        Object.entries(rest.headers).filter(
-          ([key]) => !SENSITIVE_HEADERS.has(key.toLowerCase()),
-        ),
+        Object.entries(rest.headers)
+          .filter(([key]) => !SENSITIVE_HEADERS.has(key.toLowerCase()))
+          .map(([key, value]) => [
+            key,
+            typeof value === "string" ? scrubText(value) : value,
+          ]),
       )
     : undefined;
   return {
@@ -128,6 +142,7 @@ export function beforeSend(event: ErrorEvent): ErrorEvent | null {
       ? { contexts: scrubObject(event.contexts) as ErrorEvent["contexts"] }
       : {}),
     ...(event.message ? { message: scrubText(event.message) } : {}),
+    ...(event.transaction ? { transaction: scrubText(event.transaction) } : {}),
     ...(event.exception?.values
       ? {
           exception: {

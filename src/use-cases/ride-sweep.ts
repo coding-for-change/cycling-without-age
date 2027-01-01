@@ -1,5 +1,6 @@
 import { serializeError } from "@/lib/observability/errors";
 import { logger } from "@/lib/observability/logger";
+import { freezePastRideChats } from "./ride-chat";
 import {
   demandCheck,
   riderReminders,
@@ -12,10 +13,12 @@ const STAGES = {
   ridersReminded: riderReminders,
   pilotsReminded: volunteerReminders,
   noDemand: demandCheck,
+  chatsLocked: freezePastRideChats,
 };
 
 /**
- * The worker's periodic pass over upcoming rides. Each check stamps what it
+ * The worker's periodic pass over upcoming rides, and over the chats of the
+ * ones that ended. Each check stamps what it
  * did in the same transaction as what it emits, so a sweep that runs twice
  * tells nobody twice. The checks are independent: one that fails is logged,
  * the others still run, and the run then fails so the monitor sees it.

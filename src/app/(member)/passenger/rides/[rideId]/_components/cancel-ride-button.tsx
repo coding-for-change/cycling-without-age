@@ -5,6 +5,7 @@ import { X } from "lucide-react";
 import type { NotifyLabels } from "@/components/action-feedback";
 import { ConfirmButton } from "@/components/confirm-button";
 import { cancelRideAction } from "../../actions";
+import type { CancelSpotLabels } from "./cancel-spot-labels";
 
 export function CancelRideButton({
   rideId,
@@ -14,14 +15,7 @@ export function CancelRideButton({
 }: {
   rideId: string;
   leaveTo: string;
-  labels: {
-    label: string;
-    title: string;
-    body: string;
-    confirm: string;
-    cancel: string;
-    done: string;
-  };
+  labels: CancelSpotLabels;
   errors: NotifyLabels["errors"];
 }) {
   const router = useRouter();
