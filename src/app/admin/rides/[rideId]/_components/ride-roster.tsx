@@ -24,12 +24,10 @@ import {
   AnswerBadge,
   type SeatAnswer,
 } from "@/features/rides/components/answer-badge";
-import { AttendanceBadge } from "@/features/rides/components/attendance-badge";
 import {
   RiderNote,
   WheelchairBikeBadge,
 } from "@/components/riders/riding-needs";
-import type { RosterAttendanceName } from "@/features/rides/schemas";
 import type { Locale } from "@/lib/i18n/locales";
 import { cn } from "@/lib/utils";
 import {
@@ -53,7 +51,6 @@ type Person = {
   pickup: string | null;
   wheelchair?: boolean;
   note?: string | null;
-  attendance?: { value: RosterAttendanceName; label: string };
   answer?: SeatAnswer | null;
 };
 
@@ -301,7 +298,7 @@ export function RideRoster({
                   iconOnly
                 />
               ) : null}
-              <Attendance rider={rider} />
+              <AnswerBadge answer={rider.answer} />
               <Pickup
                 place={rider.pickup}
                 label={labels.pickupLabel}
@@ -329,7 +326,7 @@ export function RideRoster({
             {walkUps.map((rider) => (
               <DetailListRow key={rider.id}>
                 <PersonChip {...rider} />
-                <Attendance rider={rider} />
+                <AnswerBadge answer={rider.answer} />
               </DetailListRow>
             ))}
           </DetailList>
@@ -360,19 +357,6 @@ export function RideRoster({
         </div>
       ) : null}
     </DetailSection>
-  );
-}
-
-/** Booked is the default and says only what was answered; every other standing shows. */
-function Attendance({ rider }: { rider: Person }) {
-  if (!rider.attendance || rider.attendance.value === "booked")
-    return <AnswerBadge answer={rider.answer} />;
-  return (
-    <AttendanceBadge
-      attendance={rider.attendance.value}
-      label={rider.attendance.label}
-      className="shrink-0"
-    />
   );
 }
 
@@ -440,7 +424,7 @@ function RiderRow({
           iconOnly
         />
       ) : null}
-      <Attendance rider={rider} />
+      <AnswerBadge answer={rider.answer} />
       <Pickup
         place={rider.pickup}
         label={pickupLabel}

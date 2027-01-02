@@ -3235,13 +3235,6 @@
           "riderNotInChapter": "This rider rides with another chapter.",
           "unknownPassenger": "That rider isn't one you book for.",
           "unknownRide": "This ride isn't available anymore."
-        },
-        "states": {
-          "booked": "Booked",
-          "cancelled": "Spot cancelled",
-          "checkedIn": "Checked in",
-          "completed": "Rode along",
-          "noShow": "Didn't ride"
         }
       },
       "write": "Write an email",
@@ -4135,13 +4128,7 @@
     },
     "execution": {
       "addWalkUp": "Add someone at the door",
-      "attendance": {
-        "booked": "Booked",
-        "cancelled": "Gave up the seat",
-        "checkedIn": "Checked in",
-        "completed": "Rode",
-        "noShow": "No-show"
-      },
+      "addWalkUpHint": "Anyone who rides without a booking counts too.",
       "debrief": {
         "autosaves": "Saves by itself as you go.",
         "by": "{name}'s debrief",

@@ -65,7 +65,6 @@ export const riderListStrings = (
 ) => {
   const day = dict.rides.execution;
   return {
-    noShow: day.attendance.noShow,
     walkUpBadge: day.walkUp.badge,
     removeWalkUp: day.removeWalkUp,
     removed: day.walkUp.removed,
@@ -79,9 +78,10 @@ export const riderListStrings = (
 };
 
 export const walkUpStrings = (dict: Dictionary) => {
-  const { walkUp, addWalkUp } = dict.rides.execution;
+  const { walkUp, addWalkUp, addWalkUpHint } = dict.rides.execution;
   return {
     open: addWalkUp,
+    hint: addWalkUpHint,
     title: walkUp.title,
     body: walkUp.body,
     firstName: walkUp.firstName,

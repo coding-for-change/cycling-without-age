@@ -22,13 +22,13 @@ const sql = () =>
 beforeEach(() => jest.clearAllMocks());
 
 /**
- * Who rode is what the roster says once it closes: a seat given up never
- * rode, a no-show never came, and a walk-up rode without a rider record.
+ * Everyone on the roster rode unless their seat was given up, a walk-up
+ * without a rider record and a rider once marked as a no-show included.
  */
 describe("what the reports count as ridden", () => {
-  const rode = "attendance NOT IN ('cancelled', 'noShow')";
+  const rode = "attendance <> 'cancelled'";
 
-  it("counts the riders on a trip without the seats given up or never used", async () => {
+  it("counts the riders on a trip without the seats given up", async () => {
     await rides.activityFacts(scope, { extras: true });
     const [buckets, chapters, riders] = sql();
     for (const query of [buckets, chapters, riders])
@@ -36,6 +36,8 @@ describe("what the reports count as ridden", () => {
     expect(riders).toContain("e.passengerId IS NOT NULL");
     expect(riders).toContain(`e2.${rode}`);
     expect(buckets).not.toContain("e.passengerId IS NOT NULL");
+    for (const query of [buckets, chapters, riders])
+      expect(query).not.toContain("noShow");
   });
 
   it("tallies pilots who came and riders with a record", async () => {

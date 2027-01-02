@@ -3235,13 +3235,6 @@
           "riderNotInChapter": "Denne passager kører med en anden afdeling.",
           "unknownPassenger": "Det er ikke en passager, du booker for.",
           "unknownRide": "Turen findes ikke længere."
-        },
-        "states": {
-          "booked": "Booket",
-          "cancelled": "Plads afmeldt",
-          "checkedIn": "Tjekket ind",
-          "completed": "Kørte med",
-          "noShow": "Kørte ikke med"
         }
       },
       "write": "Skriv en mail",
@@ -4135,13 +4128,7 @@
     },
     "execution": {
       "addWalkUp": "Tilføj en, der dukker op",
-      "attendance": {
-        "booked": "Booket",
-        "cancelled": "Har meldt fra",
-        "checkedIn": "Tjekket ind",
-        "completed": "Kørte med",
-        "noShow": "Mødte ikke op"
-      },
+      "addWalkUpHint": "Alle, der kører med uden booking, tæller også.",
       "debrief": {
         "autosaves": "Gemmes af sig selv undervejs.",
         "by": "Turrapport fra {name}",

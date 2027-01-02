@@ -12,7 +12,6 @@ import { Input } from "@/components/ui/input";
 import { useDrawerParam } from "@/hooks/use-drawer-param";
 import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
-import { cn } from "@/lib/utils";
 import { addWalkUpAction } from "../actions";
 import { GUEST_NAME_MAX } from "../schemas";
 
@@ -20,6 +19,7 @@ const PARAM = "walkup";
 
 export type WalkUpLabels = {
   open: string;
+  hint: string;
   title: string;
   body: string;
   firstName: string;
@@ -35,12 +35,12 @@ export function WalkUpDrawer({
   rideId,
   language,
   labels,
-  triggerClassName,
+  trigger = "button",
 }: {
   rideId: string;
   language: Locale;
   labels: WalkUpLabels;
-  triggerClassName?: string;
+  trigger?: "row" | "button";
 }) {
   const searchParams = useSearchParams();
   const { go, withParam } = useDrawerParam();
@@ -49,20 +49,40 @@ export function WalkUpDrawer({
 
   return (
     <>
-      <Button
-        asChild
-        variant="outline"
-        className={cn("min-h-11 rounded-full border-line", triggerClassName)}
-      >
+      {trigger === "row" ? (
         <Link
           href={withParam(PARAM, "1")}
           replace
           scroll={false}
+          className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors outline-none hover:bg-mint-tint focus-visible:bg-mint-tint focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset active:bg-mint-tint motion-reduce:transition-none"
         >
-          <UserPlus aria-hidden />
-          {labels.open}
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-mint text-ink">
+            <UserPlus
+              aria-hidden
+              className="size-5"
+            />
+          </span>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="font-medium">{labels.open}</span>
+            <span className="text-2sm text-ink-soft">{labels.hint}</span>
+          </span>
         </Link>
-      </Button>
+      ) : (
+        <Button
+          asChild
+          variant="outline"
+          className="h-8 w-fit rounded-md border-line text-2sm"
+        >
+          <Link
+            href={withParam(PARAM, "1")}
+            replace
+            scroll={false}
+          >
+            <UserPlus aria-hidden />
+            {labels.open}
+          </Link>
+        </Button>
+      )}
       <AppDrawer
         open={open}
         onOpenChange={(next) => {

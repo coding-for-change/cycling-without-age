@@ -180,10 +180,6 @@ export async function RideBody({
             ),
             wheelchair: entry.passenger.needsWheelchairBike,
             note: entry.passenger.note,
-            attendance: {
-              value: entry.attendance,
-              label: day.attendance[entry.attendance],
-            },
             answer: seatAnswer(dict, entry, isOver(ride, now)),
           },
         ]
@@ -532,10 +528,6 @@ export async function RideBody({
                     avatar: avatarSvg(entry.id),
                     href: null,
                     pickup: null,
-                    attendance: {
-                      value: entry.attendance,
-                      label: day.attendance[entry.attendance],
-                    },
                   },
                 ],
           )}

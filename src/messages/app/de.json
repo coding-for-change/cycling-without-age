@@ -3235,13 +3235,6 @@
           "riderNotInChapter": "Dieser Fahrgast fährt bei einer anderen Ortsgruppe.",
           "unknownPassenger": "Für diesen Fahrgast kannst du nicht buchen.",
           "unknownRide": "Diese Ausfahrt ist nicht mehr verfügbar."
-        },
-        "states": {
-          "booked": "Gebucht",
-          "cancelled": "Platz abgesagt",
-          "checkedIn": "Eingecheckt",
-          "completed": "Mitgefahren",
-          "noShow": "Nicht mitgefahren"
         }
       },
       "write": "E-Mail schreiben",
@@ -4135,13 +4128,7 @@
     },
     "execution": {
       "addWalkUp": "Jemanden vor Ort hinzufügen",
-      "attendance": {
-        "booked": "Gebucht",
-        "cancelled": "Platz abgesagt",
-        "checkedIn": "Eingecheckt",
-        "completed": "Mitgefahren",
-        "noShow": "Nicht erschienen"
-      },
+      "addWalkUpHint": "Wer ohne Buchung mitfährt, zählt auch.",
       "debrief": {
         "autosaves": "Wird beim Schreiben von selbst gespeichert.",
         "by": "Fahrtbericht von {name}",

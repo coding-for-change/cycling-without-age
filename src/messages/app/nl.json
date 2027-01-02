@@ -3235,13 +3235,6 @@
           "riderNotInChapter": "Deze passagier rijdt mee met een andere afdeling.",
           "unknownPassenger": "Voor die passagier boek jij niet.",
           "unknownRide": "Deze rit is niet meer beschikbaar."
-        },
-        "states": {
-          "booked": "Geboekt",
-          "cancelled": "Plek geannuleerd",
-          "checkedIn": "Ingecheckt",
-          "completed": "Meegereden",
-          "noShow": "Niet meegereden"
         }
       },
       "write": "Schrijf een e-mail",
@@ -4135,13 +4128,7 @@
     },
     "execution": {
       "addWalkUp": "Iemand ter plekke toevoegen",
-      "attendance": {
-        "booked": "Geboekt",
-        "cancelled": "Plaats afgestaan",
-        "checkedIn": "Ingecheckt",
-        "completed": "Meegereden",
-        "noShow": "Niet verschenen"
-      },
+      "addWalkUpHint": "Wie zonder boeking meerijdt, telt ook mee.",
       "debrief": {
         "autosaves": "Wordt vanzelf opgeslagen terwijl je schrijft.",
         "by": "Nabespreking van {name}",

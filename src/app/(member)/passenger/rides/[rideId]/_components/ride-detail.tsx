@@ -286,21 +286,14 @@ function Seats({
       <h2 className="text-base">{strings.detail.riders}</h2>
       <SeatAnswers
         rideId={ride.id}
-        riders={ride.roster.flatMap(({ passenger, attendance }) =>
+        riders={ride.roster.flatMap(({ passenger }) =>
           passenger
-            ? [
-                {
-                  passengerId: passenger.id,
-                  name: fullName(passenger),
-                  attendance,
-                },
-              ]
+            ? [{ passengerId: passenger.id, name: fullName(passenger) }]
             : [],
         )}
         answerable={answerable}
         language={language}
         labels={{
-          states: strings.seat.states,
           cancel: strings.seat.cancel,
           errors: { ...dict.common.errors, ...strings.seat.errors },
         }}

@@ -56,13 +56,9 @@ const bucketOf = (scope: ReportScope) => {
   return Prisma.sql`DATE_FORMAT(${aligned}, '%Y-%m-01')`;
 };
 
-/**
- * A seat given up never rode, and once a roster is closed a rider who never
- * came neither; a walk-up did, so the ride counts them though no rider record
- * does.
- */
+/** Every seat counts unless it was given up, a walk-up's included. */
 const rode = (entry: string) =>
-  Prisma.raw(`${entry}.attendance NOT IN ('cancelled', 'noShow')`);
+  Prisma.raw(`${entry}.attendance <> 'cancelled'`);
 
 const riders = Prisma.sql`(SELECT COUNT(*) FROM ride_roster_entry e WHERE e.rideId = f.id AND ${rode("e")})`;
 

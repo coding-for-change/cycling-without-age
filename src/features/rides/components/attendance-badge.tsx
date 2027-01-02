@@ -1,28 +1,20 @@
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import type {
-  AssignmentAttendanceName,
-  RosterAttendanceName,
-} from "../schemas";
+import type { AssignmentAttendanceName } from "../schemas";
 
-type Attendance = RosterAttendanceName | AssignmentAttendanceName;
-
-const TONE: Record<Attendance, string> = {
-  booked: "border-line text-ink-soft",
+const TONE: Record<AssignmentAttendanceName, string> = {
   signedUp: "border-line text-ink-soft",
-  checkedIn: "border-transparent bg-mint text-ink",
   completed: "border-transparent bg-mint text-ink",
   noShow: "border-transparent bg-canvas-deeper text-ink-soft",
-  cancelled: "border-transparent bg-canvas-deeper text-ink-soft",
 };
 
-/** Where someone stands on a ride, in the same chip on every surface. */
+/** Where a pilot stands on a ride. */
 export function AttendanceBadge({
   attendance,
   label,
   className,
 }: {
-  attendance: Attendance;
+  attendance: AssignmentAttendanceName;
   label: string;
   className?: string;
 }) {

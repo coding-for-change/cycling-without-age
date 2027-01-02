@@ -172,21 +172,22 @@ export async function FinishRide({
               ? fullName(entry.passenger)
               : (entry.guestName ?? ""),
             walkUp: !entry.passenger,
-            attendance: entry.attendance,
           }))}
           walkUpsOpen={walkUpsOpen}
           language={language}
           labels={riderListStrings(dict)}
           empty={walkUpsOpen ? day.noRiders : day.nobodyRode}
+          footer={
+            walkUpsOpen ? (
+              <WalkUpDrawer
+                rideId={ride.id}
+                language={language}
+                labels={walkUpStrings(dict)}
+                trigger="row"
+              />
+            ) : null
+          }
         />
-        {walkUpsOpen ? (
-          <WalkUpDrawer
-            rideId={ride.id}
-            language={language}
-            labels={walkUpStrings(dict)}
-            triggerClassName="w-full sm:w-fit"
-          />
-        ) : null}
       </section>
 
       <section className="flex flex-col gap-3">

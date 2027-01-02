@@ -34,7 +34,7 @@ In order to have valid reporting and also to track user behavior, important aspe
 > check-in and no roster closure ([05 · 6D](05-ride-lifecycle.md#6-ride-execution)), so nothing records
 > that a rider did not come, and "completed" means the ride has ended and was not cancelled. Pilot
 > no-shows (Report 1) stay: an admin marks them. A rider who gives up the seat beforehand still counts
-> as signed up. No-shows recorded before the change are kept.
+> as signed up. A rider marked as a no-show before the change counts like everyone else (COD-582).
 
 ## Data the reports imply must be captured
 

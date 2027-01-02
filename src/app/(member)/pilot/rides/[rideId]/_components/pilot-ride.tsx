@@ -221,7 +221,6 @@ export async function PilotRide({
           id: row.entry.id,
           name: row.name,
           walkUp: !row.entry.passenger,
-          attendance: row.entry.attendance,
           answer: seatAnswer(dict, row.entry, isOver(ride, now)),
           pickup: row.pickup,
           phone: row.contact?.phone ?? null,
@@ -246,15 +245,17 @@ export async function PilotRide({
               ? dict.rides.execution.nobodyRode
               : strings.noRiders
         }
+        footer={
+          onTheDay ? (
+            <WalkUpDrawer
+              rideId={ride.id}
+              language={language}
+              labels={walkUpStrings(dict)}
+              trigger="row"
+            />
+          ) : null
+        }
       />
-      {onTheDay ? (
-        <WalkUpDrawer
-          rideId={ride.id}
-          language={language}
-          labels={walkUpStrings(dict)}
-          triggerClassName="w-full sm:w-fit"
-        />
-      ) : null}
     </DetailSection>
   );
 
