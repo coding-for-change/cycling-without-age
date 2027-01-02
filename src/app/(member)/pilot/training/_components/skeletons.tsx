@@ -138,19 +138,3 @@ export function LessonSkeleton() {
     </div>
   );
 }
-
-export function QuizSkeleton() {
-  return (
-    <div className="mx-auto grid w-full max-w-xl gap-5">
-      <div className="flex items-center gap-3">
-        <Skeleton className="size-11 rounded-full" />
-      </div>
-      <div className="grid justify-items-center gap-5 rounded-(--r-tile) bg-mint-tint px-5 pt-8 pb-6">
-        <Skeleton className="size-28 rounded-full" />
-        <Skeleton className="h-8 w-56" />
-        <Skeleton className="h-4 w-72 max-w-full" />
-        <Skeleton className="h-12 w-full max-w-xs rounded-full" />
-      </div>
-    </div>
-  );
-}

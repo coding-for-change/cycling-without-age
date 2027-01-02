@@ -71,7 +71,7 @@ async function ElementBody({
 
   if (page.kind === "quiz")
     return (
-      <div className="mx-auto grid w-full max-w-2xl px-4 pt-2 lg:px-0">
+      <div className="mx-auto grid w-full max-w-2xl px-4 pt-2 lg:max-w-none lg:px-0">
         <PilotQuiz
           key={element.id}
           courseId={courseId}

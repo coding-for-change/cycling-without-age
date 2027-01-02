@@ -59,13 +59,13 @@ async function Preview({ params, searchParams }: PageProps) {
         href={backHref}
         label={quiz.title}
       />
-      <div className="mx-auto w-full max-w-2xl">
+      <div className="mx-auto w-full max-w-3xl">
         <PreviewQuiz
           elementId={quiz.id}
           initial={initial}
           strings={dict.pilot.training.quiz}
           language={language}
-          backHref={backHref}
+          doneHref={backHref}
         />
       </div>
     </>

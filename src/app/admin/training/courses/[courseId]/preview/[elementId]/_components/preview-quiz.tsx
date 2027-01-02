@@ -13,13 +13,13 @@ export function PreviewQuiz({
   initial,
   strings,
   language,
-  backHref,
+  doneHref,
 }: {
   elementId: string;
   initial: QuizAttemptView;
   strings: QuizFlowStrings;
   language: string;
-  backHref: string;
+  doneHref: string;
 }) {
   const number = useRef(initial.number);
 
@@ -30,8 +30,7 @@ export function PreviewQuiz({
       locked={false}
       strings={strings}
       language={language}
-      backHref={backHref}
-      doneHref={backHref}
+      doneHref={doneHref}
       onStart={(next) => {
         number.current = next;
       }}
