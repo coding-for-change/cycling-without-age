@@ -3556,6 +3556,10 @@
         },
         "riders": "Riders",
         "solo": "Just you on this one.",
+        "trishawDetails": {
+          "manualFailed": "The manual could not be opened. Try again.",
+          "open": "See details"
+        },
         "trishaws": "Trishaws",
         "withdraw": {
           "body": "Your chapter will be told and can look for someone else.",

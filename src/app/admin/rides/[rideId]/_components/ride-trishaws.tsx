@@ -1,10 +1,10 @@
 "use client";
 
 import { useTransition } from "react";
-import { Bike } from "lucide-react";
 import { notify } from "@/components/action-feedback";
 import { PickerPopover } from "@/components/picker-popover";
 import { Badge } from "@/components/ui/badge";
+import { FileImage } from "@/features/fleet/components/file-image";
 import { setRideTrishawsAction } from "@/features/rides/actions";
 import { trishawMeta } from "@/features/rides/components/ride-presentation";
 import type { TrishawOption } from "@/features/rides/components/trishaw-options";
@@ -23,13 +23,15 @@ type Allocated = {
   id: string;
   name: string;
   href: string;
+  photoFileId: string | null;
   notReady: boolean;
 };
 
-const BIKE = (
-  <Bike
-    aria-hidden
-    className="size-3.5 shrink-0 text-ink-soft"
+const Cover = ({ fileId }: { fileId: string | null }) => (
+  <FileImage
+    fileId={fileId}
+    alt=""
+    className="size-6 shrink-0 rounded-md"
   />
 );
 
@@ -101,7 +103,7 @@ export function RideTrishaws({
             className="w-72"
             renderItem={(option) => (
               <>
-                {BIKE}
+                <Cover fileId={option.photoFileId} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate">{option.name}</span>
                   <span className="block truncate text-xs text-ink-soft">
@@ -135,7 +137,7 @@ export function RideTrishaws({
             <PanelItem
               key={trishaw.id}
               href={trishaw.href}
-              leading={BIKE}
+              leading={<Cover fileId={trishaw.photoFileId} />}
               label={trishaw.name}
               badge={
                 trishaw.notReady ? (

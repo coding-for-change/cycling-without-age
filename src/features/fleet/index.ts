@@ -5,6 +5,7 @@ export type {
   LocationRow,
   LogRow,
   PoolMembershipRow,
+  TrishawGuide,
   TrishawRow,
   TrishawTypeRow,
 } from "./facade";

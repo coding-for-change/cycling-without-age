@@ -3556,6 +3556,10 @@
         },
         "riders": "Putnici",
         "solo": "Ovaj put voziš bez drugih pilota.",
+        "trishawDetails": {
+          "manualFailed": "Priručnik se nije mogao otvoriti. Pokušaj ponovno.",
+          "open": "Pogledaj detalje"
+        },
         "trishaws": "Rikše",
         "withdraw": {
           "body": "Tvoj će ogranak dobiti obavijest i moći će potražiti nekoga drugog.",

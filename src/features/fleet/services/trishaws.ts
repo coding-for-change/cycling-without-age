@@ -66,6 +66,37 @@ export const findTrishawsByIds = (ids: string[]) =>
     select: trishawSelect,
   });
 
+const trishawGuideSelect = {
+  id: true,
+  name: true,
+  status: true,
+  note: true,
+  photoFileId: true,
+  photos: { orderBy: { position: "asc" }, select: { fileId: true } },
+  type: {
+    select: {
+      name: true,
+      description: true,
+      seats: true,
+      wheelchairAccessible: true,
+      manualFileId: true,
+      photoFileId: true,
+      photos: { orderBy: { position: "asc" }, select: { fileId: true } },
+    },
+  },
+} satisfies Prisma.TrishawSelect;
+
+export type TrishawGuideRow = Prisma.TrishawGetPayload<{
+  select: typeof trishawGuideSelect;
+}>;
+
+export const findTrishawGuides = (ids: string[]) =>
+  prisma.trishaw.findMany({
+    where: { id: { in: ids } },
+    orderBy: [{ name: "asc" }],
+    select: trishawGuideSelect,
+  });
+
 export const findTrishawById = (
   id: string,
   db: Prisma.TransactionClient = prisma,

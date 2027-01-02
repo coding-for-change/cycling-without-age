@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { markdownToolLabels } from "@/components/markdown-editor";
+import { trishawCover } from "@/components/trishaw-summary";
 import { fleet } from "@/features/fleet";
 import { allowsAdmin } from "@/lib/access";
 import { requireAdminOf } from "@/lib/auth-guards";
@@ -83,6 +84,7 @@ export async function LocationBody({
             id: trishaw.id,
             name: trishaw.name,
             status: common.statuses[trishaw.status],
+            photoFileId: trishawCover(trishaw),
             href: `/admin/trishaws/${trishaw.id}${scopeQuery}`,
           }))}
         members={

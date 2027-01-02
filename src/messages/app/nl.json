@@ -3556,6 +3556,10 @@
         },
         "riders": "Passagiers",
         "solo": "Deze keer alleen jij.",
+        "trishawDetails": {
+          "manualFailed": "De handleiding kon niet worden geopend. Probeer het opnieuw.",
+          "open": "Bekijk details"
+        },
         "trishaws": "Riksja's",
         "withdraw": {
           "body": "Je afdeling krijgt bericht en kan iemand anders zoeken.",

@@ -4,7 +4,7 @@ import { fleet } from "@/features/fleet";
 import { personProfiles } from "@/features/person-profiles";
 import { rides } from "@/features/rides";
 import { fileKindOf } from "@/lib/storage";
-import { publicFile, readableFile } from "./file-access";
+import { publicFile, readableFile, readableManual } from "./file-access";
 import { accessPerson } from "./person-access";
 import { readableTrainingAttachment } from "./training-access";
 
@@ -47,6 +47,21 @@ const photo = {
 };
 
 beforeEach(() => jest.clearAllMocks());
+
+describe("readableManual", () => {
+  it("serves manuals by the fleet rules and no other kind of file", async () => {
+    (personProfiles.findPhoto as jest.Mock).mockResolvedValue(null);
+    (fleet.fileReadRule as jest.Mock).mockResolvedValue({
+      file: photo,
+      rule: { kind: "anyone" },
+    });
+    (fileKindOf as jest.Mock).mockResolvedValue("typeManual");
+    expect(await readableManual(viewer, "file-1")).toEqual(photo);
+
+    (fileKindOf as jest.Mock).mockResolvedValue("entrancePhoto");
+    expect(await readableManual(viewer, "file-1")).toBeNull();
+  });
+});
 
 describe("readableFile", () => {
   it("serves a profile photo only to someone who may see the person", async () => {

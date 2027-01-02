@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
-import { Bike, ExternalLink, MapPin, Trash2, Warehouse } from "lucide-react";
+import { ExternalLink, MapPin, Trash2, Warehouse } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { ActionResult } from "@/components/action-feedback";
 import { ConfirmButton } from "@/components/confirm-button";
@@ -15,6 +15,7 @@ import {
   updateLocationAction,
 } from "@/features/fleet/actions";
 import { PhotoGallery } from "@/components/photo-gallery/photo-gallery";
+import { FileThumb } from "@/features/fleet/components/file-image";
 import { fleetUpload } from "@/features/fleet/components/fleet-upload";
 import type { LocationUpdateInput } from "@/features/fleet/schemas";
 import type { Dictionary } from "@/lib/i18n";
@@ -74,6 +75,7 @@ export type LocationTrishaw = {
   id: string;
   name: string;
   status: string;
+  photoFileId: string | null;
   href: string;
 };
 
@@ -333,9 +335,10 @@ export function LocationDetail({
                 key={trishaw.id}
                 href={trishaw.href}
               >
-                <Bike
-                  aria-hidden
-                  className="size-4 shrink-0 text-ink-soft"
+                <FileThumb
+                  fileId={trishaw.photoFileId}
+                  alt=""
+                  size="sm"
                 />
                 <span className="min-w-0 flex-1 truncate font-medium">
                   {trishaw.name}

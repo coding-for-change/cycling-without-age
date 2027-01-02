@@ -1,4 +1,5 @@
-import { Bike } from "lucide-react";
+import { trishawCover } from "@/components/trishaw-summary";
+import { FileThumb } from "@/features/fleet/components/file-image";
 import { calendarDate, dayKey, daysTouched, weekDays } from "@/lib/calendar";
 import { formatTime, type Locale } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -10,7 +11,8 @@ export type TimelineTrishaw = {
   id: string;
   name: string;
   status: RideCalendarRow["trishaws"][number]["trishaw"]["status"];
-  type: { name: string } | null;
+  photoFileId: string | null;
+  type: { name: string; photoFileId: string | null } | null;
 };
 
 export type TimelineRide = Pick<
@@ -199,20 +201,21 @@ function TrishawLabel({
   strings: CalendarStrings;
 }) {
   return (
-    <>
-      <span className="text-2sm flex items-center gap-1.25">
-        <Bike
-          aria-hidden
-          className="size-3.5 shrink-0"
-        />
-        {trishaw.name}
+    <div className="flex items-center gap-3">
+      <FileThumb
+        fileId={trishawCover(trishaw)}
+        alt=""
+        size="sm"
+      />
+      <span className="flex min-w-0 flex-col">
+        <span className="text-2sm">{trishaw.name}</span>
+        <span className="text-ink-soft text-xs">
+          {trishaw.status === "active"
+            ? (trishaw.type?.name ?? strings.trishawStatuses.active)
+            : strings.trishawStatuses[trishaw.status]}
+        </span>
       </span>
-      <span className="text-ink-soft block pl-5 text-xs">
-        {trishaw.status === "active"
-          ? (trishaw.type?.name ?? strings.trishawStatuses.active)
-          : strings.trishawStatuses[trishaw.status]}
-      </span>
-    </>
+    </div>
   );
 }
 

@@ -1042,8 +1042,14 @@ const detailSelect = {
           id: true,
           name: true,
           status: true,
+          photoFileId: true,
           type: {
-            select: { id: true, name: true, wheelchairAccessible: true },
+            select: {
+              id: true,
+              name: true,
+              wheelchairAccessible: true,
+              photoFileId: true,
+            },
           },
         },
       },

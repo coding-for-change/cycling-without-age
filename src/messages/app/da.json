@@ -3556,6 +3556,10 @@
         },
         "riders": "Passagerer",
         "solo": "Det er bare dig denne gang.",
+        "trishawDetails": {
+          "manualFailed": "Vejledningen kunne ikke åbnes. Prøv igen.",
+          "open": "Se detaljer"
+        },
         "trishaws": "Cykler",
         "withdraw": {
           "body": "Din afdeling får besked og kan finde en anden.",

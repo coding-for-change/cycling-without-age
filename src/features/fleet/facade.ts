@@ -73,6 +73,7 @@ import {
 import {
   deleteTrishawById,
   findTrishawById,
+  findTrishawGuides,
   findTrishawIdsAt,
   findTrishawsByIds,
   findTrishawsOfChapters,
@@ -606,6 +607,49 @@ export const listTrishaws = (
 export const getTrishaw = (id: string) => findTrishawById(id);
 
 export const getTrishaws = (ids: string[]) => whenAny(ids, findTrishawsByIds);
+
+const photosOf = (
+  owner: { photoFileId: string | null; photos: { fileId: string }[] } | null,
+) =>
+  owner?.photos.length
+    ? owner.photos.map((photo) => photo.fileId)
+    : owner?.photoFileId
+      ? [owner.photoFileId]
+      : [];
+
+const filled = (text: string | null | undefined) => text?.trim() || null;
+
+/**
+ * What a pilot should know about the trishaws they ride. Without photos of its
+ * own a trishaw shows its model's. Where it is kept, its frame number and its
+ * damage are left out on purpose.
+ */
+export async function listTrishawGuides(ids: string[]) {
+  const rows = await whenAny(ids, findTrishawGuides);
+  return rows.map(({ id, name, status, note, type, ...own }) => {
+    const ownPhotos = photosOf(own);
+    return {
+      id,
+      name,
+      status,
+      description: filled(note),
+      photoFileIds: ownPhotos.length ? ownPhotos : photosOf(type),
+      model: type
+        ? {
+            name: type.name,
+            description: filled(type.description),
+            seats: type.seats,
+            wheelchair: type.wheelchairAccessible,
+            manualFileId: type.manualFileId,
+          }
+        : null,
+    };
+  });
+}
+
+export type TrishawGuide = Awaited<
+  ReturnType<typeof listTrishawGuides>
+>[number];
 
 async function requireTrishaw(id: string) {
   const trishaw = await findTrishawById(id);

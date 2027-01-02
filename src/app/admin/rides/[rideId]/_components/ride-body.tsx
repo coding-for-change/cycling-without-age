@@ -44,6 +44,7 @@ import { cachedLegRoute } from "@/lib/trip-route-cached";
 import { avatarSvg } from "@/lib/avatar";
 import { fullName, pick } from "@/lib/utils";
 import { markdownToolLabels } from "@/components/markdown-editor";
+import { trishawCover } from "@/components/trishaw-summary";
 import {
   BackLink,
   DetailNotice,
@@ -284,6 +285,7 @@ export async function RideBody({
           id: trishaw.id,
           name: trishaw.name,
           href: `/admin/trishaws/${trishaw.id}${scopeQuery}`,
+          photoFileId: trishawCover(trishaw),
           notReady: trishaw.status !== "active",
         }))}
         options={trishawChoices}

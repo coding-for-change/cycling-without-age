@@ -32,6 +32,11 @@ export async function readableFile(
   return found.file;
 }
 
+export const readableManual = async (viewer: Viewer, fileId: string) =>
+  (await fileKindOf(fileId)) === "typeManual"
+    ? readableFile(viewer, fileId)
+    : null;
+
 export async function publicFile(
   fileId: string,
   now = new Date(),

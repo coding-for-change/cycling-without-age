@@ -3556,6 +3556,10 @@
         },
         "riders": "Fahrgäste",
         "solo": "Diesmal fährst du allein.",
+        "trishawDetails": {
+          "manualFailed": "Die Anleitung ließ sich nicht öffnen. Versuch es noch einmal.",
+          "open": "Details ansehen"
+        },
         "trishaws": "Rikschas",
         "withdraw": {
           "body": "Deine Ortsgruppe erfährt es und kann jemand anderen suchen.",
