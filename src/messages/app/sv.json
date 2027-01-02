@@ -3556,6 +3556,10 @@
         },
         "riders": "Passagerare",
         "solo": "Bara du den här gången.",
+        "trishawDetails": {
+          "manualFailed": "Manualen kunde inte öppnas. Försök igen.",
+          "open": "Visa detaljer"
+        },
         "trishaws": "Rickshaws",
         "withdraw": {
           "body": "Din avdelning får besked och kan leta efter någon annan.",

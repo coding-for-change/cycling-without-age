@@ -750,6 +750,73 @@ describe("picking trishaws for riders", () => {
   });
 });
 
+describe("listTrishawGuides", () => {
+  const guide = (over: Record<string, unknown> = {}) => ({
+    id: "trishaw-1",
+    name: "Frieda",
+    status: "active",
+    note: "Red hood",
+    photoFileId: null,
+    photos: [],
+    type: {
+      name: "Nihola Combo",
+      description: "Battery under the seat",
+      seats: 2,
+      wheelchairAccessible: false,
+      manualFileId: "manual-1",
+      photoFileId: "model-a",
+      photos: [{ fileId: "model-a" }, { fileId: "model-b" }],
+    },
+    ...over,
+  });
+  const photosWith = async (over: Record<string, unknown>) => {
+    mocked(trishaws.findTrishawGuides).mockResolvedValue([guide(over)]);
+    return (await fleet.listTrishawGuides(["trishaw-1"]))[0]?.photoFileIds;
+  };
+
+  it("shows the trishaw's own photos, then its model's, then none", async () => {
+    await expect(
+      photosWith({ photoFileId: "own", photos: [{ fileId: "own" }] }),
+    ).resolves.toEqual(["own"]);
+    await expect(photosWith({})).resolves.toEqual(["model-a", "model-b"]);
+    await expect(photosWith({ type: null })).resolves.toEqual([]);
+  });
+
+  it("falls back to the cover when a gallery is empty", async () => {
+    await expect(photosWith({ photoFileId: "cover" })).resolves.toEqual([
+      "cover",
+    ]);
+  });
+
+  it("carries the descriptions and the manual, and blanks count as none", async () => {
+    mocked(trishaws.findTrishawGuides).mockResolvedValue([
+      guide({ note: "  " }),
+    ]);
+    await expect(fleet.listTrishawGuides(["trishaw-1"])).resolves.toEqual([
+      {
+        id: "trishaw-1",
+        name: "Frieda",
+        status: "active",
+        description: null,
+        photoFileIds: ["model-a", "model-b"],
+        model: {
+          name: "Nihola Combo",
+          description: "Battery under the seat",
+          seats: 2,
+          wheelchair: false,
+          manualFileId: "manual-1",
+        },
+      },
+    ]);
+  });
+
+  it("asks nothing for a ride without trishaws", async () => {
+    mocked(trishaws.findTrishawGuides).mockClear();
+    await expect(fleet.listTrishawGuides([])).resolves.toEqual([]);
+    expect(trishaws.findTrishawGuides).not.toHaveBeenCalled();
+  });
+});
+
 describe("listTrishawPlaces", () => {
   // The access code lives on the location: one the chapter no longer reaches is not shown.
   it("names where each trishaw waits, only where the chapter still reaches", async () => {

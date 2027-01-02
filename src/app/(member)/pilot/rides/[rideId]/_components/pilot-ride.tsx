@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { chapters } from "@/features/chapters";
 import { chat } from "@/features/chat";
 import { MessagePersonButton } from "@/features/chat/components/message-person-button";
+import { fleet } from "@/features/fleet";
 import { membership } from "@/features/membership";
 import { rides, type PilotRideDetailRow } from "@/features/rides";
 import { RiderList } from "@/features/rides/components/rider-list";
@@ -72,7 +73,7 @@ import { PlaceCard } from "../../../../_components/ride-detail/place-card";
 import { TimelineStop } from "../../../../_components/ride-detail/timeline-stop";
 import { pilotChapterIds } from "../../_components/open-rides";
 import { OpenRide } from "./open-ride";
-import { PickupCard } from "./pickup-card";
+import { TrishawCard } from "./trishaw-card";
 import { WithdrawButton } from "./withdraw-button";
 
 type Leg = NonNullable<PilotRideDetailRow["returnLeg"]>;
@@ -123,6 +124,7 @@ export async function PilotRide({
     crewFaces,
     riders,
     adminPhones,
+    trishaws,
   ] = await Promise.all([
     otherLeg ? rides.pilotCanOpen(otherLeg.id, userId) : false,
     chapters.getSettings(ride.chapterId),
@@ -135,11 +137,15 @@ export async function PilotRide({
     ),
     riderFaces(session, ride.roster),
     ahead ? membership.listChapterAdminPhones(ride.chapterId) : [],
+    fleet.listTrishawGuides(ride.trishaws.map(({ trishaw }) => trishaw.id)),
   ]);
   const mayWithdraw =
     ahead &&
     now <
       rides.withdrawalClosesAt(ride.startsAt, settings.staffingCheckLeadHours);
+  const places = new Map(
+    running ? pickup?.map((place) => [place.trishaw.id, place]) : [],
+  );
   const strings = dict.pilot.rides.detail;
   const zone = ride.chapter.timeZone;
   const cancelled = ride.status === "cancelled";
@@ -423,13 +429,26 @@ export async function PilotRide({
           words={words}
         />
 
-        {pickup && running ? (
-          <PickupCard
-            places={pickup}
-            dict={dict}
-            words={words}
-          />
-        ) : null}
+        <DetailSection
+          title={strings.trishaws}
+          hint={places.size > 0 ? strings.pickup.hint : null}
+        >
+          {trishaws.length > 0 ? (
+            <ul className="flex flex-col gap-3">
+              {trishaws.map((trishaw) => (
+                <TrishawCard
+                  key={trishaw.id}
+                  trishaw={trishaw}
+                  place={places.get(trishaw.id) ?? null}
+                  dict={dict}
+                  words={words}
+                />
+              ))}
+            </ul>
+          ) : (
+            <Muted>{strings.noTrishaws}</Muted>
+          )}
+        </DetailSection>
 
         {onTheDay ? null : ridersSection}
 
@@ -464,42 +483,6 @@ export async function PilotRide({
               <p className="text-2sm text-ink-soft">{strings.chatHint}</p>
             </div>
           ) : null}
-        </DetailSection>
-
-        <DetailSection title={strings.trishaws}>
-          {ride.trishaws.length > 0 ? (
-            <ul className="divide-y divide-line rounded-2xl border border-line">
-              {ride.trishaws.map(({ trishaw }) => (
-                <li
-                  key={trishaw.id}
-                  className="flex min-h-12 items-center gap-3 px-4 py-3"
-                >
-                  <Bike
-                    aria-hidden
-                    className="size-4 shrink-0 text-ink-soft"
-                  />
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate">{trishaw.name}</span>
-                    {trishaw.type ? (
-                      <span className="truncate text-2sm text-ink-soft">
-                        {trishaw.type.name}
-                      </span>
-                    ) : null}
-                  </span>
-                  {trishaw.status !== "active" ? (
-                    <Badge
-                      variant="outline"
-                      className="ml-auto border-line text-ink-soft"
-                    >
-                      {dict.calendar.trishawStatuses[trishaw.status]}
-                    </Badge>
-                  ) : null}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <Muted>{strings.noTrishaws}</Muted>
-          )}
         </DetailSection>
 
         {!event && ride.description?.trim() ? (

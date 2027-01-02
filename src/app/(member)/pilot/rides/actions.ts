@@ -1,11 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 import { rideRef, rides } from "@/features/rides";
 import { hasChapterRole } from "@/lib/access";
 import { requireAuth } from "@/lib/auth-guards";
 import { createAttempt, type ActionResult } from "@/lib/domain-error";
 import { withinRateLimit } from "@/lib/rate-limit";
+import { extensionOf, presignGet } from "@/lib/storage";
+import { readableManual } from "@/use-cases/file-access";
 import { signUpForRide, withdrawFromRide } from "@/use-cases/sign-up-for-ride";
 
 const MAPPED_ERRORS = [
@@ -95,4 +98,36 @@ export async function withdrawFromRideAction(
       changed: await withdrawFromRide(pilot.rideId, pilot.userId),
     })),
   );
+}
+
+const fileId = z.string().regex(/^[a-z0-9]{1,64}$/i);
+
+/**
+ * The apps hand a manual to the system browser, which has no session, so they
+ * need the signed storage link instead of `/api/files/<id>`.
+ */
+export async function manualLinkAction(
+  input: unknown,
+): Promise<ActionResult<"generic", { url: string }>> {
+  const parsed = fileId.safeParse(input);
+  if (!parsed.success) return { ok: false, error: "generic" };
+  const session = await requireAuth();
+  const result = await attempt(
+    async () => {
+      const file = await readableManual(session, parsed.data);
+      return {
+        url: file
+          ? await presignGet(
+              file.key,
+              file.mime,
+              `${file.id}.${extensionOf(file.mime)}`,
+            )
+          : null,
+      };
+    },
+    { revalidate: false },
+  );
+  return result.ok && result.url
+    ? { ok: true, url: result.url }
+    : { ok: false, error: "generic" };
 }

@@ -33,7 +33,14 @@ export function PilotRideFallback() {
         </section>
         <section className="flex flex-col gap-3 border-t border-line pt-5">
           <Skeleton className="h-5 w-20" />
-          <Skeleton className="h-16 w-full rounded-2xl" />
+          <div className="flex items-start gap-3 rounded-2xl border border-line p-4">
+            <Skeleton className="size-16 shrink-0 rounded-xl" />
+            <div className="flex flex-1 flex-col gap-2">
+              <Skeleton className="h-5 w-32" />
+              <Skeleton className="h-4 w-44" />
+              <Skeleton className="h-4 w-full" />
+            </div>
+          </div>
         </section>
         <section className="flex flex-col gap-3 border-t border-line pt-5">
           <Skeleton className="h-5 w-28" />

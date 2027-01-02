@@ -10,6 +10,7 @@ import { rideRequests } from "@/features/ride-requests";
 import { rideInput, rides } from "@/features/rides";
 import { defaultLocationFor } from "@/use-cases/manage-chapter";
 import { seedRefusal } from "./seed-guard";
+import { seedTypePhoto } from "./seed-photos";
 import { seedTraining } from "./seed-training";
 import type { ChapterRole } from "@/lib/access";
 
@@ -360,6 +361,7 @@ async function seedRides(
     });
     typeIds.set(name, row.id);
   }
+  await seedTypePhoto(typeIds.get("Triobike Taxi")!, "triobike-taxi.webp");
 
   const muenchen = chapterId("muenchen");
   const muenchenChapter = await chapters.getChapter(muenchen);
