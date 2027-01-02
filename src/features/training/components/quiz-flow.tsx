@@ -44,7 +44,7 @@ export type QuizFlowProps = {
   submit: (answers: Record<string, string[]>) => Promise<QuizSubmitResult>;
   strings: QuizFlowStrings;
   language: string;
-  backHref: string;
+  backHref?: string;
   doneHref: string;
   final?: boolean;
   mode: "pilot" | "preview";
@@ -300,29 +300,36 @@ function QuizFrame({
   progress,
   children,
 }: {
-  backHref: string;
+  backHref?: string;
   strings: QuizFlowStrings;
   mode: "pilot" | "preview";
   progress?: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <div className="mx-auto grid w-full max-w-xl gap-5">
-      <div className="flex items-center gap-3">
-        <Button
-          asChild
-          variant="ghost"
-          size="icon"
-          className="size-11 shrink-0 rounded-full"
-        >
-          <Link
-            href={backHref}
-            transitionTypes={["pop"]}
-            aria-label={strings.exit}
+    <div className="grid w-full gap-5">
+      <div
+        className={cn(
+          "flex items-center gap-3",
+          !progress && mode === "pilot" && "hidden md:flex",
+        )}
+      >
+        {backHref ? (
+          <Button
+            asChild
+            variant="ghost"
+            size="icon"
+            className="hidden size-11 shrink-0 rounded-full md:inline-flex"
           >
-            <X aria-hidden />
-          </Link>
-        </Button>
+            <Link
+              href={backHref}
+              transitionTypes={["pop"]}
+              aria-label={strings.exit}
+            >
+              <X aria-hidden />
+            </Link>
+          </Button>
+        ) : null}
         <div className="min-w-0 flex-1">{progress}</div>
         {mode === "preview" ? (
           <span className="shrink-0 rounded-full bg-mint-tint px-3 py-1 text-xs font-medium text-mint-ink">

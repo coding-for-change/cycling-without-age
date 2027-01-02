@@ -6,6 +6,7 @@ import { requireAuth } from "@/lib/auth-guards";
 import { isTrainingRequired } from "@/lib/feature-flags";
 import { ViewerDate } from "@/components/viewer-date";
 import { getDictionary, getLocale, getNotationLocale } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 import { courseOverview } from "@/use-cases/training-access";
 import { MemberPageShell } from "../../../_components/member-page";
 import { MemberTitle } from "../../../_components/member-title";
@@ -53,6 +54,8 @@ async function OverviewBody({ courseId }: { courseId: string }) {
   const passed = progress.passedAt !== null;
   const started = progress.completedElements > 0 || progress.startedAt !== null;
   const first = card.elements[0];
+  const poster =
+    card.elements.find((element) => element.posterLarge)?.posterLarge ?? null;
 
   const action =
     progress.nextElementId && !passed
@@ -72,39 +75,46 @@ async function OverviewBody({ courseId }: { courseId: string }) {
           }
         : null;
 
+  const passedBadge = progress.passedAt ? (
+    <span
+      className={cn(
+        "flex items-center gap-1 rounded-full bg-mint-deep px-3 py-1.5 text-sm font-medium text-white",
+        poster ? "absolute top-3 left-3" : "w-fit",
+      )}
+    >
+      <Check
+        className="size-4"
+        strokeWidth={3}
+        aria-hidden
+      />
+      <ViewerDate
+        value={new Date(progress.passedAt).toISOString()}
+        notation={notation}
+        template={strings.course.passedOn}
+        language={language}
+      />
+    </span>
+  ) : null;
+
   return (
     <>
       <MemberTitle title={card.title} />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-10">
         <div className="grid gap-6">
-          <div className="relative">
-            <CoursePoster
-              courseId={courseId}
-              src={
-                card.elements.find((element) => element.posterLarge)
-                  ?.posterLarge ?? null
-              }
-              priority
-              className="rounded-(--r-tile)"
-            />
-            {passed ? (
-              <span className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-mint-deep px-3 py-1.5 text-sm font-medium text-white">
-                <Check
-                  className="size-4"
-                  strokeWidth={3}
-                  aria-hidden
-                />
-                <ViewerDate
-                  value={new Date(progress.passedAt!).toISOString()}
-                  notation={notation}
-                  template={strings.course.passedOn}
-                  language={language}
-                />
-              </span>
-            ) : null}
-          </div>
+          {poster ? (
+            <div className="relative">
+              <CoursePoster
+                courseId={courseId}
+                src={poster}
+                priority
+                className="rounded-(--r-tile)"
+              />
+              {passedBadge}
+            </div>
+          ) : null}
 
           <div className="grid gap-2">
+            {poster ? null : passedBadge}
             <h1 className="text-2xl tracking-tight md:text-3xl">
               {card.title}
             </h1>
