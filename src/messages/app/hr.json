@@ -3876,6 +3876,7 @@
         "hint": "Vožnja na događanju treba naslov i broj mjesta za putnike.",
         "title": "Naslov",
         "capacity": "Mjesta za putnike",
+        "capacityRange": "Broj mjesta mora biti između {min} i {max}.",
         "confirm": "Pretvori u vožnju na događanju",
         "saving": "Spremanje…",
         "cancel": "Odustani"
@@ -4037,6 +4038,7 @@
       "destinationPlaceholder": "Liječnik, trgovina, adresa ili mjesto",
       "eventTitle": "Naslov događanja",
       "fewerPilots": "Jedan pilot manje",
+      "fewerPilotsBlocked": "Najprije ukloni odabranog pilota.",
       "mapLabel": "Karta vožnje",
       "mapUnavailable": "Karta trenutačno nije dostupna.",
       "model": "Vrsta vožnje",

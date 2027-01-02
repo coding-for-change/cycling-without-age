@@ -22,7 +22,14 @@ import { legsOfRides } from "@/lib/trip-distance";
 import { getOpenRide } from "@/use-cases/open-rides";
 import { pilotReadiness } from "@/use-cases/pilot-readiness";
 import { MemberTitle } from "../../../../_components/member-title";
-import { DetailLayout } from "../../../../_components/ride-detail/detail-layout";
+import {
+  DetailLead,
+  DetailLayout,
+} from "../../../../_components/ride-detail/detail-layout";
+import {
+  DetailMap,
+  hasDetailMap,
+} from "../../../../_components/ride-detail/detail-map";
 import { EventHeader } from "../../../../_components/ride-detail/event-header";
 import { EventHero } from "../../../../_components/ride-detail/event-hero";
 import { PersonalHeader } from "../../../../_components/ride-detail/personal-header";
@@ -132,23 +139,37 @@ export async function OpenRide({
     </Badge>
   );
   const relative = ` · ${formatRelativeTime(ride.startsAt, words, now)}`;
+  const startPlace = {
+    name: ride.locationName,
+    address: ride.locationAddress,
+    latitude: ride.latitude,
+    longitude: ride.longitude,
+  };
+  const mapLeads = !event || (!ride.photos.length && hasDetailMap(startPlace));
 
   return (
     <>
       <MemberTitle title={headline} />
       <DetailLayout
         media={
-          event ? (
+          mapLeads ? (
+            <DetailMap
+              place={startPlace}
+              mapOf={dict.passenger.rides.detail.mapOf}
+              strings={dict.member.rides.map}
+              words={words}
+            />
+          ) : (
             <EventHero
               rideId={ride.id}
               title={headline}
               photos={ride.photos}
             />
-          ) : null
+          )
         }
       >
         {event ? (
-          <>
+          <DetailLead active={mapLeads}>
             <EventHeader
               eyebrow={ride.chapter.name}
               title={headline}
@@ -159,43 +180,41 @@ export async function OpenRide({
               after={relative}
             />
             {needs}
-          </>
+          </DetailLead>
         ) : (
-          <PersonalHeader
-            badge={needs}
-            title={headline}
-            startsAt={ride.startsAt}
-            endsAt={ride.endsAt}
-            timeZone={zone}
-            locale={locale}
-            after={relative}
-          >
-            <p className="text-2sm text-ink-soft">
-              {[dict.calendar.models[ride.model], ride.chapter.name].join(
-                " · ",
-              )}
-            </p>
-            <TripDistance
-              legs={legsOfRides([ride, otherLegOpen ? otherLeg : null])}
-              copy={dict.common.trip}
-              language={language}
-              notation={locale}
-              className="gap-2 pt-1 text-sm font-medium text-ink"
-            />
-          </PersonalHeader>
+          <DetailLead>
+            <PersonalHeader
+              badge={needs}
+              title={headline}
+              startsAt={ride.startsAt}
+              endsAt={ride.endsAt}
+              timeZone={zone}
+              locale={locale}
+              after={relative}
+            >
+              <p className="text-2sm text-ink-soft">
+                {[dict.calendar.models[ride.model], ride.chapter.name].join(
+                  " · ",
+                )}
+              </p>
+              <TripDistance
+                legs={legsOfRides([ride, otherLegOpen ? otherLeg : null])}
+                copy={dict.common.trip}
+                language={language}
+                notation={locale}
+                className="gap-2 pt-1 text-sm font-medium text-ink"
+              />
+            </PersonalHeader>
+          </DetailLead>
         )}
 
         {ride.locationName?.trim() || ride.locationAddress?.trim() ? (
           <PlaceCard
-            place={{
-              name: ride.locationName,
-              address: ride.locationAddress,
-              latitude: ride.latitude,
-              longitude: ride.longitude,
-            }}
+            place={startPlace}
             mapOf={dict.passenger.rides.detail.mapOf}
             strings={dict.member.rides.map}
             words={words}
+            map={!mapLeads}
           />
         ) : (
           <p className="rounded-2xl border border-line p-4 text-2sm text-ink-soft">
@@ -341,42 +360,56 @@ function StaffedEvent({
 }) {
   const headline = event.title?.trim() || dict.calendar.models.event;
   const relative = ` · ${formatRelativeTime(event.startsAt, words, new Date())}`;
+  const place = {
+    name: event.locationName,
+    address: event.locationAddress,
+    latitude: event.latitude,
+    longitude: event.longitude,
+  };
+  const mapLeads = !event.photos.length && hasDetailMap(place);
 
   return (
     <>
       <MemberTitle title={headline} />
       <DetailLayout
         media={
-          <EventHero
-            rideId={event.id}
-            title={headline}
-            photos={event.photos}
-          />
+          mapLeads ? (
+            <DetailMap
+              place={place}
+              mapOf={dict.passenger.rides.detail.mapOf}
+              strings={dict.member.rides.map}
+              words={words}
+            />
+          ) : (
+            <EventHero
+              rideId={event.id}
+              title={headline}
+              photos={event.photos}
+            />
+          )
         }
       >
-        <EventHeader
-          eyebrow={event.chapter.name}
-          title={headline}
-          startsAt={event.startsAt}
-          endsAt={event.endsAt}
-          timeZone={event.chapter.timeZone}
-          locale={locale}
-          after={relative}
-        />
-        <p className="rounded-2xl bg-canvas-deep p-4 text-2sm text-ink-soft">
-          {dict.pilot.rides.open.staffed}
-        </p>
+        <DetailLead active={mapLeads}>
+          <EventHeader
+            eyebrow={event.chapter.name}
+            title={headline}
+            startsAt={event.startsAt}
+            endsAt={event.endsAt}
+            timeZone={event.chapter.timeZone}
+            locale={locale}
+            after={relative}
+          />
+          <p className="rounded-2xl bg-canvas-deep p-4 text-2sm text-ink-soft">
+            {dict.pilot.rides.open.staffed}
+          </p>
+        </DetailLead>
         {event.locationName?.trim() || event.locationAddress?.trim() ? (
           <PlaceCard
-            place={{
-              name: event.locationName,
-              address: event.locationAddress,
-              latitude: event.latitude,
-              longitude: event.longitude,
-            }}
+            place={place}
             mapOf={dict.passenger.rides.detail.mapOf}
             strings={dict.member.rides.map}
             words={words}
+            map={!mapLeads}
           />
         ) : null}
         {event.description?.trim() ? (

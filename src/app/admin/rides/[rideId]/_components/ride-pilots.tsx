@@ -107,14 +107,14 @@ export function RidePilots({
             strings={pick}
           >
             <PanelAddButton
-              disabled={pending || full || choices.length === 0}
-              label={full ? labels.full : labels.addPilot}
-              title={
+              disabled={pending}
+              label={labels.addPilot}
+              reason={
                 full
                   ? labels.full
                   : choices.length === 0
                     ? labels.addPilotEmpty
-                    : labels.addPilot
+                    : null
               }
             />
           </PersonPicker>

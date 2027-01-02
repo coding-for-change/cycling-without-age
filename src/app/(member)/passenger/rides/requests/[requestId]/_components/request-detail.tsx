@@ -12,7 +12,6 @@ import { id as requestId } from "@/features/ride-requests/schemas";
 import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet";
 import { hasMapTarget } from "@/lib/geo";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
-import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
 import { requireAuth } from "@/lib/auth-guards";
 import { calendarDate } from "@/lib/calendar";
@@ -40,6 +39,7 @@ import {
   DetailLead,
   DetailLayout,
 } from "../../../../../_components/ride-detail/detail-layout";
+import { DetailMap } from "../../../../../_components/ride-detail/detail-map";
 import { PersonalHeader } from "../../../../../_components/ride-detail/personal-header";
 import { TimelineStop } from "../../../../../_components/ride-detail/timeline-stop";
 import { WithdrawRequest } from "./withdraw-request";
@@ -144,19 +144,12 @@ async function OwnRequest({ id }: { id: string }) {
       <MemberTitle title={headline} />
       <DetailLayout
         media={
-          map && start ? (
-            <OpenInMapsSheet
-              place={pickupPlace}
-              strings={dict.member.rides.map}
-              words={words}
-            >
-              <StaticMap
-                lat={request.pickupLatitude}
-                lng={request.pickupLongitude}
-                label={formatMessage(detail.mapOf, { place: start }, words)}
-              />
-            </OpenInMapsSheet>
-          ) : null
+          <DetailMap
+            place={pickupPlace}
+            mapOf={detail.mapOf}
+            strings={dict.member.rides.map}
+            words={words}
+          />
         }
       >
         <DetailLead>

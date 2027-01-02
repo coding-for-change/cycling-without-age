@@ -3876,6 +3876,7 @@
         "hint": "En fællestur skal have en titel og et antal pladser til passagerer.",
         "title": "Titel",
         "capacity": "Pladser til passagerer",
+        "capacityRange": "Der skal være mellem {min} og {max} pladser.",
         "confirm": "Gør til fællestur",
         "saving": "Gemmer…",
         "cancel": "Annuller"
@@ -4037,6 +4038,7 @@
       "destinationPlaceholder": "Læge, butik, adresse eller sted",
       "eventTitle": "Titel på fællesturen",
       "fewerPilots": "En pilot færre",
+      "fewerPilotsBlocked": "Fjern først en valgt pilot.",
       "mapLabel": "Kort over turen",
       "mapUnavailable": "Kortet er ikke tilgængeligt lige nu.",
       "model": "Turtype",

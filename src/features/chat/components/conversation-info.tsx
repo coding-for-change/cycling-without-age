@@ -23,6 +23,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { ReasonButton } from "@/components/reason-button";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -507,10 +508,19 @@ function MembersSection({
             {owner &&
             member.userId !== viewerId &&
             (member.canManage || member.role === "owner") ? (
-              <Button
+              <ReasonButton
                 variant="ghost"
                 size="icon"
-                disabled={pending || (member.role !== "owner" && full)}
+                disabled={pending}
+                reason={
+                  member.role !== "owner" && full
+                    ? formatMessage(
+                        info.tooManyManagers,
+                        { max: GROUP_MAX_MANAGERS },
+                        language,
+                      )
+                    : null
+                }
                 onClick={() => toggleManager(member)}
                 aria-label={formatMessage(
                   member.role === "owner"
@@ -519,21 +529,13 @@ function MembersSection({
                   { name: member.name },
                   language,
                 )}
-                title={
-                  member.role !== "owner" && full
-                    ? formatMessage(
-                        info.tooManyManagers,
-                        { max: GROUP_MAX_MANAGERS },
-                        language,
-                      )
-                    : formatMessage(
-                        member.role === "owner"
-                          ? info.unmakeManager
-                          : info.makeManager,
-                        { name: member.name },
-                        language,
-                      )
-                }
+                title={formatMessage(
+                  member.role === "owner"
+                    ? info.unmakeManager
+                    : info.makeManager,
+                  { name: member.name },
+                  language,
+                )}
                 className="text-ink-soft hover:text-ink"
               >
                 {member.role === "owner" ? (
@@ -541,7 +543,7 @@ function MembersSection({
                 ) : (
                   <ShieldPlus aria-hidden />
                 )}
-              </Button>
+              </ReasonButton>
             ) : null}
             {owner && member.userId !== viewerId ? (
               <ConfirmButton

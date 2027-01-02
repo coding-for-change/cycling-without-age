@@ -112,14 +112,14 @@ export function RideTrishaws({
             )}
           >
             <PanelAddButton
-              disabled={pending || full || choices.length === 0}
+              disabled={pending}
               label={labels.addTrishaw}
-              title={
+              reason={
                 full
                   ? labels.oneTrishaw
                   : choices.length === 0
                     ? labels.addTrishawEmpty
-                    : labels.addTrishaw
+                    : null
               }
             />
           </PickerPopover>

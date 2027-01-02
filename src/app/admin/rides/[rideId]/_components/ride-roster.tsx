@@ -6,7 +6,7 @@ import { notify, reportSave } from "@/components/action-feedback";
 import { PersonPicker, type PersonOption } from "@/components/people-picker";
 import { PersonChip } from "@/components/person-avatar";
 import { useSaveStatus } from "@/components/save-status";
-import { Button } from "@/components/ui/button";
+import { ReasonButton } from "@/components/reason-button";
 import {
   Sortable,
   SortableContent,
@@ -101,7 +101,12 @@ export function RideRoster({
   const listed = count + walkUps.length;
   const taken = seated ?? listed;
   const full = limit !== null && taken >= limit;
-  const canAdd = editable && !full && choices.length > 0;
+  const blocked = full
+    ? labels.full
+    : choices.length === 0
+      ? labels.addRiderEmpty
+      : null;
+  const canAdd = editable && blocked === null;
   const say = (template: string, name: string) =>
     formatMessage(template, { name }, language);
 
@@ -181,8 +186,9 @@ export function RideRoster({
             strings={pick}
           >
             <PanelAddButton
-              disabled={!canAdd || pending}
-              label={full ? labels.full : labels.addRider}
+              disabled={pending}
+              reason={blocked}
+              label={labels.addRider}
             />
           </PersonPicker>
         ) : null
@@ -200,15 +206,16 @@ export function RideRoster({
                 strings={pick}
                 align="center"
               >
-                <Button
+                <ReasonButton
                   type="button"
                   variant="outline"
-                  disabled={!canAdd || pending}
+                  disabled={pending}
+                  reason={blocked}
                   className="h-8 border-line text-2sm"
                 >
                   <UserPlus aria-hidden />
                   {labels.addRiderFirst}
-                </Button>
+                </ReasonButton>
               </PersonPicker>
             ) : null
           }

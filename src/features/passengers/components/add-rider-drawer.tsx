@@ -15,7 +15,7 @@ import {
   type RiderCardStrings,
   type RiderDraft,
 } from "@/components/riders/rider-card";
-import { Button } from "@/components/ui/button";
+import { ReasonButton } from "@/components/reason-button";
 import { useDrawerParam } from "@/hooks/use-drawer-param";
 import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
@@ -150,13 +150,14 @@ function AddRiderForm({
           {error}
         </p>
       )}
-      <Button
+      <ReasonButton
         type="submit"
-        disabled={!complete || pending}
+        disabled={pending}
+        reason={complete ? null : strings.errors.incomplete}
         className="h-12 w-full rounded-full"
       >
         {strings.save}
-      </Button>
+      </ReasonButton>
     </form>
   );
 }

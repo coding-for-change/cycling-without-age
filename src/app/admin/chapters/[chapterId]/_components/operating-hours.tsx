@@ -4,6 +4,7 @@ import { useId, useState, useTransition, type FormEvent } from "react";
 import { CalendarOff, Copy, Plus, X } from "lucide-react";
 import { notify } from "@/components/action-feedback";
 import type { InlineFieldLabels } from "@/components/inline-field";
+import { ReasonButton } from "@/components/reason-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useOptimisticSave } from "@/components/use-optimistic-save";
@@ -253,10 +254,10 @@ function AddWindow({
         aria-invalid={!valid || undefined}
         className="h-8 w-28 border-line text-2sm"
       />
-      <Button
+      <ReasonButton
         type="button"
         size="sm"
-        disabled={!valid}
+        reason={valid ? null : strings.invalid}
         onClick={() => {
           onAdd(clockToMinutes(from), clockToMinutes(to));
           setOpen(false);
@@ -264,7 +265,7 @@ function AddWindow({
         className="h-8"
       >
         {strings.add}
-      </Button>
+      </ReasonButton>
       <Button
         type="button"
         variant="ghost"

@@ -9,6 +9,7 @@ import {
 } from "react";
 import type { ActionResult } from "@/components/action-feedback";
 import { submitOnCmdEnter } from "@/components/app-drawer";
+import { ReasonButton } from "@/components/reason-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -21,6 +22,8 @@ import {
   RIDE_MAX_CAPACITY,
   RIDE_TITLE_MAX,
 } from "@/features/rides/schemas";
+import { formatMessage } from "@/lib/i18n/format";
+import type { Locale } from "@/lib/i18n/locales";
 import { haptics } from "@/lib/native/haptics";
 
 export type MakeEventLabels = {
@@ -28,6 +31,7 @@ export type MakeEventLabels = {
   hint: string;
   title: string;
   capacity: string;
+  capacityRange: string;
   confirm: string;
   saving: string;
   cancel: string;
@@ -43,6 +47,7 @@ export function MakeEventPopover({
   riders,
   onConfirm,
   labels,
+  language,
   children,
 }: {
   open: boolean;
@@ -54,6 +59,7 @@ export function MakeEventPopover({
     capacity: number;
   }) => Promise<ActionResult>;
   labels: MakeEventLabels;
+  language: Locale;
   children: ReactNode;
 }) {
   return (
@@ -77,6 +83,7 @@ export function MakeEventPopover({
             onConfirm={onConfirm}
             onCancel={onCancel}
             labels={labels}
+            language={language}
           />
         ) : null}
       </PopoverContent>
@@ -90,6 +97,7 @@ function MakeEventForm({
   onConfirm,
   onCancel,
   labels,
+  language,
 }: {
   defaultTitle: string;
   riders: number;
@@ -99,6 +107,7 @@ function MakeEventForm({
   }) => Promise<ActionResult>;
   onCancel: () => void;
   labels: MakeEventLabels;
+  language: Locale;
 }) {
   const ids = { title: useId(), capacity: useId(), error: useId() };
   const min = Math.max(1, riders);
@@ -190,13 +199,22 @@ function MakeEventForm({
         >
           {labels.cancel}
         </Button>
-        <Button
+        <ReasonButton
           type="submit"
           size="sm"
-          disabled={pending || !valid}
+          disabled={pending || title.trim().length === 0}
+          reason={
+            seats === null
+              ? formatMessage(
+                  labels.capacityRange,
+                  { min, max: RIDE_MAX_CAPACITY },
+                  language,
+                )
+              : null
+          }
         >
           {pending ? labels.saving : labels.confirm}
-        </Button>
+        </ReasonButton>
       </div>
     </form>
   );

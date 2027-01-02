@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { captureFeedback } from "@sentry/nextjs";
 import { AppDrawer, submitOnCmdEnter } from "@/components/app-drawer";
+import { ReasonButton } from "@/components/reason-button";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -101,13 +102,17 @@ export function ReportProblemDrawer({
           >
             {strings.cancel}
           </Button>
-          <Button
+          <ReasonButton
             type="submit"
             variant="brand"
-            disabled={message.trim().length < REPORT_MIN_LENGTH}
+            reason={
+              message.trim().length < REPORT_MIN_LENGTH
+                ? strings.tooShort
+                : null
+            }
           >
             {strings.submit}
-          </Button>
+          </ReasonButton>
         </div>
       </form>
     </AppDrawer>
