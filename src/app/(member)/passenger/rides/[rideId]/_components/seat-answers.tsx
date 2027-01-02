@@ -3,14 +3,11 @@
 import { UserRound } from "lucide-react";
 import type { NotifyLabels } from "@/components/action-feedback";
 import { ConfirmButton } from "@/components/confirm-button";
-import { AttendanceBadge } from "@/features/rides/components/attendance-badge";
-import type { RosterAttendanceName } from "@/features/rides/schemas";
 import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
 import { cancelSeatAction } from "../../actions";
 
 export type SeatAnswerLabels = {
-  states: Record<RosterAttendanceName, string>;
   cancel: {
     label: string;
     aria: string;
@@ -26,7 +23,6 @@ export type SeatAnswerLabels = {
 export type SeatRider = {
   passengerId: string;
   name: string;
-  attendance: RosterAttendanceName;
 };
 
 /**
@@ -66,12 +62,7 @@ export function SeatAnswers({
           <span className="min-w-0 flex-1 truncate font-medium">
             {rider.name}
           </span>
-          {rider.attendance !== "booked" ? (
-            <AttendanceBadge
-              attendance={rider.attendance}
-              label={labels.states[rider.attendance]}
-            />
-          ) : answerable ? (
+          {answerable ? (
             <ConfirmButton
               {...labels.cancel}
               title={named(labels.cancel.title, rider)}

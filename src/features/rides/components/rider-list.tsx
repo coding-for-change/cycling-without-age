@@ -13,15 +13,12 @@ import { formatMessage } from "@/lib/i18n/format";
 import type { Locale } from "@/lib/i18n/locales";
 import { cn } from "@/lib/utils";
 import { removeWalkUpAction } from "../actions";
-import type { RosterAttendanceName } from "../schemas";
 import { AnswerBadge, type SeatAnswer } from "./answer-badge";
-import { AttendanceBadge } from "./attendance-badge";
 
 export type RiderEntry = {
   id: string;
   name: string;
   walkUp: boolean;
-  attendance: RosterAttendanceName;
   answer?: SeatAnswer | null;
   pickup?: string | null;
   phone?: string | null;
@@ -33,7 +30,6 @@ export type RiderEntry = {
 };
 
 export type RiderListLabels = {
-  noShow: string;
   walkUpBadge: string;
   removeWalkUp: string;
   removed: string;
@@ -55,6 +51,7 @@ export function RiderList({
   language,
   labels,
   empty,
+  footer,
   compact = false,
 }: {
   rideId: string;
@@ -63,30 +60,22 @@ export function RiderList({
   language: Locale;
   labels: RiderListLabels;
   empty: string;
+  footer?: ReactNode;
   compact?: boolean;
 }) {
   const say = (template: string, values: Record<string, string | number>) =>
     formatMessage(template, values, language);
 
-  if (!entries.length)
-    return (
-      <p
-        className={cn(
-          "border border-line p-4 text-2sm text-ink-soft",
-          compact ? "rounded-lg" : "rounded-2xl",
-        )}
-      >
-        {empty}
-      </p>
-    );
-
   return (
     <ul
       className={cn(
-        "divide-y divide-line border border-line",
+        "divide-y divide-line overflow-hidden border border-line",
         compact ? "rounded-lg text-2sm" : "rounded-2xl",
       )}
     >
+      {entries.length ? null : (
+        <li className="p-4 text-2sm text-ink-soft">{empty}</li>
+      )}
       {entries.map((entry) => (
         <li
           key={entry.id}
@@ -132,12 +121,6 @@ export function RiderList({
               ) : null}
             </span>
             <AnswerBadge answer={entry.answer} />
-            {entry.attendance === "noShow" ? (
-              <AttendanceBadge
-                attendance="noShow"
-                label={labels.noShow}
-              />
-            ) : null}
             {entry.phone && labels.call ? (
               <a
                 href={`tel:${entry.phone.replace(/[^\d+]/g, "")}`}
@@ -183,6 +166,7 @@ export function RiderList({
           ) : null}
         </li>
       ))}
+      {footer ? <li>{footer}</li> : null}
     </ul>
   );
 }

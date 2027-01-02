@@ -3235,13 +3235,6 @@
           "riderNotInChapter": "Den här passageraren åker med en annan avdelning.",
           "unknownPassenger": "Den passageraren bokar du inte åt.",
           "unknownRide": "Den här turen är inte tillgänglig längre."
-        },
-        "states": {
-          "booked": "Bokad",
-          "cancelled": "Platsen avbokad",
-          "checkedIn": "Incheckad",
-          "completed": "Åkte med",
-          "noShow": "Åkte inte med"
         }
       },
       "write": "Skriv ett mejl",
@@ -4133,13 +4126,7 @@
     },
     "execution": {
       "addWalkUp": "Lägg till någon på plats",
-      "attendance": {
-        "booked": "Bokad",
-        "cancelled": "Avstod platsen",
-        "checkedIn": "Incheckad",
-        "completed": "Åkte med",
-        "noShow": "Uteblev"
-      },
+      "addWalkUpHint": "Alla som åker med utan bokning räknas också.",
       "debrief": {
         "autosaves": "Sparas av sig självt medan du skriver.",
         "by": "Uppföljning från {name}",

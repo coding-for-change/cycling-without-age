@@ -3235,13 +3235,6 @@
           "riderNotInChapter": "Ovaj se putnik vozi s drugim ogrankom.",
           "unknownPassenger": "Za tog putnika ti ne rezerviraš.",
           "unknownRide": "Ova vožnja više nije dostupna."
-        },
-        "states": {
-          "booked": "Rezervirano",
-          "cancelled": "Mjesto otkazano",
-          "checkedIn": "Dolazak potvrđen",
-          "completed": "Vožnja obavljena",
-          "noShow": "Izostanak s vožnje"
         }
       },
       "write": "Napiši e-poruku",
@@ -4133,13 +4126,7 @@
     },
     "execution": {
       "addWalkUp": "Dodaj nekoga na licu mjesta",
-      "attendance": {
-        "booked": "Rezervirano",
-        "cancelled": "Mjesto otkazano",
-        "checkedIn": "Dolazak potvrđen",
-        "completed": "Vožnja obavljena",
-        "noShow": "Nedolazak"
-      },
+      "addWalkUpHint": "Računaju se i putnici bez rezervacije.",
       "debrief": {
         "autosaves": "Sprema se samo dok pišeš.",
         "by": "Osvrt – {name}",

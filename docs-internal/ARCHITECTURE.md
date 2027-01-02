@@ -1521,7 +1521,8 @@ out again by `20261022100000_remove_seat_confirmation`, and check-in and closing
   locked, apart from cancelling it, walk-ups and marking a pilot as a no-show.
 - **Attendance.** `RideRosterEntry.attendance` is `booked` or `cancelled`;
   `RideAssignment.attendance` is `signedUp` or `noShow`. A rider's `noShow` exists only on rides
-  closed before COD-273; nothing writes it any more. A seat the rider's side gives up keeps its
+  closed before COD-273; nothing writes it any more, and it is read as `booked`: that rider
+  counts and is shown like everyone else (COD-582). A seat the rider's side gives up keeps its
   row as `cancelled`, so Report 2 still sees who signed up; `ACTIVE_SEAT` in `rides/services`
   keeps it out of everything that counts places or people — `_count.roster`, the room check, the
   agendas and calendar feed, the ride's participants (so its chat and its notifications), the
@@ -2016,8 +2017,8 @@ Overview strip.
 ### Units
 
 - **Ride**: one roster entry on a trip that is not cancelled and has already ended
-  (`status != cancelled AND endsAt < now`), whose attendance is neither `cancelled` (the seat
-  was given up) nor `noShow` (set only on rosters closed before COD-273). Two riders on one trip
+  (`status != cancelled AND endsAt < now`), whose attendance is not `cancelled` (the seat
+  was given up). A rider marked `noShow` before COD-273 counts too (COD-582). Two riders on one trip
   are two rides, the RFP's counting rule, and a walk-up is one too. "Ridden" is derived
   from the clock and nothing else: every booked rider counts unless an admin cancels the ride.
   A pilot marked `noShow` is no pilot of the trip.
