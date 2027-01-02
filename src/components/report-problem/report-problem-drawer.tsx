@@ -27,7 +27,9 @@ export function ReportProblemDrawer({
   associatedEventId?: string;
 }) {
   const fieldId = useId();
+  const hintId = useId();
   const [message, setMessage] = useState("");
+  const tooShort = message.trim().length < REPORT_MIN_LENGTH;
 
   const close = () => {
     setMessage("");
@@ -83,15 +85,19 @@ export function ReportProblemDrawer({
             onChange={(event) => setMessage(event.target.value)}
             maxLength={REPORT_MAX_LENGTH}
             placeholder={strings.placeholder}
+            aria-describedby={tooShort ? hintId : undefined}
             className="min-h-32"
             autoFocus
           />
-          <p
-            aria-live="polite"
-            className="text-2sm text-ink-soft"
-          >
-            {message.length}/{REPORT_MAX_LENGTH}
-          </p>
+          <div className="flex items-start justify-between gap-3 text-2sm text-ink-soft">
+            {tooShort ? <p id={hintId}>{strings.tooShort}</p> : null}
+            <p
+              aria-live="polite"
+              className="ml-auto shrink-0 tabular-nums"
+            >
+              {message.length}/{REPORT_MAX_LENGTH}
+            </p>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-end gap-2">
@@ -105,11 +111,7 @@ export function ReportProblemDrawer({
           <ReasonButton
             type="submit"
             variant="brand"
-            reason={
-              message.trim().length < REPORT_MIN_LENGTH
-                ? strings.tooShort
-                : null
-            }
+            reason={tooShort ? strings.tooShort : null}
           >
             {strings.submit}
           </ReasonButton>
