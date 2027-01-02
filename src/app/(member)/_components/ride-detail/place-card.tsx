@@ -13,11 +13,13 @@ export function PlaceCard({
   mapOf,
   strings,
   words,
+  map = true,
 }: {
   place: MapPlace;
   mapOf: string;
   strings: OpenInMapsStrings;
   words: Locale;
+  map?: boolean;
 }) {
   const name = place.name?.trim() || place.address?.trim() || null;
   if (!name) return null;
@@ -29,11 +31,14 @@ export function PlaceCard({
       words={words}
     >
       <span className="flex flex-col gap-3">
-        <StaticMap
-          lat={place.latitude}
-          lng={place.longitude}
-          label={formatMessage(mapOf, { place: name }, words)}
-        />
+        {map ? (
+          <StaticMap
+            lat={place.latitude}
+            lng={place.longitude}
+            label={formatMessage(mapOf, { place: name }, words)}
+            className="desktop:aspect-3/1"
+          />
+        ) : null}
         <PlaceRow
           name={name}
           address={

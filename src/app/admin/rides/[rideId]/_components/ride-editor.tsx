@@ -333,6 +333,7 @@ function EditorLayout({
                       riders={ride.riders}
                       onConfirm={(details) => switchModel("event", details)}
                       labels={labels.makeEvent}
+                      language={language}
                     >
                       <PropertySelect
                         id={ids.model}

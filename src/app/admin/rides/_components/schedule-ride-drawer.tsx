@@ -956,6 +956,9 @@ function ScheduleRideSheet({
                 label={strings.pilotsNeeded}
                 fewer={strings.fewerPilots}
                 more={strings.morePilots}
+                minReason={
+                  pilotIds.length > 1 ? strings.fewerPilotsBlocked : null
+                }
               />
             </FieldRow>
           )}

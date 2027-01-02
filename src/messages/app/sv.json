@@ -3883,6 +3883,7 @@
         "hint": "En evenemangstur behöver en titel och hur många passagerare som kan följa med.",
         "title": "Titel",
         "capacity": "Platser för passagerare",
+        "capacityRange": "Det måste vara mellan {min} och {max} platser.",
         "confirm": "Gör till evenemangstur",
         "saving": "Sparar…",
         "cancel": "Avbryt"
@@ -4044,6 +4045,7 @@
       "destinationPlaceholder": "Läkare, butik, adress eller plats",
       "eventTitle": "Evenemangets titel",
       "fewerPilots": "En pilot färre",
+      "fewerPilotsBlocked": "Ta bort en vald pilot först.",
       "mapLabel": "Karta över turen",
       "mapUnavailable": "Kartan är inte tillgänglig just nu.",
       "model": "Turtyp",

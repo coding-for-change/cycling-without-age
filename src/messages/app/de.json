@@ -3883,6 +3883,7 @@
         "hint": "Eine Gruppenfahrt braucht einen Titel und die Zahl der Plätze für Fahrgäste.",
         "title": "Titel",
         "capacity": "Plätze für Fahrgäste",
+        "capacityRange": "Es müssen zwischen {min} und {max} Plätze sein.",
         "confirm": "Zur Gruppenfahrt machen",
         "saving": "Wird gespeichert…",
         "cancel": "Abbrechen"
@@ -4044,6 +4045,7 @@
       "destinationPlaceholder": "Arzt, Geschäft, Adresse oder Ort",
       "eventTitle": "Titel der Gruppenfahrt",
       "fewerPilots": "Ein Pilot weniger",
+      "fewerPilotsBlocked": "Entferne zuerst eine ausgewählte Pilot:in.",
       "mapLabel": "Karte der Fahrt",
       "mapUnavailable": "Die Karte ist gerade nicht verfügbar.",
       "model": "Fahrtart",

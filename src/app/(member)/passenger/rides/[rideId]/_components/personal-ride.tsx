@@ -10,7 +10,6 @@ import { OpenInMapsSheet } from "@/features/rides/components/open-in-maps-sheet"
 import { isOver, shownStatus } from "@/features/rides/ride-status";
 import { hasMapTarget } from "@/lib/geo";
 import { rideHeadline } from "@/features/rides/components/ride-presentation";
-import { StaticMap } from "@/features/rides/components/static-map";
 import { hasStaticMap } from "@/features/rides/components/static-map-url";
 import { calendarDate } from "@/lib/calendar";
 import type { ChapterContact } from "@/lib/chapter-contact";
@@ -23,6 +22,7 @@ import {
   DetailLead,
   DetailLayout,
 } from "../../../../_components/ride-detail/detail-layout";
+import { DetailMap } from "../../../../_components/ride-detail/detail-map";
 import { PersonalHeader } from "../../../../_components/ride-detail/personal-header";
 import { TimelineStop } from "../../../../_components/ride-detail/timeline-stop";
 import { ChapterMail } from "../../../../_components/chapter-mail";
@@ -111,19 +111,12 @@ export function PersonalRide({
       <MemberTitle title={headline} />
       <DetailLayout
         media={
-          map && start ? (
-            <OpenInMapsSheet
-              place={pickupPlace}
-              strings={dict.member.rides.map}
-              words={words}
-            >
-              <StaticMap
-                lat={ride.latitude}
-                lng={ride.longitude}
-                label={formatMessage(detail.mapOf, { place: start }, words)}
-              />
-            </OpenInMapsSheet>
-          ) : null
+          <DetailMap
+            place={pickupPlace}
+            mapOf={detail.mapOf}
+            strings={dict.member.rides.map}
+            words={words}
+          />
         }
       >
         <DetailLead>

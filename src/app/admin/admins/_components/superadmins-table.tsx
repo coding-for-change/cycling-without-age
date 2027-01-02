@@ -22,6 +22,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import { ReasonButton } from "@/components/reason-button";
 import { Button } from "@/components/ui/button";
 import {
   DataTable,
@@ -292,15 +293,14 @@ export function SuperadminsTable({
               onDone={() => router.refresh()}
               redirectTo={row.original.isSelf ? "/" : undefined}
               trigger={
-                <Button
+                <ReasonButton
                   variant="outline"
-                  disabled={lastOne}
-                  title={lastOne ? labels.lastSuperadmin : undefined}
-                  className="h-9 border-line text-2sm text-red-ink hover:bg-red-tint hover:text-red-ink disabled:pointer-events-auto disabled:cursor-not-allowed"
+                  reason={lastOne ? labels.lastSuperadmin : undefined}
+                  className="h-9 border-line text-2sm text-red-ink hover:bg-red-tint hover:text-red-ink"
                 >
                   <UserMinus aria-hidden />
                   {labels.remove.open}
-                </Button>
+                </ReasonButton>
               }
             />
           )}

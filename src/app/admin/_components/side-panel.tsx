@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ChevronRight, Plus, X } from "lucide-react";
+import { ReasonButton } from "@/components/reason-button";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -50,9 +51,9 @@ export function PanelAddButton({
   label,
   className,
   ...props
-}: ComponentProps<typeof Button> & { label: string }) {
+}: ComponentProps<typeof ReasonButton> & { label: string }) {
   return (
-    <Button
+    <ReasonButton
       type="button"
       variant="ghost"
       size="icon"
@@ -62,7 +63,7 @@ export function PanelAddButton({
       {...props}
     >
       <Plus aria-hidden />
-    </Button>
+    </ReasonButton>
   );
 }
 

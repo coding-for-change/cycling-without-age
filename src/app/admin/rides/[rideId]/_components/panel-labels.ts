@@ -22,6 +22,7 @@ export const ROSTER_LABELS = [
   "placesTaken",
   "full",
   "addRider",
+  "addRiderEmpty",
   "addRiderFirst",
   "addRiderHere",
   "emptyRiders",

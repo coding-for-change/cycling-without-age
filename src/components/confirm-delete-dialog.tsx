@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useId, useState, useTransition, type FormEvent } from "react";
 import type { ReactNode } from "react";
 import { Trash2 } from "lucide-react";
+import { ReasonButton } from "@/components/reason-button";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -103,27 +104,26 @@ export function ConfirmDeleteDialog<I>({
       <DialogTrigger asChild>
         {trigger ??
           (variant === "icon" ? (
-            <Button
+            <ReasonButton
               type="button"
               variant="ghost"
               size="icon"
-              disabled={Boolean(blocked)}
+              reason={blocked}
               aria-label={labels.open}
-              title={blocked ?? labels.open}
-              className="size-8 text-ink-soft hover:bg-red-tint hover:text-red-ink disabled:pointer-events-auto disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-ink-soft"
+              title={labels.open}
+              className="size-8 text-ink-soft hover:bg-red-tint hover:text-red-ink"
             >
               <Trash2 aria-hidden />
-            </Button>
+            </ReasonButton>
           ) : (
-            <Button
+            <ReasonButton
               variant="outline"
-              disabled={Boolean(blocked)}
-              title={blocked}
+              reason={blocked}
               className="h-9 justify-start border-line text-2sm text-red-ink hover:bg-red-tint hover:text-red-ink"
             >
               <Trash2 aria-hidden />
               {labels.open}
-            </Button>
+            </ReasonButton>
           ))}
       </DialogTrigger>
       <DialogContent>
